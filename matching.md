@@ -2,6 +2,8 @@
 
 设期限为 $a<b<c$，重数为 $x,y,z$，任务数 $n=x+y+z$。下文考虑预留日均为正的实例，包含所有 $x/a+y/b+z/c\le1$ 的实例。
 
+这份笔记给出线性规划和八环的直接证明。任意长度的交替环已有统一舍入证明。[三期限密度 1 定理](cycle_rounding.md)
+
 ## 1. 只带一条额外约束的指派问题
 
 把全部任务的期限排成 $d_1\le\cdots\le d_n$，从 $p_{n+1}=2n+1$ 倒推 $p_i=\min(d_i,p_{i+1}-1)$。取预留日 $A=\{p_1,\ldots,p_n\}$ 和空位 $T=\{1,\ldots,2n\}\setminus A$。预留日引理保证，可排的实例一定有排程给每个任务各用一个 $p\in A$ 和一个 $t\in T$。这对日期能用于期限 $d$ 的条件恰为 $p\le d$ 且 $t\le p+d$。这里允许 $t<p$。[ICALP 2026，引理 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)

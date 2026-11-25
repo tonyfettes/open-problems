@@ -37,7 +37,8 @@ def pair_class(days, d):
     return pairs
 
 
-def anchor_schedule(ds, rematch):
+def canonical_days(ds):
+    """Return the anchor and free dates for deadlines in increasing order."""
     n = len(ds)
     anchor = [0] * n
     last = 2*n + 1
@@ -47,6 +48,15 @@ def anchor_schedule(ds, rematch):
     if last < 1:
         return None
     free = sorted(set(range(1, 2*n + 1)).difference(anchor))
+    return anchor, free
+
+
+def anchor_schedule(ds, rematch):
+    days = canonical_days(ds)
+    if days is None:
+        return None
+    anchor, free = days
+    n = len(ds)
     word = [-1] * (2*n)
     for i, (d, day) in enumerate(zip(ds, free)):
         j = bisect_left(anchor, day - d) if rematch else 0
