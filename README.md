@@ -7,6 +7,8 @@
 | 范围 | 已验证的保证 |
 |---|---|
 | 至多三种不同期限，任意任务数 | $\rho\le1$ 时可排，有构造性证明 |
+| 四种期限，最短期限只出现一次 | $\rho\le1$ 时可固定该任务后舍入，[交换证明](fractional_start.md#5-四种期限的最短组) |
+| 任意种期限，在可用预留日数恰好等于累计需求处切开后，每块至多三种期限 | $\rho\le1$ 时可按块独立舍入，[分块证明](fractional_start.md#4-按期限分块选择起点) |
 | 任意多种期限，至多 11 个任务 | $\rho\le1$ 时可排 |
 | 任意多种期限，最短期限至少为任务数减一 | $\rho\le1$ 时可排，有显式构造 |
 
@@ -18,6 +20,8 @@
 
 五种期限时，可以让任意一条环外边单独加入都无效，达到全部配额恰好要改动两条环外配对。这在密度恰为 1 时也会发生。[81 任务实例、最小改边数与密度 1 构造](exterior_exchange.md)
 
+在全图最大化累计计数之和，能避开上述 37 和 81 任务的局部障碍。另有一个密度为 1 的四期限族，奇数倍时所有达标最优点都是分数点。提高一项紧配额的权重，在相应的普通指派最优面上可以直接选出整数排程。[精确最优值与选点判据](fractional_start.md)
+
 ## 复现
 
 需要 Python 3.10 或以上版本。三期限求解器 `cycle_rounding.py` 和独立检查器 `check_cycle_rounding.py` 只用标准库。求解器每个参数是一个任务的期限，输出依次执行的任务编号，从 0 起算。早期枚举程序 `two_visits.py` 的 SMT 分支及其自检需要 PATH 中有 Z3 命令行程序。早期统计使用 Python 3.14.10 和 Z3 4.16.0，密度比较和取整使用整数运算。
@@ -25,6 +29,7 @@
 ```sh
 python3 -B cycle_rounding.py 5 7 7 8 8 8 8
 python3 -B check_cycle_rounding.py
+python3 -B check_fractional_start.py
 python3 two_visits.py --self-test
 python3 two_visits.py --denominator 100
 python3 two_visits.py --max-a 26
