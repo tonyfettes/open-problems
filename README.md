@@ -14,6 +14,8 @@
 
 四种及更多期限的密度 1 是本项目仍待解决的问题。已发表的 $\sqrt2-1/2$ 保证适用于任意多种期限。[ICALP 2026 原文，第 5 和 8 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
+四种期限时，固定环外配对的舍入命题已有反例。在一个密度恰为 1 的实例中，一条十六环内只能分数达标，引入一条环外边就能完成整数排程。[37 任务实例与证明](four_deadlines.md)
+
 ## 复现
 
 需要 Python 3.10 或以上版本。三期限求解器 `cycle_rounding.py` 和独立检查器 `check_cycle_rounding.py` 只用标准库。求解器每个参数是一个任务的期限，输出依次执行的任务编号，从 0 起算。早期枚举程序 `two_visits.py` 的 SMT 分支及其自检需要 PATH 中有 Z3 命令行程序。早期统计使用 Python 3.14.10 和 Z3 4.16.0，密度比较和取整使用整数运算。
