@@ -8,6 +8,8 @@ $$
 
 Kanellopoulos 等给出了任意期限种数的 $\sqrt2-1/2$ 保证，并在结尾提出能否达到 1。以下沿用其规范预留日，在每个连续段内重新分配期限，再把所有任务放回同一个日历。[ICALP 2026，第 2.2.1、5.2、8 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
+一般可排性与阈值最优性均已在 Agda 中证明。形式化用公共分母的整数权重表示密度，沿用下述分段构造。读者可从 `density-one` 进入证明，或先看 `Schedule` 对日期的要求。[Agda 定理](formal/TwoVisits.agda) · [排程定义](formal/TwoVisits/Model.agda) · [类型检查命令](README.md#复现)
+
 ## 1. 怎样给第二个日期留足空位
 
 将期限递增排列。若 $d_n\ge2n-1$，可把该任务放在 $2n-1,2n$，其余任务递归处理，剩余密度仍至多为 1。重复至无任务，或剩余最大期限至多为 $2n-2$。以下用 $n$ 表示剩余任务数。
