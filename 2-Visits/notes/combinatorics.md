@@ -117,9 +117,11 @@ $$
 
 ## 复核
 
+以下命令在 `2-Visits/` 目录运行。
+
 ```sh
-python3 -B method_counts.py --denominator 100
-python3 -B method_counts.py --cross-check
+python3 -B scripts/method_counts.py --denominator 100
+python3 -B scripts/method_counts.py --cross-check
 ```
 
 第一条命令逐个计算代表参数的组合判据，不生成排程。第二条在 26,233 个小实例上对照原生成器的三种行为，并直接检验无限族的前九个块排程。小实例交叉检查用于核对公式的实现。
