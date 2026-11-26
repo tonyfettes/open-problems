@@ -168,3 +168,10 @@ g++ -O3 -std=c++17 explore_3visits.cpp -o /tmp/explore_3visits && /tmp/explore_3
 g++ -O3 -std=c++17 search_3visits_n8.cpp -o /tmp/search_3visits_n8 && /tmp/search_3visits_n8
 g++ -O3 -std=c++17 search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /tmp/search_3visits_n9
 ```
+
+## 密度 1 猜想的进一步结果
+
+- [最短期限至多为 4](small_minima.md) 时，周期排程的切分论证和可重放的有限证书覆盖任意数量的任务。
+- [第二小期限至少为 $n-1$](second_minimum.md) 时有显式构造，即使最短期限远小于 $n$。
+- [最小反例的期限跨度](minimal_counterexample.md)给出 $n<14d_1$、$d_n<42d_1$，并排除了 $d_1=5$ 的全局最小反例。结合无限排程定理，任意密度上限 $c<1$ 都能归约为有限判定，所有密度至多 $0.85005$ 的 3-Visits 实例均可排。
+- [同一期限的日期分配](class_dates.md)给出同类任务占用哪些日期的充要条件，从而把一般问题化为日期和期限类两个下标的整数规划。
