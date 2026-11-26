@@ -69,6 +69,7 @@ $$
 
 ## 4. 与现有图论结果的关系
 
+- 不限密度的 2-Visits 与 Position Matching 可以双向多项式规约。正向在排序及常规预处理后按期限构造规范预留日，取其余日子为目标集。反向把一般目标集编码进新增任务的期限。该构造可加入期限 1，并保留其他任务，所得实例密度就超过 1。因此这组判定规约没有给出密度至多为 1 的普遍可排性。[ICALP 2026，推论 11](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html) [SODA 2026，定理 8](https://arxiv.org/pdf/2507.11681#page=18)
 - 链图上的 Exact Matching 有确定性多项式算法，可求恰含 $k$ 条红边的完全匹配。其交替环与弦的技术和第 2 节有关。这里要同时控制 $E_a$ 和 $E_b$ 两个计数，单个红边计数的定理不能直接给出所需的舍入。[El Maalouly、Haslebacher 与 Wulf，STACS 2024](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2024.33)
 - 预算匹配可以把两端的匹配拼成一个接近最优的解。这里短期限配额可以写作预算 $u(E_c\setminus E_a)\le n-x$。第 2 节的交换要求保留完全匹配，并精确达到整数门槛 $x+y$。近似算法即使只损失一条可用 $b$ 的边，在门槛处也会影响可排性。[Berger 等，Budgeted Matching and Budgeted Matroid Intersection via the Gasoline Puzzle](https://doi.org/10.1007/s10107-009-0307-4)
 - 对 2-Visits 本身，ICALP 2026 已把固定期限种数的单个输入归约到 Exact Matching，得到随机多项式时间判定算法。我们的密度问题还要证明一整族输入的共同结论，即每个密度至多为 1 的输入都可排。[ICALP 2026，定理 36、推论 37](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
