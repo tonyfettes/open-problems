@@ -32,6 +32,8 @@
 
 从同一实例的单位流出发，互换预留日 34、42 的期限即可同时修好三个超载日。在两种期限的一个密度 1 无限族中，任何改善最早超载日的重新分派，都必须增加一段更早日期的到期数，增加量可以由这些日期的空余容量承担。[按日期选择交换链](calendar_exchange.md)
 
+从任意合法分派出发，在两期限、密度至多 1 的实例中，总能用一次两行互换改善指定的超载日，同时每个日期的超额都不增加。在三期限、密度恰为 1 的实例中，一次严格改善最早超载日并保住全部更早日期，可以要求改变任意多行。该构造有完整排程。[行数下界、窗口计数与显式排程](strict_exchange.md)
+
 ## 复现
 
 需要 Python 3.10 或以上版本。三期限求解器 `cycle_rounding.py` 和独立检查器 `check_cycle_rounding.py` 只用标准库。求解器每个参数是一个任务的期限，输出依次执行的任务编号，从 0 起算。早期枚举程序 `two_visits.py` 的 SMT 分支及其自检需要 PATH 中有 Z3 命令行程序。早期统计使用 Python 3.14.10 和 Z3 4.16.0，密度比较和取整使用整数运算。
@@ -41,6 +43,7 @@ python3 -B cycle_rounding.py 5 7 7 8 8 8 8
 python3 -B check_cycle_rounding.py
 python3 -B check_fractional_start.py
 python3 -B check_flow_rounding.py
+python3 -B check_strict_exchange.py
 python3 two_visits.py --self-test
 python3 two_visits.py --denominator 100
 python3 two_visits.py --max-a 26
