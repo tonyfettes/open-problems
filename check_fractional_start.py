@@ -159,8 +159,36 @@ def check_block_cut():
     print("six deadlines in one consecutive row interval verified with two independent blocks")
 
 
+def check_extra_middle_row():
+    for periods, counts in [
+        ((42, 54, 56, 60), (9, 36, 2, 5)),
+        ((40, 56, 60, 63), (12, 32, 2, 6)),
+    ]:
+        a, b, c, d = periods
+        x, y, z, w = counts
+        deadlines = [deadline for deadline, m in zip(periods, counts) for _ in range(m)]
+        n = len(deadlines)
+        rows, slots = canonical_days(deadlines)
+        assert sum(Fraction(m, deadline) for deadline, m in zip(periods, counts)) == 1
+        surplus = [sum(p <= deadline for p in rows) - demand
+                   for deadline, demand in zip(periods, accumulate(counts))]
+        assert surplus[1] == 1 and min(surplus[:3]) > 0
+        assert x > d-n and a < 2*n-d and b > n
+
+        split = x+y+1
+        early = quota_matching(grade_board(rows[:split], slots[:split], (a, b, d)), (x, x+y))
+        assert early is not None
+        pairs = {p: slots[j] for p, (j, _) in zip(rows[:split], early)}
+        for p, t, deadline in zip(rows[split:], slots[split:], [c]*z + [d]*(w-1)):
+            assert p <= deadline and p+deadline >= 2*n
+            pairs[p] = t
+        verify_word(deadlines, pairs)
+    print("both density-one schedules with one extra row at the middle deadline verified")
+
+
 if __name__ == "__main__":
     check_faces()
     check_family()
     check_prefix_hulls()
     check_block_cut()
+    check_extra_middle_row()
