@@ -22,6 +22,8 @@
 
 在全图最大化累计计数之和，能避开上述 37 和 81 任务的局部障碍。另有一个密度为 1 的四期限族，奇数倍时所有达标最优点都是分数点。提高一项紧配额的权重，在相应的普通指派最优面上可以直接选出整数排程。[精确最优值与选点判据](fractional_start.md)
 
+另一种方法用最大流把各类任务精确分给预留日，再用日期前缀的 Hall 割配空位。对密度至多为 1 的 $q$ 期限种类实例，它至少能排好 $n-q+1$ 个完整任务。只有一个日期割可能超载时，最小费用满流可排好全部任务。半整数起点中，若每个可能超载的割至多依赖两个环，选环方向可精确化为 2-SAT。[流构造、缺额界和两个冲突的日期割](flow_rounding.md)
+
 ## 复现
 
 需要 Python 3.10 或以上版本。三期限求解器 `cycle_rounding.py` 和独立检查器 `check_cycle_rounding.py` 只用标准库。求解器每个参数是一个任务的期限，输出依次执行的任务编号，从 0 起算。早期枚举程序 `two_visits.py` 的 SMT 分支及其自检需要 PATH 中有 Z3 命令行程序。早期统计使用 Python 3.14.10 和 Z3 4.16.0，密度比较和取整使用整数运算。
@@ -30,6 +32,7 @@
 python3 -B cycle_rounding.py 5 7 7 8 8 8 8
 python3 -B check_cycle_rounding.py
 python3 -B check_fractional_start.py
+python3 -B check_flow_rounding.py
 python3 two_visits.py --self-test
 python3 two_visits.py --denominator 100
 python3 two_visits.py --max-a 26
