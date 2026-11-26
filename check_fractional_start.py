@@ -186,9 +186,52 @@ def check_extra_middle_row():
     print("both density-one schedules with one extra row at the middle deadline verified")
 
 
+def check_middle_rotations():
+    cases = [
+        ((42, 54, 56, 60), (9, 36, 2, 5), 1),
+        ((35, 40, 41, 42), (8, 27, 2, 2), 2),
+        ((62, 85, 90, 93), (18, 51, 6, 4), 2),
+        ((111, 115, 117, 118), (4, 105, 1, 5), 3),
+    ]
+    for periods, counts, surplus in cases:
+        deadlines = [d for d, m in zip(periods, counts) for _ in range(m)]
+        rows, slots = canonical_days(deadlines)
+        n = len(rows)
+        a, b, _, d = periods
+        x, y, _, _ = counts
+        h = d-n
+        assert sum(Fraction(m, d) for m, d in zip(counts, periods)) <= 1
+        assert sum(p <= b for p in rows)-x-y == surplus
+        assert rows == list(range(h+1, d+1))
+        alpha, beta = n-h-a, b-(n-h)
+        assert min(x-h, alpha, beta) > 0
+
+        # Indices here start at zero and include the h pairs using early slots.
+        assigned = slots.copy()
+        short_rows = set(range(h))
+        first = h
+        while len(short_rows) < x:
+            size = min(beta, x-len(short_rows))
+            last = first+alpha+size
+            assigned[first:last] = slots[first+size:last]+slots[first:first+size]
+            short_rows.update(range(first+alpha, last))
+            assert rows[last-1] <= a
+            first = last
+        remaining = iter(range(x, n))
+        short = iter(range(x))
+        word = [-1]*(2*n)
+        for i, (p, t) in enumerate(zip(rows, assigned)):
+            job = next(short) if i in short_rows else next(remaining)
+            assert p <= deadlines[job] and t <= p+deadlines[job]
+            word[p-1] = word[t-1] = job
+        assert sorted(assigned) == slots and valid(deadlines, word)
+    print("middle-surplus rotations verified, including two blocks and b = n")
+
+
 if __name__ == "__main__":
     check_faces()
     check_family()
     check_prefix_hulls()
     check_block_cut()
     check_extra_middle_row()
+    check_middle_rotations()

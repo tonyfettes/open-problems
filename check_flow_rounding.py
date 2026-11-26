@@ -2,10 +2,10 @@
 from bisect import bisect_left, bisect_right
 from collections import deque
 from fractions import Fraction
-from itertools import accumulate, product
+from itertools import accumulate, combinations, permutations, product
 from math import ceil, floor
 
-from cycle_rounding import alternating_cycles, min_assignment
+from cycle_rounding import alternating_cycles, min_assignment, quota_matching
 from two_visits import canonical_days, valid
 
 
@@ -211,6 +211,56 @@ def check_four_deadlines():
     print("37/37 tasks paired, every calendar cut is safe")
 
 
+def check_global_calendar_cuts(ring, deadlines, slots, fixed, ring_slots):
+    """Relabel the eight ring rows freely, retaining all exterior row labels."""
+    fixed = sorted(fixed)
+    core = frozenset(t-1 for t in ring_slots)
+    capacity = {s: bisect_right(slots, s)-bisect_right(fixed, s) for s in range(slots[-1]+1)}
+    assert [capacity[s] for s in sorted(core)] == list(range(len(ring)))
+    assert all(p <= d for p in ring for d in deadlines)
+    labels = set(permutations(deadlines))
+    assert len(labels) == 2520
+
+    unique_failures = set()
+    pair_passes = 0
+    for choice in labels:
+        due = sorted(p+d for p, d in zip(ring, choice))
+        # Check every day, so a singleton really satisfies all the other cuts.
+        failed = {s for s, c in capacity.items() if bisect_right(due, s) > c}
+        assert failed & core
+        if len(failed) == 1:
+            unique_failures.update(failed)
+        if failed.isdisjoint((103, 107)):
+            pair_passes += 1
+    assert unique_failures == core and pair_passes == 1728
+
+    copies = sorted(deadlines, reverse=True)
+    active_days = [s for s, c in capacity.items() if 0 <= c < len(ring)
+                   and any(p+d <= s for p in ring for d in copies)]
+    for early, late in combinations(active_days, 2):
+        grades = [[int(p+d <= late)+int(p+d <= early) for d in copies] for p in ring]
+        quota = (len(ring)-capacity[late], len(ring)-capacity[early])
+        matching = quota_matching(grades, quota)
+        assert matching is not None
+        due = sorted(p+copies[j] for p, (j, _) in zip(ring, matching))
+        assert all(bisect_right(due, s) <= capacity[s] for s in (early, late))
+    print("1,728/2,520 ring labelings pass days 103 and 107; the minimum conflict has eight dates")
+
+
+def calendar_slack(slots, labels):
+    cutoff = sorted(p+d for p, d in labels.items())
+    return [bisect_right(slots, s)-bisect_right(cutoff, s) for s in range(2*len(labels)+1)]
+
+
+def verify_labeled_schedule(slots, labels):
+    ordered = sorted(labels, key=lambda p: p+labels[p])
+    word = [-1]*(2*len(ordered))
+    for job, (p, t) in enumerate(zip(ordered, slots)):
+        assert p <= labels[p] and t <= p+labels[p]
+        word[p-1] = word[t-1] = job
+    assert valid([labels[p] for p in ordered], word)
+
+
 def check_five_deadlines():
     d, m = (68, 69, 71, 72, 85), (10, 2, 2, 2, 65)
     rows, slots = canonical_days([v for v, k in zip(d, m) for _ in range(k)])
@@ -226,7 +276,58 @@ def check_five_deadlines():
     assert fixed_row_remainder(rows, slots, d, y) == sorted(left)
     fixed = [p+d[row.index(1)] for p, row in zip(rows, y) if 1 in row]
     assert [sum(v <= s for v in fixed) for s in (103, 107)] == [21, 23]
-    print("80/81 tasks paired with the given row labels, cuts 103 and 107 conflict")
+    print("80/81 tasks paired on the unit-segment graph, where cuts 103 and 107 conflict")
+    check_global_calendar_cuts(ring, tuple(dj for dj in d[:4] for _ in range(2)), slots, fixed, left)
+
+    tokens, neighbors = unit_segments(d, m, y)
+    labels = {rows[i]: deadline for i, deadline in zip(unit_flow(neighbors), tokens)}
+    before = calendar_slack(slots, labels)
+    assert [s for s, slack in enumerate(before) if slack < 0] == [103, 104, 110]
+    assert (labels[34], labels[42]) == (69, 85)
+    labels[34], labels[42] = labels[42], labels[34]
+    after = calendar_slack(slots, labels)
+    assert [s for s in range(len(after)) if after[s] > before[s]] == list(range(103, 111))
+    assert [s for s in range(len(after)) if after[s] < before[s]] == list(range(119, 127))
+    assert min(after) >= 0
+    verify_labeled_schedule(slots, labels)
+    print("all 81 tasks scheduled after exchanging the deadline labels on days 34 and 42")
+
+
+def check_earlier_slack():
+    for k in range(3, 17):
+        a, b = 3*k, 4*k
+        rows, slots = canonical_days([a]*3+[b]*(b-4))
+        labels = {p: a if a-2 <= p <= a else b for p in rows}
+        s = 6*k
+        before = calendar_slack(slots, labels)
+        assert min(i for i, slack in enumerate(before) if slack < 0) == s
+        if k == 3:
+            wrong = labels.copy()
+            wrong[6], wrong[9] = wrong[9], wrong[6]
+            assert calendar_slack(slots, wrong)[17:19] == [-1, 0]
+        labels[2*k], labels[a-2] = labels[a-2], labels[2*k]
+        after = calendar_slack(slots, labels)
+        assert min(after) >= 0 and after[s] == before[s]+1
+        assert [i for i in range(s) if after[i] < before[i]] == list(range(5*k, s-2))
+        verify_labeled_schedule(slots, labels)
+    print("two-deadline exchanges using earlier capacity verified for k = 3 through 16")
+
+
+def check_neutral_exchanges():
+    for h in range(3, 17):
+        short, medium = 2*h, 2*h+2
+        rows, slots = canonical_days([short]*h+[medium]*(h+1)+[medium+1])
+        short_rows = {*range(3, 2*h, 2), 2*h}
+        labels = {p: short if p in short_rows else medium for p in rows}
+        labels[rows[-1]] = medium+1
+        for p in range(3, 2*h, 2):
+            before = calendar_slack(slots, labels)
+            assert [u for u, slack in enumerate(before) if slack < 0] == [4*h]
+            labels[p-1], labels[p] = labels[p], labels[p-1]
+        assert {p for p in rows if labels[p] == short} == set(range(2, 2*h+1, 2))
+        assert min(calendar_slack(slots, labels)) >= 0
+        verify_labeled_schedule(slots, labels)
+    print("three-deadline schedules requiring neutral preparations verified for h = 3 through 16")
 
 
 def check_one_cut():
@@ -243,3 +344,5 @@ if __name__ == "__main__":
     check_four_deadlines()
     check_five_deadlines()
     check_one_cut()
+    check_earlier_slack()
+    check_neutral_exchanges()
