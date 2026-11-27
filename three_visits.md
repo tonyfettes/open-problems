@@ -17,6 +17,8 @@
 | [两组接近一倍和两倍的期限](binary_bands.md) | 在 $g\pm w,2g\pm w$ 内，两组重数均占 $g$ 的固定正比例时可处理 $w=o(\sqrt g)$。对每个固定 $w$、任意重数均有[终止判定算法](binary_band_decision.md) | 显式构造及有限归约 |
 | [两组接近二倍和三倍的期限](two_three_frame.md) | 在 $2g\pm w,3g\pm w$ 内，$g\ge2000(w+1)^2$、两组分别至少 $250(w+1),50(w+1)$ 项。对每个固定宽度、任意重数有[终止判定算法](two_three_decision.md) | 两张六行小排程 |
 | [精确二比三期限加一种任意期限](two_three_rare_reduction.md) | $a$ 项 $2g$、$b$ 项 $3g$、$k$ 项 $e$，$k\le6$ 或 $4k\le\min(a,b)$ 时单位密度即充分，任意 $e,g$ | [四个小排程](sparse_exact_two_three.md)及有限归约 |
+| [期限 $2g,3g-1$ 加一项任意期限](offset_one_rare.md) | 任意正整数 $g,e$、任意普通重数，密度至多 1 均可排 | 五列表与 22 张可放大的小日历 |
+| [二比三附近的两组](two_three_nine_rows.md)与[一比三附近的两组](ternary_rare.md) | 第三种期限 $e$ 任意；两普通组各有足够多任务时，可显式吸收 $k$ 项 $e$。固定 $k$ 与偏移上界时，所有重数均可作[有限判定](affine_two_three_decision.md) | 九行构造与日期预留 |
 | [期限都是同一单位的前九个整数倍](integral_periods.md) | $d_i\in\{g,2g,\ldots,9g\}$，任意 $g$、任意重数、密度至多 1 可排 | 消去整列，逐日核验全部余数实例 |
 | [三组期限同时偏移](fully_perturbed_tiers.md) | 每组内的期限都可偏离 $2g,3g,6g$ 至多 $w$ 天，两端各有至少 $200w$ 项即可。仅最长组偏移一天时[重数任意](three_harmonic_tiers.md) | 显式排程 |
 | [各期限类都有正密度下界](rare_deadline_class.md) | 给定 $\sigma>0$，每个实际期限类密度至少为 $\sigma$、最小期限充分大时总可排。对有理 $\sigma$，全部规模可有限判定 | 日期价格与各比例的显式构造 |
@@ -200,3 +202,6 @@ g++ -O3 -std=c++17 search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /tmp/searc
 - 对两个公共期限，可以[等距预留相位](two_three_exchange.md)给一种新期限，也可以[在较快的虚拟时钟结束后插入长任务](two_clock_absorption.md)。当普通期限是 $2g,3g$ 时，[缩小到 $g\le R<9k$ 的日历](two_three_rare_reduction.md)把每个指定第三组重数 $k$ 化为有限判定。
 - 对三种期限，若其中两类各有固定正密度，充分大的反例中[两者须偏离某个简单比例一个非零且有界的天数](two_populated_periods.md)。因此这两类取任何固定的精确整数比例时，第三种期限任意，充分大都可排。
 - 若所有期限都是同一个单位 $g$ 的给定整数倍 $p_i$，各类重数只需检查[模 $p_i$ 的余数](integral_periods.md)。因此一般猜想的任务数最少的反例必须满足期限最大公约数小于期限种数。
+- 两个接近 $2:3$ 的区间中即使每项的期限都不同，也可在[九行中插入多个不同期限的例外](two_three_exceptional_set.md)。若区间宽度为 $w$，例外共 $k$ 项且单独可排，当 $g\ge100000(w+k+1)^2$、两组各至少 $1000(w+k+1)$ 项时即可合并。
+- 对任意两种普通期限 $d\le f$ 加**一项**期限 $e$，当 $f\ge3d$、当 $f$ 是 $d$ 的[整数倍](single_outlier.md)，或者当 $f$ 与至少二倍的整数倍[正好相差一天](near_harmonic_outlier.md)时均可排。[三倍及更远期限的构造](separated_period_outlier.md)另给出了仅由剩余相位数决定的充分条件。
+- 对三个任意期限，若给定两普通类的正有理密度下界 $\sigma$ 和第三类的重数 $k$，则全部规模的单位密度猜想[可以判定](binary_rare_decision.md)。可排性的三行约束有有效半线性表示，密度只再引入一条二次不等式。
