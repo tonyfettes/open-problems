@@ -12,8 +12,8 @@
 | 密度 $1$ 首次破产的位置 | $k=4$ 在 $\{2,3,6\}$（$\rho=1$）和 $\{4,5,5,5,7\}$（$\rho=139/140$）即不可排；$k\ge 5$ 有显式三任务 $\rho<1$ 反例 | 完整证明 + 穷举复核 |
 | 3-Visits 最短期限至少为 $n-1$ | 任意种期限、$d_{\min}\ge n-1$ 且 $\rho\le 1$ 时总可排（显式 $O(n)$ 构造）；4-Visits 对每个 $n\ge 3$ 均反例 | 完整证明 + 48,403 例逐日验证 |
 | [3-Visits 期限跨度至多 4](width_four.md) | 任意 $n$、任意重数，只要 $\rho\le1$ 即可排 | 显式构造与有限边界检查 |
-| [四项任意例外与一个公共期限](four_exceptional_tasks.md) | 除至多四项外，其余任务期限相同，单位密度保证可排。例外的期限和公共任务数均无上界 | 访问词、差分约束和线性算术证书 |
-| [至少 $D-2$ 项共有期限 $D$](deficiency_two.md) | 其余任务可以有任意数量和期限，单位密度保证可排 | 小日历放大、有限证书和前缀切分 |
+| [五项任意例外与一个公共期限](five_exceptional_tasks.md) | 除至多五项外，其余任务期限相同，密度至多 1 保证可排。例外的期限和公共任务数均无上界 | 128 个访问词，负环与独立消元检查 |
+| [至少 $D-3$ 项共有期限 $D$](deficiency_three_finite.md) | $D\ge4$，其余任务可以有任意数量和期限，密度至多 1 保证可排 | 前缀切分、有限证书和四组无界参数的覆盖检查 |
 | 两簇期限各偏移一天 | 对 [$g$ 与 $2g$](harmonic_off_count.md)，或 [$g$ 与 $3g$](ternary_harmonic_perturbations.md)，每簇可向两侧各偏移一天，任意重数、密度至多 1 均可排 | 显式构造及临界情形检查 |
 | [单组接近任务数的期限](single_cluster_frame.md) | 若 $|d_i-n|\le W$，则 $n\ge2\,000\,000W$ 是充分条件，各种期限的重数任意 | 三行构造 |
 | [两组接近一倍和两倍的期限](binary_bands.md) | 在 $g\pm w,2g\pm w$ 内，两组重数均占 $g$ 的固定正比例时可处理 $w=o(\sqrt g)$。对每个固定 $w$、任意重数均有[终止判定算法](binary_band_decision.md) | 显式构造及有限归约 |
@@ -209,6 +209,6 @@ g++ -O3 -std=c++17 search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /tmp/searc
 - 对三个任意期限，若给定两普通类的正有理密度下界 $\sigma$ 和第三类的重数 $k$，则全部规模的单位密度猜想[可以判定](binary_rare_decision.md)。可排性的三行约束有有效半线性表示，密度只再引入一条二次不等式。
 - 两种普通期限加一项任意期限时，均匀留空只剩两个临界重数。对每个重数都有[密度恰为一的无穷族](balanced_short_obstruction.md)，其中每个均匀相位均失败，改用不等距的空列即可排好。
 - 在这两个临界重数上分别还有[任意选列都失败的无穷族](fixed_residue_limits.md)。允许一项短任务改动访问日期后就能排好。任意可排实例也有[统一的上界](fixed_column_normal_form.md)：对每个期限 $D$、重数 $m$ 的类，至多 $2(D-m)$ 项需要换列，各类的界可以同时达到。
-- 在公共期限外还有 $k$ 项任意期限时，已证明 [$k=3$](three_exceptional_tasks.md)、[$k=4$](four_exceptional_tasks.md) 对所有规模都可排。对于单个给定输入，[固定列与差分约束](fixed_column_normal_form.md)还给出以 $k$ 为参数的精确判定算法，允许公共任务数用二进制表示。
-- 公共期限为 $D$ 且有 $D-1$ 或 $D-2$ 项时，分别已有[一列](deficiency_reduction.md)、[两列](deficiency_two.md)的密度一定理，其余任务个数任意。对每个固定的 $D-m$ 或每个规定必须出现的期限 $D$，猜想在该子类中可判定。[有限归约](deficiency_reduction.md)
+- 在公共期限外还有 $k$ 项任意期限时，已证明 [$k=3$](three_exceptional_tasks.md)、[$k=4$](four_exceptional_tasks.md)、[$k=5$](five_exceptional_tasks.md) 对所有规模都可排。对于单个给定输入，[固定列与差分约束](fixed_column_normal_form.md)还给出以 $k$ 为参数的精确判定算法，允许公共任务数用二进制表示。
+- 公共期限为 $D$ 且有 $D-1$、$D-2$ 或 $D-3$ 项时，分别已有[一列](deficiency_reduction.md)、[两列](deficiency_two.md)、[三列](deficiency_three_finite.md)的密度一定理，要求指定的公共任务非空，其余任务个数任意。对每个固定的 $D-m$ 或每个规定必须出现的期限 $D$，猜想在该子类中可判定。[有限归约](deficiency_reduction.md)
 - 对两种普通期限 $d\le f$ 加一项任意期限，[两列构造](two_free_residues.md)与[三列构造](three_free_residues.md)覆盖 $d-m=2,3$ 的全部长期限重数。因此在该子类中，可能的反例至少需要四条空列。

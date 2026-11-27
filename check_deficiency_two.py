@@ -69,8 +69,8 @@ def check_many():
     return count
 
 
-def check_small(d):
-    m = d - 2
+def check_small(d, deficiency=2):
+    m = d - deficiency
     guarantee = Fraction(5, 6)
     nodes = 0
     closed = 0
@@ -106,7 +106,7 @@ def check_small(d):
             kept.append(new_cut(k + 1))
             visit(extra + (e,), room - Fraction(1, e), kept)
 
-    visit((), Fraction(2, d), [new_cut(0)])
+    visit((), Fraction(deficiency, d), [new_cut(0)])
     return nodes, closed
 
 

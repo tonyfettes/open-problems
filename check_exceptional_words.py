@@ -1,8 +1,9 @@
-"""Exact coverage proof and calendar replay for three and four exceptional tasks."""
+"""Verify exceptional-task word covers and reconstruct their integer calendars."""
 
 from itertools import combinations_with_replacement
 from math import prod
 from subprocess import run
+from string import ascii_uppercase
 
 from verify_theorems import verify_schedule
 
@@ -54,22 +55,31 @@ FOUR = {
 }
 
 
-def edges(r, word):
+def slot_position(slot, holes):
+    """A date is row*D + p[column] + tail_offset, with p[0] = 0."""
+    if slot >= 3 * holes:
+        return 3, 0, slot - 3*holes + 1
+    row, col = divmod(slot, holes)
+    return row, col + 1, 0
+
+
+def edges(holes, word, k):
     """An edge i -> j of weight L asserts p[j] - p[i] <= L."""
-    k = len(word) // 3
-    labels = "ABCD"[:k]
+    labels = ascii_uppercase[:len(word) // 3]
     assert sorted(word) == sorted(labels * 3)
+    assert len(labels) >= k
     # Coefficients of (D, exceptional deadlines in order, constant).
-    graph = [(0, r, (1,) + (0,) * (k + 1))]
-    graph.extend((i, i - 1, (0,) * (k + 1) + (-1,)) for i in range(1, r + 1))
+    graph = [(0, holes, (1,) + (0,) * (k + 1))]
+    graph.extend((i, i - 1, (0,) * (k + 1) + (-1,)) for i in range(1, holes + 1))
     last = {}
     for slot, letter in enumerate(word):
-        row, col = divmod(slot, r)
-        prev_row, prev_col = last.get(letter, (0, 0))
-        weight = [prev_row - row] + [0] * (k + 1)
-        weight[1 + labels.index(letter)] = 1
-        graph.append((prev_col, col + 1, tuple(weight)))
-        last[letter] = (row, col + 1)
+        row, col, tail = slot_position(slot, holes)
+        prev_row, prev_col, prev_tail = last.get(letter, (0, 0, 0))
+        weight = [prev_row - row] + [0] * k + [prev_tail - tail]
+        label = labels.index(letter)
+        weight[1 + label if label < k else 0] += 1
+        graph.append((prev_col, col, tuple(weight)))
+        last[letter] = (row, col, tail)
     return graph
 
 
@@ -92,19 +102,21 @@ def cycle_weights(r, graph):
 
 def linear(coeffs):
     terms = [str(coeffs[-1])]
-    terms.extend(f"(* {c} {v})" for c, v in zip(coeffs[:-1], "Dabce") if c)
+    terms.extend(f"(* {c} {v})" for c, v in zip(coeffs[:-1], "Habcdefghijk") if c)
     return "(+ " + " ".join(terms) + ")"
 
 
-def verify_coverage(k, r, case):
+def verify_coverage(k, r, case, integer=None, minimum_d=None):
     normals, words = case
-    names = "abce"[:k]
+    names = "abcdefghijk"[:k]
     constraints = [
-        f"(>= D {r + 1})", "(>= a 1)", "(<= " + " ".join(names) + ")",
-        f"(<= b (+ D {k-r-2}))", f"(<= {names[-1]} (+ (* 3 D) {3*(k-r-1)}))",
+        f"(>= H {max(r + 1, minimum_d or 0)})", "(>= a 1)", "(<= " + " ".join(names) + ")",
+        f"(<= {names[-1]} (+ (* 3 H) {3*(k-r-1)}))",
     ]
-    if k == 4 and r == 4:
-        constraints.append("(>= c (+ D 1))")  # Otherwise at most one deadline exceeds N.
+    if r >= k - 1:
+        constraints.append(f"(<= b (+ H {k-r-2}))")
+    if r == k:
+        constraints.append(f"(>= {names[-2]} (+ H 1))")  # Otherwise at most one deadline exceeds N.
     for u in normals:
         coeffs = (-sum(u)**2, *(r * i * i for i in u), 0)
         lhs = linear(coeffs)
@@ -112,15 +124,17 @@ def verify_coverage(k, r, case):
         constraints.append(f"(or (>= {lhs} 1) (and (= {lhs} 0) (= {equal_products})))")
 
     for word in words:
-        weights = sorted(cycle_weights(r, edges(r, word)))
+        holes = r + len(word)//3 - k
+        weights = sorted(cycle_weights(holes, edges(holes, word, k)))
         impossible = " ".join(f"(<= {linear(w)} -1)" for w in weights)
         constraints.append(f"(or {impossible})")
 
     # Two four-exception certificates use integrality beyond the rounded cuts.
-    integer = k == 4 and r in (6, 9)
+    if integer is None:
+        integer = k == 4 and r in (6, 9)
     statements = ["(set-logic QF_LIA)" if integer else "(set-logic QF_LRA)"]
     sort = "Int" if integer else "Real"
-    statements.extend(f"(declare-const {v} {sort})" for v in "D" + names)
+    statements.extend(f"(declare-const {v} {sort})" for v in "H" + names)
     statements.extend(f"(assert {c})" for c in constraints)
     statements.append("(check-sat)")
     result = run(["z3", "-in"], input="\n".join(statements), text=True,
@@ -129,14 +143,21 @@ def verify_coverage(k, r, case):
         raise AssertionError((r, result.stdout, result.stderr))
 
 
-def calendar(d, r, periods):
+def calendar(d, r, periods, words=None):
     """Recover integer columns for a word by shortest path potentials."""
     values = (d, *periods, 1)
-    for word in (THREE if len(periods) == 3 else FOUR)[r][1]:
+    k = len(periods)
+    if words is None:
+        words = (THREE if k == 3 else FOUR)[r][1]
+    for word in words:
+        mobile = len(word)//3 - k
+        free = r + mobile
+        if free > d:
+            continue
         graph = [(u, v, sum(x*y for x, y in zip(w, values)))
-                 for u, v, w in edges(r, word)]
-        p = [0] * (r + 1)
-        for _ in range(r + 1):
+                 for u, v, w in edges(free, word, k)]
+        p = [0] * (free + 1)
+        for _ in range(free + 1):
             changed = False
             for u, v, bound in graph:
                 if p[v] > p[u] + bound:
@@ -150,11 +171,14 @@ def calendar(d, r, periods):
         short = [x for x in range(1, d + 1) if x not in holes]
         events = [(j*d + column, label) for label, column in enumerate(short) for j in range(3)]
         for slot, letter in enumerate(word):
-            row, col = divmod(slot, r)
-            events.append((row*d + holes[col], len(short) + "ABCD".index(letter)))
+            row, col, tail = slot_position(slot, free)
+            day = row*d + (holes[col-1] if col else 0) + tail
+            index = ascii_uppercase.index(letter)
+            label = d-r+index if index < k else len(short)+index-k
+            events.append((day, label))
         dates = [day for day, _ in events]
         assert len(dates) == len(set(dates))
-        deadlines = [d] * len(short) + list(periods)
+        deadlines = [d] * (d-r) + list(periods)
         last = [0] * len(deadlines)
         output = []
         for day, label in sorted(events):
