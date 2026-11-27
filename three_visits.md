@@ -13,6 +13,8 @@
 | 3-Visits 最短期限至少为 $n-1$ | 任意种期限、$d_{\min}\ge n-1$ 且 $\rho\le 1$ 时总可排（显式 $O(n)$ 构造）；4-Visits 对每个 $n\ge 3$ 均反例 | 完整证明 + 48,403 例逐日验证 |
 | [3-Visits 期限跨度至多 4](width_four.md) | 任意 $n$、任意重数，只要 $\rho\le1$ 即可排 | 显式构造与有限边界检查 |
 | 两簇期限各偏移一天 | 对 [$g$ 与 $2g$](harmonic_off_count.md)，或 [$g$ 与 $3g$](ternary_harmonic_perturbations.md)，每簇可向两侧各偏移一天，任意重数、密度至多 1 均可排 | 显式构造及临界情形检查 |
+| [单组接近任务数的期限](single_cluster_frame.md) | 若 $|d_i-n|\le W$，则 $n\ge2\,000\,000W$ 是充分条件，各种期限的重数任意 | 三行构造 |
+| [两组接近一倍和两倍的期限](binary_bands.md) | 在 $g\pm w,2g\pm w$ 内，两组重数均占 $g$ 的固定正比例时可处理 $w=o(g^{1/4})$。对每个固定 $w$、任意重数均有[终止判定算法](binary_band_decision.md) | 显式构造及有限归约 |
 | [三组期限同时偏移](fully_perturbed_tiers.md) | 每组内的期限都可偏离 $2g,3g,6g$ 至多 $w$ 天，两端各有至少 $200w$ 项即可。仅最长组偏移一天时[重数任意](three_harmonic_tiers.md) | 显式排程 |
 | [期限种类相互远离](separated_deadlines.md) | 若每类贡献的密度均至少为固定 $\sigma>0$，则最小期限充分大、不同期限相距充分远时总可排 | 配额舍入与三组构造的推论 |
 | 3-Visits 大规模穷举（$\rho\le 1$） | 任意种期限 $n\le 9$（3,728,100 例）、三期限 $n\le 16,a\le 20$（162,850 例）、四期限 $n\le 13,a\le 14$（1,373,065 例） | **0 反例** |
@@ -189,3 +191,6 @@ g++ -O3 -std=c++17 search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /tmp/searc
 - 对完整的 $2:3:6$ 比例，[同余类排程](three_harmonic_tiers.md)允许 $6g$ 一侧的期限在 $6g\pm1$ 内任意变动。若至少有 $2w$ 项期限为 $2g$，偏移可放宽到 $w<g$ 天。[三组同时偏移的构造](fully_perturbed_tiers.md)和[末段预留日的引理](terminal_packet.md)给出了如何用密度选出可推迟的访问。[不同期限相隔较远的推论](separated_deadlines.md)将此构造与价格集中估计结合。
 - [日期价格的有限稳定性](multiplicity_growth.md)给出反例必须有某个期限重复至少 $c\sqrt{d_{\min}}$ 次。[定量谐波集中](harmonic_concentration.md)把截断的平均偏差限制在 $O(1/\sqrt{d_{\min}})$，允许最长与最短期限之比任意大。[逐日配额舍入](quota_rounding.md)在期限种数固定时可将相对误差降到 $O(1/d_{\min})$。
 - [互异期限的预留日构造](distinct_anchors.md)显式保证密度至多 $\log(8/3)$ 的全部实例可排，并给出其计数条件的精确阈值。
+- 若[除至多两个任务外期限均相同](two_exceptional_tasks.md)，密度至多 1 即可排；对[任意固定个数的例外任务](fixed_exception_count.md)有终止判定算法。
+- 一倍和两倍的两组中还有直接构造，分别处理[平衡计数下短期限固定](binary_long_band.md)、[长期限只有两个相邻取值](binary_consecutive.md)和[固定长期限时的正负偏移](binary_pair_lift.md)。对有限个偏离标准期限的任务，[在每个时间块插入同一列](sparse_harmonic_pumping.md)给出显式的小反例上界。
+- 每个期限类占固定正密度时，充分大的反例[只剩 $2:3$ 两组](separated_deadlines.md)。[该比例的紧日期价格](two_three_prices.md)给出六行内允许的访问模式和提前退场的计数恒等式。[一个短期限固定的六行构造](two_three_long_band.md)覆盖平衡重数、长期限在 $3g$ 两侧有界偏移的情形。
