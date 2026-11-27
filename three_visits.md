@@ -2,6 +2,8 @@
 
 本文记录在独立分支 `3-visits` 上对有限排程 $k$-Visits（特别是 $k=3, 4$）密度阈值与组合结构的探索结果。记每个任务恰好访问 $k$ 次，首次访问和相邻两次访问的间隔均不超过其整数期限 $d_i$，密度为 $\rho=\sum_{i=1}^n 1/d_i$。
 
+关于已有结果，ICALP 2026 论文第 7 节给出了 3-Visits 中规范日期和首访排序失效的例子，第 5 节讨论一般 $k$ 的密度阈值。[Kanellopoulos 等，Hardness, Tractability and Density Thresholds of Finite Pinwheel Scheduling Variants](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+
 ## 主要发现一览
 
 | 结论 | 范围与结果 | 状态 |
@@ -9,6 +11,7 @@
 | $\{2,3,M\}$ 的精确阈值 | $k$-Visits 可排当且仅当 $M\ge M^*(k)=\lceil(3k+1)/2\rceil$ | 完整证明 + Z3 复核至 $k=10$ |
 | 密度 $1$ 首次破产的位置 | $k=4$ 在 $\{2,3,6\}$（$\rho=1$）和 $\{4,5,5,5,7\}$（$\rho=139/140$）即不可排；$k\ge 5$ 有显式三任务 $\rho<1$ 反例 | 完整证明 + 穷举复核 |
 | 3-Visits 最短期限至少为 $n-1$ | 任意种期限、$d_{\min}\ge n-1$ 且 $\rho\le 1$ 时总可排（显式 $O(n)$ 构造）；4-Visits 对每个 $n\ge 3$ 均反例 | 完整证明 + 48,403 例逐日验证 |
+| [3-Visits 期限跨度至多 4](width_four.md) | 任意 $n$、任意重数，只要 $\rho\le1$ 即可排 | 显式构造与有限边界检查 |
 | 3-Visits 大规模穷举（$\rho\le 1$） | 任意种期限 $n\le 9$（3,728,100 例）、三期限 $n\le 16,a\le 20$（162,850 例）、四期限 $n\le 13,a\le 14$（1,373,065 例） | **0 反例** |
 | 3-Visits 规范预留日引理失效 | 最小反例在 $n=3$、$d=(2,4,4)$（$\rho=1$），以及 $n=4$、$d=(3,4,5,5)$（$\rho=59/60$） | 3 行证明 + 穷举复核 |
 | 3-Visits 组内轮转（Round-Robin）失效 | $(15,18,20)$、重数 $(5,3,10)$（$\rho=1$）在 3-Visits 下可排，但不存在组内保序轮转排程 | Z3 精确验证 |
@@ -175,3 +178,7 @@ g++ -O3 -std=c++17 search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /tmp/searc
 - [第二小期限至少为 $n-1$](second_minimum.md) 时有显式构造，即使最短期限远小于 $n$。
 - [最小反例的期限跨度](minimal_counterexample.md)给出 $n<14d_1$、$d_n<42d_1$，并排除了 $d_1=5$ 的全局最小反例。结合无限排程定理，任意密度上限 $c<1$ 都能归约为有限判定，所有密度至多 $0.85005$ 的 3-Visits 实例均可排。
 - [同一期限的日期分配](class_dates.md)给出同类任务占用哪些日期的充要条件，从而把一般问题化为日期和期限类两个下标的整数规划。
+- [一个长期限和多个短期限](one_fast_one_slow.md)时，单位密度足以构造三轮排程。若只有两项期限偏离任务数，即 $(n-h,n^{n-2},M)$ 且 $1\le h\le n/2$，精确可排条件是 $M\ge n+h+1$。
+- [最大期限至多为 $n+1$](upper_deadline.md)时有逐日构造，结合[跨度 4 的交换构造](width_four.md)，已经覆盖实际期限跨度至多 4 的所有密度不超过 1 的实例。对任意固定跨度，[按三行扫描的有限自动机](fixed_width.md)把单位密度猜想化为有限判定。[按期限偏移构造三轮](fixed_width_packets.md)给出显式的充分条件。
+- [时间块分数排程的对偶](phase_prices.md)刻画了密度 1 时何时还能留出容量。在此基础上，[归一化期限的极限定理](large_period_limits.md)把有界跨度比、大规模反例的正质量期限限制在两种比例组合内，并给出每个固定重数上限下的有限判定。
+- [期限为 $g,2g-1,2g,2g+1$ 的构造](harmonic_perturbations.md)处理其中一个比例组合附近的一天偏差。另一种[按同余类分配日期的构造](dilations.md)证明，同时按整数倍放大任一固定实例的期限与重数后，所有充分大的倍数都可排。
