@@ -85,7 +85,7 @@ def repair_clock(ds, initial):
     return None
 
 
-def seed_word(ds):
+def seed_word(ds, *, repair=True):
     """Try a sorted clock, earliest-deadline priorities, and local repair."""
     clock = two_period_word(ds)
     if valid(ds, clock):
@@ -110,7 +110,7 @@ def seed_word(ds):
                     word.append(t)
                 if valid(ds, word):
                     return word
-    return repair_clock(ds, clock)
+    return repair_clock(ds, clock) if repair else None
 
 
 def smaller_seed(h, m, pattern, guaranteed):
