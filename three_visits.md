@@ -12,6 +12,9 @@
 | 密度 $1$ 首次破产的位置 | $k=4$ 在 $\{2,3,6\}$（$\rho=1$）和 $\{4,5,5,5,7\}$（$\rho=139/140$）即不可排；$k\ge 5$ 有显式三任务 $\rho<1$ 反例 | 完整证明 + 穷举复核 |
 | 3-Visits 最短期限至少为 $n-1$ | 任意种期限、$d_{\min}\ge n-1$ 且 $\rho\le 1$ 时总可排（显式 $O(n)$ 构造）；4-Visits 对每个 $n\ge 3$ 均反例 | 完整证明 + 48,403 例逐日验证 |
 | [3-Visits 期限跨度至多 4](width_four.md) | 任意 $n$、任意重数，只要 $\rho\le1$ 即可排 | 显式构造与有限边界检查 |
+| 两簇期限各偏移一天 | 对 [$g$ 与 $2g$](harmonic_off_count.md)，或 [$g$ 与 $3g$](ternary_harmonic_perturbations.md)，每簇可向两侧各偏移一天，任意重数、密度至多 1 均可排 | 显式构造及临界情形检查 |
+| [三组期限同时偏移](fully_perturbed_tiers.md) | 每组内的期限都可偏离 $2g,3g,6g$ 至多 $w$ 天，两端各有至少 $200w$ 项即可。仅最长组偏移一天时[重数任意](three_harmonic_tiers.md) | 显式排程 |
+| [期限种类相互远离](separated_deadlines.md) | 若每类贡献的密度均至少为固定 $\sigma>0$，则最小期限充分大、不同期限相距充分远时总可排 | 配额舍入与三组构造的推论 |
 | 3-Visits 大规模穷举（$\rho\le 1$） | 任意种期限 $n\le 9$（3,728,100 例）、三期限 $n\le 16,a\le 20$（162,850 例）、四期限 $n\le 13,a\le 14$（1,373,065 例） | **0 反例** |
 | 3-Visits 规范预留日引理失效 | 最小反例在 $n=3$、$d=(2,4,4)$（$\rho=1$），以及 $n=4$、$d=(3,4,5,5)$（$\rho=59/60$） | 3 行证明 + 穷举复核 |
 | 3-Visits 组内轮转（Round-Robin）失效 | $(15,18,20)$、重数 $(5,3,10)$（$\rho=1$）在 3-Visits 下可排，但不存在组内保序轮转排程 | Z3 精确验证 |
@@ -182,3 +185,7 @@ g++ -O3 -std=c++17 search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /tmp/searc
 - [最大期限至多为 $n+1$](upper_deadline.md)时有逐日构造，结合[跨度 4 的交换构造](width_four.md)，已经覆盖实际期限跨度至多 4 的所有密度不超过 1 的实例。对任意固定跨度，[按三行扫描的有限自动机](fixed_width.md)把单位密度猜想化为有限判定。[按期限偏移构造三轮](fixed_width_packets.md)给出显式的充分条件。
 - [时间块分数排程的对偶](phase_prices.md)刻画了密度 1 时何时还能留出容量。在此基础上，[归一化期限的极限定理](large_period_limits.md)把有界跨度比、大规模反例的正质量期限限制在两种比例组合内，并给出每个固定重数上限下的有限判定。
 - [期限为 $g,2g-1,2g,2g+1$ 的构造](harmonic_perturbations.md)处理其中一个比例组合附近的一天偏差。另一种[按同余类分配日期的构造](dilations.md)证明，同时按整数倍放大任一固定实例的期限与重数后，所有充分大的倍数都可排。
+- 对 $g$、$2g$ 两侧各自的一天偏移，已有覆盖任意重数的[统一排程入口及非平衡情形](harmonic_off_count.md)和[平衡情形](binary_harmonic_exact.md)。对 $g$、$3g$ 附近的两簇期限，[一天偏移定理](ternary_harmonic_perturbations.md)覆盖任意重数。[推迟部分短任务的第三访](growing_ternary_bands.md)给出了偏移随 $g$ 增长时的充分条件。
+- 对完整的 $2:3:6$ 比例，[同余类排程](three_harmonic_tiers.md)允许 $6g$ 一侧的期限在 $6g\pm1$ 内任意变动。若至少有 $2w$ 项期限为 $2g$，偏移可放宽到 $w<g$ 天。[三组同时偏移的构造](fully_perturbed_tiers.md)和[末段预留日的引理](terminal_packet.md)给出了如何用密度选出可推迟的访问。[不同期限相隔较远的推论](separated_deadlines.md)将此构造与价格集中估计结合。
+- [日期价格的有限稳定性](multiplicity_growth.md)给出反例必须有某个期限重复至少 $c\sqrt{d_{\min}}$ 次。[定量谐波集中](harmonic_concentration.md)把截断的平均偏差限制在 $O(1/\sqrt{d_{\min}})$，允许最长与最短期限之比任意大。[逐日配额舍入](quota_rounding.md)在期限种数固定时可将相对误差降到 $O(1/d_{\min})$。
+- [互异期限的预留日构造](distinct_anchors.md)显式保证密度至多 $\log(8/3)$ 的全部实例可排，并给出其计数条件的精确阈值。
