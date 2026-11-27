@@ -246,8 +246,8 @@ $$
 
 ## 复核脚本
 
-[verify_k_visits_theta.py](verify_k_visits_theta.py) 使用精确有理数（`fractions.Fraction`）逐一验证了本文全部周期模板的合法性、最大循环间隔、全区间 $[d_{\min},\infty)$ 上的精确 $\sup d/w(d)$（检查每个余数类的首个允许期限）以及分类证明中的密度不等式。有限核引理对所有 $k$ 的结论由引理 2 的代数推导保证。运行以下命令可重算模板检查。
+[verify_k_visits_theta.py](../scripts/verify_k_visits_theta.py) 使用精确有理数（`fractions.Fraction`）逐一验证了本文全部周期模板的合法性、最大循环间隔、全区间 $[d_{\min},\infty)$ 上的精确 $\sup d/w(d)$（检查每个余数类的首个允许期限）以及分类证明中的密度不等式。有限核引理对所有 $k$ 的结论由引理 2 的代数推导保证。在 `k-Visits/` 目录运行以下命令可重算模板检查。
 
 ```sh
-python3 -B verify_k_visits_theta.py
+python3 -B scripts/verify_k_visits_theta.py
 ```
