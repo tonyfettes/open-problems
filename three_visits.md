@@ -14,9 +14,10 @@
 | [3-Visits 期限跨度至多 4](width_four.md) | 任意 $n$、任意重数，只要 $\rho\le1$ 即可排 | 显式构造与有限边界检查 |
 | 两簇期限各偏移一天 | 对 [$g$ 与 $2g$](harmonic_off_count.md)，或 [$g$ 与 $3g$](ternary_harmonic_perturbations.md)，每簇可向两侧各偏移一天，任意重数、密度至多 1 均可排 | 显式构造及临界情形检查 |
 | [单组接近任务数的期限](single_cluster_frame.md) | 若 $|d_i-n|\le W$，则 $n\ge2\,000\,000W$ 是充分条件，各种期限的重数任意 | 三行构造 |
-| [两组接近一倍和两倍的期限](binary_bands.md) | 在 $g\pm w,2g\pm w$ 内，两组重数均占 $g$ 的固定正比例时可处理 $w=o(g^{1/4})$。对每个固定 $w$、任意重数均有[终止判定算法](binary_band_decision.md) | 显式构造及有限归约 |
+| [两组接近一倍和两倍的期限](binary_bands.md) | 在 $g\pm w,2g\pm w$ 内，两组重数均占 $g$ 的固定正比例时可处理 $w=o(g^{1/3})$。对每个固定 $w$、任意重数均有[终止判定算法](binary_band_decision.md) | 显式构造及有限归约 |
+| [两组接近二倍和三倍的期限](two_three_frame.md) | 在 $2g\pm w,3g\pm w$ 内，$g\ge2000(w+1)^2$、两组分别至少 $250(w+1),50(w+1)$ 项。对每个固定宽度、任意重数有[终止判定算法](two_three_decision.md) | 两张六行小排程 |
 | [三组期限同时偏移](fully_perturbed_tiers.md) | 每组内的期限都可偏离 $2g,3g,6g$ 至多 $w$ 天，两端各有至少 $200w$ 项即可。仅最长组偏移一天时[重数任意](three_harmonic_tiers.md) | 显式排程 |
-| [期限种类相互远离](separated_deadlines.md) | 若每类贡献的密度均至少为固定 $\sigma>0$，则最小期限充分大、不同期限相距充分远时总可排 | 配额舍入与三组构造的推论 |
+| [各期限类都有正密度下界](rare_deadline_class.md) | 给定 $\sigma>0$，每个实际期限类密度至少为 $\sigma$、最小期限充分大时总可排。对有理 $\sigma$，全部规模可有限判定 | 日期价格与各比例的显式构造 |
 | 3-Visits 大规模穷举（$\rho\le 1$） | 任意种期限 $n\le 9$（3,728,100 例）、三期限 $n\le 16,a\le 20$（162,850 例）、四期限 $n\le 13,a\le 14$（1,373,065 例） | **0 反例** |
 | 3-Visits 规范预留日引理失效 | 最小反例在 $n=3$、$d=(2,4,4)$（$\rho=1$），以及 $n=4$、$d=(3,4,5,5)$（$\rho=59/60$） | 3 行证明 + 穷举复核 |
 | 3-Visits 组内轮转（Round-Robin）失效 | $(15,18,20)$、重数 $(5,3,10)$（$\rho=1$）在 3-Visits 下可排，但不存在组内保序轮转排程 | Z3 精确验证 |
@@ -193,4 +194,4 @@ g++ -O3 -std=c++17 search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /tmp/searc
 - [互异期限的预留日构造](distinct_anchors.md)显式保证密度至多 $\log(8/3)$ 的全部实例可排，并给出其计数条件的精确阈值。
 - 若[除至多两个任务外期限均相同](two_exceptional_tasks.md)，密度至多 1 即可排；对[任意固定个数的例外任务](fixed_exception_count.md)有终止判定算法。
 - 一倍和两倍的两组中还有直接构造，分别处理[平衡计数下短期限固定](binary_long_band.md)、[长期限只有两个相邻取值](binary_consecutive.md)和[固定长期限时的正负偏移](binary_pair_lift.md)。对有限个偏离标准期限的任务，[在每个时间块插入同一列](sparse_harmonic_pumping.md)给出显式的小反例上界。
-- 每个期限类占固定正密度时，充分大的反例[只剩 $2:3$ 两组](separated_deadlines.md)。[该比例的紧日期价格](two_three_prices.md)给出六行内允许的访问模式和提前退场的计数恒等式。[一个短期限固定的六行构造](two_three_long_band.md)覆盖平衡重数、长期限在 $3g$ 两侧有界偏移的情形。
+- 每个期限类占固定正密度时，[日期价格将充分大的候选反例缩到 $2:3$ 两组](separated_deadlines.md)。[该比例的紧日期价格](two_three_prices.md)给出六行内允许的访问模式。[在六个切点插入普通任务](two_three_frame.md)覆盖两组同时有界偏移的情形，因而[排除了全部这样的候选反例](rare_deadline_class.md)。

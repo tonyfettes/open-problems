@@ -2,7 +2,8 @@
 from math import lcm
 from random import Random
 
-from check_binary_mixed_packets import packet_rows, real_payment, take
+from check_binary_mixed_packets import real_payment, take
+from check_binary_rank_sweep import packet_rows
 from verify_theorems import verify_schedule
 
 
@@ -87,7 +88,7 @@ def construct(short, long, *, require_bound=True):
     scale = lcm(*set(ds))
     if sum(scale // d for d in ds) > scale:
         raise ValueError("density exceeds one")
-    if require_bound and min(m, r) < 1000 * (width + 5)**4:
+    if require_bound and min(m, r) <= 20 * (5 * width + 3) * (width + 3)**2:
         raise ValueError("group sizes below the uniform theorem bound")
     guard = width + 3
     if not odd and all(d == h for d in short) and all(d == 2 * h for d in long):
