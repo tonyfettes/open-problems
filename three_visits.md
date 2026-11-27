@@ -205,3 +205,4 @@ g++ -O3 -std=c++17 search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /tmp/searc
 - 两个接近 $2:3$ 的区间中即使每项的期限都不同，也可在[九行中插入多个不同期限的例外](two_three_exceptional_set.md)。若区间宽度为 $w$，例外共 $k$ 项且单独可排，当 $g\ge100000(w+k+1)^2$、两组各至少 $1000(w+k+1)$ 项时即可合并。
 - 对任意两种普通期限 $d\le f$ 加**一项**期限 $e$，当 $f\ge3d$、当 $f$ 是 $d$ 的[整数倍](single_outlier.md)，或者当 $f$ 与至少二倍的整数倍[正好相差一天](near_harmonic_outlier.md)时均可排。[三倍及更远期限的构造](separated_period_outlier.md)另给出了仅由剩余相位数决定的充分条件。
 - 对三个任意期限，若给定两普通类的正有理密度下界 $\sigma$ 和第三类的重数 $k$，则全部规模的单位密度猜想[可以判定](binary_rare_decision.md)。可排性的三行约束有有效半线性表示，密度只再引入一条二次不等式。
+- 两种普通期限加一项任意期限时，均匀留空只剩两个临界重数。对每个重数都有[密度恰为一的无穷族](balanced_short_obstruction.md)，其中每个均匀相位均失败，改用不等距的空列即可排好。
