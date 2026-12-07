@@ -41,6 +41,7 @@ Here $N$ is the total task count, all but $o(N)$ tasks have deadline $N+o(N)$ un
 
 | Exceptional deadlines | Result |
 |---|---|
+| A growing group of $q=o(N)$ deadlines $3N/2+o(N)$ | Put $H=N-q/3$. All fit if the ordinary harmonic mean is at least $H$, including equality and widths much larger than $q$. For $q$ congruent to one or two modulo three there are also sufficient conditions on the ordinary arithmetic mean. [Block construction and density-one family](notes/sparse_three_halves.md) |
 | $a$ deadlines $2N/3+o(N)$ and $c$ deadlines $2N+o(N)$, with $q=a+c\to\infty$ and $q=o(N)$ | All fit for every split, together with $s=o(q)$ arbitrary further deadlines, assuming the global minimum diverges. The widths are independently $o(N)$ and may exceed $q$. Either outer count may be zero. [Full theorem and an explicit density-one family](notes/sparse_outer_secondary.md) · [Fast majority](notes/fast_majority_secondary.md) · [Slow majority with a bounded exceptional list](notes/slow_majority_secondary.md) |
 | Only deadlines $2N+o(N)$ outside the ordinary band | All fit for every $q=o(N)$, including fixed counts and the two-label boundary. [Double-period proof](notes/single_sparse_double_period.md) |
 | Boundedly many pairs, each with a deadline $2N/3+o(N)$ and a deadline $2N+o(N)$ | Equal numbers of the two types fit for every fixed pair count. [Shared-date construction](notes/single_band_paired_outliers.md) |
