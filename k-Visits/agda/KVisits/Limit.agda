@@ -62,14 +62,14 @@ squeeze k positive with bounds k
        (subst₂ _<_ (sym (rearrange k b)) (sym (product b))
           (N.≤-<-trans (N.*-monoˡ-≤ b upper) (N.m<m+n (suc b * b) bp)))
 
--- For each tolerance 1/n, max(308,n) is an explicit modulus. The two
+-- For each tolerance 1/n, max(94,n) is an explicit modulus. The two
 -- inequalities express absolute error < 1/n because the error is nonnegative.
-half-limit : ∀ n → 0 < n → ∀ k → (308 ⊔ n) ≤ k →
+half-limit : ∀ n → 0 < n → ∀ k → (94 ⊔ n) ≤ k →
              frac 1 2 Q.≤ scaled k × scaled k Q.< (frac 1 2 Q.+ recip n)
 half-limit n npos k large = proj₁ pinched , P.<-≤-trans (proj₂ pinched) wider
   where
   n≤k : n ≤ k
-  n≤k = N.≤-trans (N.m≤n⊔m 308 n) large
+  n≤k = N.≤-trans (N.m≤n⊔m 94 n) large
   kpos : 0 < k
   kpos = N.≤-trans npos n≤k
   k≤b : k ≤ boundary k

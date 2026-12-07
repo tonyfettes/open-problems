@@ -22,7 +22,9 @@ import Data.Rational.Unnormalised.Properties as QP
 open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; refl; sym; cong; subst)
 
 Noncore : List ℕ → Set
-Noncore ds = ((ts : List ℕ) → ds ≢ 2 ∷ 3 ∷ ts) × ((ts : List ℕ) → ds ≢ 3 ∷ 4 ∷ 4 ∷ ts)
+Noncore ds = ((ts : List ℕ) → ds ≢ 2 ∷ 3 ∷ ts) ×
+             ((ts : List ℕ) → ds ≢ 3 ∷ 4 ∷ 4 ∷ ts) ×
+             ((ts : List ℕ) → ds ≢ 3 ∷ 4 ∷ 7 ∷ 9 ∷ ts)
 
 Answer : List ℕ → Set
 Answer ds = density ds Q.≤ limit → Noncore ds → Infinite ds

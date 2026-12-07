@@ -14,7 +14,7 @@ record Scale (k : ℕ) : Set where
     m gap : ℕ
     m-pos : 0 < m
     gap-pos : 0 < gap
-    isolated : 616 ≤ boundary k
+    isolated : 188 ≤ boundary k
     budget : 4 * m ≤ boundary k
     three : k * 3 + gap ≤ 7 * m
     four : k * 4 + gap ≤ 9 * m
@@ -43,17 +43,17 @@ private
                 (toWitness {a? = 8 N.≤? 15} tt) spare) }
     where open Scale p
 
-  from308 : ∀ j → Scale (308 + j)
-  from308 zero = record { m = 154 ; gap = 150 ; m-pos = s≤s z≤n ; gap-pos = s≤s z≤n
-                        ; isolated = N.≤-refl ; budget = N.≤-refl
-                        ; three = toWitness {a? = 1074 N.≤? 1078} tt
-                        ; four = toWitness {a? = 1382 N.≤? 1386} tt
-                        ; spare = toWitness {a? = 1232 N.≤? 2250} tt }
-  from308 (suc zero) = record { m = 154 ; gap = 150 ; m-pos = s≤s z≤n ; gap-pos = s≤s z≤n
-                        ; isolated = N.n≤1+n 616 ; budget = N.n≤1+n 616
-                        ; three = N.n≤1+n 1077 ; four = N.≤-refl
-                        ; spare = toWitness {a? = 1236 N.≤? 2250} tt }
-  from308 (suc (suc j)) = step (from308 j)
+  -- The tighter of the two initial four-task bounds is 95 * 4 + 43 = 9 * 47.
+  from94 : ∀ j → Scale (94 + j)
+  from94 zero = record { m = 47 ; gap = 43 ; m-pos = s≤s z≤n ; gap-pos = s≤s z≤n
+                       ; isolated = N.≤-refl ; budget = N.≤-refl
+                       ; three = N.≤ᵇ⇒≤ 325 329 tt ; four = N.≤ᵇ⇒≤ 419 423 tt
+                       ; spare = N.≤ᵇ⇒≤ 376 645 tt }
+  from94 (suc zero) = record { m = 47 ; gap = 43 ; m-pos = s≤s z≤n ; gap-pos = s≤s z≤n
+                             ; isolated = N.n≤1+n 188 ; budget = N.n≤1+n 188
+                             ; three = N.n≤1+n 328 ; four = N.≤-refl
+                             ; spare = N.≤ᵇ⇒≤ 380 645 tt }
+  from94 (suc (suc j)) = step (from94 j)
 
-geometry : ∀ k → 308 ≤ k → Scale k
-geometry k le = subst Scale (N.m+[n∸m]≡n le) (from308 (k ∸ 308))
+geometry : ∀ k → 94 ≤ k → Scale k
+geometry k le = subst Scale (N.m+[n∸m]≡n le) (from94 (k ∸ 94))

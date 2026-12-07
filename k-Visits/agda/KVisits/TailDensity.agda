@@ -81,7 +81,7 @@ shift-tail : ∀ {k L ds} (p : Scale k) → Pinwheel → density ds Q.≤ recip 
 shift-tail {k} {L} {ds} p ext total spare spaces = Pinwheel.five-sixths ext (shrink L ds)
   (AP.map⁺ (all-at positive)) (P.≤-trans (inflated {L} ds positive (λ at → shrink-factor (spaces at) spare))
     (P.≤-trans (P.*-monoʳ-≤-nonNeg (frac 16 1) (P.≤-trans total (recip-mono (s≤s z≤n) (Scale.isolated p))))
-               (toWitness {a? = (frac 16 1 Q.* recip 616) P.≤? frac 5 6} tt)))
+               (toWitness {a? = (frac 16 1 Q.* recip 188) P.≤? frac 5 6} tt)))
   where
   positive : ∀ {i d} → At ds i d → 0 < d ∸ L
   positive {d = d} at = N.≤-trans (Scale.gap-pos p)
