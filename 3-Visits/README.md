@@ -4,6 +4,8 @@ Each task $i$ must be visited on three distinct days, with at most one visit per
 
 **Every instance of density at most $13/15\approx0.86667$ is feasible.** At minimum deadline at most 4, the small-minimum results apply up to density 1; at minimum deadline at least 5, Arisan's perpetual theorem applies and the first three visits per task can be compacted into a finite schedule. [Proof of the $13/15$ guarantee](notes/density_13_15.md) · [Independent span argument and $0.8502$ bound](notes/three_date_span.md)
 
+**Density at most one suffices when the shortest deadline is at most 5.** For minimum 5, the proof handles second deadlines at least 24 analytically and verifies the intermediate values 6 through 23 by exact finite search. Two tasks of deadline 5 are covered by the common-deadline theorem below. [Minimum 5 proof and verifier](notes/minimum_five.md) · [Minima through 4](notes/small_minima.md)
+
 ## A common deadline with exceptions
 
 All results below assume $\rho\le1$. Write $N$ for the total number of tasks and $m_D$ for the number whose deadline is exactly $D$.
@@ -13,7 +15,7 @@ All results below assume $\rho\le1$. Write $N$ for the total number of tasks and
 | $N-m_D\le5$ | Feasible for any number of common-deadline tasks and any exceptional deadlines. The reduction needs only 12 groups of certificates and includes an example where a common-deadline task must move. [Proof and examples for five exceptions](notes/five_exceptional_tasks.md) |
 | $D\ge4$ and $m_D\ge D-3$ | The remaining tasks can have arbitrary deadlines and multiplicities. Designate $D-3$ of the common-deadline tasks and include the rest in the proof along with the other tasks. [Reduction and certificates](notes/deficiency_three_finite.md) |
 
-Consequently, for each deadline $D$ occurring in a counterexample, we must have $N-m_D\ge6$ and $m_D\le D-4$. Instances with $D\le3$ are covered by the [small-deadline results](notes/small_minima.md).
+Consequently, for each deadline $D$ occurring in a counterexample, we must have $N-m_D\ge6$ and $m_D\le D-4$. Every deadline in a counterexample must also be at least 6.
 
 ## Progress on the general case
 

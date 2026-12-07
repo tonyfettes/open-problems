@@ -191,7 +191,7 @@ g++ -O3 -std=c++17 scripts/search_3visits_n9.cpp -o /tmp/search_3visits_n9 && /t
 
 ## Further results on the density-one conjecture
 
-- For [minimum deadline at most four](small_minima.md), periodic schedule decompositions and replayable finite certificates cover arbitrary task counts.
+- For [minimum deadline at most four](small_minima.md) and [minimum deadline five](minimum_five.md), periodic schedule decompositions and replayable finite certificates cover arbitrary task counts.
 - For [second-smallest deadline at least $n-1$](second_minimum.md) there is an explicit construction even if the shortest deadline is far below $n$.
 - The [deadline span in a minimal counterexample](minimal_counterexample.md) gives $n<14d_1$ and $d_n<42d_1$ and excludes $d_1=5$ from a globally minimal counterexample. Combined with infinite scheduling results, any density ceiling $c<1$ reduces to a finite decision problem. All 3-Visits instances of density at most $0.85005$ are feasible.
 - [Date allocation within a deadline class](class_dates.md) characterizes the date sets a class can occupy, reducing the general problem to an integer program indexed by dates and deadline classes.
