@@ -1,154 +1,154 @@
-# 一个短期限和一个长期限的精确阈值
+# Exact threshold for one short and one long deadline
 
-设有 $n\ge3$ 个任务。$A$ 的期限为 $n-h$，另有 $n-2$ 个期限为 $n$ 的任务 $B_1,\ldots,B_{n-2}$，最后一个任务 $D$ 的期限为 $M$。每个任务需要访问三次，首访日期和相邻访问间隔均不得超过自身期限。以下称 $A,B_1,\ldots,B_{n-2}$ 为常规任务，任务第三次访问后称为退场。删去空日只会缩短间隔，因此可以使用连续的 $3n$ 天。
+There are $n\ge3$ tasks. Task $A$ has deadline $n-h$, the $n-2$ tasks $B_1,\ldots,B_{n-2}$ have deadline $n$, and the last task $D$ has deadline $M$. Each needs three visits. Its first day and the gaps between consecutive visits must not exceed its deadline. Call $A,B_1,\ldots,B_{n-2}$ the regular tasks, and say a task retires on its third visit. Removing empty days only shortens gaps, so we may use $3n$ consecutive days.
 
-**定理。** 若 $1\le h\le\lfloor n/2\rfloor$，则实例可排当且仅当
+**Theorem.** If $1\le h\le\lfloor n/2\rfloor$, the instance is schedulable if and only if
 
 $$
 M\ge n+h+1.
 $$
 
-这覆盖了该族所有可能满足单位密度的正整数 $h$，因为 $h\ge n/2$ 时，常规任务本身的密度已经至少为 1。若 $h<n/2$，总密度至多 1 等价于
+This covers all positive integers $h$ in the family that can satisfy unit density, since for $h\ge n/2$ the regular tasks alone already have density at least 1. If $h<n/2$, total density at most 1 is equivalent to
 
 $$
 M\ge \frac{n(n-h)}{n-2h}
   =n+h+\frac{2h^2}{n-2h}.
 $$
 
-由于 $M$ 是整数，这足以达到精确可排阈值。阈值下方一格，即 $M=n+h$，给出不可排实例，其密度为
+Since $M$ is an integer, this suffices to reach the exact schedulability threshold. One unit below it, $M=n+h$ gives an unschedulable instance of density
 
 $$
 \frac1{n-h}+\frac{n-2}{n}+\frac1{n+h}
 =1+\frac{2h^2}{n(n^2-h^2)}.
 $$
 
-特别地，$h=1$ 得到密度仅比 1 大 $2/[n(n^2-1)]$ 的不可排族。$n=3,h=1$ 时，定理给出 $(2,3,M)$ 的阈值 5。
+In particular, $h=1$ gives an unschedulable family whose density exceeds 1 by just $2/[n(n^2-1)]$. For $n=3,h=1$ the theorem gives threshold 5 for $(2,3,M)$.
 
-## 达到阈值的构造
+## A construction attaining the threshold
 
-把 $3n$ 天写成三轮，每轮 $n$ 天。选两个轮内位置 $1,h+1$。它们合计出现六次，前三次给 $A$，后三次给 $D$。每个 $B_i$ 独占其余一个轮内位置，三轮都在同一位置访问。于是
+Divide $3n$ days into three rounds of $n$ days each. Choose positions $1,h+1$ in each round. Of their six occurrences give the first three to $A$ and the last three to $D$. Give each $B_i$ one of the remaining positions in all three rounds. Thus
 
 $$
 A=(1,h+1,n+1),\qquad
 D=(n+h+1,2n+1,2n+h+1).
 $$
 
-两任务的相邻间隔分别取自 $\{h,n-h\}$，均不超过 $n-h$。所有 $B_i$ 的间隔等于 $n$。因此只要 $D$ 能等到第 $n+h+1$ 天就可排。
+The two tasks have consecutive gaps in $\{h,n-h\}$, all at most $n-h$. Every $B_i$ has gaps $n$. Hence a schedule exists if $D$ can wait until day $n+h+1$.
 
-## 为什么 $D$ 必须等到有任务退场
+## Why $D$ must wait for a task to retire
 
-先证明一个对所有 $h\ge1$ 且 $n-h\ge1$ 都成立的引理。
+We first prove a lemma valid for all $h\ge1$ with $n-h\ge1$.
 
-**引理。** 若 $M<2n$，每个合法排程中都有一项常规任务在 $D$ 首访前退场。
+**Lemma.** If $M<2n$, every legal schedule retires some regular task before the first visit to $D$.
 
-设 $D$ 首访在第 $s$ 天，反设这时所有常规任务仍需访问。它们的上次访问日均至多为 $s-1$（未访问过的任务取第 0 天），期限至多为 $n$。所以区间 $[s+1,s+n-1]$ 的 $n-1$ 个位置必须恰好是全体常规任务的一个排列。
+Suppose $D$ first appears on day $s$ and all regular tasks still require visits at that time. Their preceding visits occurred by $s-1$ (use day 0 for an unvisited task), and all have deadlines at most $n$. Hence the $n-1$ slots of $[s+1,s+n-1]$ must form a permutation of all regular tasks.
 
-若 $s\ge n$，区间 $[s-n+1,s-1]$ 同样包含全部常规任务。否则有一项任务的上次访问至多为 $s-n$，它最晚在第 $s$ 天就必须访问。设某个任务在前后两个排列中的名次分别为 $p,q$，这两次访问相隔 $n+q-p$。所以所有任务都满足 $q\le p$，而 $A$ 满足 $q<p$。两个排列的名次总和相等，产生矛盾。
+If $s\ge n$, the interval $[s-n+1,s-1]$ also contains all regular tasks. Otherwise one was last visited by $s-n$ and is due by $s$. Let a task's ranks in the two permutations be $p,q$. Its visits are $n+q-p$ days apart. Thus every task satisfies $q\le p$, and $A$ satisfies $q<p$. This contradicts equality of rank sums.
 
-余下 $s<n$。所有常规任务都须在第 $n$ 天前或当天完成首访，因此前 $n$ 天恰好是各任务一次。首访在 $D$ 之前的 $s-1$ 项任务，必须在 $[n+1,n+s-1]$ 全部作第二次访问，因为它们还须出现在上述 $[s+1,s+n-1]$ 的排列中。第二次访问在该段内的名次至多是第一次访问在 $[1,s-1]$ 内的名次。两个区间长度相等，各名次只能保持不变。因此这些任务都不是 $A$。
+It remains to consider $s<n$. Every regular task must appear by day $n$, so the first $n$ days visit every task exactly once. The $s-1$ tasks first visited before $D$ must all receive a second visit in $[n+1,n+s-1]$ since they must appear in the permutation of $[s+1,s+n-1]$ above. Their second-visit ranks within that segment cannot exceed their respective first-visit ranks in $[1,s-1]$. The intervals have equal length, so every rank is preserved. None of these tasks can be $A$.
 
-记 $k=n-s$，将其余 $k$ 项常规任务按首访日 $s+i$ 编号，$1\le i\le k$，其中包含 $A$。到第 $s+n-1$ 天，所有常规任务都至多访问两次。下一段
+Write $k=n-s$ and index the other $k$ regular tasks by first-visit day $s+i$ for $1\le i\le k$. These include $A$. By day $s+n-1$ every regular task has received at most two visits. The next segment
 
 $$
 W=[s+n,s+2n-1]
 $$
 
-包含 $n$ 天。每项常规任务都在之前的排列里出现过且仍需再次访问，因此都要在 $W$ 中出现。$D$ 的第二次访问也必须在 $W$ 中，因为前一段已被常规任务占满，而 $M<2n$。故 $W$ 中恰好每项任务一次。
+has $n$ days. Every regular task appeared in the preceding permutation and still needs a visit, so each must appear in $W$. Task $D$ also needs its second visit in $W$, since the preceding segment was full of regular tasks and $M<2n$. Thus $W$ contains each task exactly once.
 
-对编号 $i$ 的后 $k$ 项常规任务，把它在 $W$ 中的第二次访问写作 $s+n+w_i$，把 $W$ 之后的第三次访问写作 $s+2n+z_i$。各 $w_i$ 是互不相同的非负整数，各 $z_i$ 也是。间隔条件给出
+For task $i$ among the last $k$ regular tasks, write its second visit in $W$ as $s+n+w_i$ and its third visit after $W$ as $s+2n+z_i$. The $w_i$ are distinct nonnegative integers, as are the $z_i$. The gap condition gives
 
 $$
 z_i\le w_i\le i,
 $$
 
-而对 $A$，两边都严格。设 $A$ 的编号为 $a$。前 $a$ 项任务的 $w_i$ 必恰好占用 $0,\ldots,a-1$，因为 $i<a$ 时 $w_i\le i$，且 $w_a<a$。同样多的 $z_i$ 也得落在这 $a$ 个位置，却满足逐项不增且至少一项严格减小。这与位置之和矛盾，引理得证。
+with both inequalities strict for $A$. Let $A$ have index $a$. For the first $a$ tasks, the $w_i$ must occupy precisely $0,\ldots,a-1$ because for $i<a$ we have $w_i\le i$, and $w_a<a$. The same number of $z_i$ must fit in these $a$ slots, with each rank weakly decreasing and at least one strictly decreasing. This contradicts the sum of the ranks and proves the lemma.
 
-## 从退场位置读出 $M$ 的下界
+## A lower bound on $M$ from the retirement day
 
-只需考虑 $M<2n$，因为 $n+h+1\le2n$。由引理，首访 $D$ 前已有常规任务退场。若 $s\le n+1$，则截至第 $n+1$ 天，必须容下全部 $n-1$ 项常规任务的首访、已退场任务的两次额外访问，以及 $D$ 的首访，共 $n+2$ 次。故 $s=n+u$，其中 $2\le u<n$。
+It suffices to consider $M<2n$ since $n+h+1\le2n$. By the lemma, some regular task retires before the first visit to $D$. If $s\le n+1$, by day $n+1$ there must be first visits to all $n-1$ regular tasks, two extra visits to the retired task, and the first visit to $D$, totaling $n+2$. Thus $s=n+u$ with $2\le u<n$.
 
-前 $n$ 天恰有全部常规任务的首访和一次额外访问，所以没有任务能在第 $n$ 天以前或当天退场。紧邻 $D$ 首访之前的 $n-1$ 天
+The first $n$ days contain exactly the first visits to all regular tasks and one extra visit, so no task retires by day $n$. The $n-1$ days immediately before the first visit to $D$,
 
 $$
 P=[u+1,n+u-1]
 $$
 
-仍是全体常规任务的一个排列。对尚未退场的任务，这是因为若上次访问至多为 $u$，则截至第 $n+u$ 天就必须再次访问。对已退场的任务，这是因为它的末访在 $n$ 之后且在 $s$ 之前，属于 $P$。
+again form a permutation of all regular tasks. For an active task, a last visit by $u$ would require another by day $n+u$. For a retired task the last visit is after $n$ and before $s$, hence in $P$.
 
-因而每个已经退场的任务都在 $[1,u]$ 访问过两次。前 $n$ 天一共只容许一次额外访问，所以恰有一个这样的任务 $X$，它在 $P$ 中的位置是其末访日，至少为 $n+1$。
+Thus every retired task was visited twice in $[1,u]$. The first $n$ days allow only one extra visit, so exactly one such task $X$ exists. Its position in $P$ is its final visit day, at least $n+1$.
 
-若 $A$ 在 $P$ 中早于 $X$，则从 $P$ 的首项到 $A$ 为止都是仍未退场的任务。它们在 $s$ 之后的下一次访问，在 $[s+1,s+n-1]$ 中的名次至多为它们在 $P$ 中的名次，而 $A$ 必须严格提前。前 $r$ 个任务若都只能占前 $r$ 个位置，逐项不增就要求名次之和相等，故不可能严格提前。因此 $A$ 在 $P$ 中等于或晚于 $X$，其访问日也至少为 $n+1$。这次访问之前，$A$ 已完成首访，且 $P$ 中只出现一次，故它的上次访问至多为 $u$。于是
+If $A$ occurs in $P$ before $X$, then all tasks from the beginning of $P$ through $A$ are still active. Their next visits after $s$ must have ranks in $[s+1,s+n-1]$ no larger than their ranks in $P$, and $A$ must move strictly earlier. If the first $r$ tasks must occupy the first $r$ slots with weakly decreasing ranks, equality of rank sums precludes a strict decrease. Thus $A$ occurs in $P$ at or after $X$, on day at least $n+1$. Before this visit $A$ had already appeared and occurs just once in $P$, so its preceding visit is at most $u$. Hence
 
 $$
 n-h\ge(n+1)-u,\qquad M\ge s=n+u\ge n+h+1.
 $$
 
-这给出了定理的必要性。
+This proves necessity.
 
-## $h=1$ 时的两个阈值与强制前缀
+## Two thresholds and a forced prefix for $h=1$
 
-若额外要求**所有任务都在首个任务退场前登场**，则 $h=1$ 时精确阈值是 $2n$。引理给出必要性。为证明充分性，从期限 $n$ 的任务中挑出一个 $C$，其余 $n-3$ 项排成列表 $E$。把列表每次按原顺序展开，下面的词在 $M=2n$ 时合法，前 $n$ 天恰好每项任务一次。
+If **all tasks must appear before any task retires**, the exact threshold for $h=1$ is $2n$. The lemma proves necessity. For sufficiency choose one task $C$ of deadline $n$ and list the other $n-3$ in $E$. Expand the list in the same order each time. The following word is legal at $M=2n$ and its first $n$ days visit each task once.
 
 $$
 E\ D\ A\ C\ E\ A\ C\ E\ A\ D\ C\ D .
 $$
 
-$A$ 的日期是 $n-1,2n-2,3n-3$，$C$ 是 $n,2n-1,3n-1$，$D$ 是 $n-2,3n-2,3n$。$E$ 中第 $j$ 项的日期是 $j,n+j,2n+j-1$。$n=3$ 时 $E$ 为空，上述日期仍然成立。
+Task $A$ uses days $n-1,2n-2,3n-3$, $C$ uses $n,2n-1,3n-1$, and $D$ uses $n-2,3n-2,3n$. Task $j$ in $E$ uses $j,n+j,2n+j-1$. When $n=3$, $E$ is empty and the dates still apply.
 
-在普通可排阈值 $M=n+2$ 处，前 $2n$ 天的信息更强。令 $B$ 表示所有期限为 $n$ 的任务的一个排列，则每个合法排程都具有前缀
+At the ordinary schedulability threshold $M=n+2$ the first $2n$ days have stronger structure. Let $B$ be a permutation of all tasks of deadline $n$. Every legal schedule has the prefix
 
 $$
 A\ A\ B\ A\ D\ B .
 $$
 
-事实上 $D$ 首访必在第 $n+2$ 天。唯一提前退场的任务 $X$ 在第 $n+1$ 天第三次访问，其余 $n-2$ 项常规任务在 $D$ 首访前只访问一次。它们的第二访至少为 $n+3$，期限至多为 $n$，所以首访都至少为第 3 天，恰好占满 $3,\ldots,n$。把它们的第二访日期减去 $n$，所得不同的整数全部至少为 3，且逐项不超过各自的首访日期。这就迫使每一项都保持原来的轮内位置。$A$ 的期限比 $n$ 少一天，故只能是 $X$，占用第 $1,2,n+1$ 天。两个 $B$ 列表也必须顺序相同。
+Indeed $D$ must first appear on day $n+2$. The unique early retiree $X$ receives its third visit on day $n+1$. The other $n-2$ regular tasks each appear only once before $D$. Their second visits are at least $n+3$ and their deadlines at most $n$, so their first visits are all at least day 3 and fill exactly $3,\ldots,n$. Subtract $n$ from their second-visit dates. The resulting distinct integers are all at least 3 and each is at most the corresponding first-visit date. This forces every task to keep its position within the round. Task $A$ has deadline one less than $n$, so it must be $X$, taking days $1,2,n+1$. The two $B$ lists must have the same order.
 
-例如 $n=4$ 给出 $(3,4,4,6)$。此时 $D$ 必在第 6 天登场，$A$ 必在第 5 天退场。一般 $n\ge4$ 时，该族在 $M=n+2$ 的密度为 $1-(n-4)/[n(n-1)(n+2)]$。因此就算最短期限随 $n$ 增长，也不能保证有一个切点，此前所有任务至少访问一次且没有任务退场。构造 3-Visits 排程时，允许某些任务先退场再引入长期限任务是必要的。
+For example $n=4$ gives $(3,4,4,6)$, where $D$ must first appear on day 6 and $A$ must retire on day 5. For general $n\ge4$ the density at $M=n+2$ is $1-(n-4)/[n(n-1)(n+2)]$. Thus even when the shortest deadline grows with $n$, there need not be a cut by which every task has appeared and none has retired. Constructing 3-Visits schedules requires allowing some tasks to retire before long tasks appear.
 
-这个强制前缀也给出精确计数。$n\ge4$ 时，区分每一项 $B$ 的合法排程共有 $(n-2)!\,9(2^{n-3}-1)$ 个。固定前缀的 $B$ 顺序后，最后 $n$ 天需要各项 $B_j$ 一次、$D$ 两次。把这段重新编号为 $1,\ldots,n$，则 $B_j$ 的截止日为 $j+2$，$D$ 的两天 $u<v$ 只需 $u\le4$。固定 $u,v$ 后，依次给 $B_1,\ldots,B_{n-2}$ 选日期，可选数之积为
+The forced prefix also gives an exact count. For $n\ge4$, distinguishing all tasks $B$ gives $(n-2)!\,9(2^{n-3}-1)$ legal schedules. Once the $B$ order in the prefix is fixed, the final $n$ days need one visit to each $B_j$ and two to $D$. Renumber these days $1,\ldots,n$. The due date for $B_j$ is $j+2$, and the two days $u<v$ for $D$ need only satisfy $u\le4$. For fixed $u,v$ choose the dates of $B_1,\ldots,B_{n-2}$ in order. The product of the numbers of choices is
 
 $$
 \prod_{t=3}^n \bigl(3-\mathbf 1_{u\le t}-\mathbf 1_{v\le t}\bigr).
 $$
 
-对 $u$ 求和，$v=2,3,4$ 的贡献分别为 $1,2,6$，$v\ge5$ 的贡献为 $9\cdot2^{v-4}$。求和并乘以前缀的 $(n-2)!$ 种选择即得公式。$n=3$ 时只有 $v=2,3$，共 3 个排程。
+Summing over $u$, the contributions for $v=2,3,4$ are $1,2,6$ respectively, and for $v\ge5$ the contribution is $9\cdot2^{v-4}$. Sum and multiply by the $(n-2)!$ choices of prefix to obtain the formula. When $n=3$ only $v=2,3$ occur, giving 3 schedules.
 
-## 任意多个短任务和唯一一个长期限
+## Arbitrarily many short tasks and a single long deadline
 
-现在允许任意多个期限小于 $n$ 的任务，但仍只有一个期限大于 $n$ 的任务 $D$，其期限为 $M$。其余任务的期限恰为 $n$。这个更大范围也满足单位密度可排性。
+Now allow arbitrarily many tasks with deadline below $n$, but still only one task $D$ whose deadline $M$ exceeds $n$. The other tasks have deadline exactly $n$. Unit density suffices throughout this larger family.
 
-把短任务按期限从小到大编号为 $A_1,\ldots,A_r$，记其期限为 $n-h_i$，于是 $h_1\ge\cdots\ge h_r\ge1$。$r=0$ 时，各任务各占一个轮内位置并重复三轮即可。以下假设 $r\ge1$。与所有期限均为 $n$ 的密度比较，单位密度等价于
+Index the short tasks $A_1,\ldots,A_r$ by increasing deadline $n-h_i$, so $h_1\ge\cdots\ge h_r\ge1$. For $r=0$ give each task a position and repeat for three rounds. Assume $r\ge1$. Comparing with the density when every deadline is $n$, unit density is equivalent to
 
 $$
 U=\sum_{i=1}^r\frac{h_i}{n-h_i}\ \le\ 1-\frac nM<1.
 $$
 
-令 $p_0=1$，$p_i=1+\sum_{j=1}^i h_j$。由于前 $i$ 个分母都不大于 $n-h_i$，有 $(p_i-1)/(n-h_i)\le U<1$，故 $p_i\le n-h_i$。特别地 $h_1<n/2$。再记 $H=\sum_i h_i$。由 $nU>H$ 得到
+Put $p_0=1$ and $p_i=1+\sum_{j=1}^i h_j$. The first $i$ denominators are at most $n-h_i$, so $(p_i-1)/(n-h_i)\le U<1$ and hence $p_i\le n-h_i$. In particular $h_1<n/2$. Write $H=\sum_i h_i$. From $nU>H$ we obtain
 
 $$
 M\ge\frac n{1-U}=n+\frac{nU}{1-U}>n+H.
 $$
 
-因此 $p_r=1+H\le M-n$。所有选中的 $p_i$ 都在第一轮的 $n$ 个位置内。
+Thus $p_r=1+H\le M-n$. All the selected $p_i$ lie within the $n$ positions of round one.
 
-只看每轮的 $p_0,\ldots,p_r$，按从小到大的顺序填入下表。其余每个轮内位置都给一项期限为 $n$ 的任务，由它使用三轮。
+Fill the positions $p_0,\ldots,p_r$ of each round, in increasing order, according to the table. Give every other position to one task of deadline $n$ for all three rounds.
 
-| 轮次 | $p_0,\ldots,p_r$ 上的任务顺序 |
+| Round | Order at $p_0,\ldots,p_r$ |
 | --- | --- |
-| 第一轮 | $A_1,A_1,A_2,\ldots,A_r$ |
-| 第二轮 | $A_1,A_2,\ldots,A_r,D$ |
-| 第三轮 | $A_2,\ldots,A_r,D,D$ |
+| First | $A_1,A_1,A_2,\ldots,A_r$ |
+| Second | $A_1,A_2,\ldots,A_r,D$ |
+| Third | $A_2,\ldots,A_r,D,D$ |
 
-当 $r=1$ 时，第三轮的两个位置都给 $D$。$A_1$ 的日期是 $p_0,p_1,n+p_0$，两次间隔是 $h_1,n-h_1$。对 $i\ge2$，$A_i$ 的首访 $p_i\le n-h_i$，后两次间隔分别为 $n-h_i,n-h_{i-1}$，均不超过其期限。$D$ 首访在 $n+p_r\le M$，之后的间隔是 $n-h_r,h_r$。这给出了具体排程，也说明末尾较短的缺口为何要排在较长缺口之后。
+For $r=1$, both positions in round three go to $D$. Task $A_1$ uses days $p_0,p_1,n+p_0$ with gaps $h_1,n-h_1$. For $i\ge2$, task $A_i$ first appears at $p_i\le n-h_i$ and the next two gaps are $n-h_i,n-h_{i-1}$, both within its deadline. Task $D$ first appears at $n+p_r\le M$ with subsequent gaps $n-h_r,h_r$. This gives a concrete schedule and explains why the smaller deficits come after the larger ones.
 
-### 两个长期限如何共同补足一天
+### How two long deadlines jointly make up one day
 
-若有多个长期限，把短任务分组并为每组选一个长期限，有时所有分组都会失败。举例来说，取任意 $n\ge4$，一项 $A$ 的期限为 $n-1$，两项 $D_1,D_2$ 的期限为 $n+1$，其余 $n-3$ 项期限均为 $n$。该族密度为
+With several long deadlines, every partition pairing a group of short tasks with a single long task may fail. For example take any $n\ge4$, one task $A$ of deadline $n-1$, two tasks $D_1,D_2$ of deadline $n+1$, and $n-3$ other tasks of deadline $n$. The family has density
 
 $$
 1+\frac1n\left(\frac1{n-1}-\frac2{n+1}\right)\le1.
 $$
 
-任何含 $A$ 的上述单长期限构造都需要两个不同的轮内位置，而且要求第二个位置至多为 $M-n=1$，所以两项长期限中没有一项能单独用于该构造。两项合用却很容易。固定每轮的前三个位置，三轮依次排 $D_1,D_2,A$ 和 $D_1,A,D_2$ 以及 $A,D_1,D_2$，其余任务的轮内位置固定。$A$ 首访在第 3 天，此后每次提前一个轮内位置，间隔均为 $n-1$。$D_2$ 在第一轮到第二轮之间容许一次 $n+1$ 的间隔，$D_1$ 在第二轮到第三轮之间容许另一次。这个例子指出了把单位密度推广到多个长期限时必须处理的情形。
+Any such single-long-task construction containing $A$ needs two distinct positions in the round and requires the second to be at most $M-n=1$. Neither long task works alone. Use them together by assigning the first three positions of the successive rounds to $D_1,D_2,A$, $D_1,A,D_2$, and $A,D_1,D_2$. All other tasks keep fixed positions. Task $A$ starts on day 3 and moves one slot earlier in each subsequent round, giving gaps $n-1$. Task $D_2$ allows a gap of $n+1$ from round one to two, and $D_1$ allows another from round two to three. An extension of unit-density scheduling to multiple long deadlines must account for this case.
 
-[独立检查程序](../scripts/check_one_long.py)逐日检查上述构造，对小规模的两种精确阈值还从空日历进行穷举搜索。运行 `python3 scripts/check_one_long.py` 即可复核。
+The [independent checker](../scripts/check_one_long.py) verifies these constructions day by day and exhaustively searches from an empty calendar for both exact thresholds in small instances. Run `python3 scripts/check_one_long.py` to reproduce the checks.

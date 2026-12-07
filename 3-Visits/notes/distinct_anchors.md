@@ -1,26 +1,26 @@
-# 互异期限的一条显式密度保证
+# An explicit density guarantee for distinct deadlines
 
-**定理。** 如果所有整数期限互不相同且 $\rho\le\log(8/3)=0.980829\ldots$（自然对数），则存在一个 3-Visits 排程。下文计数条件的保证阈值恰为 $\log(8/3)$。
+**Theorem.** If all integer deadlines are distinct and $\rho\le\log(8/3)=0.980829\ldots$ (natural logarithm), a 3-Visits schedule exists. The exact guarantee threshold for the counting condition below is $\log(8/3)$.
 
-设 $d_1<\cdots<d_n$，记 $H(t)=|\{i:d_i\le t\}|$。在原日历给任务 $i$ 预留第 $d_i$ 天。把其余日期升序列为 $u_1,u_2,\ldots$，给任务 $i$ 另分 $u_{2i-1},u_{2i}$。只要
+Let $d_1<\cdots<d_n$ and write $H(t)=|\{i:d_i\le t\}|$. On the original calendar reserve for task $i$ its day $d_i$. List the remaining dates in increasing order as $u_1,u_2,\ldots$ and give task $i$ the two additional dates $u_{2i-1},u_{2i}$. Provided that
 $$
  2H(d)+H(2d)\le 2d\qquad(d\in\{d_1,\ldots,d_n\}), \tag{1}
 $$
-那么这两个日期均至迟为 $2d_i$。把三次访问按日期排序，首次不晚于 $d_i$。两次额外访问若都在预留日前，三个日期都在 $[1,d_i]$；若都在其后，三个日期都在 $[d_i,2d_i]$；若分在两侧，每侧离预留日都至多 $d_i$。删去空日便得到长 $3n$ 的排程。实际构造只需枚举前 $2n$ 个未预留日，再与预留日归并。可以在对输入排序后以线性次比较完成。
+both additional dates are at most $2d_i$. Sort the three visits. The first is by $d_i$. If both extra visits precede the reserved date, all three dates lie in $[1,d_i]$. If both follow, they lie in $[d_i,2d_i]$. If one lies on each side, each differs from the reserved date by at most $d_i$. Delete idle days to obtain a schedule of length $3n$. Only the first $2n$ unreserved dates need to be enumerated and merged with the reserved dates, requiring linear comparisons after sorting the input.
 
-## 哪些输入最先违反计数条件
+## The first instances to violate the counting condition
 
-固定违反 (1) 的 $d$ 和 $i=H(d)$。区间 $(d,2d]$ 中至少还有 $j=\max(0,2d-3i+1)$ 个期限。密度的最小可能值由 $[1,d]$ 中最大的 $i$ 个整数和 $(d,2d]$ 中最大的 $j$ 个整数取得。用 $H_t^{*}=\sum_{s=1}^t1/s$ 表示调和数，此值为
+Fix a violation of (1) at $d$ and $i=H(d)$. The interval $(d,2d]$ must contain at least $j=\max(0,2d-3i+1)$ further deadlines. The minimum possible density comes from the largest $i$ integers in $[1,d]$ and the largest $j$ integers in $(d,2d]$. Writing the harmonic numbers as $H_t^{*}=\sum_{s=1}^t1/s$, this minimum is
 $$
  R_d(i)=H_d^{*}-H_{d-i}^{*}+H_{2d}^{*}-H_{2d-j}^{*}.
 $$
-只需考虑 $1\le i\le d$ 且 $j\le d$。当 $j\ge3$ 时，增加 $i$ 所造成的变化为
+Only $1\le i\le d$ and $j\le d$ need be considered. When $j\ge3$, increasing $i$ changes the value by
 $$
  R_d(i+1)-R_d(i)=\frac1{d-i}-\sum_{s=0}^2\frac1{3i+s}.
 $$
-若 $i<d/2$，右侧为负；若 $i\ge d/2$，右侧为正。在 $j<3$ 的尾段最多再删两个倒数，增加 $i$ 的代价仍为正（此时 $i\ge d/2$）。因此最小值在 $i=\lceil d/2\rceil$ 取得。
+For $i<d/2$ the right side is negative, while for $i\ge d/2$ it is positive. In the final range $j<3$, at most two further reciprocals are removed and increasing $i$ still costs a positive amount (here $i\ge d/2$). Thus the minimum occurs at $i=\lceil d/2\rceil$.
 
-当 $d=2k$ 时，最小集合为 $[k+1,2k]\cup[3k,4k]$；当 $d=2k+1$ 时，它为 $[k+1,2k+1]\cup[3k+3,4k+2]$，空区间不计入。两族的密度分别记作 $E_k,O_k$，由调和数的区间和，两者均趋于 $\log 2+\log(4/3)$。每个有限项都严格大于这个极限。例如逐项相减并通分得
+For $d=2k$ the minimizing set is $[k+1,2k]\cup[3k,4k]$. For $d=2k+1$ it is $[k+1,2k+1]\cup[3k+3,4k+2]$, omitting empty intervals. Denote the two families' densities by $E_k,O_k$. Summing reciprocals over the harmonic intervals shows both tend to $\log 2+\log(4/3)$. Every finite term strictly exceeds this limit. For example, subtracting consecutive terms and clearing denominators gives
 $$
  E_k-E_{k+1}=
  \frac{144k^5+820k^4+1267k^3+815k^2+230k+24}
@@ -31,9 +31,9 @@ $$
  \frac{k(144k^3+676k^2+1025k+507)}
  {12(k+1)(2k+3)(3k+4)(3k+5)(4k+3)},\quad k\ge0 .
 $$
-其中 $O_0=O_1=1$。这同时证明密度上界和 (1) 的锋利性。违反 (1) 只说明在“每项预留自身期限、另两次都在两倍期限内”的约束下无法分配日期。
+where $O_0=O_1=1$. This proves both the density bound and sharpness for (1). Violating (1) rules out an assignment subject to reserving each task's own deadline and placing its other two visits within twice its deadline.
 
-举例说，$D=\{3,4,5,9,10\}$ 的密度为 $179/180$，在 $d=5$ 处有 $2H(5)+H(10)=11>10$。把 $3,4,5,9,10$ 分别记为 $A,B,C,D,E$，仍有排程
+For example, $D=\{3,4,5,9,10\}$ has density $179/180$, and at $d=5$ one has $2H(5)+H(10)=11>10$. Labeling $3,4,5,9,10$ as $A,B,C,D,E$ respectively still gives the schedule
 
 ```text
 C C A B A C B A D E B E D D E

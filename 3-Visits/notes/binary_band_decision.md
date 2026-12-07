@@ -1,30 +1,30 @@
-# 固定宽度的一倍和两倍期限可作有限判定
+# Finite decision for fixed-width bands around a deadline and its double
 
-**定理。** 对每个固定的正整数 $w$，都存在一个终止算法，判定是否有密度至多为 1、全部期限落在 $[g-w,g+w]\cup[2g-w,2g+w]$ 的不可排实例。算法可以输出反例。整数 $g$、短任务和长任务的数目均无上界，只使用正期限。
+**Theorem.** For each fixed positive integer $w$, a terminating algorithm decides whether an unschedulable instance of density at most one exists with all deadlines in $[g-w,g+w]\cup[2g-w,2g+w]$. The algorithm can produce a counterexample. The integer $g$ and the numbers of short and long tasks are unbounded. All deadlines must be positive.
 
-## 一个近等期限的主体加上定数个例外
+## One nearly equal-deadline group with a fixed number of exceptions
 
-先固定常数 $u,k$。设总任务数为 $n$，除 $k$ 个有标号的例外外，其余期限都为 $n+s$，其中 $|s|\le u$。例外期限写成 $d_j=\alpha_j n+\beta_j$，各系数是给定的有理数，只考虑它们均为正整数的 $n$。这是对 $n$ 的一个可判定的线性同余和大小条件。我们证明这个子类的单位密度命题可判定。
+Fix constants $u,k$. Let the total number of tasks be $n$. Apart from $k$ labeled exceptions, the deadlines are $n+s$ with $|s|\le u$. Write the exceptional deadlines as $d_j=\alpha_j n+\beta_j$ with given rational coefficients, considering only values of $n$ for which all are positive integers. These are decidable linear congruences and inequalities on $n$. We prove decidability of the unit-density assertion for this subclass.
 
-在长度为 $3n$ 的排程中，第 $v$ 次访问若属于普通任务，最迟在第 $v(n+u)$ 天，$v=1,2$。因此在第 $vn$ 天，所有普通任务相对每项 $v$ 次访问的**正缺额**合计至多 $vu$：每次欠下的访问都占用了之后至多 $vu$ 天中的一个不同位置。普通任务的实际访问总数至多为 $vn$，而其基准总数为 $v(n-k)$，所以**超额**合计至多 $vu+vk$。在两个截点取并集，至多 $6u+3k$ 个普通任务曾偏离基准。其余普通任务在三行 $n$ 天中每行恰好出现一次。
+In a schedule of length $3n$, visit $v$ of an ordinary task occurs by day $v(n+u)$ for $v=1,2$. Thus at day $vn$ the total **positive deficit** of ordinary visits relative to $v$ per task is at most $vu$. Each missing visit occupies a distinct day among the next $vu$ days. At most $vn$ ordinary visits have occurred, against a baseline of $v(n-k)$, so the total **surplus** is at most $vu+vk$. Taking the union at both cuts, at most $6u+3k$ ordinary tasks ever deviate from baseline. Each other ordinary task occurs once in each of three rows of $n$ days.
 
-沿用[按三行扫描、同类按秩匹配的有限自动机](fixed_width.md)。将上述至多 $6u+3k$ 个普通任务以及 $k$ 项例外全部单独标记，标明它们的访问序号、行数和普通期限类型。每个未标记类型在前两行、后两行之间的前缀计数条件仍是 $A_j(t)\le A_{j+1}(t+s)$。若 $D_s=A_{j+1}(t)-A_j(t)$，则 $D_s\ge-u$，而各类 $D_s$ 的和的绝对值至多为全部标记数 $3(6u+4k)$。故相同的有限状态检查适用。只有有限多个标号、类型和行数可猜。凑不满猜测的访问、行内同一格有冲突、未标记任务首访过晚时均拒绝。
+Use the [finite automaton that scans three rows and matches each type by rank](fixed_width.md). Mark individually these at most $6u+3k$ ordinary tasks and the $k$ exceptions, specifying the visit index, row and ordinary deadline type as applicable. For each unmarked type the prefix conditions between successive rows remain $A_j(t)\le A_{j+1}(t+s)$. Writing $D_s=A_{j+1}(t)-A_j(t)$ gives $D_s\ge-u$, and the sum of the $D_s$ across types has absolute value at most the total number of marks, $3(6u+4k)$. Thus the same finite-state check applies. There are finitely many choices of labels, types and rows. Reject missing guessed visits, conflicts in a row cell and late first visits of unmarked tasks.
 
-标记访问的日期可以统一在计数像中检查，尤其无需由有限状态直接比较相距约 $n/2$ 的列。对每一个标记，将“尚未读到该标记的列，或当前正是该标记的列”记入一个额外计数器。每列的增量仅由状态及该列符号决定，最终给出标记的列号 $x$。一项位于第 $j$ 行的标记日期恰是 $(j-1)n+x$。采用[正则语言计数像的半线性表示](fixed_width.md#从排程语言到密度判定)，得到普通类型重数、列数 $n$ 和所有标记列号的有效半线性关系。在其上施加各个标记任务的首访、两次回访和顺序的线性不等式，再投影掉列号。普通类型重数须包括单独标出的普通任务。由合法标记与真实排程的双向对应，取补得到不可排参数的有效半线性集。
+The dates of marked visits can all be checked in the counting image, avoiding finite-state comparisons between columns about $n/2$ apart. For each mark, increment an extra counter on every column up to and including the one containing the mark. The increment depends only on the state and column symbol, and its final value is the column index $x$. A marked date in row $j$ is exactly $(j-1)n+x$. The [semilinear representation of the counting image of a regular language](fixed_width.md#from-the-schedule-language-to-the-density-decision) gives an effective semilinear relation on ordinary multiplicities, the number of columns $n$ and all marked column indices. Impose linear inequalities for the first visit, both returns and visit order of each marked task, then project away the column indices. Ordinary multiplicities must include individually marked ordinary tasks. The correspondence in both directions between legal markings and schedules gives an effective semilinear set of unschedulable parameters by complementation.
 
-这里取补、投影及在两种有效表示之间的转换使用 [Ginsburg 与 Spanier，定理 1.1、1.3](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf)。
+For complementation, projection and conversions between effective representations, see [Ginsburg and Spanier, Theorems 1.1 and 1.3](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf).
 
-最后施加密度条件。固定一个不可排参数的线性集 $b+\sum_j a_j v_j$。把 $n$ 由普通重数和加 $k$ 读出。对固定的 $n$，例外的密度总和是一个只依赖于 $n$ 的有理函数。余下每个非零生成元的普通重数和 $|v_j|$ 为正，其单位任务密度仍是
+Finally impose the density condition. Fix a linear set $b+\sum_j a_j v_j$ of unschedulable parameters. Recover $n$ as the sum of ordinary multiplicities plus $k$. For fixed $n$ the total exceptional density is a rational function of $n$ alone. Every remaining nonzero generator has positive ordinary multiplicity sum $|v_j|$ and density per task
 $$
  \frac1{|v_j|}\sum_s\frac{(v_j)_s}{n+s}.
 $$
-这些有理函数对充分大的 $n$ 排序固定，截断点可由一元多项式求出。选单位任务密度最小的生成元 $v$，把其他生成元 $v_j$ 的每 $|v|$ 份替换为 $|v_j|$ 份 $v$，任务数不变，密度不增。当其他系数均小于 $|v|$ 时，仅剩一个无界参数。把完整的密度条件连同例外项代入，清除正分母后只需解一元多项式不等式。有限的较小 $n$ 可以直接检查。没有生成元的线性集只含一个向量。以上给出终止算法。
+These rational functions have a fixed order for all sufficiently large $n$, with a cutoff computable from univariate polynomials. Choose a generator $v$ of minimum density per task. For each other generator $v_j$ replace every $|v|$ copies by $|v_j|$ copies of $v$. This preserves the task count and cannot increase density. When all other coefficients are below $|v|$, only one unbounded parameter remains. Substitute into the entire density condition, including exceptions, and clear positive denominators to obtain a univariate polynomial inequality. Check the finitely many smaller $n$ directly. A linear set without generators contains a single vector. This gives a terminating algorithm.
 
-## 回到两个期限组
+## Returning to the two deadline bands
 
-记短任务数 $m$、长任务数 $\ell=2r+\epsilon$、$h=m+r$。对有界的 $g$，密度已限制了任务数，直接判定。对 $g>w$，若 $2m+\ell\le2(g-w)$，按模 $g-w$ 的余数排程即可。否则[两组期限的构造](binary_bands.md)已证 $|h-g|\le w$。枚举 $g-h$ 和 $\epsilon$ 的有限种取值。若 $m,r\ge85(3w+3)^2$，仍由同一构造可排。
+Let the short-task count be $m$, the long-task count $\ell=2r+\epsilon$, and put $h=m+r$. For bounded $g$, density also bounds the number of tasks, so check those cases directly. For $g>w$, if $2m+\ell\le2(g-w)$, schedule by residues modulo $g-w$. Otherwise the [two-band construction](binary_bands.md) gives $|h-g|\le w$. Enumerate the finitely many values of $g-h$ and $\epsilon$. If $m,r\ge85(3w+3)^2$, the same construction gives a schedule.
 
-* 若 $m$ 有上述常数上界，枚举这 $m$ 项短任务的全部偏差。由 $2h=n+m-\epsilon$，它们的期限为 $n/2$ 加一个固定有理数。普通长任务的期限与 $n$ 相差有界。
-* 若 $r$ 有上述常数上界，枚举 $2r+\epsilon$ 个长任务的全部偏差。由于 $h=n-r-\epsilon$，它们的期限为 $2n$ 加一个固定整数。普通短任务的期限与 $n$ 相差有界。
+* If $m$ has the stated constant bound, enumerate all offsets of the $m$ short tasks. Since $2h=n+m-\epsilon$, their deadlines equal $n/2$ plus fixed rational constants. Ordinary long deadlines are within bounded distance of $n$.
+* If $r$ has that constant bound, enumerate all offsets of the $2r+\epsilon$ long tasks. Since $h=n-r-\epsilon$, their deadlines equal $2n$ plus fixed integers. Ordinary short deadlines are within bounded distance of $n$.
 
-将普通任务限制为原始区间内允许的偏差只需禁止其他类型出现。因此只须调用有限多次上述单主体判定。这个算法尚未对所有 $w$ 或任一新的完整宽度实例族实际执行。
+To restrict ordinary tasks to the offsets allowed by the original intervals, forbid all other types. Only finitely many calls to the one-group decision procedure are needed. The algorithm has yet to be run for all $w$ or for any new entire family of fixed width.

@@ -1,25 +1,25 @@
-# 两侧均有扰动时的一种六行换位构造
+# A six-row permutation construction for perturbations in both bands
 
-设短任务有 $2p$ 项，期限为 $2g+s_i$；长任务有 $3q$ 项，期限为 $3g+v_i$，其中 $g=p+q$、$|s_i|,|v_i|\le w<g$。单位密度蕴含 $9\sum s_i+4\sum v_i\ge0$，这是在 $2g,3g$ 处分别取倒数函数切线的结果。以下只需这个带权和非负。置 $J=100(w+1)^4$、$E=2J+10(w+1)^2$。若某个负的短偏差和某个正的短偏差各有至少 $4E+4w$ 项，并有至少 $3E$ 个非正的长偏差，则存在 3-Visits 排程。
+There are $2p$ short tasks with deadlines $2g+s_i$ and $3q$ long tasks with deadlines $3g+v_i$, where $g=p+q$ and $|s_i|,|v_i|\le w<g$. Density at most one implies $9\sum s_i+4\sum v_i\ge0$ by the tangent bounds for the reciprocal function at $2g,3g$. We need only this nonnegative weighted sum. Set $J=100(w+1)^4$ and $E=2J+10(w+1)^2$. If some negative short deviation and some positive short deviation each occur at least $4E+4w$ times, and there are at least $3E$ nonpositive long deviations, then a 3-Visits schedule exists.
 
-## 一个向左移动的区块
+## A block moving to the left
 
-一条普通子日历在六行中每行占一格。周期 $k=2$ 的子日历轮流使用两个短任务，周期 $k=3$ 的子日历轮流使用三个长任务。给每条子日历一个允许位移 $s$，希望在相隔 $k$ 行的任意两次位置之间，列号至多增加 $s$。若所有允许位移的绝对值至多为 $w$，且 $\sum (6/k)s\ge J$，则可以构造六行排列。
+An ordinary subcalendar uses one cell in each of six rows. A subcalendar of period $k=2$ alternates two short tasks, and one of period $k=3$ cycles through three long tasks. Give each subcalendar an allowed displacement $s$. Between positions $k$ rows apart its column may increase by at most $s$. If all allowed displacements have absolute value at most $w$ and $\sum (6/k)s\ge J$, the following construction produces six permutations.
 
-为此，考虑周期 $k$、需求为左移 $s>0$ 的一类，以及周期 $p$、可右移 $v>0$ 的一类。将正偏差子日历编成连续块 $D_j$，每 $k$ 个连续块总大小为 $s$（例如下标为 $k$ 的倍数的块大小为 $s$，其他为空）。将负偏差子日历编成 $N_i$，每 $p$ 块总大小为 $v$。取 $6t$ 个 $N$ 块及 $6t+5$ 个 $D$ 块，下标从零起。第 $u$ 行，$0\le u\le5$，将 $N_i$ 插在 $D_{i+5-u}$ 后。每个 $N$ 块在相隔 $k$ 行时向左跨过连续 $k$ 个 $D$ 块，恰好左移 $s$。每个 $D$ 块在相隔 $p$ 行时至多跨过连续 $p$ 个 $N$ 块，右移不超过 $v$。除了前五个 $D$ 块，其余的正、负带权位移正好抵消。
+Consider a class of period $k$ requiring a left shift of $s>0$ and a class of period $p$ allowing a right shift of $v>0$. Form consecutive blocks $D_j$ of positive-deviation subcalendars such that every $k$ consecutive blocks have total size $s$. For example, blocks indexed by multiples of $k$ have size $s$ and the rest are empty. Form blocks $N_i$ of negative-deviation subcalendars with total size $v$ in every $p$ blocks. Use $6t$ blocks of type $N$ and $6t+5$ blocks of type $D$, indexed from zero. In row $u$, $0\le u\le5$, insert $N_i$ after $D_{i+5-u}$. Across $k$ rows each $N$ block crosses $k$ consecutive $D$ blocks to the left, shifting left by exactly $s$. Across $p$ rows each $D$ block crosses at most $p$ consecutive $N$ blocks, shifting right by at most $v$. Apart from the first five $D$ blocks the positive and negative weighted displacements cancel.
 
-每一种正偏差类型先留出至多 $10w^2$ 项专供开头五块，再依次对每一对正负类型尽量取最大的 $t$。一种正类型最多遇到 $2w$ 种负类型，每次开头只需 $5w$ 项，故储备够用。储备的总带权成本至多 $60w^4$。处理后，每种剩余负类型都不足 $3w$ 项：否则所有未预留的正类型都不足 $3w$ 项（否则还能取一组），它们的总带权容量小于 $18w^3$，与扣除储备后仍有 $J-60w^4$ 的净容量矛盾。剩下的负项不足 $6w^2$ 个，每项只需至多 $2w$ 个任意正项即可单独处理：每经过 $k$ 行就向左跨过 $s$ 项，各正项只被跨过一次。还有至少 $(J-60w^4)/(3w)>12w^3$ 个正项可用。余项原位不动，遂得六行排列。
+For each positive deviation type reserve up to $10w^2$ items for the initial five blocks. For each positive-negative type pair in turn take the largest possible $t$. A positive type encounters at most $2w$ negative types and each initial segment needs only $5w$ items, so the reserve suffices. Its total weighted cost is at most $60w^4$. Afterwards every remaining negative type has fewer than $3w$ items. Otherwise every unreserved positive type would have fewer than $3w$ items (another batch could otherwise be formed), with total weighted capacity less than $18w^3$, contradicting the remaining net capacity of $J-60w^4$. Fewer than $6w^2$ negative items remain. Each can be handled individually using at most $2w$ arbitrary positive items, crossing $s$ items to the left every $k$ rows and crossing each positive item just once. At least $(J-60w^4)/(3w)>12w^3$ positive items are still available. Leave the rest in place to obtain the six permutations.
 
-## 第一行完成一批短任务
+## Finishing a batch of short tasks in row one
 
-六行的首、尾各留 $w$ 条固定的短子日历，使用 $4w$ 个正偏差短任务。另取一个宽 $3E$ 的区块。第一行用 $E$ 个负偏差短任务，每项连续访问三次。第二、四、六行给另 $3E$ 个短任务（下称普通短任务）。第三、五行按同一顺序访问 $3E$ 个非正偏差长任务，各两次。
+Reserve $w$ fixed short subcalendars at each end of the six rows, using $4w$ positive-deviation short tasks. Take another block of width $3E$. In row one visit each of $E$ negative-deviation short tasks three times consecutively. Give rows two, four and six to another $3E$ short tasks, called ordinary short tasks below. Visit $3E$ nonpositive-deviation long tasks once in row three and once in row five, in the same order.
 
-普通短任务由已指定的正、负类型混合，选取使其偏差和首次达到 $J$ 的正任务数。所得和在 $[J,J+2w]$ 内。这样的重数可选，因为全用负项时总和为负，全用正项时总和至少为 $3E$。对这三个排列使用[三行换位引理](../scripts/check_binary_mixed_packets.py)中的全真实标签情形，令相邻两行的位移均不大于各自偏差；该引理的带权和是两倍普通偏差和，达到所需门槛。
+Mix ordinary short tasks from the chosen positive and negative types. Choose the smallest number of positives that brings their deviation sum to $J$. The resulting sum lies in $[J,J+2w]$. Such multiplicities exist since choosing only negatives gives a negative sum and choosing only positives gives at least $3E$. Apply the all-real-label case of the [three-row permutation lemma](../scripts/check_binary_mixed_packets.py) to these three permutations, making displacements in consecutive rows at most the respective deviations. The lemma's weighted sum is twice the ordinary deviation sum, meeting its threshold.
 
-这个区块消耗的原始带权和至多为 $-9E+9(J+2w)$。首尾两端另耗至多 $36w^2$。将剩余短任务按偏差排序后两两编为普通子日历，长任务排序后三个一组，各取组内最小偏差为允许位移。短任务分组丢掉的未加权偏差总量至多是极差 $2w$，长任务至多是两倍极差 $4w$。因此普通子日历的带权和至少为
+The block consumes original weighted sum at most $-9E+9(J+2w)$. The two ends consume at most $36w^2$ more. Sort the remaining short tasks by deviation and pair them into ordinary subcalendars. Sort the long tasks and take triples. Use each group's minimum deviation as its allowed displacement. Pairing loses at most the range $2w$ in total unweighted short deviation, and forming triples loses at most twice the range, $4w$, for the long tasks. Thus the weighted sum for the ordinary subcalendars is at least
 $$
 \frac{9E-9(J+2w)-36w^2-34w}{6}\ge J.
 $$
-上节的六行排列可用。将固定首部、特殊区块、普通排列、固定尾部顺序拼接。六行后将全部长任务按第二访发生的顺序再做一次。
+The six-row permutation construction now applies. Concatenate the fixed beginning, special block, ordinary permutations and fixed end in order. After row six visit all long tasks once more in second-visit order.
 
-短任务在第二行、长任务在第三行末尾可能出现的首访由尾部的 $w$ 个非负偏差短任务保护。特殊区块长任务的两访相隔 $2g\le3g-w$。全部长任务的第二访最早发生在第四行固定首部之后。因此第 $j$ 个第二访至少在 $3g+w+j$，其第三访在 $6g+j$，间隔至多 $3g-w$。从而逐项满足原期限。[构造和独立复核](../scripts/check_two_three_mixed_packets.py)
+The $w$ nonnegative short tasks at the end protect first visits near the end of row two for short tasks and row three for long tasks. The first two visits to special-block long tasks are $2g\le3g-w$ apart. Every long second visit occurs after the fixed beginning of row four. Thus the $j$-th second visit is no earlier than $3g+w+j$ and its third visit is at $6g+j$, giving a gap of at most $3g-w$. Every task meets its original deadline. [Construction and independent check](../scripts/check_two_three_mixed_packets.py)

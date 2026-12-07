@@ -1,120 +1,120 @@
-# 三种期限的密度 1 定理
+# The density-one theorem for three deadlines
 
-**定理。** 在有限 2-Visits 问题中，若至多有三种正整数期限，且 $\sum_i1/d_i\le1$，则存在整数排程。求和遍历任务，期限可以重复，任务数任意。
+**Theorem.** In finite 2-Visits, if there are at most three positive integer deadlines and $\sum_i1/d_i\le1$, an integral schedule exists. The sum runs over tasks. Deadlines may repeat, and the number of tasks is arbitrary.
 
-下面证明一个比排程所需条件更一般的舍入定理。所用的图论假设只有三种嵌套等级，以及每行每种等级的合格列在同一个列序下构成前缀。证明给出确定性构造。
+We prove a rounding theorem more general than scheduling requires. Its only graph-theoretic assumptions are three nested levels and a common column order in which the eligible columns for each row and level form a prefix. The proof gives a deterministic construction.
 
-## 1. 要舍入的是什么
+## 1. What is being rounded?
 
-在有序列集 $T$ 和同样多的行之间，设 $E_a\subseteq E_b\subseteq E_c$ 为三个允许的边集。每行在每个边集中的邻居都是前缀，允许空前缀。一个完全匹配在 $E_c$ 内取边。给它的每条边明确选一个合格标签。三种标签对计数 $(R,S)$ 的贡献分别为
+Between the ordered set of columns $T$ and an equally large set of rows, let $E_a\subseteq E_b\subseteq E_c$ be three sets of allowed edges. Each row's neighbors at each level form a prefix, possibly empty. A perfect matching uses edges in $E_c$. Explicitly choose an eligible label for every edge. The three labels contribute the following to the counts $(R,S)$, respectively.
 
 $$
 v_a=(1,1),\qquad v_b=(0,1),\qquad v_c=(0,0).
 $$
 
-$R$ 数短标签，$S$ 数短或中标签。一条边可以沿用比它最优等级更宽松的标签。这让我们能在换到更早的列时原样保留它的计数。
+Here $R$ counts short labels and $S$ counts short or medium labels. An edge may keep a less restrictive label than its best eligible level. This lets it retain its count contribution unchanged when it moves to an earlier column.
 
-**舍入定理。** 对整数短配额 $x$，在完全匹配中要求至少 $x$ 条边可标 $a$，并最大化可标 $b$ 的边数。若该问题的分数松弛可行，则
+**Rounding theorem.** For an integer short quota $x$, require a perfect matching to have at least $x$ edges eligible for $a$ and maximize the number eligible for $b$. If the fractional relaxation is feasible, then
 
 $$
 V_{\rm int}(x)=\lfloor V_{\rm LP}(x)\rfloor .
 $$
 
-只需证明对任意整数 $k$，若分数最优值至少为 $k$，就有一个匹配同时满足 $(R,S)\ge(x,k)$，其中不等号按坐标理解。先把所有边标成最优等级。普通二分图完全匹配多面体的顶点是整数。与半空间 $R\ge x$ 相交后，新顶点落在原来一条边内。该边的端点仅在一条交替环上不同，因为两个匹配若相差多条环，各条可独立翻转。于是最优顶点要么已经整数，要么是这样两个匹配的凸组合。下文只需舍入这一条线段。[单配额线性规划与邻接证明](matching.md#2-三期限反例必须含有至少十个顶点的交替环)
+It suffices to show that for any integer $k$, if the fractional optimum is at least $k$, some matching satisfies $(R,S)\ge(x,k)$ coordinatewise. Initially give every edge its best label. The ordinary bipartite perfect matching polytope has integral vertices. On intersection with the half-space $R\ge x$, each new vertex lies in the interior of an original edge. The endpoints of that edge differ on a single alternating cycle, since multiple cycles could be flipped independently. An optimal vertex is therefore integral or a convex combination of two such matchings. Only this segment needs rounding. [Single-quota linear program and adjacency proof](matching.md#2-a-three-deadline-counterexample-requires-an-alternating-cycle-of-at-least-ten-vertices)
 
-## 2. 一条弦给出哪个匹配
+## 2. The matching obtained from a chord
 
-沿交替环编号，环有 $m$ 行。匹配 $M_0$ 把第 $i$ 行配到 $t_i$，$M_1$ 把它配到 $t_{i+1}$，下标模 $m$。这里的下标是环序，$t_i$ 的大小才是列序。环外两份匹配的边和标签完全相同。记 $A,B$ 为两份匹配的总计数，$\delta_i$ 为第 $i$ 行从 $M_0$ 换到 $M_1$ 的标签贡献之差。
+Index the $m$ rows along the alternating cycle. Matching $M_0$ sends row $i$ to $t_i$, and $M_1$ sends it to $t_{i+1}$, with indices modulo $m$. Indices follow cycle order, while the values of $t_i$ give column order. Outside the cycle the matchings have identical edges and labels. Write $A,B$ for their total counts and $\delta_i$ for the change in label contribution when row $i$ switches from $M_0$ to $M_1$.
 
-取环上一段连续的行 $I=[i,j)$。段内用 $M_1$、段外用 $M_0$，便多用了一个 $t_j$，缺了一个 $t_i$。若 $t_i<t_j$，把第 $j$ 行从 $t_j$ 改配 $t_i$ 即可，保留它在 $M_0$ 中的标签。若 $t_j<t_i$，改在互补的一段 $[j,i)$ 内用 $M_1$，同一做法仍把一行改配到更早的列。令 $U=\sum_{\ell\in I}\delta_\ell$。所得匹配 $H$ 的计数在两种列序下分别恰为
+Take a consecutive segment of cycle rows $I=[i,j)$. Using $M_1$ inside and $M_0$ outside uses $t_j$ twice and leaves $t_i$ unused. If $t_i<t_j$, move row $j$ from $t_j$ to $t_i$ and keep its label from $M_0$. If $t_j<t_i$, use $M_1$ on the complementary segment $[j,i)$ instead. The same procedure again moves one row to an earlier column. Let $U=\sum_{\ell\in I}\delta_\ell$. In the two possible column orders the resulting matching $H$ has respective counts
 
 $$
-A+U \quad\text{或}\quad B-U.
+A+U \quad\text{or}\quad B-U.
 $$
 
-若两段各至少有两行，$H$ 与任一端点都只差一条严格更短的环。例如在 $t_i<t_j$ 时，$M_0,H$ 的差异在 $[i,j]$，$H,M_1$ 的差异在 $[j,i)$，前者沿该段向前挪一列后由弦闭合，后者在剩余段闭合。共有的边也有相同标签。
+If each segment has at least two rows, $H$ differs from either endpoint on one strictly shorter cycle. For example, when $t_i<t_j$, the difference from $M_0,H$ lies on $[i,j]$ and the difference from $H,M_1$ on $[j,i)$. The former shifts by one column along its segment and closes with the chord, while the latter closes on the remaining segment. Shared edges also share their labels.
 
-若某行的 $\delta_i=0$，可先让该行在两份匹配中都取其两个列中较晚的一个。在原来给它较早列的匹配里交换这两列，另一行得到较早列，原标签仍可用。这样两端计数均不变，且环少一行。以下假设各步非零。
+If a row has $\delta_i=0$, assign it the later of its two columns in both matchings first. In the matching that originally gave it the earlier column, exchange those two columns. The other row moves earlier and retains a legal label. The counts at both endpoints stay fixed while the cycle loses one row. Henceforth assume every step is nonzero.
 
-## 3. 三角格上的切点引理
+## 3. A cut-point lemma on the triangular lattice
 
-设两个端点均未达到整数目标 $Q=(x,k)$，但连接端点的线段上有点达到目标。交换端点名字后必有
+Suppose neither endpoint meets the integer target $Q=(x,k)$ but some point on their segment does. After exchanging endpoint names if necessary, we have
 
 $$
 A_R<x<B_R,\qquad A_S>k>B_S,\qquad B-A=D=(r,-s),\quad r,s\ge2 .
 $$
 
-令 $P_0=(0,0)$，$P_{i+1}=P_i+\delta_i$，则 $P_m=D$。由三个标签的定义，每一步都在
+Set $P_0=(0,0)$ and $P_{i+1}=P_i+\delta_i$, so $P_m=D$. By the three label definitions, the possible steps belong to
 
 $$
 \{\pm(1,0),\ \pm(0,1),\ \pm(1,1)\}
 $$
 
-中。这是每个单位正方形只画左下到右上对角线的平面三角格。格边的内部之间没有横向交叉。定义整数高度
+This is the planar triangular lattice with only the lower-left to upper-right diagonal drawn in each unit square. Edge interiors do not cross transversely. Define the integer height
 
 $$
 F(u,v)=\det(D,(u,v))=s u+r v,\qquad g=\gcd(r,s).
 $$
 
-**切点引理。** 在 $P_0,\ldots,P_{m-1}$ 中可以取到两个位置，使它们的高度差在 $g>1$ 时为零，在 $g=1$ 时绝对值至多为 1。这两个位置在环上不相邻。
+**Cut-point lemma.** Two positions in $P_0,\ldots,P_{m-1}$ can be chosen whose heights are equal when $g>1$ and differ in absolute value by at most 1 when $g=1$. These positions are nonadjacent on the cycle.
 
-**证明。** 把平面按本原向量 $w=D/g$ 作周期识别，得到一个圆柱。两个格点在圆柱上重合，当且仅当它们高度相同。若路径在终点闭合前已重复经过一个顶点，取这两个位置即可。否则，投影是一条简单闭曲线。这里 $m\ge4$，因为每一步对 $R-S$ 的改变量至多为 1，总改变量为 $r+s\ge4$。加上三角格边不交叉，顶点不重复就保证了曲线简单。
+**Proof.** Identify points of the plane periodically along the primitive vector $w=D/g$ to obtain a cylinder. Two lattice points coincide on it exactly when they have the same height. If a vertex recurs before the path closes, choose its two occurrences. Otherwise the projection is a simple closed curve. Here $m\ge4$ since each step changes $R-S$ by at most 1 and the total change is $r+s\ge4$. Together with noncrossing of lattice edges, absence of repeated vertices guarantees simplicity.
 
-路径提升到平面后终点比起点多 $g w$，故在圆柱上绕了 $g$ 圈。圆柱可视作穿孔平面，简单闭曲线绕孔的绕数只能为 $0$ 或 $\pm1$。所以在无重复顶点的情形必有 $g=1$。
+Lifting the path to the plane gives an endpoint displaced by $g w$ from its start, so the path winds $g$ times around the cylinder. Viewing the cylinder as a punctured plane, a simple closed curve has winding number only $0$ or $\pm1$ about the puncture. Therefore, with no repeated vertex, $g=1$.
 
-此时由 Bézout 等式取格向量 $v$ 使 $F(v)=1$。在圆柱上平移 $v$ 把格点高度加一。若曲线 $C$ 与 $C+v$ 相交，三角格的嵌入保证二者有共同顶点，即得到高度差 1 的两个位置。假设两曲线不相交。绕孔一次的简单闭曲线把圆柱的两端隔开，所以两曲线有严格的上下顺序。平移保持两端，也保持这个顺序，于是所有 $C+jv$ 都严格依序排列，两两不相交。但此圆柱上每个整数高度只有一个格点，平移 $v$ 的整数次幂能把 $C$ 的任一格点移到另一个格点。$C$ 至少有两个不同格点，这就迫使 $C$ 与它的某个非零平移相交，矛盾。
+By Bézout's identity choose a lattice vector $v$ with $F(v)=1$. Translation $v$ on the cylinder raises lattice heights by one. If curves $C$ and $C+v$ intersect, the lattice embedding guarantees a common vertex, giving two positions with height difference 1. Suppose the curves are disjoint. A simple closed curve winding once separates the ends of the cylinder, so one curve lies strictly above the other. Translation preserves both ends and this order. Thus all $C+jv$ are strictly ordered and pairwise disjoint. But the cylinder has just one lattice vertex at each integer height, and integer powers of translation $v$ can send any lattice vertex of $C$ to another lattice vertex. Since $C$ contains at least two distinct vertices, $C$ must intersect some nonzero translate of itself, a contradiction.
 
-最后，沿一步的高度改变量绝对值是 $r,s,r+s$ 三者之一，均至少为 2。末步也有这个性质，且 $F(P_m)=F(P_0)=0$。因此所取位置不相邻。证毕。
+Finally, the absolute height change of one step is one of $r,s,r+s$, each at least 2. This holds for the last step as well, and $F(P_m)=F(P_0)=0$. The chosen positions are therefore nonadjacent. This proves the lemma.
 
-## 4. 为什么切掉一段仍保得住两个整数配额
+## 4. Why cutting off a segment preserves both integer quotas
 
-用引理的切点 $i,j$ 做第 2 节的交换。因为 $F(D)=0$，无论所得匹配使用哪一段，都有
+Apply the exchange of Section 2 at the lemma's cut points $i,j$. Since $F(D)=0$, whichever segment the resulting matching uses, we have
 
 $$
- F(H-A)=F(U)\quad\text{或}\quad -F(U).
+ F(H-A)=F(U)\quad\text{or}\quad -F(U).
 $$
 
-此处用 $H$ 也表示其计数。连接 $A,B$ 的线段在横坐标 $x$ 处至少与 $Q$ 同高，所以 $F(Q-A)\le0$。若 $g=1$，实际上 $F(Q-A)\le-1$。因为 $A,B$ 都是格点且 $D$ 本原，它们之间的开线段没有格点，$x$ 又严格在两端之间。若 $g>1$，切点引理给出 $F(H-A)=0$。若 $g=1$，则给出 $F(H-A)\ge-1$。两种情况下都有
+Here $H$ also denotes the matching's counts. At horizontal coordinate $x$ the segment joining $A,B$ is at least as high as $Q$, so $F(Q-A)\le0$. If $g=1$ then in fact $F(Q-A)\le-1$. Indeed, $A,B$ are lattice points and $D$ is primitive, so their open segment contains no lattice point, and $x$ lies strictly between the endpoints horizontally. If $g>1$ the cut-point lemma gives $F(H-A)=0$. If $g=1$ it gives $F(H-A)\ge-1$. In both cases
 
 $$
  F(H-A)\ \ge\ F(Q-A).
 $$
 
-折线 $A,H,B$ 上每一点都满足同一不等式，因为两个旧端点的相对高度均为零。折线从 $A_R<x$ 走到 $B_R>x$，必经过横坐标 $x$。在该处，高度不等式就是纵坐标至少为 $k$。因此 $[A,H]$、$[H,B]$ 中至少一条线段仍能分数达到目标。即使 $H$ 的横坐标落在两旧端点之外，这个论证也成立。
+Every point of the polygonal path $A,H,B$ satisfies the same inequality, since the two original endpoints both have relative height zero. The path runs from $A_R<x$ to $B_R>x$ and must cross horizontal coordinate $x$. There the height inequality states that the vertical coordinate is at least $k$. Hence at least one of the segments $[A,H]$ and $[H,B]$ still reaches the target fractionally. This reasoning also covers $H$ with horizontal coordinate outside the two old endpoints.
 
-选取达标的子线段。若一个新端点已达标，即得到整数匹配。否则两端只在严格更短的交替环上不同，可以按环长归纳。中性行处理也严格缩短环。故最终一定得到整数匹配，舍入定理得证。
+Choose a qualifying subsegment. If a new endpoint meets the target, we have an integral matching. Otherwise the endpoints differ on a strictly shorter alternating cycle, and induction on cycle length applies. Removing a neutral row also strictly shortens the cycle. This ultimately gives an integral matching and proves the rounding theorem.
 
-## 5. 回到 2-Visits
+## 5. Return to 2-Visits
 
-把原期限排序后，从 $p_{n+1}=2n+1$ 倒推 $p_i=\min(d_i,p_{i+1}-1)$，取预留日 $p_i$ 和其余的空位。密度至多为 1 保证 $d_i\ge i$，故 $p_i\ge i$。预留日引理给出等价的匹配模型。行 $p$ 以期限 $d$ 接受空位 $t$ 的条件为 $p\le d$ 且 $t\le p+d$，所以三个等级满足所需前缀性质。[ICALP 2026，引理 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+Sort the original deadlines, compute $p_i=\min(d_i,p_{i+1}-1)$ backward from $p_{n+1}=2n+1$, and take reserved days $p_i$ and all other days as slots. Density at most 1 ensures $d_i\ge i$ and hence $p_i\ge i$. The reserved-day lemma gives an equivalent matching model. Row $p$ can accept slot $t$ with deadline $d$ exactly when $p\le d$ and $t\le p+d$, so all three levels satisfy the required prefix property. [ICALP 2026, Lemma 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-设短、中、长任务数为 $x,y,z$。分数解可以直接构造。取各原期限的公倍数 $L$，把每个期限和每个重数都乘以 $L$。各类时钟的步长 $d_j/m_j$ 不变。一项任务的两次虚拟访问距离为 $Ld_i$，其他类在相应半开区间的事件数至多为整数 $Ld_i m_j/d_j$，本类贡献 $Lm_i$。实际间隔至多为 $L d_i\rho\le Ld_i$。首次访问也及时，因为截至虚拟时刻 $t$ 至多发生 $\rho t$ 个事件。故放大实例有整数排程。[时钟构造](proofs.md#1-用一个时钟处理同一期限的任务)
+Let $x,y,z$ be the short, medium, and long task counts. Construct a fractional solution directly. Take a common multiple $L$ of the original deadlines and multiply each deadline and multiplicity by $L$. The step $d_j/m_j$ of each class clock stays fixed. Two virtual visits to a task are $Ld_i$ apart. Each other class contributes at most the integer $Ld_i m_j/d_j$ events in that half-open interval, and the task's own class contributes $Lm_i$. The actual gap is at most $L d_i\rho\le Ld_i$. First visits are also on time, since at most $\rho t$ events occur by virtual time $t$. Thus the scaled instance has an integral schedule. [Clock construction](proofs.md#1-a-clock-for-tasks-with-a-common-deadline)
 
-对放大排程应用预留日引理。原第 $i$ 个任务的 $L$ 个副本对应的预留日恰为 $L(p_i-1)+1,\ldots,Lp_i$。这一点从最后一个任务倒推即可，每组的最后一天为 $\min(Ld_i,L(p_{i+1}-1))=Lp_i$。故按 $t'\mapsto\lceil t'/L\rceil$ 投影所有边时，每行每列恰被使用 $L$ 次，各标签投影后仍然合格。给投影边权重 $1/L$ 并计入重数，便得到一个分数完全匹配，短和短或中标签的总权重分别是 $x,x+y$。[分数匹配的原推导](combinatorics.md#3-从计数得到一个密度-1-的结论)
+Apply the reserved-day lemma to the scaled schedule. The $L$ copies of original task $i$ have precisely the reserved days $L(p_i-1)+1,\ldots,Lp_i$. This follows backward from the last task, with the final day in each group equal to $\min(Ld_i,L(p_{i+1}-1))=Lp_i$. Projecting every edge by $t'\mapsto\lceil t'/L\rceil$ therefore uses each row and column exactly $L$ times and preserves label eligibility. Give each projected edge weight $1/L$, counting multiplicity. This gives a fractional perfect matching with total short and short-or-medium weights $x,x+y$ respectively. [Original fractional matching argument](combinatorics.md#3-a-density-one-consequence-of-the-counts)
 
-取整数目标 $Q=(x,x+y)$，由舍入定理得到完全匹配。选出 $x$ 条可用短期限的边，再从其余边中选 $y$ 条可用中期限的边，最后 $z$ 条给长任务。较早的访问和两次的间隔均满足原期限。一个或两个期限的情形也可用空类别补到三个等级。
+Take the integer target $Q=(x,x+y)$ and apply the rounding theorem to obtain a perfect matching. Choose $x$ edges eligible for the short deadline, then $y$ of the remaining edges eligible for the medium deadline, and assign the final $z$ edges to the long tasks. The earlier visit and the gap both meet the original deadlines. Add empty classes to obtain three levels when only one or two deadlines occur.
 
-阈值 1 也是紧的。对 $n\ge4$，取一个期限 $n-3$、一个期限 $n-2$ 和 $n-2$ 个期限 $n-1$ 的任务。全部 $n$ 次首次访问必须在前 $n-1$ 天完成，故不可排，而密度从 1 的上方趋于 1。
+The threshold 1 is sharp. For $n\ge4$ take one task with deadline $n-3$, one with deadline $n-2$, and $n-2$ with deadline $n-1$. All $n$ first visits must fit within the first $n-1$ days, so the instance is unschedulable, and its density tends to 1 from above.
 
-四种期限会产生三个独立计数，标签差对应三维格中的步，以上平面圆柱的论证只处理两个计数。
+Four deadlines give three independent counts, and label differences are steps in a three-dimensional lattice. The planar cylinder argument handles two counts.
 
-## 6. 密度恰为 1 的实例中的十环
+## 6. A 10-cycle in an instance of density exactly one
 
-取之前的期限 $(15,18,20)$、重数 $(5,3,10)$。预留日为 $3,\ldots,20$。先看预留日 $3,4,5,6,7$ 与空位 $21,22,23,24,25$。下面两端相差一个十环，最后一行使用弦 $(5,24)$。
+Return to deadlines $(15,18,20)$ and multiplicities $(5,3,10)$. The reserved days are $3,\ldots,20$. First consider reserved days $3,4,5,6,7$ and slots $21,22,23,24,25$. The two endpoints below differ on a 10-cycle. The final table row uses chord $(5,24)$.
 
-| 配法 | $p=3$ | $p=4$ | $p=5$ | $p=6$ | $p=7$ | 环内 $(R,S)$ |
+| Matching | $p=3$ | $p=4$ | $p=5$ | $p=6$ | $p=7$ | Internal $(R,S)$ |
 |---|---:|---:|---:|---:|---:|---|
 | $M_0$ | 21 | 22 | 23 | 24 | 25 | $(0,5)$ |
 | $M_1$ | 23 | 24 | 25 | 21 | 22 | $(2,2)$ |
-| 加弦后 | 23 | 22 | 24 | 21 | 25 | $(1,3)$ |
+| With chord | 23 | 22 | 24 | 21 | 25 | $(1,3)$ |
 
-环外依次给行 $8,\ldots,20$ 配上列 $(1,2,29,30,31,32,26,27,35,36,28,33,34)$。四条可用短期限，五条可用中期限。因此全局目标 $(5,8)$ 在环内要求 $(1,3)$。这里 $D=(2,-3)$ 是本原向量，两端的 $3R+2S$ 都等于 10，目标值为 9。第三行恰好用掉这一单位余量。位置 $(6,21)$ 可用期限 15，$(4,22),(7,25)$ 可用期限 18，其余两条可用期限 20。这些配对直接给出原实例的一份排程。
+Outside the cycle, match rows $8,\ldots,20$ to columns $(1,2,29,30,31,32,26,27,35,36,28,33,34)$ in order. Four edges are eligible for the short deadline and five for the medium deadline. Thus the global target $(5,8)$ requires $(1,3)$ inside the cycle. Here $D=(2,-3)$ is primitive, both endpoints have $3R+2S$ equal to 10, and the target value is 9. The third table row uses exactly this unit of slack. Positions $(6,21)$ can use deadline 15, $(4,22),(7,25)$ can use deadline 18, and the other two can use deadline 20. These pairs directly schedule the original instance.
 
-## 7. 一个单弦不足的十二环
+## 7. A 12-cycle for which one chord is insufficient
 
-以下是一般前缀图的例子。按日期从早到晚给六列编号 1 至 6，表中是每行短、中、长三个前缀的长度。两个匹配给出等级最好的标签。
+This example uses a general prefix graph. Number the six columns 1 through 6 from earliest to latest date. The table gives the short, medium, and long prefix lengths in each row. Both matchings use the best eligible labels.
 
-| 行 | 短 | 中 | 长 | $M_0$ 的列 | $M_1$ 的列 |
+| Row | Short | Medium | Long | Column in $M_0$ | Column in $M_1$ |
 |---|---:|---:|---:|---:|---:|
 | 1 | 0 | 1 | 2 | 1 | 2 |
 | 2 | 0 | 2 | 5 | 2 | 5 |
@@ -123,19 +123,19 @@ $$
 | 5 | 3 | 4 | 4 | 4 | 3 |
 | 6 | 1 | 3 | 3 | 3 | 1 |
 
-两端计数为 $(0,6),(3,3)$，目标是 $(1,5)$。只允许使用原环外至多一条弦时，至少有一条短边的匹配最多有四条可用中期限的边。第一次切出 $(2,4)$，目标仍在它与 $(0,6)$ 的连线上。再舍入一次，依次给六行分列 $(1,4,5,6,3,2)$ 就有 $(1,5)$，用了两条弦。表中第 2 行的中前缀比第 6 行短，长前缀却比第 6 行长。实际预留日模型中，这两行既然都能用中期限，中、长前缀都会随预留日单调增大，故此表本身不能由真实期限诱导。它说明广义舍入定理为何需要容许多步交换。
+The endpoint counts are $(0,6),(3,3)$ and the target is $(1,5)$. Among matchings allowed at most one chord outside the original cycle, those containing at least one short edge have at most four edges eligible for the medium deadline. The first cut produces $(2,4)$, and the target remains on its segment with $(0,6)$. Rounding once more and assigning columns $(1,4,5,6,3,2)$ to the six rows gives $(1,5)$ using two chords. In table row 2 the medium prefix is shorter than in row 6 but the long prefix is longer. In an actual reserved-day model both rows admit the medium deadline, so both medium and long prefixes increase monotonically with the reserved day. Thus this table cannot itself arise from actual deadlines. It illustrates why the general theorem must allow successive exchanges.
 
-## 8. 构造和复核
+## 8. Construction and verification
 
-[cycle_rounding.py](../scripts/cycle_rounding.py) 用普通加权指派找与目标短配额相交的上凸边界。左端先最大化 $S$，右端先最大化 $R$，平局时各最大化另一项。对两个计数差 $(r,-s)$ 的候选端点，最大化 $sR+rS$。若找到严格更高的点，它横坐标严格在两端之间，保留包围 $x$ 的一侧即可。这由加权最优性得到：两端各由一个非负短边权重支持，弦的斜率对应这两个权重之间的取值。严格更优的点必处于两支持点之间。若没有更高点，两端同在一条支持直线上。依次翻转两端对称差中的环，每次仍在该直线上，因为单独翻转任何环都不能改进最优值，且所有环合计变化为零。取首次跨过 $x$ 的一环，执行上面的舍入。
+[cycle_rounding.py](../scripts/cycle_rounding.py) uses ordinary weighted assignment to find the upper convex boundary crossing the target short quota. The left endpoint maximizes $S$ first and the right maximizes $R$ first, breaking ties by maximizing the other count. For candidate endpoints whose counts differ by $(r,-s)$, maximize $sR+rS$. A strictly higher point lies horizontally strictly between the endpoints, so keep the side bracketing $x$. This follows from weighted optimality. Each endpoint is supported by a nonnegative short-edge weight, and the chord slope corresponds to an intermediate weight. A strictly better point must lie between the two supporting points. If there is no higher point, both endpoints lie on a common supporting line. Flip the cycles of their symmetric difference one at a time. Each flip remains on that line because no single flip can improve the optimum and their total change is zero. Take the first cycle crossing $x$ and apply the rounding above.
 
-加权指派至多调用 $O(n)$ 次，各用 $O(n^3)$ 时间。每次舍入只需扫描当前环，按整数高度查找相等或相邻的两个位置，至多舍入 $n$ 步。实现只用 Python 标准库，不需要展开 $L$ 个副本。输入按任务逐一列出。
+The construction calls weighted assignment at most $O(n)$ times at $O(n^3)$ time each. Each rounding step only scans the current cycle for two positions of equal or adjacent integer height. There are at most $n$ steps. The implementation uses only the Python standard library and does not expand $L$ copies. The input lists each task individually.
 
-以下命令在 `2-Visits/` 目录运行。
+Run the following commands from `2-Visits/`.
 
 ```sh
 python3 -B scripts/cycle_rounding.py 5 7 7 8 8 8 8
 python3 -B scripts/check_cycle_rounding.py
 ```
 
-独立检查器对 $n\le6$、期限在 $1,\ldots,2n$、至多三种的全部 3,780 个有序多重集，直接枚举原始日期的完美配对，与求解器逐个对照，其中 2,244 个可排。它还检查了第 6 节十环的完整排程、第 7 节表格的全部 720 个置换，并对 5,987 个有严格配额冲突的抽样长短环核对输出的每一条边与两个配额。这些检查用于复核实现，任意规模的结论由第 2 至第 5 节的论证给出。
+For all 3,780 sorted multisets with $n\le6$, deadlines in $1,\ldots,2n$, and at most three distinct deadlines, the independent checker directly enumerates perfect pairings of the original dates and compares each result with the solver. Of these, 2,244 are schedulable. It also checks the complete schedule for the Section 6 10-cycle, all 720 permutations of the Section 7 table, and every output edge and both quotas on 5,987 sampled long and short cycles with strict quota conflicts. These checks verify the implementation. Sections 2 through 5 establish the result at arbitrary sizes.

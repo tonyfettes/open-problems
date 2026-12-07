@@ -1,84 +1,84 @@
-# 四种期限在中间分界余量至多为三时的排程
+# Scheduling four deadlines with at most three spare rows at the middle boundary
 
-设四种期限为 $a<b<c<d$，重数为 $x,y,z,w$，任务数为 $n=x+y+z+w$。把按升序排列的任务期限记为 $s_i$。规范预留日从 $p_{n+1}=2n+1$ 倒推 $p_i=\min(s_i,p_{i+1}-1)$。记 $Q=x+y$，在第二个期限处多出的预留日数为
+Let the four deadlines be $a<b<c<d$, with multiplicities $x,y,z,w$ and total task count $n=x+y+z+w$. Denote the sorted task deadlines by $s_i$. Compute the canonical reserved days by the backward recurrence $p_i=\min(s_i,p_{i+1}-1)$ from $p_{n+1}=2n+1$. Write $Q=x+y$. The number of surplus reserved days at the second deadline is
 
 $$
 k=|\{i:p_i\le b\}|-Q.
 $$
 
-**定理。** 若密度 $\rho=x/a+y/b+z/c+w/d\le1$ 且 $k\le3$，则有整数排程。因为 $p_i\le s_i$，总有 $k\ge0$。第三个期限处的余量可以任意。
+**Theorem.** If the density satisfies $\rho=x/a+y/b+z/c+w/d\le1$ and $k\le3$, an integral schedule exists. Since $p_i\le s_i$, we always have $k\ge0$. The surplus at the third deadline is unrestricted.
 
-等量分界（$k=0$）可以直接分块。$k=1$ 也有利用三等级舍入的证明。下面的构造同时处理 $k=1,2,3$。它把早行上的长期限任务都按 $b$ 来排，故可以在配好日期以后决定哪些早行领 $c$、哪些领 $d$。[已有分块和单余量证明](fractional_start.md#4-按期限分块选择起点)
+An exact boundary ($k=0$) splits directly into blocks. There is also a proof for $k=1$ using three-level rounding. The construction below handles $k=1,2,3$ together. It schedules all long-deadline tasks on early rows as if they had deadline $b$. Once the dates are paired, we can decide which early rows receive $c$ and which receive $d$. [Earlier block and one-surplus proofs](fractional_start.md#4-choosing-a-starting-point-by-deadline-blocks)
 
-## 1. 连续预留日上的排法
+## 1. Scheduling consecutive reserved days
 
-先用已有的四期限归约。若 $d\ge2n$，排好前三类后，把最长组的两轮访问放在最后 $2w$ 天。若任一非末期限的合格预留日数恰好等于累计重数，则在该处分块，两块各至多三种期限。以下设 $n<d<2n$ 且没有等量分界。密度保证 $d>n$。相邻预留日间若有空档，空档前一行会等于该任务期限，形成等量分界。因此写 $h=d-n$，预留日是 $h+1,\ldots,d$，空位是 $1,\ldots,h$ 和 $d+1,\ldots,2n$。这里 $Q=b-h-k$。若 $x\le h$ 或 $a\ge n-h$，最早的 $x$ 行与最早的 $x$ 个空位升序配对即可全部留给最短类，余下三类由三等级舍入定理处理。[最短组归约](fractional_start.md#5-四种期限的最短组)
+First apply the existing reductions for four deadlines. If $d\ge2n$, schedule the first three classes, then place both rounds of visits to the longest class on the last $2w$ days. If the number of eligible reserved days at any nonfinal deadline equals the cumulative multiplicity, split there into two blocks with at most three distinct deadlines each. Henceforth suppose $n<d<2n$ and there is no exact boundary. Density ensures $d>n$. A gap between consecutive reserved days would force the preceding row to equal its task's deadline, creating an exact boundary. Thus write $h=d-n$. The reserved days are $h+1,\ldots,d$ and the slots are $1,\ldots,h$ and $d+1,\ldots,2n$. Here $Q=b-h-k$. If $x\le h$ or $a\ge n-h$, pair the earliest $x$ rows with the earliest $x$ slots in order and give them all to the shortest class. The three-level rounding theorem handles the other three classes. [Shortest-class reduction](fractional_start.md#5-the-shortest-class-with-four-deadlines)
 
-剩下 $x>h$ 和 $a<n-h$。令
+The remaining case has $x>h$ and $a<n-h$. Set
 
 $$
 N=n-h,\qquad X=x-h,\qquad \alpha=N-a,\qquad
 \beta=b-N,\qquad U=a-h-x .
 $$
 
-**旋转的充分条件。** 若 $\beta>0$ 且
+**Sufficient condition for rotation.** If $\beta>0$ and
 
 $$
 \alpha\left\lceil X/\beta\right\rceil\le U, \tag{1}
 $$
 
-就有一份显式整数排程。本条件本身允许 $k$ 任意，允许 $b$ 之后有任意多种期限。
+then there is an explicit integral schedule. The condition itself allows arbitrary $k$ and any number of distinct deadlines after $b$.
 
-先将最早的 $h$ 个预留日与 $1,\ldots,h$ 顺序配对，全部给最短任务。因为 $h<x$ 且 $p_x=h+x\le a$，这些配对均合格。剩余的 $N$ 行和 $N$ 列写作 $p=2h+i$、$t=d+j$，其中 $1\le i,j\le N$。按序配对 $j=i$ 的间距恰好是 $N$。一条边用于期限 $s$ 当且仅当 $p\le s$ 且 $N+j-i\le s$。
+First pair the earliest $h$ reserved days with $1,\ldots,h$ in order and give them all to the shortest tasks. These pairs are legal since $h<x$ and $p_x=h+x\le a$. Write the remaining $N$ rows and $N$ columns as $p=2h+i$ and $t=d+j$, where $1\le i,j\le N$. The gap of the ordered pair $j=i$ equals $N$. An edge can serve deadline $s$ exactly when $p\le s$ and $N+j-i\le s$.
 
-将剩下的 $X$ 个最短任务分为 $\lceil X/\beta\rceil$ 组，每组大小 $v\le\beta$。从第一行、第一列开始，每组取下一个连续的 $\alpha+v$ 行和同一段列。让前 $\alpha$ 行各向后移 $v$ 列，后 $v$ 行各向前移 $\alpha$ 列。这样每列恰好用一次。前者间距为 $N+v\le b$，后者间距恰为 $N-\alpha=a$，这 $v$ 行领最短任务。由 (1)，所有组中最后一个预留日满足
+Divide the remaining $X$ shortest tasks into $\lceil X/\beta\rceil$ groups of size $v\le\beta$ each. Starting at the first row and column, take the next $\alpha+v$ consecutive rows and corresponding columns for each group. Match the first $\alpha$ rows to columns $v$ positions later and the last $v$ rows to columns $\alpha$ positions earlier. Each column is used exactly once. The former pairs have gap $N+v\le b$ and the latter have gap exactly $N-\alpha=a$. Give the shortest tasks to these $v$ rows. By (1), the last reserved day among the groups satisfies
 
 $$
 2h+X+\alpha\lceil X/\beta\rceil\le a
 $$
 
-故每个组内的行也满足预留日上界。剩余行全部按序配对。
+so the rows of each group also satisfy the reserved-day bound. Pair all remaining rows in order.
 
-还需分配非最短任务。旋转已指定恰好 $x$ 行领 $a$，且这些行都不晚于 $a$。在 $p\le b$ 的其他行上，每条边的间距都至多为 $b$。将 $y$ 个 $b$ 和后续期限中最小的 $k$ 个任务依次放在这些行上。其余行都是 $p>b$，沿用升序期限序列中相同位置的标签 $s_i$，有 $p_i\le s_i$，按序配对的间距为 $N<b$。两段合起来正好把各类任务用完。
+It remains to allocate the other tasks. The rotation has designated exactly $x$ rows for $a$, all no later than $a$. On the remaining rows in $p\le b$, each edge has gap at most $b$. Place the $y$ tasks with deadline $b$ and the $k$ smallest later-deadline tasks on those rows in order. The remaining rows all satisfy $p>b$. Keep the labels $s_i$ at the same positions in the sorted deadline list. They satisfy $p_i\le s_i$ and the ordered pairs have gap $N<b$. Together these two parts use every class in full.
 
-## 2. 为什么密度足以支持这些旋转
+## 2. Why density suffices for the rotations
 
-令 $L=2a-d$，$C=d-b$。把 $a$ 以外的期限全部放宽为 $d$，由 $x/a+(n-x)/d\le1$ 得
+Let $L=2a-d$ and $C=d-b$. Relax all deadlines other than $a$ to $d$. From $x/a+(n-x)/d\le1$ we obtain
 
 $$
 X(d-a)\le hL,\qquad d-a=2h+\alpha.
 $$
 
-因为 $X,\alpha\ge1$，所以 $L\ge3$。下文还用到 $N=2h+2\alpha+L$ 和 $\beta=2h-C$。
+Since $X,\alpha\ge1$, we have $L\ge3$. We will also use $N=2h+2\alpha+L$ and $\beta=2h-C$.
 
-**先证 $b\ge n$。** 把最后两类都放宽为 $d$，再用 $Q=b-h-k$ 整理，得到
+**First prove $b\ge n$.** Relax the final two classes to $d$ and simplify using $Q=b-h-k$ to obtain
 
 $$
 bd(\rho-1)\ \ge\ \frac{xd}{a}(b-a)+Q(n-b)-h(h+k). \tag{2}
 $$
 
-假若 $T=n-b\ge1$，由 $xd/a\ge h+1$、$k\le3$，右侧至少为
+Suppose $T=n-b\ge1$. By $xd/a\ge h+1$ and $k\le3$ the right-hand side is at least
 
 $$
 (h+1)(n-a)-h(h+3)+T(Q-h-1)
 = h(\alpha-2)+\alpha+T(Q-h-1).
 $$
 
-这里 $Q\ge h+2$，所以当 $\alpha\ge2$ 时右侧为正。若 $\alpha=1$，由 $b>a$ 知 $1\le T\le h$，且
+Here $Q\ge h+2$, so the right-hand side is positive when $\alpha\ge2$. If $\alpha=1$, then $b>a$ gives $1\le T\le h$, and
 
 $$
 Q-h-1=h+L+1-k-T\ge h+1-T .
 $$
 
-故 $T(Q-h-1)\ge T(h+1-T)\ge h$，最后一个不等式等价于 $(T-1)(h-T)\ge0$。右侧至少为 $1$。两种情形都与 $\rho\le1$ 矛盾。因此 $C\le h$ 且 $\beta\ge h>0$。
+Hence $T(Q-h-1)\ge T(h+1-T)\ge h$, where the last inequality is equivalent to $(T-1)(h-T)\ge0$. The right-hand side is at least $1$. Both cases contradict $\rho\le1$. Thus $C\le h$ and $\beta\ge h>0$.
 
-**再证排得下所有组。** 用 $n-Q=C+k$ 重写把最后两类放宽为 $d$ 的密度界，得到
+**Next show that every group fits.** Use $n-Q=C+k$ to rewrite the density bound with the last two classes relaxed to $d$, obtaining
 
 $$
 x(\alpha+\beta)\le a(\beta-h)+(a/d)C(C+k).
 $$
 
-代入 $U=a-h-x$ 与 $X=x-h$，有
+Substituting $U=a-h-x$ and $X=x-h$ gives
 
 $$
 \begin{aligned}
@@ -89,23 +89,23 @@ $$
 \end{aligned}
 $$
 
-因 $a/d<1$、$C\le h$、$k\le3$、$\alpha\ge1$，最后一行严格大于
-$hL+\beta+C(\alpha+h-C-k)\ge hL+\beta-2C>0$。将 $U$ 除以 $\alpha$ 的整数余数至多为 $\alpha-1$，所以
+Since $a/d<1$, $C\le h$, $k\le3$, and $\alpha\ge1$, the last line is strictly greater than
+$hL+\beta+C(\alpha+h-C-k)\ge hL+\beta-2C>0$. The remainder upon dividing $U$ by $\alpha$ is at most $\alpha-1$, so
 
 $$
 \beta\alpha\lfloor U/\alpha\rfloor\ge\beta(U-\alpha+1)\ge X\alpha .
 $$
 
-即 $\lfloor U/\alpha\rfloor\ge\lceil X/\beta\rceil$，得到 (1)。
+or $\lfloor U/\alpha\rfloor\ge\lceil X/\beta\rceil$, establishing (1).
 
-## 3. 两个中间余量需要怎样分
+## 3. How to distribute two surplus rows at the middle boundary
 
-取期限 $(35,40,41,42)$，重数 $(8,27,2,2)$。有 $n=39$、$\rho=34439/34440$，在期限 40 和 41 处的预留日余量分别为 2 和 1。期限 40 之后只有第 41、42 两个预留日，而第 42 天不能给期限 41。这迫使至少一个期限 41 的任务用早行。
+Take deadlines $(35,40,41,42)$ with multiplicities $(8,27,2,2)$. We have $n=39$ and $\rho=34439/34440$. The reserved-day surpluses at deadlines 40 and 41 are 2 and 1 respectively. Only reserved days 41 and 42 lie after deadline 40, and day 42 cannot serve deadline 41. Thus at least one deadline-41 task must use an early row.
 
-构造中 $h=3,N=36,X=5,\alpha=1,\beta=4$。第 4、5、6 天先配 1、2、3。第一次旋转让预留日 7 至 11 依次配空位 $47,43,44,45,46$。第二次让 12、13 配 $49,48$。于是 8 至 11 日及第 13 日这五行的间距都是 35，和最早三对合起来用满八个最短任务。第 14 日起均配其后第 36 天。截至第 40 天的其余 29 行可放 27 个期限 40 和两个期限 41，第 41、42 天领最后两个期限 42。
+In the construction $h=3,N=36,X=5,\alpha=1,\beta=4$. First pair days 4, 5, and 6 with 1, 2, and 3. The first rotation pairs reserved days 7 through 11 with slots $47,43,44,45,46$ in order. The second pairs 12 and 13 with $49,48$. Thus the five rows on days 8 through 11 and day 13 all have gap 35. Together with the first three pairs they use all eight shortest tasks. From day 14 onward, pair each row with the day 36 days later. The other 29 rows through day 40 can hold 27 tasks of deadline 40 and two of deadline 41. Days 41 and 42 receive the last two tasks of deadline 42.
 
-也有密度恰为 1、第二和第三分界余量同为上述 $(2,1)$ 的实例。期限 $(62,85,90,93)$，重数 $(18,51,6,4)$，密度为 $9/31+3/5+1/15+4/93=1$。
+There are also instances of density exactly 1 with the same surpluses $(2,1)$ at the second and third boundaries. Deadlines $(62,85,90,93)$ with multiplicities $(18,51,6,4)$ have density $9/31+3/5+1/15+4/93=1$.
 
-$k=3$ 时允许 $b=n$ 取等。例如期限 $(111,115,117,118)$、重数 $(4,105,1,5)$ 有 $n=b=115$，密度为 $11748899/11748906$。这里 $h=3$，还剩一个最短任务，只需让它与前一行互换空位。[逐任务核验上述排程](../scripts/check_fractional_start.py)
+When $k=3$, equality in $b=n$ is possible. For example, deadlines $(111,115,117,118)$ with multiplicities $(4,105,1,5)$ give $n=b=115$ and density $11748899/11748906$. Here $h=3$ and one shortest task remains. It only needs to exchange slots with the preceding row. [Task-by-task verification of the schedules above](../scripts/check_fractional_start.py)
 
-当 $k$ 较大时，早块可能需要用到超过 $b$ 的间距。取期限 $(45,48,50,52)$、重数 $(3,16,5,26)$，这时 $n=50,h=2,N=b=48,k=27$。把最早两对给最短类后，再放一个期限 45 的任务需要至少向前移三列。如果早块的其他行都只用期限 48，它们最多配同号列。一段行与同一段列的任意一一配对都满足 $\sum_i(j_i-i)=0$，无法补偿向前的三列。这个实例的整数排程利用了间距为 50 的边。[具体的十环交换](fractional_start.md#1-最大化累计计数之和时最优值可以是半整数)
+When $k$ is larger, the early block can require gaps exceeding $b$. Take deadlines $(45,48,50,52)$ with multiplicities $(3,16,5,26)$, giving $n=50,h=2,N=b=48,k=27$. After allocating the earliest two pairs to the shortest class, placing another deadline-45 task requires moving at least three columns earlier. If all other early rows use only deadline 48, each can match at most its own column index. Every bijection between a block of rows and the same block of columns satisfies $\sum_i(j_i-i)=0$, so it cannot offset the three-column move. An integral schedule for this instance uses edges of gap 50. [Explicit 10-cycle exchange](fractional_start.md#1-maximizing-the-sum-of-cumulative-counts-can-give-a-half-integral-optimum)

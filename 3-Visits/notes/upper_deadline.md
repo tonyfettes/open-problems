@@ -1,43 +1,43 @@
-# 最大期限不超过任务数加一
+# Maximum deadline at most one more than the number of tasks
 
-**定理。** 设有 $n$ 项正整数期限任务，$\rho=\sum_i1/d_i\le1$，且每项期限 $d_i\le n+1$。则存在一个长 $3n$ 的排程，每项任务恰好出现三次，首访日和两个回访间隔都不超过它的期限。
+**Theorem.** Suppose $n$ tasks have positive integer deadlines, $\rho=\sum_i1/d_i\le1$, and each deadline satisfies $d_i\le n+1$. Then there exists a schedule of length $3n$ in which each task appears exactly three times, and the first visit day and both return gaps satisfy its deadline.
 
-空实例直接取空排程。如果每项期限均至少为 $n$，把所有任务按固定顺序重复三轮即可。以下假设有期限小于 $n$ 的任务。
+Use the empty schedule for an empty instance. If every deadline is at least $n$, repeat all tasks in fixed order for three rounds. Henceforth some task has deadline below $n$.
 
-## 三轮构造
+## A three-round construction
 
-把短任务的期限写成 $n-q_i$，按 $q_0=H\ge q_1\ge\cdots\ge q_m\ge1$ 排序，称相应任务为 $A,S_1,\ldots,S_m$。令 $Q=\sum_{i=0}^m q_i$。期限为 $n+1$ 和 $n$ 的任务数分别记作 $\ell,z$。以全部任务期限均为 $n$ 的密度为基准，$\rho\le1$ 等价于
+Write the short deadlines as $n-q_i$ and order their deficits as $q_0=H\ge q_1\ge\cdots\ge q_m\ge1$. Call the corresponding tasks $A,S_1,\ldots,S_m$. Set $Q=\sum_{i=0}^m q_i$. Write $\ell,z$ for the respective numbers of tasks with deadlines $n+1$ and $n$. Comparing with the density when every task has deadline $n$, the condition $\rho\le1$ is equivalent to
 $$
 \ell\ge \sum_{i=0}^m \frac{(n+1)q_i}{n-q_i}
 = Q+\sum_{i=0}^m\frac{q_i(q_i+1)}{n-q_i}.
 $$
-因此至少有 $Q+1$ 个期限为 $n+1$ 的任务。从中选一项 $C$，再选不相交的有序列表 $U,L_1,\ldots,L_m$，长度依次为 $H,q_1,\ldots,q_m$。令 $V$ 包含余下所有任务，$v=|V|=z+\ell-Q-1$。
+Thus there are at least $Q+1$ tasks of deadline $n+1$. Choose one as $C$. From the other tasks of that same deadline select disjoint ordered lists $U,L_1,\ldots,L_m$ of lengths $H,q_1,\ldots,q_m$ respectively. Put the unused nonshort tasks in $V$, with $v=|V|=z+\ell-Q-1$.
 
-前两轮各用 $n$ 天，顺序为
+The first two rounds each take $n$ days, in orders
 
 ```text
 A U A (L₁ S₁) ... (Lₘ Sₘ) V
 C A U (S₁ L₁) ... (Sₘ Lₘ) V
 ```
 
-为了得到第三轮，从第二轮删去 $A$，在末尾追加 $C$。再将每个 $S_i$ 左移，越过它前面列表的最后 $q_i-1$ 项。这个列表在 $i=1$ 时为 $U$，其余时候为 $L_{i-1}$。由于 $q_{i-1}\ge q_i$，可以完成全部移动，各次移动涉及的任务彼此不相交。
+To obtain round three, remove $A$ from round two and append $C$. Shift each $S_i$ left past the last $q_i-1$ entries of the preceding list. That list is $U$ for $i=1$ and $L_{i-1}$ otherwise. Since $q_{i-1}\ge q_i$, all shifts are possible and involve disjoint tasks.
 
-三轮合计每项恰好访问三次。由 $1/(n-H)+(n-1)/(n+1)\le1$ 得 $H+1\le n-H$，所以 $A$ 的三个日期 $1,H+2,n+2$ 合法。$C$ 的三个日期为 $n+1,2n+1,3n$。每个 $S_i$ 在两次换轮时都提前 $q_i$ 格，恰有间隔 $n-q_i$。$U$ 和 $L_i$ 的成员在第一到第二轮推后一格。在第二到第三轮，它们先因删去 $A$ 提前一格，每个被 $S_i$ 越过的成员再推后一格。$V$ 中的任务在第二轮位置固定，在第三轮提前一格。因此这些列表中所有任务的首访与间隔都合法。
+Every task has exactly three visits in total. From $1/(n-H)+(n-1)/(n+1)\le1$ we get $H+1\le n-H$, so the three visits to $A$ on $1,H+2,n+2$ are legal. The three dates for $C$ are $n+1,2n+1,3n$. Each $S_i$ moves $q_i$ places earlier at both transitions, giving gap exactly $n-q_i$. Members of $U$ and $L_i$ move one slot later from round one to round two. From round two to three, deleting $A$ moves them one slot earlier and each member crossed by $S_i$ then moves one later. Members of $V$ retain their positions in round two and move one earlier in round three. Thus starts and gaps are legal for all tasks in these lists.
 
-## 首轮的短任务
+## Short tasks in round one
 
-在首轮 $S_i$ 之后还有 $v+W$ 格，其中 $W=\sum_{j>i}(q_j+1)$。要证明它在第 $n-q_i$ 天前（含当天）得到访问，只需证 $v+W\ge q_i$。
+After $S_i$ in round one there are $v+W$ cells, where $W=\sum_{j>i}(q_j+1)$. To prove that it is visited by day $n-q_i$ it suffices to show $v+W\ge q_i$.
 
-设 $q=q_i$，假如 $v+W\le q-1$，由 $\sum_{j\le i}(q_j+1)=n-1-v-W$ 和 $q_j\ge q$ 得
+Set $q=q_i$. Suppose $v+W\le q-1$. From $\sum_{j\le i}(q_j+1)=n-1-v-W$ and $q_j\ge q$ we obtain
 $$
 v+1\ge\ell-Q
 \ge\sum_j\frac{q_j(q_j+1)}{n-q_j}
 \ge\frac{q(n-1-v-W)}{n-q}\ge q.
 $$
-于是 $v=q-1, W=0$，上述不等式全部取等号。这要求 $z=0$ 且所有 $q_j=q$，所以只有 $n-q$ 与 $n+1$ 两种期限。具有三种及更多期限时，所有 $S_i$ 首访都合法，构造完成。
+Thus $v=q-1, W=0$ and all the preceding inequalities are equalities. This requires $z=0$ and all $q_j=q$, leaving only deadlines $n-q$ and $n+1$. With three or more deadlines every $S_i$ thus starts on time, completing the construction.
 
-两种期限的情形可直接构造。设期限 $a,b$ 的重数为 $x,y$，把虚拟时刻 $ka/x$ 与 $kb/y$（$k=1,2,\dots$）的事件合并排序，同时发生时依固定类别次序处理。各类别内部按固定次序轮转标签。对于第一类，同一标签相邻两次出现相隔 $a$ 单位虚拟时间。其间到下一次访问为止恰计 $x$ 个第一类事件，第二类事件至多 $\lceil ay/b\rceil$ 个，因为相同的平局规则对应一个长 $a$ 的半开区间。由 $x/a+y/b\le1$ 得 $x+\lceil ay/b\rceil\le a$。到虚拟时刻 $a$ 为止同样至多有 $a$ 个事件，第一类所有标签都已首次出现。第二类对称。保留每个标签的前三次访问并压紧即得有限排程。
+For two deadlines a direct construction works. Let deadlines $a,b$ have multiplicities $x,y$. Merge the events at virtual times $ka/x$ and $kb/y$ ($k=1,2,\dots$), breaking ties by a fixed class order. Cycle the labels within each class. For the first class the virtual gap between successive visits to one label is $a$. Through the next visit there are exactly $x$ first-class events and at most $\lceil ay/b\rceil$ second-class events, since the tie rule corresponds to a half-open interval of length $a$. From $x/a+y/b\le1$ we obtain $x+\lceil ay/b\rceil\le a$. By virtual time $a$ there are likewise at most $a$ events and every first-class label has started. The second class is symmetric. Keep each label's first three visits and compact.
 
-**推论。** 当 $d_{\max}-d_{\min}\le3$，密度至多 1 即保证 3-Visits 可排。若 $d_{\min}\ge n-1$，应用已有的最短期限定理；其余情形有 $d_{\max}\le d_{\min}+3\le n+1$，应用本文定理。[最短期限构造，定理 2](three_visits.md)
+**Corollary.** If $d_{\max}-d_{\min}\le3$, density at most 1 guarantees a 3-Visits schedule. For $d_{\min}\ge n-1$ use the minimum-deadline theorem. Otherwise $d_{\max}\le d_{\min}+3\le n+1$, so the present theorem applies. [Minimum-deadline construction, Theorem 2](three_visits.md)
 
-[Python 构造与检查](../scripts/check_upper_deadline.py)接受任意顺序的正整数期限，返回原输入的零基任务编号。运行 `python3 -B scripts/check_upper_deadline.py` 可穷举验证 $1\le n\le29$ 的全部符合条件的期限多重集，并逐日检查一组更大实例。
+The [Python constructor and checker](../scripts/check_upper_deadline.py) accepts positive integer deadlines in any order and returns zero-based task indices in the original input. Run `python3 -B scripts/check_upper_deadline.py` to exhaust all qualifying multisets with $1\le n\le29$ and check larger instances day by day.

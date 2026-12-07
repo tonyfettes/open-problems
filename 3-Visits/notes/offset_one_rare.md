@@ -1,21 +1,21 @@
-# 期限恰为 $2g,3g-1$ 的两组加一个任意期限
+# Two groups with exact deadlines $2g,3g-1$ and one arbitrary deadline
 
-**定理。** 设 $g,e$ 为正整数，有 $a$ 项期限 $2g$、$b$ 项期限 $3g-1$，另有一项期限 $e$。只要
+**Theorem.** Let $g,e$ be positive integers. Suppose $a$ tasks have deadline $2g$, $b$ have deadline $3g-1$, and one additional task has deadline $e$. If
 $$
  \frac{a}{2g}+\frac{b}{3g-1}+\frac1e\le1 ,
 $$
-便存在 3-Visits 排程。这里 $g,e$ 和两个重数均无上界，允许普通组为空。
+then a 3-Visits schedule exists. Both $g,e$ and the two multiplicities are unbounded, and either ordinary group may be empty.
 
-**两组各至少有六项。** 此时密度保证 $g\ge5$。置 $D=6g-3a-2b$。把密度不等式乘 $6g$ 得
+**At least six tasks in each group.** The density bound gives $g\ge5$. Put $D=6g-3a-2b$. Multiplying the density inequality by $6g$ yields
 $$
  6g/e\le D-2b/(3g-1),
 $$
-故 $D$ 是正整数。分三种情形。
+so $D$ is a positive integer. Consider three cases.
 
-* $D=1$。有 $e\ge6g/(1-2b/(3g-1))\ge6g+4b$。用两个虚拟时钟排好普通任务，再将例外任务连续访问三次。它的首访日是 $3(a+b)+1=6g+b$。
-* $D=2$。有 $e\ge3g$，把例外临时归入长组。新重数满足 $3a+2(b+1)=6g$。使用[第一张五列表](two_three_frame.md)，其中六项短任务、六项长任务各访问三次。把表画成九行，各行依次在第 $3,3,2,2,1,1,0,0,0$ 列后嵌入 $g-5$ 列。外表的每个首访和回访，短任务原来至多十天，长任务原来至多十四天；各自至多跨过两个、三个插入位置。故新期限分别是 $10+2(g-5)=2g$、$14+3(g-5)=3g-1$。
-* $D\ge3$。沿用同一张表，将唯一在原第 1、2、3 天完成的短任务角色给例外任务。第一行前三格排在切点之前，所以它仍在第 1、2、3 天访问，任何正整数 $e$ 都够。其余角色占去五个短任务和六个长任务。
+* $D=1$. We have $e\ge6g/(1-2b/(3g-1))\ge6g+4b$. Schedule the ordinary tasks with two virtual clocks, then visit the exceptional task three times consecutively. Its first visit is on day $3(a+b)+1=6g+b$.
+* $D=2$. We have $e\ge3g$. Temporarily assign the exceptional task to the long group. The new multiplicities satisfy $3a+2(b+1)=6g$. Use the [first five-column table](two_three_frame.md), which visits six short and six long tasks three times each. Write the table in nine rows and insert $g-5$ columns after columns $3,3,2,2,1,1,0,0,0$ in the respective rows. Each first visit or return gap in the outer table was at most ten days for short tasks and fourteen for long tasks. These intervals cross at most two and three insertion points respectively. The resulting deadlines are $10+2(g-5)=2g$ and $14+3(g-5)=3g-1$.
+* $D\ge3$. Use the same table, giving the exceptional task the unique short-task role completed on original days 1, 2, and 3. The first three slots precede the cut in row one, so these visits still fall on days 1, 2, and 3, sufficient for every positive integer $e$. The remaining roles use five short and six long tasks.
 
-后两种情形，设还需安置 $a',b'$ 项，有 $3a'+2b'\le6(g-5)$。每两项短任务占一列轮转，每三项长任务占一列轮转。不满的两类如果只能共享最后一列，那一列必只剩一短一长，令两者交替。若没有共享，其余子日历可直接轮转至各项满三访。嵌入时每个内列的实际列号在跨行时单调不增；长期限任务的两访若相隔三行，切点至少左移一格，且其首访最晚在第三行的插入区末尾。相隔少于三行时，固定内列的间隔最多为 $2g$。因此内列的长任务同样都满足 $3g-1$。删去空格即得到完整排程。[构造和逐日检查](../scripts/check_offset_one_rare.py)
+In the last two cases let $a',b'$ count the remaining tasks. Then $3a'+2b'\le6(g-5)$. Cycle through two short tasks or three long tasks per column. If the two incomplete groups must share the last column, precisely one short and one long task remain there. Alternate them. Without sharing, simply cycle in each remaining subcalendar until every task has three visits. In the embedding, each inner column's actual column index is nonincreasing across rows. For visits to a long task three rows apart, the cut moves at least one slot left, and its first visit is no later than the end of the insertion in row three. For visits fewer than three rows apart, a fixed inner column has gap at most $2g$. Thus long tasks in inner columns also meet $3g-1$. Remove empty slots for the full schedule. [Construction and day-by-day verification](../scripts/check_offset_one_rare.py)
 
-**有一组少于六项。** 一组为空时只有两个期限；一组只有一项时应用[一个公共期限加两项例外](two_exceptional_tasks.md)。较小组有 2 至 5 项时，[小重数证明](offset_rare_sparse_counts.md)将无穷多个输入归约到 22 张小日历及 267 个不同的有限输入。每张小日历和全部有限输入均生成并逐项核验了访问词。有限输入另外还核验了给多数类保留的日期满足精确的窗口条件。[独立复核程序](../scripts/check_offset_rare_sparse.py)
+**A group with fewer than six tasks.** An empty group leaves two deadlines. For a singleton group apply [one common deadline and two exceptions](two_exceptional_tasks.md). If the smaller group has 2 to 5 tasks, the [small-multiplicity proof](offset_rare_sparse_counts.md) reduces infinitely many inputs to 22 small calendars and 267 distinct finite inputs. Visit words were generated and checked task by task for every small calendar and finite input. For the finite inputs, the dates reserved for the majority class were also checked against exact window conditions. [Independent checker](../scripts/check_offset_rare_sparse.py)

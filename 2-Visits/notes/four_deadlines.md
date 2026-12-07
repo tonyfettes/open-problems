@@ -1,56 +1,56 @@
-# 四种期限时，固定环外配对的舍入会失败
+# Rounding with all external pairs fixed can fail for four deadlines
 
-三期限证明用到一个局部命题。两份完全匹配如果只在一条交替环上不同，而且它们的某个分数混合达到了所有整数配额，就可以固定环外的配对，在环上这些行和列之间重新匹配，达到相同配额。下面给出这个命题在四种期限时的反例。它发生在一个密度恰为 1、整体可排的真实 2-Visits 实例里。
+The three-deadline proof uses a local statement. Suppose two perfect matchings differ on one alternating cycle and a fractional mixture of them meets all integer quotas. The pairs outside the cycle can be fixed while rematching its rows and columns to meet the same quotas. The counterexample below refutes this statement for four deadlines. It occurs in an actual schedulable 2-Visits instance of density exactly 1.
 
-## 1. 一个无法单独舍入的十六环
+## 1. A 16-cycle that cannot be rounded in isolation
 
-四种期限取 $(34,36,40,42)$，重数取 $(17,3,10,7)$。共有 37 个任务，密度为 $1/2+1/12+1/4+1/6=1$。按预留日引理倒推，行集为 $A=\{6,\ldots,42\}$，空位为 $T=\{1,\ldots,5\}\cup\{43,\ldots,74\}$。边 $(p,t)$ 可标期限 $d$ 的条件是 $p\le d$ 且 $t-p\le d$。[ICALP 2026，引理 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+Take deadlines $(34,36,40,42)$ with multiplicities $(17,3,10,7)$. There are 37 tasks and the density is $1/2+1/12+1/4+1/6=1$. The backward recurrence from the reserved-day lemma gives rows $A=\{6,\ldots,42\}$ and slots $T=\{1,\ldots,5\}\cup\{43,\ldots,74\}$. Edge $(p,t)$ can be labeled with deadline $d$ when $p\le d$ and $t-p\le d$. [ICALP 2026, Lemma 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-表中是八行及其两份匹配。较短期限能用的边也允许分给较长期限的任务。
+The table shows eight rows and their two matchings. An edge usable for a shorter deadline can also serve a task with a longer deadline.
 
-| 预留日 $p$ | 7 | 9 | 15 | 21 | 27 | 25 | 19 | 13 |
+| Reserved day $p$ | 7 | 9 | 15 | 21 | 27 | 25 | 19 | 13 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| $M_-$ 配到的空位 | 47 | 43 | 51 | 57 | 63 | 67 | 59 | 53 |
-| $M_+$ 配到的空位 | 43 | 51 | 57 | 63 | 67 | 59 | 53 | 47 |
+| Slot in $M_-$ | 47 | 43 | 51 | 57 | 63 | 67 | 59 | 53 |
+| Slot in $M_+$ | 43 | 51 | 57 | 63 | 67 | 59 | 53 | 47 |
 
-其余 29 行的共同配对可如下复原。将剩下的预留日与空位各自升序配对，再将以下七对预留日所配到的空位两两互换。
+To reconstruct the shared pairs on the other 29 rows, match the remaining reserved days and slots in increasing order, then exchange the slots on each of these seven pairs of reserved days.
 
 $$
 (6,16),\ (8,20),\ (10,23),\ (11,22),\ (12,24),\ (17,28),\ (35,40).
 $$
 
-按每条边可以使用的最短期限计数，环外四类分别有 $(15,1,8,5)$ 条。因此即使环外允许重新标记，环内也必须至少有 2 条可用 34、4 条可用 36、6 条可用 40。这个累计条件等价于能在环内给四种期限各分两条边。
+Counting each edge by its shortest eligible deadline gives $(15,1,8,5)$ external edges in the four respective classes. Even if external edges can be relabeled, the cycle therefore needs at least 2 edges eligible for 34, 4 for 36, and 6 for 40. These cumulative conditions are equivalent to assigning two cycle edges to each of the four deadlines.
 
-| 环内配法 | 最短可用期限为 34、36、40、42 的边数 | 前三项累计 |
+| Cycle matching | Edge counts by shortest eligible deadline 34, 36, 40, 42 | First three cumulative counts |
 |---|---|---|
 | $M_-$ | $(1,3,3,1)$ | $(1,4,7)$ |
 | $M_+$ | $(3,1,1,3)$ | $(3,4,5)$ |
-| 各取一半 | $(2,2,2,2)$ | $(2,4,6)$ |
+| Half of each | $(2,2,2,2)$ | $(2,4,6)$ |
 
-任取两个累计配额都能在环内整数达标。前两项可选 $M_+$，后两项可选 $M_-$。若只保留第一、三项，按表中行序选 $(47,43,57,63,67,51,59,53)$，得到 $(2,2,6)$。
+Any two cumulative quotas can be met integrally within the cycle. Use $M_+$ for the first two, or $M_-$ for the last two. For the first and third alone, choose $(47,43,57,63,67,51,59,53)$ in table order to obtain $(2,2,6)$.
 
-**为什么加任意多条环内弦都无济于事。** 对表中这八行八列，无论怎样配对，所有 $t-p$ 的和都是列和减行和，等于 304。若每类各分两条，所分期限之和也是 $2(34+36+40+42)=304$。逐边都有 $t-p\le d$，故每一条都必须恰好满足 $t-p=d$。直接查看表中的八个空位，对每行，能让差值落在 $\{34,36,40,42\}$ 的恰好是表内列出的两个选择。这些等号边构成一条十六环，完全匹配只有沿环交替取边的两份。其计数都达不到目标。这给出不依赖枚举的不可行性证明。
+**Why arbitrarily many internal chords cannot help.** For these eight rows and eight columns, the sum of all $t-p$ is the column sum minus the row sum, or 304, for every pairing. Assigning two edges to each class gives a deadline sum of $2(34+36+40+42)=304$ as well. Since $t-p\le d$ holds edge by edge, every edge must satisfy $t-p=d$ with equality. Inspect the eight slots in the table. For each row the only two choices with differences in $\{34,36,40,42\}$ are precisely its two listed choices. These equality edges form a 16-cycle with just two perfect matchings, obtained by taking alternate edges. Both miss the target counts. This proves infeasibility without enumeration.
 
-**解开一条环外边就够。** 从 $M_+$ 出发，环内边 $(9,51)$ 的最短期限是 42，环外边 $(14,44)$ 的最短期限是 34。交换空位后，$(9,44)$ 需要 36，$(14,51)$ 需要 40。全图的四类计数恰从 $(18,2,9,8)$ 变为所需的 $(17,3,10,7)$。原来环外边有 $14+34-44=4$ 天余量，换完后两条边分别有 1 天和 3 天余量。
+**Changing one external edge suffices.** Start from $M_+$. Internal edge $(9,51)$ has shortest deadline 42 and external edge $(14,44)$ has shortest deadline 34. After exchanging slots, $(9,44)$ needs 36 and $(14,51)$ needs 40. The four counts on the whole graph change from $(18,2,9,8)$ to exactly the required $(17,3,10,7)$. The old external edge had $14+34-44=4$ days of slack, and the new edges have 1 and 3 days of slack respectively.
 
-两份全图匹配只差这一条环，故在普通指派多面体上相邻。它们的中点也确实是加入前两项累计配额后的一个顶点，第一项配额在这条边的中点截断，第二项配额在两端都取等号。但这点的第三项累计是 30。全图按预留日和空位升序配对即可获得 $(29,31,35)$，而超过第 40 天的两个预留日只能用 42。因此该输入的全图最优值为 35。这个例子排除了从任意达标分数线段出发、全程固定环外的舍入。挑选特殊的全局最优解或利用密度构造出的分数解，仍是不同的研究方向。
+The two full matchings differ on this cycle alone, so they are adjacent in the ordinary assignment polytope. Their midpoint is also a vertex after adding the first two cumulative quotas. The first quota cuts the edge at its midpoint and the second holds with equality at both endpoints. The third cumulative count there is 30. Matching the whole graph in increasing order of reserved days and slots gives $(29,31,35)$, and the two reserved days after day 40 can only use 42. Thus the global optimum on this input is 35. This rules out starting from an arbitrary qualifying fractional segment and rounding with all external pairs fixed throughout. Choosing a special global optimum or using a fractional solution constructed from density remains a separate approach.
 
-## 2. 三期限证明的两处维数限制
+## 2. Two dimension restrictions in the three-deadline proof
 
-有 $q$ 种期限时，记 $R_j$ 为可用第 $j$ 短期限的边数。最大期限由完全匹配自动满足，故有 $q-1$ 个累计配额。把最后一个配额改为最大化目标，剩下 $q-2$ 个半空间。三种期限只切一次，分数最优顶点可取在原多面体的一条边上。四种期限切两次，顶点可能在原多面体一个二维面的内部。即使额外给定一条环，上一节仍展示了可能发生的舍入障碍。[单配额与指派多面体](matching.md)
+With $q$ deadlines, let $R_j$ count the edges eligible for the $j$-th shortest deadline. The largest deadline is automatic for a perfect matching, leaving $q-1$ cumulative quotas. Turning the last one into a maximization objective leaves $q-2$ half-spaces. With three deadlines there is just one cut, so a fractional optimal vertex can lie on an edge of the original polytope. With four deadlines there are two cuts, and a vertex can lie in the interior of a two-dimensional face. Even if a cycle is additionally specified, the preceding section exhibits a possible rounding obstruction. [Single quota and the assignment polytope](matching.md)
 
-四种标签对三个计数的贡献为 $(1,1,1),(0,1,1),(0,0,1),(0,0,0)$。上例 $M_-$ 到 $M_+$ 的位移为 $D=(2,0,-2)$。要判断两个累计变化是否只相差本原向量 $(1,0,-1)$ 的整数倍，必须同时比较 $y$ 和 $x+z$ 两个整数。按表中环序逐行由 $M_-$ 改用 $M_+$，从起点到闭合前的八对 $(y,x+z)$ 依次为
+The four labels contribute $(1,1,1),(0,1,1),(0,0,1),(0,0,0)$ to the three counts. The displacement from $M_-$ to $M_+$ in the example is $D=(2,0,-2)$. To decide whether two cumulative changes differ by an integer multiple of the primitive vector $(1,0,-1)$ requires comparing both integers $y$ and $x+z$. Switching each row from $M_-$ to $M_+$ in table order gives the following eight pairs $(y,x+z)$, from the start to just before returning.
 
 $$
 (0,0),\ (1,0),\ (0,-2),\ (-1,-3),\ (-2,-4),\ (-3,-4),\ (-2,-2),\ (-1,-1).
 $$
 
-它们两两不同，走完一圈才回到 $(0,0)$。在原来的平面三角格中，绕本原方向两圈保证提前遇到同一个高度。三维格沿本原方向作周期识别后得到 $S^1\times\mathbb R^2$，简单闭曲线可以绕两圈。此处已经有一个由真实日期实现的格路径，直接显示了原切点引理在哪一步失效。[三期限切点引理](cycle_rounding.md#3-三角格上的切点引理)
+They are pairwise distinct, returning to $(0,0)$ only after a full circuit. In the original planar triangular lattice, winding twice in a primitive direction forces a previous height to recur early. Identifying points periodically in the primitive direction in the three-dimensional lattice yields $S^1\times\mathbb R^2$, where a simple closed curve can wind twice. This lattice path, realized by actual dates, exhibits the failing step of the original cut-point lemma. [Three-deadline cut-point lemma](cycle_rounding.md#3-a-cut-point-lemma-on-the-triangular-lattice)
 
-## 3. 仍能推广的部分
+## 3. What still generalizes
 
-- **密度至多为 1 仍保证分数可行。** 放大所有期限和重数时取各期限的公倍数，每类时钟在所需半开区间中的上取整都消失。缩回原日期得到分数匹配。这两步适用于任意有限种期限。任何期限数下，给同一行换到更早空位也仍可保留原标签。[放大与投影](cycle_rounding.md#5-回到-2-visits)
-- **只涉及三种标签的局部问题仍可舍入。** 若两端在环外的配对和标签相同，在环上合计只用了至多三种标签，就在这些标签上应用原定理。原先落在同一对所用标签之间的多个累计配额，现在约束同一个计数，取其中最强者即可。
-- **密度给出全图的余量。** 对任意期限分派和配对，总余量是 $\sum_i d_i+\sum_{p\in A}p-\sum_{t\in T}t$。由柯西不等式，$\sum_i d_i\ge n^2/\rho$，期限不全相等时严格大于。又因第 $i$ 个预留日至少是第 $i$ 天，$\sum_T t-\sum_A p\le n^2$。故在密度至多为 1 且有不同期限时，全图总余量严格为正，而某个局部环仍可用尽它自己的余量。若要沿交换路线前进，需要说明哪些环外边可以动用，以及交换如何同时满足各项配额。仅凭总余量为正还没有这样的结论。
+- **Density at most 1 still guarantees fractional feasibility.** Scale all deadlines and multiplicities by a common multiple of the deadlines. All clock ceilings in the required half-open intervals then disappear. Projecting to the original dates gives a fractional matching. Both steps work for any finite number of deadlines. Moving a row to an earlier slot also preserves its label for any number of deadlines. [Scaling and projection](cycle_rounding.md#5-return-to-2-visits)
+- **Local problems involving only three labels still admit rounding.** If both endpoints have the same pairs and labels outside the cycle and together use at most three labels on it, apply the original theorem to those labels. Cumulative quotas between the same two used labels now constrain the same count, so retain the strongest.
+- **Density gives slack on the whole graph.** For any deadline assignment and pairing, total slack equals $\sum_i d_i+\sum_{p\in A}p-\sum_{t\in T}t$. By Cauchy–Schwarz, $\sum_i d_i\ge n^2/\rho$, with strict inequality unless all deadlines are equal. Also, the $i$-th reserved day is at least day $i$, so $\sum_T t-\sum_A p\le n^2$. Thus when density is at most 1 and deadlines differ, total slack is strictly positive, although a local cycle can exhaust its own slack. An exchange argument must identify which external edges can be used and how the exchange meets all quotas simultaneously. Positive total slack alone does not establish this.
 
-对于任意期限数，还有一条复杂性界限。若这里多项式规模的匹配 LP 对**任意密度**都能精确判定整数可行性，就会给一般 2-Visits 一个多项式算法。一般判定已知是强 NP 完全，即使每个期限至多出现两次也成立。只对密度至多为 1 的输入证明存在性，与该困难性相容。[ICALP 2026，第 3 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+There is also a complexity limit for arbitrary numbers of deadlines. If this polynomial-size matching LP exactly decided integer feasibility at **every density**, it would give a polynomial-time algorithm for general 2-Visits. The general decision problem is strongly NP-complete even when each deadline occurs at most twice. An existence proof restricted to density at most 1 is consistent with this hardness result. [ICALP 2026, Section 3](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)

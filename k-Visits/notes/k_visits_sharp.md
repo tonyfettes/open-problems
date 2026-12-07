@@ -1,73 +1,73 @@
-# 充分大 $k$ 的精确密度阈值
+# The exact density threshold for sufficiently large $k$
 
-> 本文记录原 $k\ge308$ 证明及其 Agda 对应。使用同一四任务判据的[扩展证明](k_visits_94.md)将范围扩大到 $k\ge94$。
+> This note records the original proof for $k\ge308$ and its Agda counterpart. An [extension](k_visits_94.md) uses the same four-task criterion to cover $k\ge94$.
 
-令 $b_k=2k-(k\bmod 2)$。对所有整数 $k\ge308$，$k$-Visits 的密度阈值为
+Let $b_k=2k-(k\bmod 2)$. For every integer $k\ge308$, the density threshold for $k$-Visits is
 
 $$
 \theta_k=\frac56+\frac1{b_k}.
 $$
 
-密度严格小于该数值的每个实例都有排程。在端点，$(3,4,4,b_k)$ 不可排，而且它是唯一的反例（允许任务重排）。特别地，$\lim_{k\to\infty} k(\theta_k-5/6)=1/2$。下面的四任务判据适用于每个 $k\ge2$。全局公式中的 $308$ 是[两个特殊前缀的孤立半径](k_visits_theta.md)给出的充分起点。
+Every instance of strictly smaller density admits a schedule. At the endpoint, $(3,4,4,b_k)$ is infeasible and is the only counterexample up to reordering. In particular, $\lim_{k\to\infty} k(\theta_k-5/6)=1/2$. The four-task criterion below applies to every $k\ge2$. The [isolation radius of the two exceptional prefixes](k_visits_theta.md) supplies the sufficient cutoff $308$ for the global formula.
 
-## 四任务何时恰好可排
+## An exact feasibility criterion for four tasks
 
-给 $A,B,C,X$ 分别指定期限 $3,4,4,M$。对每个 $k\ge2$，它们可排当且仅当 $M\ge b_k+1$。
+Assign $A,B,C,X$ deadlines $3,4,4,M$, respectively. For every $k\ge2$ they are feasible if and only if $M\ge b_k+1$.
 
-**构造。** 令 $m=\lfloor k/2\rfloor$、$h=k-m$。偶数 $k$ 的开头取 $(ABCA)^m$，奇数 $k$ 取 $(AABC)^m A$。两种开头的长度都是 $b_k$，都用完了 $A$ 的 $k$ 次访问，并各用了 $m$ 次 $B,C$。接上
+**Construction.** Let $m=\lfloor k/2\rfloor$ and $h=k-m$. For even $k$, start with $(ABCA)^m$. For odd $k$, start with $(AABC)^m A$. Both prefixes have length $b_k$, exhaust all $k$ visits to $A$, and use $m$ visits each to $B,C$. Append
 
 $$
 X\,(BCX)^h\,X^{k-1-h}.
 $$
 
-$X$ 首访在第 $b_k+1$ 天，以后间隔至多为 3。两种开头中 $A$ 的最大间隔均为 3。$B,C$ 在开头中按周期 4 出现，跨过第一个 $X$ 的回访间隔也都是 4，此后间隔至多为 3。全部任务都恰好访问 $k$ 次。
+The first $X$ visit is on day $b_k+1$, and subsequent gaps are at most 3. The maximum $A$ gap in either prefix is 3. The tasks $B,C$ recur with period 4 in the prefix. Their gaps across the first $X$ are also 4, and subsequent gaps are at most 3. Every task receives exactly $k$ visits.
 
-**必要性。** 由单调性只需排除 $M=b_k$。写 $k=2m+r$，其中 $m\ge1$、$r\in\{0,1\}$，于是 $b=b_k=4m+r$。如果在前三天已访问 $X$，记访问日为 $s$，否则取 $s=0$。
+**Necessity.** By monotonicity it suffices to rule out $M=b_k$. Write $k=2m+r$, where $m\ge1$ and $r\in\{0,1\}$, so $b=b_k=4m+r$. If $X$ is visited in the first three days, let $s$ be its visit day. Otherwise set $s=0$.
 
-首先 $s\in\{0,1,2\}$，且截至第 $s$ 天尚未访问过 $A$。前四天要容纳 $A,B,C$ 的首访，因此至多有一个早访 $X$。如果 $A$ 在第 1 天，而 $X$ 在第 2 或第 3 天，$A$ 必在第 4 天或之前再次访问，四天放不下这五次访问。如果 $A$ 在第 2 天而 $X$ 在第 3 天，第 1 天和第 4 天必须分别属于 $B,C$，第 1 天的任务和 $A$ 都必须在第 5 天回访。这样排除了早访 $X$ 之前已有 $A$ 的所有情形。$X$ 也不能在第 3 天首访，否则 $A$ 不能在自己的期限 3 内首访。[五天局部引理](../agda/KVisits/ObstructionPrelude.agda)
+First, $s\in\{0,1,2\}$, and there has been no visit to $A$ by day $s$. The first four days must accommodate the initial visits to $A,B,C$, leaving room for at most one early $X$. If $A$ is on day 1 and $X$ is on day 2 or 3, $A$ must recur by day 4, leaving five visits to fit in four days. If $A$ is on day 2 and $X$ on day 3, days 1 and 4 must be occupied by $B,C$ in some order. The day-1 task and $A$ must both recur by day 5. This rules out every case with $A$ before an early $X$. Nor can $X$ first appear on day 3, since $A$ would miss its initial deadline of 3. [Five-day local lemma](../agda/KVisits/ObstructionPrelude.agda)
 
-取 $H=s+b$。第 $s$ 天之后的下一次 $X$ 必在某个 $4\le t\le H$，因为其首访或回访间隔至多为 $b$，且 $k\ge2$。考虑前 $H$ 天内各项的访问次数。对任意期限 $d$，前 $jd$ 天至少有 $\min(j,k)$ 次访问。若任务尚未完成，每个长度为 $d$ 的连续窗口都有访问；若已完成，总共已有 $k$ 次。由此得到下表。$A$ 在 $s=2$ 时的额外一次访问来自 $3(m+1)\le4m+2\le H$，并且 $m+1\le k$。
+Set $H=s+b$. The next visit to $X$ after day $s$ occurs at some $4\le t\le H$, since the initial wait or return gap is at most $b$ and $k\ge2$. Count the visits within the first $H$ days. For any deadline $d$, the first $jd$ days contain at least $\min(j,k)$ visits. While the task is unfinished, every consecutive window of length $d$ contains a visit. Once it is finished there have already been $k$ visits. This gives the table below. The extra visit to $A$ when $s=2$ follows from $3(m+1)\le4m+2\le H$ and $m+1\le k$.
 
-| $s$ | $A$ 至少 | $C$ 至少 | $X$ 至少 | 假设 $B$ 已访问 $k$ 次，合计至少 |
+| $s$ | Minimum for $A$ | Minimum for $C$ | Minimum for $X$ | Minimum total if $B$ already has $k$ visits |
 |---:|---:|---:|---:|---:|
 | 0 | $m$ | $m$ | 1 | $b+1$ |
 | 1 | $m$ | $m$ | 2 | $b+2$ |
 | 2 | $m+1$ | $m$ | 2 | $b+3$ |
 
-每行的合计都恰好超过 $H$ 一天。因此 $B$ 截至 $H$ 尚未完成。交换 $B,C$ 的角色，同理 $C$ 也未完成。
+Each total exceeds $H$ by exactly one day. Hence $B$ is unfinished at $H$. Interchanging $B,C$ gives the same conclusion for $C$.
 
-如果 $A$ 在第 $t$ 天也尚未完成，$t$ 的前三天和后三天必各为 $A,B,C$ 的一个排列。前三天中每项必出现，因为截至 $t$ 的四天窗口不能全无该项；每项的上次访问至迟为 $t-1$，下一次则至迟为 $t+3$。三项跨过 $t$ 的三个间隔之和为 12，期限之和却只有 $3+4+4=11$。所以 $A$ 至迟在 $t$ 时已完成。[七天局部引理](../agda/KVisits/ObstructionLocal.agda)
+If $A$ were still unfinished on day $t$, the three days before $t$ and the three days after it would each permute $A,B,C$. Every task must appear in the preceding three days because the four-day window ending at $t$ must contain it. The last visits are at most $t-1$, so the next ones are at most $t+3$. The three gaps across $t$ would sum to 12, but the deadlines sum to only $3+4+4=11$. Thus $A$ has finished by $t$. [Seven-day local lemma](../agda/KVisits/ObstructionLocal.agda)
 
-于是 $A$ 的 $k$ 次访问都位于 $[s+1,s+b]$。$B,C$ 尚未完成，在这个窗口中各至少出现 $\lfloor b/4\rfloor=m$ 次。再计入第 $t$ 天的 $X$，需要 $k+2m+1=b+1$ 天，矛盾。这证明了每个 $k\ge2$ 的必要性。[Agda 证明](../agda/KVisits/Obstruction.agda) · [小参数独立穷举](../scripts/verify_k_visits_sharp.py)
+All $k$ visits to $A$ therefore lie in $[s+1,s+b]$. Since $B,C$ are unfinished, each occurs at least $\lfloor b/4\rfloor=m$ times in this window. Counting the $X$ on day $t$ as well requires $k+2m+1=b+1$ days, a contradiction. This proves necessity for every $k\ge2$. [Agda proof](../agda/KVisits/Obstruction.agda) · [Independent exhaustive check for small parameters](../scripts/verify_k_visits_sharp.py)
 
-## 从一个尾部任务推广到任意多个
+## From a single tail task to an arbitrary tail
 
-设 $k\ge20$，写 $b=b_k$。现在假设实例以 $(2,3)$ 或 $(3,4,4)$ 开头，将这个前缀称为核心。它的密度恰为 $5/6$。设其余任务的总密度 $r\le1/b$。尾部为空时，按核心顺序反复访问 $k$ 轮即可。否则记尾部最小期限为 $e$。必有 $e\ge b$，且 $e=b$ 时尾部仅有这一项。
+Assume $k\ge20$ and write $b=b_k$. Suppose the instance starts with $(2,3)$ or $(3,4,4)$. Call this prefix the core. Its density is exactly $5/6$. Let the tail have total density $r\le1/b$. If the tail is empty, repeat the core in order for $k$ rounds. Otherwise let $e$ be its minimum deadline. Then $e\ge b$, and if $e=b$ the tail consists of that single task.
 
-- **若 $e\ge3k+2$**，先排完核心，至多用 $3k$ 天。将尾部所有期限 $d$ 统一收紧为 $d-3k$。因为 $d/(d-3k)$ 随 $d$ 递减，收紧后密度至多为
-  $r(3k+2)/2\le (3k+2)/(2b)\le5/6$。最后一个不等式对 $k\ge11$ 由 $b\ge2k-1$ 得到。应用无限 Pinwheel 的 $5/6$ 定理，取每项前 $k$ 访并压去多余日期，即可接在核心之后。
-- **若 $b<e\le3k+1$**，先将核心和这一项一起排好。对于 $(3,4,4)$，使用上面的构造。对于 $(2,3)$，使用[三任务判据](k_visits_theta.md)，因为 $e\ge b+1\ge\lceil(3k+1)/2\rceil$。这一段至多有 $4k$ 天。余下密度 $r'$ 满足
+- **If $e\ge3k+2$**, finish the core first, in at most $3k$ days. Tighten every tail deadline $d$ to $d-3k$. Since $d/(d-3k)$ decreases with $d$, the tightened density is at most
+  $r(3k+2)/2\le (3k+2)/(2b)\le5/6$. The last inequality follows for $k\ge11$ from $b\ge2k-1$. Apply the infinite pinwheel $5/6$ theorem, keep the first $k$ visits of each task and compact the schedule before appending it to the core.
+- **If $b<e\le3k+1$**, schedule the core together with this task first. For $(3,4,4)$ use the construction above. For $(2,3)$ use the [three-task criterion](k_visits_theta.md) since $e\ge b+1\ge\lceil(3k+1)/2\rceil$. This segment takes at most $4k$ days. The remaining density $r'$ satisfies
   $$
   r'\le\frac1b-\frac1{3k+1}\le\frac{k+2}{(2k-1)(3k+1)}\le\frac5{20k+6}.
   $$
-  最后一步等价于 $10k^2-51k-17\ge0$，对 $k\ge6$ 成立。若还有任务，则每个剩余期限均大于 $4k$，统一减去 $4k$ 后，密度至多为 $r'/(1-4kr')\le5/6$。与上一情形相同，这给出其余任务的全部访问。
-- **若 $e=b$**，只需考察单个尾部任务。$(2,3,b)$ 满足三任务判据，$(3,4,4,b)$ 由必要性证明不可排。
+  The last step is equivalent to $10k^2-51k-17\ge0$, which holds for $k\ge6$. If tasks remain, their deadlines all exceed $4k$. Subtracting $4k$ from every remaining deadline gives density at most $r'/(1-4kr')\le5/6$. As in the preceding case, this schedules all remaining visits.
+- **If $e=b$**, there is only one tail task. The triple $(2,3,b)$ satisfies the three-task criterion, while $(3,4,4,b)$ is infeasible by the necessity argument.
 
-因此，这两个前缀下，尾部密度严格低于 $1/b$ 时总可排，达到 $1/b$ 时唯一的障碍恰为上述四任务实例。
+Thus for both prefixes any tail of density strictly below $1/b$ is feasible. At $1/b$ the four-task instance above is the only obstruction.
 
-## 全局阈值
+## The global threshold
 
-[孤立性证明](k_visits_theta.md)给出，密度至多 $5/6+1/616$ 且不以这两个前缀之一开头时，实例有无限排程。对 $k\ge308$，$b_k\ge616$。因此在 $\rho\le5/6+1/b_k$ 的整个范围内，孤立性定理和上节覆盖全部实例。由于 $\theta_k$ 是保证阈值的上确界，即便端点已有反例，阈值也正是 $5/6+1/b_k$。
+The [isolation proof](k_visits_theta.md) gives an infinite schedule for every instance of density at most $5/6+1/616$ that avoids both prefixes. For $k\ge308$ we have $b_k\ge616$. Thus isolation and the preceding section cover all instances with $\rho\le5/6+1/b_k$. Since $\theta_k$ is the supremum of the guaranteed densities, it equals $5/6+1/b_k$ even though the endpoint has a counterexample.
 
-若只采用原来的孤立半径 $1/2500$，同一证明从 $k=1250$ 起成立。确定更小 $k$ 的全局阈值还需控制密度更高且不含这两个前缀的实例。
+Using only the original isolation radius $1/2500$ gives the same proof starting at $k=1250$. Determining the global threshold for smaller $k$ requires controlling instances of higher density that avoid both prefixes.
 
-对所有 $k\ge2$，上述论证也给出
+For every $k\ge2$ the argument also gives
 
 $$
 \frac56+\min\!\left(\frac1{616},\frac1{b_k}\right)
 \ \le\ \theta_k\ \le\ \frac56+\frac1{b_k}.
 $$
 
-上界来自四任务反例。对 $2\le k<308$，下界还包含端点 $5/6+1/616$。在此密度以内，除 $(3,4,4,616)$ 外，所有实例都有 308 次访问的排程；此例本身也有 307 次访问的排程，因为 $616>b_{307}=613$。保留各项前 $k$ 次访问并压紧日历，就得到所需的 $k$ 次访问排程。[全范围界的 Agda 证明](../agda/KVisits/AllK.agda)
+The four-task counterexample gives the upper bound. For $2\le k<308$ the lower guarantee includes the endpoint $5/6+1/616$. Within this density bound every instance except $(3,4,4,616)$ admits 308 visits, and the exception itself admits 307 visits since $616>b_{307}=613$. Keep the first $k$ visits of each task and compact the calendar to obtain a schedule for $k$ visits. [Agda proof of the full-range bounds](../agda/KVisits/AllK.agda)
 
-在 `k-Visits/` 目录运行 `python3 -B scripts/verify_k_visits_theta.py` 可复核孤立性使用的模板，运行 `python3 -B scripts/verify_k_visits_sharp.py` 可穷尽四任务判据的小参数边界并重放奇偶两种构造。
+From `k-Visits/` run `python3 -B scripts/verify_k_visits_theta.py` to check the isolation templates. Run `python3 -B scripts/verify_k_visits_sharp.py` to exhaust the small-parameter boundary cases of the four-task criterion and replay the even and odd constructions.

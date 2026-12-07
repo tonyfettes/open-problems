@@ -1,27 +1,27 @@
-# 3-Visits 在第二小期限至少为 n−1 时可排
+# 3-Visits is schedulable at unit density when the second-smallest deadline is at least n−1
 
-**定理。** 有 $n$ 项任务，正整数期限排序为 $d_1\le\cdots\le d_n$，且 $\sum_i1/d_i\le1$。若至多一项任务的期限小于 $n-1$，则存在长 $3n$ 的排程，每项任务恰好出现三次，首次访问日和两个相邻访问间隔均至多为该任务的期限。
+**Theorem.** Let $n$ tasks have sorted positive integer deadlines $d_1\le\cdots\le d_n$ with $\sum_i1/d_i\le1$. If at most one task has deadline below $n-1$, there is a schedule of length $3n$ visiting each task exactly three times, with its first visit and both return gaps at most its deadline.
 
-当 $d_1\ge n-1$ 时，使用已有的[最短期限构造（定理 2）](three_visits.md)。空实例取空排程，单任务连续访问三次。下文处理 $a=d_1<n-1\le d_2$，令 $A$ 表示第一项任务，$h=n-a\ge2$。因为其他任务的密度为正，$a\ge2$，从而 $n\ge4$。排程表中每一行是连续 $n$ 天，字母串表示按同一次序访问列出的任务。
+When $d_1\ge n-1$ use the [minimum-deadline construction (Theorem 2)](three_visits.md). Use the empty schedule for an empty instance and three consecutive visits for a singleton. Consider $a=d_1<n-1\le d_2$. Let $A$ be the first task and write $h=n-a\ge2$. Positivity of the other tasks' density gives $a\ge2$ and hence $n\ge4$. Each table row represents $n$ consecutive days. Each string lists tasks in visit order.
 
-## 先完成 A
+## Finishing A first
 
-如果 $d_{n-2}\ge n$、$d_{n-1}\ge n+1$、$d_n\ge n+2$，先连续访问 $A$ 三次，再将其余任务按期限递增循环三轮。第 $j$ 项任务（$j\ge2$）首访在第 $j+2$ 天，间隔均为 $n-1$。对 $j\le n-3$ 有 $j+2\le n-1$，其余三项由上述三个条件保证。下面假设其中至少一个条件失效。
+If $d_{n-2}\ge n$, $d_{n-1}\ge n+1$, and $d_n\ge n+2$, visit $A$ three times consecutively, then cycle through the remaining tasks three times in increasing deadline order. Task $j$ ($j\ge2$) first appears on day $j+2$ with gaps $n-1$. For $j\le n-3$ we have $j+2\le n-1$. The three assumptions cover the remaining three tasks. Assume henceforth that at least one condition fails.
 
-## 最大期限至多为 n+1
+## Maximum deadline at most n+1
 
-除 $A$ 外，设有 $r$ 项期限为 $n-1$，$\ell$ 项期限为 $n+1$，其余为 $n$。与全部期限为 $n$ 时的密度相比，
+Besides $A$ suppose $r$ tasks have deadline $n-1$, $\ell$ have deadline $n+1$, and the remaining ones have deadline $n$. Comparing with density when all deadlines equal $n$ gives
 $$
 \ell\ \ge\ (n+1)\left(\frac h a+\frac r{n-1}\right)>h+r.
 $$
-又由 $1/a+(n-1)/(n+1)\le1$ 得 $a\ge(n+1)/2$，即 $a\ge h+1$。
+Also $1/a+(n-1)/(n+1)\le1$ gives $a\ge(n+1)/2$, equivalently $a\ge h+1$.
 
-在期限为 $n+1$ 的任务中选一项 $C$，选 $h$ 项组成序列 $U$，再为每项期限为 $n-1$ 的 $S_i$ 选一个伙伴 $P_i$。令 $V$ 包含所有余项。事实上 $V$ 非空。否则 $n=h+2+2r$，$\ell=h+r+1$。代回密度不等式得
+Among tasks of deadline $n+1$ choose one $C$, choose $h$ to form list $U$, and for each task $S_i$ of deadline $n-1$ choose a partner $P_i$. Let $V$ contain all remaining tasks. In fact $V$ is nonempty. Otherwise $n=h+2+2r$ and $\ell=h+r+1$. Substitution in the density inequality gives
 $$
 1\ \ge\ \frac{h(h+1)}a+\frac{2r}{n-1}
 =\frac{h(h+1)}a+\frac{a-2}{n-1},
 $$
-推出 $h(n-1)\le a=n-h$，与 $h\ge2$ 矛盾。构造为
+implying $h(n-1)\le a=n-h$, contrary to $h\ge2$. Use the following schedule.
 
 ```text
 A  U  A  (P₁ S₁) ... (Pᵣ Sᵣ)  V
@@ -29,15 +29,15 @@ C  A  U  (S₁ P₁) ... (Sᵣ Pᵣ)  V
 C  U     (S₁ P₁) ... (Sᵣ Pᵣ)  V  C
 ```
 
-$A$ 在第 $1,h+2,n+2$ 天访问，间隔为 $h+1,a$。$C$ 在第 $n+1,2n+1,3n$ 天访问。由于 $V$ 非空，所有 $S_i$ 首访至迟在第 $n-1$ 天，两次间隔均为 $n-1$。$U$ 和 $P_i$ 在第一到第二轮右移一格，间隔为 $n+1$。$V$ 在这一轮保持原位。随后它们都左移一格。
+Task $A$ uses days $1,h+2,n+2$ with gaps $h+1,a$. Task $C$ uses days $n+1,2n+1,3n$. Since $V$ is nonempty, every $S_i$ first appears by day $n-1$ with both gaps $n-1$. The tasks in $U$ and the $P_i$ move one slot right from round one to two, giving gap $n+1$. The tasks in $V$ keep their positions in this round. Then all move one slot left.
 
-## 只有一个期限大于 n
+## Only one deadline above n
 
-以下假设最大期限至少为 $n+2$。若 $d_{n-1}\le n$，记最长任务为 $C$，期限为 $M$。有 $r$ 项期限为 $n-1$，列成 $S$，另有 $n-2-r$ 项期限为 $n$。令 $u=h/a+r/(n-1)$。密度给出 $1/M\le(1-u)/n$，所以 $u<1$，$a>h$，且
+Now suppose the maximum deadline is at least $n+2$. If $d_{n-1}\le n$, write $C$ for the longest task and $M$ for its deadline. List the $r$ tasks of deadline $n-1$ in $S$. Another $n-2-r$ tasks have deadline $n$. Set $u=h/a+r/(n-1)$. Density gives $1/M\le(1-u)/n$, so $u<1$, $a>h$, and
 $$
 M\ge\frac n{1-u}>n+nu>n+h+r.
 $$
-还有 $r<(n-1)(a-h)/a\le a-1$，最后一步来自 $a(a-1)-(n-1)(a-h)=h(h-1)$。因此 $r\le a-2$，可以选 $h-1$ 项期限为 $n$ 的任务组成 $U$。将余下期限为 $n$ 的任务列成 $V$。
+We also have $r<(n-1)(a-h)/a\le a-1$, with the last inequality from $a(a-1)-(n-1)(a-h)=h(h-1)$. Thus $r\le a-2$, so we may choose $h-1$ tasks of deadline $n$ for $U$. List the remaining tasks of deadline $n$ in $V$.
 
 ```text
 A  U  A  S     V
@@ -45,26 +45,26 @@ A  U     S  C  V
    U     S  C  V  C
 ```
 
-$A$ 在第 $1,h+1,n+1$ 天访问，间隔为 $h,a$。$S$ 的首访至迟在第 $h+1+r\le n-1$ 天，随后两次各左移一格。$C$ 首访在第 $n+h+r+1\le M$ 天，两个间隔均至多为 $n$。$U,V$ 的首访和间隔也均至多为 $n$。
+Task $A$ uses days $1,h+1,n+1$ with gaps $h,a$. Tasks in $S$ first appear by day $h+1+r\le n-1$ and subsequently move left one slot twice. Task $C$ first appears on day $n+h+r+1\le M$ with both gaps at most $n$. The first visits and gaps of $U,V$ are also at most $n$.
 
-## 其余两项期限较长
+## Two other tasks with longer deadlines
 
-剩下的情形满足 $d_n\ge n+2$，$d_{n-1}\ge n+1$，但 $d_{n-2}<n$。取 $P=n-1$。除 $A$ 和最长的两项外，正好有 $P-2$ 项期限为 $P$。记最长两项及其期限为 $X\le Y$。由
+The remaining case satisfies $d_n\ge n+2$ and $d_{n-1}\ge n+1$ but $d_{n-2}<n$. Let $P=n-1$. Besides $A$ and the two longest tasks, exactly $P-2$ tasks have deadline $P$. Denote the two longest tasks by their deadlines $X\le Y$. From
 $$
 \frac1X+\frac1Y\le\frac2P-\frac1a
 $$
-知 $a>P/2$。令 $K=Pa/(2a-P)$，则 $X>K$，$Y\ge2K$。由于
+we get $a>P/2$. Put $K=Pa/(2a-P)$. Then $X>K$ and $Y\ge2K$. Since
 $$
 K=P+\frac{P(P-a)}{2a-P}>2P-a,
 $$
-整数期限满足 $X\ge2P-a+1$ 和 $Y\ge2P+1$。
+the integer deadlines satisfy $X\ge2P-a+1$ and $Y\ge2P+1$.
 
-在前三个长度为 $P$ 的块中，各留出第 $1$ 和第 $y=P-a+1$ 个位置，其他 $P-2$ 个位置按固定顺序给期限为 $P$ 的任务。因此这些任务首次访问和回访间隔均至多为 $P$。六个预留位置加上末尾三天按下表填写。
+In each of the first three blocks of length $P$ reserve positions $1$ and $y=P-a+1$. Assign the other $P-2$ positions in fixed order to the tasks of deadline $P$. Their first visits and return gaps are at most $P$. Fill the six reserved positions and the final three days as follows.
 
-| 日期 | $1$ | $y$ | $P+1$ | $P+y$ | $2P+1$ | $2P+y$ | $3P+1$ | $3P+2$ | $3P+3$ |
+| Day | $1$ | $y$ | $P+1$ | $P+y$ | $2P+1$ | $2P+y$ | $3P+1$ | $3P+2$ | $3P+3$ |
 |---|---|---|---|---|---|---|---|---|---|
-| 任务 | $A$ | $A$ | $A$ | $X$ | $Y$ | $X$ | $X$ | $Y$ | $Y$ |
+| Task | $A$ | $A$ | $A$ | $X$ | $Y$ | $X$ | $X$ | $Y$ | $Y$ |
 
-$A$ 的间隔为 $P-a,a$。$X$ 首访在第 $2P-a+1$ 天，后续间隔为 $P,P+1-y$。$Y$ 首访在第 $2P+1$ 天，后续间隔为 $P+1,1$。总长恰为 $3P+3=3n$。四种构造覆盖全部情形，证毕。
+Task $A$ has gaps $P-a,a$. Task $X$ first appears on day $2P-a+1$ with subsequent gaps $P,P+1-y$. Task $Y$ first appears on day $2P+1$ with subsequent gaps $P+1,1$. Total length is exactly $3P+3=3n$. The four constructions cover all cases.
 
-[Python 构造和逐日检查](../scripts/second_minimum.py)支持未排序输入，返回原输入的零基任务编号。运行 `python3 -B scripts/second_minimum.py` 可复查样例、有限期限范围及尾部有很大期限的边界实例。
+The [Python construction and daily checker](../scripts/second_minimum.py) accepts unsorted input and returns zero-based task IDs in original input order. Run `python3 -B scripts/second_minimum.py` to check examples, finite deadline ranges, and boundary instances with very large tail deadlines.

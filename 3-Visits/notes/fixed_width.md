@@ -1,44 +1,44 @@
-# 任务数附近的固定期限区间可作有限判定
+# Finite decision for a fixed deadline band around the task count
 
-固定非负整数 $W$。有 $n$ 项任务，按期限 $n+e$ 统计重数 $m_e$，其中 $-W\le e\le W$ 且 $\sum_e m_e=n$。只考虑正期限。以下结论允许各重数随 $n$ 增长。
+Fix a nonnegative integer $W$. For $n$ tasks, let the deadline $n+e$ have multiplicity $m_e$, with $-W\le e\le W$ and $\sum_e m_e=n$. Consider only positive deadlines. Multiplicities may grow with $n$.
 
-**定理。** 可排重数向量构成一个可有效求出的半线性集。对每个给定的 $W$，存在终止算法判定是否有这一范围内的密度 $\le1$ 反例。若有，还可以输出一个反例。
+**Theorem.** The schedulable multiplicity vectors form an effectively computable semilinear set. For any fixed $W$ a terminating algorithm decides whether a counterexample of density $\le1$ exists in this band and can return one if it does.
 
-$W=0$ 时按原顺序排三轮即可。以下设 $W\ge1$。$n\le2W$ 只有有限多个输入，直接枚举。对于更大的 $n$，将压紧的 $3n$ 天画成三行 $n$ 列，每行按从左到右的顺序执行。
+When $W=0$, repeat the original order for three rounds. Assume $W\ge1$. For $n\le2W$ there are finitely many inputs, so enumerate them directly. For larger $n$, arrange the compressed $3n$ days into three rows of $n$ columns, executed left to right in each row.
 
-## 只有有界多个任务需要单独记录
+## Only a bounded number of tasks need individual tracking
 
-对 $r=1,2$，每项的第 $r$ 次访问至迟在第 $r(n+W)$ 天。故截至第 $rn$ 天，所有任务相对每项 $r$ 次访问的总缺额至多为 $rW$。总访问数恰为 $rn$，总超额也至多为 $rW$。所以在这两个截点中，有任一累计次数偏离 $r$ 的任务合计至多 $6W$ 项。其余每项在每行出现一次。
+For $r=1,2$ every task's visit number $r$ occurs by day $r(n+W)$. Thus by day $rn$ the total deficit relative to $r$ visits per task is at most $rW$. Exactly $rn$ visits have occurred, so the total excess is also at most $rW$. Across both cuts, at most $6W$ tasks have a cumulative visit count different from the corresponding baseline $r$ at either cut. Every other task occurs once in every row.
 
-同一期限的常规任务在三行中的列号可以分别排序，逐名次匹配。确实，两行间一次移动从列 $x$ 到 $y$ 合法等价于 $y\le x+e$。排序匹配存在当且仅当对所有整数 $t$ 有
+Sort the columns of regular tasks of a given deadline in each row separately and match by rank. Indeed, a move from column $x$ to $y$ across rows is legal precisely when $y\le x+e$. A sorted matching exists exactly when every integer $t$ satisfies
 $$
  A_r(t)\le A_{r+1}(t+e), \tag{1}
 $$
-其中 $A_r(t)$ 数该类型在第 $r$ 行前 $t$ 列的常规访问，$t\le0$ 时取零，$t>n$ 时取整行总数。必要性来自每个源列 $\le t$ 都需要一个目标列 $\le t+e$。充分性只需把 $t$ 依次取为各源列，并要求两行总数相等。对两对相邻行都按名次匹配便得到三个日期。第一行的常规任务还须满足首访列号 $x\le n+e$。
+where $A_r(t)$ counts regular visits of the type in row $r$ through column $t$, taking zero for $t\le0$ and the full row count for $t>n$. Necessity follows because each source column $\le t$ requires a target column $\le t+e$. For sufficiency, take $t$ successively equal to each source column and require equal row totals. Matching by rank across both pairs of adjacent rows gives the triples. Regular tasks in the first row must also satisfy the first-visit bound $x\le n+e$.
 
-## 按列读入的有限自动机
+## A finite automaton reading columns
 
-猜出至多 $6W$ 个例外任务，分别标明期限类型。每一列输入三个符号，每格要么记某个例外任务及其访问序号，要么记一个常规类型。下面的检查只需依赖 $W$ 的有限状态数。
+Guess up to $6W$ exceptional tasks and label their deadline types. Read one column of three symbols at a time. Each cell denotes an exceptional task and its visit number or a regular type. The following checks need only finitely many states depending on $W$.
 
-* 对每个例外任务，检查三个标记恰各出现一次，并按日历次序递增。同行的间隔限制为 $y-x\le n+e$，只在 $x+(n-y)<-e$ 时违例，故只牵涉首尾各 $W$ 列。相邻行的限制为 $y-x\le e$，记住两个标记出现的先后和截断至 $W+1$ 的距离即可。跨两行的限制为 $(n-x)+y\le e$，也只牵涉首尾。首访在第一行时须 $x\le n+e$，在第二行时须 $x\le e$，第三行不可能首访。这些首尾条件可用起点、终点标记与固定长窗口识别。常规首访用同样的第一行检查。
-* 对每类及每对相邻行，维持同列前缀差 $D_e(t)=A_{r+1}(t)-A_r(t)$，终点要求为零。合法词满足 $D_e(t)\ge-W$，因为至第 $t-W$ 列的源都已在第 $t$ 列前（含当列）取得目标。所有类型的 $D_e(t)$ 之和是两行前 $t$ 格内例外访问数之差，绝对值至多 $18W$。故 $D_e(t)\le18W+2W^2$。自动机可以在计数越界时直接拒绝。保留最近 $W$ 列，结合这些同列差便能检查 (1)。例如 $e\ge0$ 时在列 $t+e$ 检查，将同列差加上第 $r$ 行最近 $e$ 列的本类访问数。两端补 $W$ 个空列即可做完所有边界检查。
+* For each exceptional task check that its three marks occur once each in chronological order. A same-row gap must satisfy $y-x\le n+e$, failing only when $x+(n-y)<-e$, which concerns just the first and last $W$ columns. For adjacent rows the requirement is $y-x\le e$. Remember mark order and their distance capped at $W+1$. A gap spanning two rows requires $(n-x)+y\le e$, again involving only the ends. A first visit in row one needs $x\le n+e$ and in row two needs $x\le e$. Row three cannot contain a first visit. Endpoint markers and fixed-length windows recognize these conditions. Apply the same first-row check to regular first visits.
+* For each type and pair of adjacent rows, maintain the prefix difference $D_e(t)=A_{r+1}(t)-A_r(t)$ and require it to end at zero. A legal word has $D_e(t)\ge-W$ because all source cells through column $t-W$ have destinations by column $t$. Summing $D_e(t)$ over types gives the difference in exceptional visit counts within the first $t$ cells of the two rows, of absolute value at most $18W$. Thus $D_e(t)\le18W+2W^2$. Reject whenever a counter leaves its bounds. Remembering the last $W$ columns along with these differences suffices for (1). For example, when $e\ge0$ check at column $t+e$ by adding the visits of this type in row $r$ over the last $e$ columns to the same-column difference. Padding both ends with $W$ empty columns completes the boundary checks.
 
-每个合法排程都有被接受的标记。反过来，从所接受的标记恢复例外任务的三个日期，再给各常规类型逐名次匹配，就得到合法排程。
+Every legal schedule admits an accepted marking. Conversely recover the exceptional triples from an accepted marking and match each regular type by rank to obtain a legal schedule.
 
-## 从排程语言到密度判定
+## From the schedule language to the density decision
 
-每个被接受的词按列累加第一行的常规访问及例外任务的首次访问，恰好得到任务重数向量。有限自动机路径标签的这种计数像有效半线性。可以把自动机变成正则表达式，依次对并、和与有限和的任意次迭代求取半线性表示。半线性集的补也可有效求出，故不可排重数向量是有限多个形如 $b+\sum_i\mathbb N g_i$ 的集合之并；只保留 $n>2W$ 的部分。[Ginsburg 与 Spanier 的半线性集和 Presburger 公式等价定理](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf)
+For each accepted word, tally regular visits in row one and exceptional first visits over all columns to recover its multiplicity vector. This counting image of finite automaton path labels is effectively semilinear. Convert the automaton to a regular expression and compute semilinear representations under union, sum and iteration by arbitrary finite sums. Complements are also effective. Thus the unschedulable multiplicity vectors form a finite union of sets of the form $b+\sum_i\mathbb N g_i$, retaining only the part with $n>2W$. [Ginsburg and Spanier on the equivalence of semilinear sets and Presburger formulas](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf)
 
-还需处理随 $n$ 变化的密度分母。记 $|v|=\sum_e v_e$，$c_n(v)=\sum_e v_e/(n+e)$。在一个线性集合中丢弃零生成元；无生成元时只需检查 $b$。其余情形，对所有充分大的 $n$，总有同一个生成元 $g$ 使 $c_n(g)/|g|$ 最小。因为每对比值之差都是 $n$ 的有理函数，符号在一个可计算的截断点后固定。小于截断点的输入直接判定。
+The density denominators still depend on $n$. Write $|v|=\sum_e v_e$ and $c_n(v)=\sum_e v_e/(n+e)$. In each linear set discard zero generators. If there are no generators, just check $b$. Otherwise for all sufficiently large $n$ the same generator $g$ minimizes $c_n(g)/|g|$. Differences of pairs of these ratios are rational functions of $n$, with sign fixed beyond a computable cutoff. Check smaller inputs directly.
 
-固定一个大 $n$ 和该线性集合内一个任务数为 $n$ 的向量。若另一生成元 $h$ 被使用至少 $|g|$ 次，就用 $|h|$ 个 $g$ 替换 $|g|$ 个 $h$。仍在同一不可排集合中，且任务数相同，密度不升。因此寻找密度至多 1 的向量，只需枚举其余生成元各少于 $|g|$ 份的有限个余数组合。对每种组合，仅剩 $b'+k g$，其中 $k\ge0$ 为整数且 $n=|b'|+k|g|$。把这个 $n$ 代回 $c_n(b'+kg)\le1$，清除正分母即得一个一元多项式不等式，可以有效判定是否有合适的整数 $k$。
+Fix a large $n$ and a vector in this linear set with task count $n$. If another generator $h$ occurs at least $|g|$ times, substitute $|h|$ copies of $g$ for $|g|$ copies of $h$. This stays in the same unschedulable set with identical task count and no greater density. Seeking density at most one therefore requires only finitely many choices of residual counts below $|g|$ for all other generators. Each choice leaves only $b'+k g$ for an integer $k\ge0$ and $n=|b'|+k|g|$. Substituting this $n$ into $c_n(b'+kg)\le1$ and clearing positive denominators gives a univariate polynomial inequality. Existence of a suitable integer $k$ is decidable.
 
-这个算法给出每个固定 $W$ 的有限判定，也能找出反例（若存在）。构造半线性补集可能很大。以上没有执行一般 $W$ 的判定。对于实际期限跨度 $d_{\max}-d_{\min}\le W$，单位密度保证 $d_{\max}\ge n$；若 $d_{\min}<n$，全部期限自然都在本文的区间内。需要只判定跨度条件时，在取补之后再按出现的类型筛选即可。
+This is a finite decision procedure for each fixed $W$ and can produce a counterexample if one exists. Constructing the semilinear complement may be expensive. The decision has yet to be run for general $W$. For an actual deadline span $d_{\max}-d_{\min}\le W$, unit density implies $d_{\max}\ge n$. If $d_{\min}<n$, all deadlines already lie in the stated band. To decide just the span condition, filter by the types present after taking the complement.
 
-## 密度恰为 1 时的期限重数
+## Deadline multiplicities at density exactly one
 
-还有一个不用自动机就能得到的限制。设 $W\ge1$，置 $J=\operatorname{lcm}(1,2,\ldots,2W)$。若 $\rho=1$，则
+One further restriction needs no automaton. Suppose $W\ge1$ and put $J=\operatorname{lcm}(1,2,\ldots,2W)$. If $\rho=1$, then
 $$
 m_e/(n+e)=k_e/J,\qquad k_e\in\mathbb N,\quad \sum_e k_e=J,\quad \sum_e e k_e=0.
 $$
-事实上，$m_e/(n+e)=1-\sum_{f\ne e}m_f/(n+f)$ 的既约分母一方面整除 $n+e$，另一方面整除其余正重数分母的最小公倍数。因此它整除各个 $\gcd(n+e,n+f)$ 的最小公倍数，每个这样的公因数都整除 $|e-f|\le2W$。仅有一类时份额为 1。最后两个等式分别来自总密度为 1 和总任务数为 $n$。反过来，每组满足这两个等式的 $k_e$，在 $m_e=k_e(n+e)/J$ 皆为非负整数时都给出密度恰为 1 的输入。故这个端点实际只有有限种密度份额组合，$n$ 可沿可计算的同余类变化。
+Indeed, the reduced denominator of $m_e/(n+e)=1-\sum_{f\ne e}m_f/(n+f)$ divides $n+e$ and also divides the least common multiple of the other positive-multiplicity denominators. It therefore divides the least common multiple of all $\gcd(n+e,n+f)$, each dividing $|e-f|\le2W$. With only one class the share is one. The final two equalities follow respectively from unit density and total task count $n$. Conversely each choice of $k_e$ satisfying both equalities gives a unit-density input whenever all $m_e=k_e(n+e)/J$ are nonnegative integers. Thus at this endpoint there are just finitely many density-share combinations, with $n$ varying in computable residue classes.

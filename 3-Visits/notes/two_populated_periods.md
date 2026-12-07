@@ -1,35 +1,35 @@
-# 三种期限中，两种普通期限必须偏离整比多少天
+# How far can two populated deadlines depart from an exact ratio?
 
-给定 $\sigma>0$。设两组普通任务的期限为 $d\le f$，数量为 $a,b$，二者各自贡献至少 $\sigma$ 的密度。另有 $k\ge1$ 项同一期限 $e$ 的任务。假设总密度至多 1。以下充分大条件只依赖 $\sigma$。
+Fix $\sigma>0$. Two groups of ordinary tasks have deadlines $d\le f$ and counts $a,b$. Each contributes density at least $\sigma$. A further $k\ge1$ tasks share a deadline $e$. Assume total density at most 1. The lower bounds on scale used below depend only on $\sigma$.
 
-**定理。** 若 $d$ 充分大且实例不可排，则 $e>d/3$，并存在
+**Theorem.** If $d$ is sufficiently large and the instance is infeasible, then $e>d/3$ and there exists
 $$
  r\in\{1,3/2,2,3\},\qquad 0<|f-rd|\le C_\sigma .
 $$
-因此对每一对固定整数比例 $p:q$，两组分别取 $d=pg,f=qg$ 时，充分大的 $g$ 一定可排，第三种期限及其重数任意。两个普通期限趋近同一比例但相差几天，是不同的一种情形。
+Thus for every fixed integer ratio $p:q$, taking $d=pg,f=qg$ gives feasibility for all sufficiently large $g$, with arbitrary third deadline and multiplicity. Two deadlines approaching a fixed ratio with a discrepancy of a few days require a separate argument.
 
-**先处理很短的第三种期限。** 若 $e\le d/3$，先让例外组轮转三遍。因普通组非空，有 $k<e$，故 $3k<d$。两个普通期限都收紧 $3k$ 后，密度至多为
+**A very short third deadline.** If $e\le d/3$, cycle the exceptional class three times first. The ordinary classes are nonempty, so $k<e$ and hence $3k<d$. After tightening both ordinary deadlines by $3k$, the density is at most
 $$
   (1-k/e)\frac d{d-3k}\le1 .
 $$
-在后面接[两个虚拟时钟](upper_deadline.md)的排程即可。以下最短期限至少为 $d/3$。
+Append a schedule from the [two virtual clocks](upper_deadline.md). Henceforth the minimum deadline is at least $d/3$.
 
-**限制两个普通期限的差。** 对三个期限用[实际日期上的价格集中](harmonic_concentration.md#固定期限种数时的逐日误差)。若有反例，存在共同尺度 $L$，两个普通期限分别满足
+**Bounding the discrepancy.** Apply [price concentration on the actual dates](harmonic_concentration.md#error-in-days-for-a-fixed-number-of-distinct-deadlines) to the three deadlines. In a counterexample there is a common scale $L$ such that the two ordinary deadlines satisfy
 $$
  d/L=u+O_\sigma(1/d),\qquad f/L=v+O_\sigma(1/d),
 $$
-其中 $u,v$ 同属于 $\{1,2\}$ 或 $\{1,3/2,3\}$。这是因为每个普通类各有至少 $\sigma$ 的密度，而截断距离的加权总和只有 $O(1/d)$。因此 $L$ 与 $d$ 同阶，且 $f-(v/u)d=O_\sigma(1)$。由 $f\ge d$ 和标签间的固定间隔，充分大时 $v/u\in\{1,3/2,2,3\}$。取彼此不同的比值时，相应的有界误差区间也最终互不相交。
+where $u,v$ both belong to $\{1,2\}$ or both belong to $\{1,3/2,3\}$. Indeed, each ordinary class contributes density at least $\sigma$, whereas the weighted sum of the truncated distances is only $O(1/d)$. Thus $L$ is of the same order as $d$ and $f-(v/u)d=O_\sigma(1)$. Since $f\ge d$ and distinct labels are separated by a fixed gap, for sufficiently large scales $v/u\in\{1,3/2,2,3\}$. The bounded error intervals for distinct ratios are then disjoint.
 
-**排除精确对齐。** $f=d$ 时只有两个不同期限。若 $f=qd$，$q=2$ 或 $3$，且 $k/e\le\sigma/q$，则 $fk/e\le\sigma d\le d-a$，最后一步用 $b/f\ge\sigma$。因 $d-a$ 为整数，$\lceil fk/e\rceil\le d-a$，[等距预留相位](two_three_exchange.md)给出无限排程，取前三访即可。若 $k/e>\sigma/q$，三个类均有固定正密度，且最短期限至少为 $d/3$，故由[正密度类定理](rare_deadline_class.md)可排。
+**Ruling out exact alignment.** When $f=d$ there are only two distinct deadlines. If $f=qd$ with $q=2$ or $3$, and $k/e\le\sigma/q$, then $fk/e\le\sigma d\le d-a$, using $b/f\ge\sigma$ in the last step. Since $d-a$ is an integer, $\lceil fk/e\rceil\le d-a$. The [evenly spaced reserved phases](two_three_exchange.md) give an infinite schedule. Keep the first three visits to each task. If $k/e>\sigma/q$, all three classes have density bounded below by a positive constant and the minimum deadline is at least $d/3$. The [positive-density class theorem](rare_deadline_class.md) gives feasibility.
 
-若 $f=3d/2$，写 $d=2g,f=3g$。当 $4k\le\min(a,b)$，[四种小排程](sparse_exact_two_three.md)直接给出构造。其余情形有 $k>\sigma g/2$。若 $e\ge3(a+b)+k$，先排普通任务，再让例外组轮转三遍。否则 $e<9g+k$，从而 $k/e>\sigma/(18+\sigma)$，同样应用正密度类定理。这就排除了误差为零的所有情形。
+If $f=3d/2$, write $d=2g,f=3g$. When $4k\le\min(a,b)$, the [four small schedules](sparse_exact_two_three.md) give a construction directly. Otherwise $k>\sigma g/2$. If $e\ge3(a+b)+k$, schedule the ordinary tasks first, then cycle the exceptional class three times. Otherwise $e<9g+k$, so $k/e>\sigma/(18+\sigma)$, and the positive-density class theorem applies again. This excludes all zero-discrepancy cases.
 
-当 $d=pg,f=qg$ 的比例固定且不等于以上任何比值时，$|f-rd|=|q-rp|g$ 对每个 $r$ 都趋于无穷，因此也不可能有反例。
+If $d=pg,f=qg$ has a fixed ratio different from all those listed above, $|f-rd|=|q-rp|g$ tends to infinity for each $r$. This also rules out a counterexample.
 
-**进一步排除两个比例的整个邻域。** 对每个固定偏差上界，若 $|3d-2f|$ 或 $|3d-f$ 在该界内，分别应用[二比三的九行排程](two_three_nine_rows.md)或[一比三的预留日期](ternary_rare.md)。两项构造都只要求两组的重数至少是 $k$ 加偏差的一个常数倍。若重数条件不成立，则 $k$ 至少占 $d$ 的固定正比例。若 $e\ge3(a+b)+k$，先排普通组即可；否则 $e<3(a+b)+k=O(d)+k$，所以第三组也有固定正密度，并由正密度定理排除。因此在两普通类有密度下界时，充分大的三期限反例只剩
+**Excluding entire neighborhoods of two ratios.** For each fixed discrepancy bound, if $|3d-2f|$ or $|3d-f|$ is within that bound, apply the [nine-row 2-to-3 schedule](two_three_nine_rows.md) or the [1-to-3 reserved dates](ternary_rare.md), respectively. Both constructions require only that the two multiplicities exceed a constant times the sum of $k$ and the discrepancy. If this fails, $k$ is at least a fixed positive fraction of $d$. If $e\ge3(a+b)+k$, schedule the ordinary classes first. Otherwise $e<3(a+b)+k=O(d)+k$, so the third class also has positive density bounded away from zero, and the positive-density theorem rules it out. Thus with both ordinary densities bounded below, a sufficiently large three-deadline counterexample must satisfy
 $$
- 0<f-d\le C_\sigma\quad\text{或}\quad 0<|f-2d|\le C_\sigma .
+ 0<f-d\le C_\sigma\quad\text{or}\quad 0<|f-2d|\le C_\sigma .
 $$
-若第三类只有一项，[普通期限跨度的线性定理](single_outlier.md)也排除了第一种情况，因为普通任务数至少为 $\sigma d$。
+For a single task in the third class, the [linear bound on ordinary deadline span](single_outlier.md) also excludes the first case, since there are at least $\sigma d$ ordinary tasks.
 
-单例外时，[整倍数偏移一天的排程](near_harmonic_outlier.md)还排除了 $|f-2d|=1$。对任意指定的第三类重数 $k$ 和两类正密度下界 $\sigma$，[三行扫描和一条二次不等式](binary_rare_decision.md)给出不限三个期限大小的终止判定算法。
+With one exception the [one-day offset schedule](near_harmonic_outlier.md) also excludes $|f-2d|=1$. For any given third multiplicity $k$ and lower density bound $\sigma$ on each ordinary class, a [three-row scan and a quadratic inequality](binary_rare_decision.md) give a terminating decision algorithm with unbounded deadlines.

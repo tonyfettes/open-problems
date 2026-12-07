@@ -1,113 +1,113 @@
-# 用最大流分派预留日，用 Hall 割配回空位
+# Assigning reserved days by maximum flow and matching slots with Hall cuts
 
-有 $n$ 个任务、$q$ 种期限 $d_1<\cdots<d_q$，第 $j$ 类有 $m_j$ 个任务。记 $A$ 为规范预留日，$T$ 为另外 $n$ 个空位。将 $p\in A$ 分给期限 $d_j$ 要求 $p\le d_j$，之后它可以使用任何 $t\in T$ 满足 $t\le p+d_j$。如果直接画成“预留日 → 期限类 → 空位”，流在期限节点汇合后会丢掉 $p$。例如在一个子问题中，期限为 4 的两个任务有预留日 2、4，空位 7、8。两个空位都能从预留日 4 到达，预留日 2 却连 7 都够不到。共享一个容量为 2 的期限节点会错判满流。[Position Matching 的定义](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+There are $n$ tasks with $q$ deadlines $d_1<\cdots<d_q$, with $m_j$ tasks in class $j$. Let $A$ denote the canonical reserved days and $T$ the other $n$ slots. Assigning $p\in A$ to deadline $d_j$ requires $p\le d_j$. It can then use any $t\in T$ satisfying $t\le p+d_j$. A simple reserved-day → deadline-class → slot network loses $p$ when flows merge at a deadline node. For example, consider two tasks of deadline 4 with reserved days 2 and 4 and slots 7 and 8. Both slots are reachable from reserved day 4, while reserved day 2 cannot reach even 7. A shared deadline node of capacity 2 would incorrectly admit a full flow. [Definition of Position Matching](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-## 1. 在哪一天会少一个空位
+## 1. When is the calendar one slot short?
 
-设 $y_{pj}$ 是把预留日 $p$ 分给第 $j$ 类的分数量，每行和为 1，每类和为 $m_j$，且 $p>d_j$ 时 $y_{pj}=0$。定义
+Let $y_{pj}$ be the fractional amount of reserved day $p$ assigned to class $j$, with row sums 1, class sums $m_j$, and $y_{pj}=0$ when $p>d_j$. Define
 
 $$
  X_j(u)=\sum_{p\le u}y_{pj},\qquad C(s)=|\{t\in T:t\le s\}|.
 $$
 
-第 $s$ 天或以前必须得到空位的任务量为 $L(s)=\sum_j X_j(s-d_j)$。所以 $y$ 能配到分数空位，当且仅当 $L(s)\le C(s)$ 对所有 $s$ 成立。每份 $(p,j)$ 质量能用的空位是前缀，按最晚可用日 $p+d_j$ 升序分空位即可证明充分性。对整数分派同样成立。只需检查 $s=t-1$（$t\in T$），因为两个空位之间 $C$ 不变而 $L$ 单调不降。密度至多为 1 时，已有的分数匹配给出这样的 $y$，也可直接用上述线性约束求它。[分数可行性](cycle_rounding.md#5-回到-2-visits) [前缀 Hall 条件](matching.md#3-用-hall-条件消去全部配对变量)
+The mass of tasks requiring a slot by day $s$ is $L(s)=\sum_j X_j(s-d_j)$. Thus $y$ admits a fractional slot matching exactly when $L(s)\le C(s)$ for all $s$. The slots available to each unit of $(p,j)$ mass form a prefix, so assigning slots by increasing latest eligible date $p+d_j$ proves sufficiency. The same holds for integral assignments. Only $s=t-1$ ($t\in T$) need checking, since between slots $C$ is constant and $L$ is nondecreasing. At density at most 1 the known fractional matching gives such an assignment $y$. The linear constraints above can also be solved for it directly. [Fractional feasibility](cycle_rounding.md#5-return-to-2-visits) · [Prefix Hall condition](matching.md#3-eliminating-all-pairing-variables-with-halls-condition)
 
-## 2. 用一次单位容量流同时舍入各类的前缀
+## 2. Rounding all class prefixes with one unit-capacity flow
 
-对每种期限分别将它的行质量 $y_{pj}$ 按 $p$ 从早到晚排成长度 $m_j$ 的线段，在整数处切为 $m_j$ 段，每段代表一个任务。左侧是预留日，右侧是这些单位段。若 $p$ 的质量在某个段内占有正长度，就连一条容量为 1 的边。源到每行、每段到汇也各有一条容量为 1 的边。
+For each deadline separately, arrange its row masses $y_{pj}$ in increasing order of $p$ on a line segment of length $m_j$. Cut it at integer coordinates into $m_j$ segments, each representing a task. The left vertices are reserved days and the right vertices are these unit segments. Add a unit-capacity edge wherever the mass of $p$ overlaps a segment in positive length. Also add unit-capacity edges from the source to each row and from each segment to the sink.
 
-用相交的长度作流，每行和每段都恰好流过 1。由整数最大流定理，这张图有整数满流。读出匹配后，每行正好领一种期限，各类任务数精确保持。每个 $(p,j)$ 的质量至多为 1，最多连到两个单位段，故中间边数至多为 $2nq$。这种按顺序切单位段再取匹配的技巧来自 Shmoys–Tardos 的指派舍入。[原论文，第 2 节](https://www.cs.cornell.edu/~eva/Approx.Algorithm.Generalized.Assignment.Prob.pdf)
+Use overlap lengths as flows. Each row and segment then carries exactly 1. By integrality of maximum flow, the graph has an integral full flow. Reading off the matching assigns exactly one deadline to each row and preserves all class counts. Each $(p,j)$ has mass at most 1 and meets at most two unit segments, so there are at most $2nq$ internal edges. This technique of ordering mass, cutting unit segments, and taking a matching comes from Shmoys–Tardos assignment rounding. [Original paper, Section 2](https://www.cs.cornell.edu/~eva/Approx.Algorithm.Generalized.Assignment.Prob.pdf)
 
-设整数分派的各类前缀数为 $\widehat X_j(u)$。前 $X_j(u)$ 单位的质量完全填满了 $\lfloor X_j(u)\rfloor$ 段，至多碰到 $\lceil X_j(u)\rceil$ 段，所以**每个**整数满流都满足
+Let $\widehat X_j(u)$ denote class prefix counts in the integral assignment. The first $X_j(u)$ units of mass completely fill $\lfloor X_j(u)\rfloor$ segments and intersect at most $\lceil X_j(u)\rceil$, so **every** integral full flow satisfies
 
 $$
 \lfloor X_j(u)\rfloor\le\widehat X_j(u)\le\lceil X_j(u)\rceil.
 $$
 
-**结论。** 令
+**Consequence.** Let
 
 $$
 B(y)=\max\left(0,\max_{t\in T}\left[\sum_j\lceil X_j(t-1-d_j)\rceil-C(t-1)\right]\right).
 $$
 
-从任一上述满流出发，至少能将 $n-B(y)$ 个任务的两次访问排好。特别地，$B(y)=0$ 时给出全部任务的排程。
+From any such full flow we can schedule both visits of at least $n-B(y)$ tasks. In particular, $B(y)=0$ gives a schedule for every task.
 
-证明只需再做一个前缀二分图匹配。给每行 $p$ 连上不迟于它所领截止日 $p+d_j$ 的空位。由 Hall 缺额公式，最大匹配漏掉的行数恰为 $\max_s(\sum_j\widehat X_j(s-d_j)-C(s))_+$，至多为 $B(y)$。也可以把行按截止日升序排列，依次尝试最早的未用空位。一行连这个空位都够不到，就跳过该行。最后删去未用日期，保留下来的任务首次访问和访问间隔仍满足期限。
+One more prefix bipartite matching proves the claim. Connect each row $p$ to slots no later than its assigned due date $p+d_j$. By Hall's deficiency formula the maximum matching misses exactly $\max_s(\sum_j\widehat X_j(s-d_j)-C(s))_+$ rows, at most $B(y)$. Equivalently, sort rows by due date and try the earliest unused slot in turn, skipping a row if even that slot is too late. Finally remove unused dates. The retained tasks still meet their first-visit and gap deadlines.
 
-取某一日 $s$，若 $r_s$ 项 $X_j(s-d_j)$ 不是整数，且 $r_s>0$，分别向上取整的总增量严格小于 $r_s$。原分数值的和至多为整数 $C(s)$，所以该割最多缺 $r_s-1$。只有 $d_j<s<2d_j$ 的期限可能在该日有非整数项，因为 $p$ 介于 1 和 $d_j$。因此密度至多为 1 时，**至多删去 $q-1$ 个任务就一定可排**，还可把这个数收紧为 $\max_{s=t-1}(|\{j:d_j<s<2d_j\}|-1)_+$。这是对缺少多少个完整任务的保证。
+Fix a day $s$. If $r_s$ terms $X_j(s-d_j)$ are nonintegral and $r_s>0$, their total increase on rounding up individually is strictly less than $r_s$. The fractional values sum to at most the integer $C(s)$, so this cut has deficit at most $r_s-1$. Only deadlines satisfying $d_j<s<2d_j$ can have a nonintegral term on this date, since $p$ lies between 1 and $d_j$. Thus at density at most 1, **removing at most $q-1$ tasks always suffices for schedulability**, and the bound can be tightened to $\max_{s=t-1}(|\{j:d_j<s<2d_j\}|-1)_+$. This bounds the number of complete tasks lost.
 
-**只剩一个可能超载的割。** 若只有一个 $s_0=t-1$ 的上取整和超过 $C(s_0)$，给第一张图中 $p+d_j\le s_0$ 的边费用 1，其余费用 0，求最小费用满流。原分数流的费用是 $L(s_0)\le C(s_0)$，所以整数最优流的费用也至多为 $C(s_0)$。其他日期由上取整界保证，全体任务可排。这个判据对任意期限种数成立。
+**A single potentially overloaded cut.** If just one $s_0=t-1$ has a sum of ceilings exceeding $C(s_0)$, assign cost 1 to edges in the first graph satisfying $p+d_j\le s_0$ and cost 0 to the rest. Find a minimum-cost full flow. The original fractional flow costs $L(s_0)\le C(s_0)$, so an optimal integral flow costs at most $C(s_0)$. The ceiling bound handles all other dates and all tasks are schedulable. This criterion applies to any number of deadlines.
 
-例如期限 $(8,10,11)$、重数 $(2,1,7)$ 的十任务检查例中，只有第 15 天可能超载。三类分数前缀为 $(1.5,1,2.5)$，有五个空位。直接取上界得到六项，最小费用满流能让该日前到期的行数至多为五，最后十个任务都配好。[分数数据与可运行的检查程序](../scripts/check_flow_rounding.py)
+For example, in the ten-task check with deadlines $(8,10,11)$ and multiplicities $(2,1,7)$ only day 15 can overload. The three fractional class prefixes are $(1.5,1,2.5)$, and five slots are available. The sum of ceilings is six, but a minimum-cost full flow makes at most five rows due by that day and all ten tasks can be matched. [Fractional data and executable check](../scripts/check_flow_rounding.py)
 
-## 3. 原来的两条十六环给出不同答案
+## 3. Different outcomes for the two original 16-cycles
 
-从两端各占一半的匹配出发，每条边标上能用的最短期限。在下列两个实例，中点各标签的质量恰好等于需求，故直接得到 $y$。
+Start with an even mixture of the two endpoint matchings and label each edge with its shortest eligible deadline. In both instances below, the midpoint mass of each label equals its required count, directly giving $y$.
 
-| 实例 | $B(y)$ | 可能超载的检查日 $s=t-1$ | 两次匹配实际排好的任务 |
+| Instance | $B(y)$ | Potentially overloaded check dates $s=t-1$ | Tasks actually scheduled by the two matchings in succession |
 |---|---:|---|---:|
-| 37 个任务，四种期限 | 0 | 无 | 37 |
-| 81 个任务，五种期限 | 1 | $103,104,\ldots,114$ | 80 |
+| 37 tasks, four deadlines | 0 | None | 37 |
+| 81 tasks, five deadlines | 1 | $103,104,\ldots,114$ | 80 |
 
-在 37 任务实例中，以前固定环外配对会使舍入失败。现在只固定环外预留日所领的期限，允许重新分配全体空位，任意第一阶段满流都能排好。[原十六环](four_deadlines.md#1-一个无法单独舍入的十六环)
+In the 37-task instance, fixing the external pairs previously prevented rounding. Fixing only the deadlines of external reserved days and permitting all slots to be reassigned allows every first-stage full flow to give a complete schedule. [Original 16-cycle](four_deadlines.md#1-a-16-cycle-that-cannot-be-rounded-in-isolation)
 
-在 81 任务实例中，单看 $s=103$ 时各类被迫在当天或以前拿到空位的分数任务量依次为 $(8.5,0.5,0,0,13)$，合计 22，恰好有 22 个空位。分别向上取整就成了 23。这一例还可以证明，**若所有环外行保留原期限，即使整张图的空位都允许重配，也排不齐 81 个任务**。
+In the 81-task instance, at $s=103$ the fractional task masses forced to take a slot by that date are $(8.5,0.5,0,0,13)$ by class. Their total is 22, exactly the number of slots available. Rounding each up gives 23. In this example, **fixing the original deadlines on all external rows prevents scheduling all 81 tasks even when every slot of the graph can be rematched**.
 
-理由是固定期限的一行总可优先取仍能到达的最晚空位。若原解给它较早的空位，与持有最晚空位的行互换即可，另一行得到更早的日期。在原构造中，先处理 57 条原配对为 $(p,p+85)$ 的环外行，各自可取 $p+85$。再处理最后八行 $78,\ldots,85$，它们都能到达全部余下空位，可以取最大的八个，即原来的 $P+85$。其余八条环外行期限 68、预留日至多为 30，够不到最早的环内空位 103，只能用原来留给它们的八个空位。这恰好把原来的八个环内空位 $Y$ 留下。环内四种短期限各需两条，期限之和等于间隔之和 560，逐条取等只得原十六环的两个匹配，均不达标。结合上界，允许全图空位重配且固定环外行期限时，最优值恰为 80。放开环外行的期限选择后，原实例已有完整排程。[构造、等号边与完整排程](exterior_exchange.md)
+Indeed, a row with fixed deadline may always take the latest remaining slot it can reach. If a solution gives it an earlier slot, swap with the row holding the latest slot. The other row gets an earlier date. In the original construction, first process the 57 external rows originally paired as $(p,p+85)$, each taking $p+85$. Next process the last eight rows $78,\ldots,85$, which can reach every remaining slot. They can take the eight largest, originally $P+85$. The eight other external rows have deadline 68 and reserved days at most 30, so cannot reach even the first internal slot 103. They must use their eight originally designated slots. This leaves precisely the original eight internal slots $Y$. Two edges are required for each of the four short deadlines. The deadline sum equals the gap sum, 560, so equality on every edge forces one of the two original cycle matchings. Both miss their quotas. With the upper bound, the optimum when all slots can be rematched but the external deadlines are fixed is exactly 80. Allowing the external row deadlines to change gives a complete schedule for the original instance. [Construction, equality edges, and complete schedule](exterior_exchange.md)
 
-单位密度的五期限放大族也有相同的结论。固定行可以依次取各自的 $p+D$、最大的八个空位和专留的八个早空位，最后八条环内边仍被等号强制。环内分数均为一半，它们对 $X_j(s-d_j)$ 的贡献只在原八个环内空位的 $g$ 倍处发生变化。将八行的两种标签逐一代入，在 $103g\le s<115g$ 期间恰有两个半整数项，其余时刻全部为整数。环外贡献全为整数，所以 $B(y)\le1$。上面的不可行性给出另一方向，故依然恰好缺一条。[单位密度放大族](exterior_exchange.md#4-密度恰好为-1-的同一构造)
+The same holds in the unit-density five-deadline scaled family. The fixed rows may successively take their respective $p+D$, the eight largest slots, and the eight designated early slots. Equality again forces the last eight internal edges. The internal fractions are all one half. Their contribution to $X_j(s-d_j)$ changes only at the original eight internal slots scaled by $g$. Substituting both labels on each of the eight rows gives precisely two half-integral terms during $103g\le s<115g$. All terms at other times are integral. External contributions are integral throughout, so $B(y)\le1$. Infeasibility above gives the reverse bound, leaving exactly one missing task. [Unit-density scaled family](exterior_exchange.md#4-the-same-construction-at-density-exactly-one)
 
-## 4. 半整数起点还给出一个 2-SAT 判据
+## 4. A 2-SAT criterion from a half-integral starting point
 
-如果 $y_{pj}\in\{0,1/2,1\}$，第一张图上的正流量也只有 $1/2$ 和 1。去掉流量为 1 的孤立配对后，每个顶点的度恰为 2，各连通分量都是偶环。每条环的两种交替匹配用一个布尔变量表示。这里的环是在预留日和期限类的单位段之间。
+If $y_{pj}\in\{0,1/2,1\}$, the positive flows in the first graph are also only $1/2$ and 1. Remove isolated pairs of flow 1. Every remaining vertex has degree 2, and every component is an even cycle. Represent the two alternating matchings of each cycle by a Boolean variable. These cycles are between reserved days and the unit segments of deadline classes.
 
-对每个检查日 $s$，分别计算每个环两种选择中有多少行满足 $p+d_j\le s$。两种计数相同的环只贡献一个常数。若某个可能超载的割至多依赖两个环，枚举这至多两个变量的四种取值，每个使计数超过 $C(s)$ 的取值组合都给出一条至多含两个文字的禁止子句。因此，若所有可能超载的割都满足此条件，**在这张单位段图中能否选到完整排程恰好是 2-SAT**。一个满足赋值给出第一张图的满流，空位按截止日升序即可配好。可用蕴含图的强连通分量判定。[Aspvall、Plass 与 Tarjan](https://doi.org/10.1016/0020-0190(79)90002-4)
+For each check date $s$, count the rows with $p+d_j\le s$ under each choice for each cycle. Cycles with equal counts for their two choices contribute a constant. If a potentially overloaded cut depends on at most two cycles, enumerate the at most four assignments to these variables. Each combination exceeding $C(s)$ gives a forbidden-assignment clause of at most two literals. Thus if all potentially overloaded cuts satisfy this condition, **choosing a complete schedule in this unit-segment graph is exactly a 2-SAT problem**. A satisfying assignment gives a full flow in the first graph, after which slots can be matched in due-date order. Strongly connected components of the implication graph decide feasibility. [Aspvall, Plass, and Tarjan](https://doi.org/10.1016/0020-0190(79)90002-4)
 
-一个容易检查的充分条件是，每个可能超载的日期至多有两项 $X_j(s-d_j)$ 不是整数。每个这样的前缀只切到一个单位段，这个段落在哪一侧只由其所在的环决定。
+An easily checked sufficient condition is that at most two terms $X_j(s-d_j)$ are nonintegral at each potentially overloaded date. Each such prefix cuts only one unit segment, and which side receives it depends only on its cycle.
 
-在 81 任务例子里，矛盾能缩到两天。记 $a,b,c,e$ 分别指预留日 34 取期限 69、35 取 68、37 取 68、38 取 69。它们取另一期限时分别为 71、72、71、72。第 68 类到预留日 37、第 69 类到预留日 38、第 71 类到预留日 37，扣除环外固定行后的分数前缀都恰为 1。整数满流因此保持
+In the 81-task example two dates suffice for a contradiction. Let $a,b,c,e$ respectively indicate row 34 receiving deadline 69, row 35 receiving 68, row 37 receiving 68, and row 38 receiving 69. Their alternative deadlines are 71, 72, 71, and 72 respectively. The fractional prefixes of class 68 through row 37, class 69 through row 38, and class 71 through row 37 are exactly 1 after subtracting fixed external rows. The integral full flow therefore preserves
 
 $$
 b+c=1,\qquad a+e=1,\qquad(1-a)+(1-c)=1 .
 $$
 
-所以 $b=a$、$c=e=1-a$。到第 103 天有 22 个空位，环外已有 21 行到期，环内到期数是 $a+b$，迫使 $a=0$。到第 107 天有 26 个空位，环外 23 行到期，环内的 34、35 两行必到期，再加 $c+e$，迫使 $a=1$。这对日期在所用的单位段流图上给出两个矛盾子句。允许环内行任意更换期限后，这两个日期可以同时满足。第 6 节列出了在该范围内足以推出矛盾的八个日期。
+Thus $b=a$ and $c=e=1-a$. By day 103 there are 22 slots. Of the external rows, 21 are due, while $a+b$ internal rows are due, forcing $a=0$. By day 107 there are 26 slots and 23 external rows are due. Internal rows 34 and 35 are necessarily due, together with $c+e$, forcing $a=1$. These two dates give conflicting clauses in this unit-segment flow graph. If the internal rows can change deadlines freely, both dates can be satisfied together. Section 6 lists eight dates sufficient to force a contradiction under that restriction.
 
-## 5. 与拟阵交和 Exact Matching 的关系
+## 5. Connections to matroid intersection and Exact Matching
 
-还有一种精确表述。以合法选择 $(p,j)$ 为元素，取 $n$ 个元素，须同时独立于三个拟阵。第一个是每行至多取一项的分割拟阵，第二个是第 $j$ 类至多取 $m_j$ 项的分割拟阵。第三个要求选中的元素能匹配到不同空位，是横截拟阵；因邻居是前缀，它的独立性恰好由第 1 节的嵌套日期割刻画。取满 $n$ 就自动用足每类。普通的两个拟阵交定理覆盖其中两套约束，第三套在这里有特殊的日历结构。[Edmonds 与 Fulkerson 的横截拟阵](https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn3p147_A1b.pdf)
+There is another exact formulation. Use legal choices $(p,j)$ as elements and select $n$ elements independent in three matroids simultaneously. The first partition matroid permits at most one choice per row, and the second permits at most $m_j$ choices for class $j$. The third is a transversal matroid requiring the selected elements to match to distinct slots. Because their neighbors are prefixes, the nested calendar cuts of Section 1 characterize independence exactly. Selecting $n$ elements automatically fills each class. Ordinary two-matroid intersection covers two sets of constraints. The third has a special calendar structure here. [Edmonds and Fulkerson on transversal matroids](https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn3p147_A1b.pdf)
 
-对单个输入，ICALP 2026 已经给出了归约到 Exact Matching 的算法，每个预留日簇的期限种数有常数上界时得到随机多项式判定。要从密度条件推出所有这类输入都有解，还需利用日期结构。上面流方法中待处理的是若干日期割同时紧张时，怎样调整行的期限分派或选取新的分数支持。[ICALP 2026，定理 36 与推论 37](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+For a single input, ICALP 2026 gives a reduction to Exact Matching and a randomized polynomial-time decision algorithm when the number of distinct deadlines per reserved-day block is bounded by a constant. Deducing existence for all such inputs from density also requires the date structure. For the flow approach, the remaining issue is how to adjust row deadlines or choose new fractional support when several calendar cuts are tight simultaneously. [ICALP 2026, Theorem 36 and Corollary 37](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-## 6. 全图上任意两个日期可以同时保住
+## 6. Any two dates can be preserved simultaneously on the full graph
 
-**双日期引理。** 任取两个日期 $u<v$，允许每个预留日 $p$ 领取任一满足 $d_j\ge p$ 的期限。若存在满足行和、类重数及这两个日期容量的分数分派，就有一个满足同样条件的整数分派。期限种数任意。预先固定一些行的期限时，只要分数见证也满足这些固定条件，结论仍成立。
+**Two-date lemma.** Choose any two dates $u<v$ and allow each reserved day $p$ any deadline satisfying $d_j\ge p$. If a fractional assignment satisfies the row sums, class multiplicities, and capacities at those two dates, then an integral assignment meets the same conditions. The number of deadline classes is unrestricted. The result also holds with some row deadlines fixed in advance, provided the fractional witness respects them.
 
-将每个期限 $d_j$ 展开成 $m_j$ 列，所有列按期限由大到小排列。分数分派 $y_{pj}$ 可均摊到同期限的列，每行每列的和都是 1。日期 $s$ 的约束等价于至少 $n-C(s)$ 条选中边在该日之后才到期。能作出这一贡献的边集为
+Expand each deadline $d_j$ into $m_j$ columns and sort all columns by decreasing deadline. Spread fractional assignment $y_{pj}$ equally among the columns of the same deadline. Each row and column sums to 1. The constraint at date $s$ is equivalent to requiring at least $n-C(s)$ selected edges to fall due after that date. The contributing edges are
 
 $$
 G_s=\{(p,d):d\ge\max(p,s+1-p)\}.
 $$
 
-在每行内，$G_v\subseteq G_u\subseteq E=\{(p,d):d\ge p\}$ 分别都是列的前缀。以三者作为三个等级，两个整数配额依次为 $n-C(v)$ 和 $n-C(u)$。三等级舍入定理给出所需的整数完全匹配。若若干行的期限已固定，先删掉这些行和相应的期限副本，再从每个日期的容量中扣去固定行在该日及以前的到期数。余图仍有同一个列序，剩余配额小于零时可取零。[三等级舍入定理](cycle_rounding.md#1-要舍入的是什么)
+Within every row, each of $G_v\subseteq G_u\subseteq E=\{(p,d):d\ge p\}$ is a column prefix. Use them as three levels, with the two integer quotas $n-C(v)$ and $n-C(u)$ respectively. Three-level rounding gives the required integral perfect matching. If some rows have fixed deadlines, first remove these rows and their corresponding deadline copies, and subtract the number of fixed rows due by each date from its capacity. The remaining graph still has the same column order. Any negative remaining quota can be set to zero. [Three-level rounding theorem](cycle_rounding.md#1-what-is-being-rounded)
 
-因此，如果全图上至多有两个日期可能超载，并且有分数见证，就能排好全部任务。“可能超载”可以逐日求出，给 $p+d\le s$ 的合法边权重 1，其余权重 0，求一次最大权完美匹配。如果这个最大值已经不超过 $C(s)$，任何合法的期限分派都保得住当天。第 2 节的向上取整界只控制相应的单位段图，放开单位段限制以后应重新检查日期。
+Consequently, if at most two dates can overload on the full graph and a fractional witness exists, all tasks can be scheduled. Potential overload can be checked separately for each date by assigning weight 1 to eligible edges satisfying $p+d\le s$ and 0 to the rest, then finding a maximum-weight perfect matching. If its value is at most $C(s)$, every legal deadline assignment respects that date. The ceiling bound in Section 2 controls only the corresponding unit-segment graph. Dates must be rechecked once the unit-segment restriction is removed.
 
-### 81 任务实例究竟需要多少个日期才会冲突
+### How many dates are needed for a conflict in the 81-task instance?
 
-仍固定第 3 节的 73 个环外行的期限，所有空位都可重配，八个环内行可自由领取 $68,69,71,72$ 各两次。此时 $8!/(2!)^4=2520$ 个分派中有 **1728** 个同时满足第 103、107 天。用日期容量证明这个受限实例无解，唯一的最小日期集合是
+Again fix the deadlines of all 73 external rows from Section 3 and allow every slot to be rematched. The eight internal rows may freely take two copies each of $68,69,71,72$. Of the $8!/(2!)^4=2520$ assignments, **1728** satisfy days 103 and 107 together. The unique minimum set of dates whose capacities prove infeasibility of this restricted instance is
 
 $$
 S=\{102,104,106,107,109,110,112,114\}.
 $$
 
-1728 可以直接计数。称 68、69 为短标签。第 103 天剩一个空位，当且仅当行 34 取短标签、行 35 取 68 时超载。若行 34 取 68，有 $6!/(2!)^3=90$ 种，取 69 则有 $6!/(2!)^2=180$ 种。第 107 天剩三个空位，行 34、35 必到期，当且仅当行 37、38 都取短标签时超载，占所有分派的 $(4/8)(3/7)$，共有 540 种。同时超载时，四个短标签都在这四行上，行 35 取 68，另一个 68 有三个可放位置，剩余四行中有两行取 71，共 $3\binom42=18$ 种。由容斥，两日期均合格的分派有 $2520-270-540+18=1728$ 种。
+The count 1728 follows directly. Call 68 and 69 short labels. Day 103 has one remaining slot. It overloads exactly when row 34 has a short label and row 35 has 68. There are $6!/(2!)^3=90$ assignments when row 34 takes 68 and $6!/(2!)^2=180$ when it takes 69. Day 107 has three remaining slots. Rows 34 and 35 are necessarily due, so overload occurs exactly when rows 37 and 38 both take short labels. This is a fraction $(4/8)(3/7)$ of all assignments, or 540. For simultaneous overload all four short labels occur on these four rows. Row 35 takes 68, the other 68 has three possible positions, and two of the remaining four rows take 71, giving $3\binom42=18$ assignments. Inclusion–exclusion gives $2520-270-540+18=1728$ assignments satisfying both dates.
 
-令 $Y=(103,105,107,108,110,111,113,115)$ 为八个原环内空位（升序）。从全图容量 $C(s)$ 扣除环外已到期行数后，八个 $s=Y_i-1$ 上的容量依次为 $0,1,\ldots,7$。设 $u_1\le\cdots\le u_8$ 是环内 $p+d(p)$ 的有序值。满足 $S$ 就要求 $u_i\ge Y_i$。另一方面，$\sum_i u_i=\sum_iY_i$，故每个 $u_i=Y_i$。这样每行只能沿原十六环的等号边配到一个 $Y_i$。两个可能的完美匹配都没有把四种期限各用两次。[等号边和两种配法](exterior_exchange.md#2-为什么任意一条环外边都不够)
+Let $Y=(103,105,107,108,110,111,113,115)$ denote the eight original internal slots in increasing order. After subtracting the external rows already due from the full capacity $C(s)$, the capacities at the eight $s=Y_i-1$ are $0,1,\ldots,7$ respectively. Let $u_1\le\cdots\le u_8$ be the sorted values of the internal $p+d(p)$. Satisfying $S$ requires $u_i\ge Y_i$. On the other hand $\sum_i u_i=\sum_iY_i$, so every $u_i=Y_i$. Each row must therefore match a $Y_i$ via an equality edge of the original 16-cycle. Neither of its two perfect matchings uses each of the four deadlines twice. [Equality edges and the two matchings](exterior_exchange.md#2-why-no-single-external-edge-suffices)
 
-每个日期又都是必要的。按预留日 $(34,35,38,41,44,43,40,37)$ 的顺序，下表各行给出一个只在指定日期超过全图容量的分派。比如第一行的八个有序到期日为 $(102,106,107,108,110,111,113,115)$，其余日期均有足够空位。验证时可直接在第 101 至 115 天依次使用剩余容量 $(0,0,1,1,2,2,3,4,4,5,6,6,7,7,8)$。此前八行均未到期，此后八个 $Y_i$ 均已到达，而且固定行在 $Y$ 以外原有完整配对。
+Every date is necessary. In reserved-day order $(34,35,38,41,44,43,40,37)$, each row of the table gives an assignment exceeding the full graph capacity only on the specified date. For example, the eight sorted due dates in the first row are $(102,106,107,108,110,111,113,115)$, and every other date has enough slots. To verify, use the remaining capacities $(0,0,1,1,2,2,3,4,4,5,6,6,7,7,8)$ in order from days 101 through 115. Before that none of the eight rows is due. Afterward all eight $Y_i$ have arrived, and outside $Y$ the fixed rows already had a complete matching.
 
-| 唯一超载日 | 八行依次领取的期限 |
+| Only overloaded date | Deadlines assigned to the eight rows, in order |
 |---:|---|
 | 102 | 68, 72, 68, 69, 69, 72, 71, 71 |
 | 104 | 69, 69, 72, 72, 71, 68, 68, 71 |
@@ -118,4 +118,4 @@ $$
 | 112 | 69, 72, 68, 69, 68, 72, 71, 71 |
 | 114 | 69, 72, 72, 68, 69, 71, 71, 68 |
 
-所以任何足以推出矛盾的日期集合都必须包含整个 $S$。这个障碍来自固定环外行的期限。放开这些行，原实例已有完整排程。[逐日枚举与双日期舍入复核](../scripts/check_flow_rounding.py) [全图排程](exterior_exchange.md#3-改动两条就够)
+Thus any set of dates sufficient for a contradiction must contain all of $S$. This obstruction arises from fixing external row deadlines. Releasing them gives a complete schedule for the original instance. [Day-by-day enumeration and two-date rounding check](../scripts/check_flow_rounding.py) · [Schedule on the whole graph](exterior_exchange.md#3-changing-two-external-edges-suffices)

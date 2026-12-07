@@ -1,47 +1,47 @@
-# 一个公共期限收紧时容纳任意第三种期限
+# Accommodating an arbitrary third deadline when one common deadline is tightened
 
-**定理。** 设 $g,w,k$ 为正整数，$a,b\ge80(w+k)$。下面任一对期限 $(d,f)$ 均可：
+**Theorem.** Let $g,w,k$ be positive integers and $a,b\ge80(w+k)$. Either of the following pairs of deadlines $(d,f)$ is allowed,
 $$
-(d,f)=(2g,3g-w)\quad\text{或}\quad(d,f)=(2g-w,3g).
+(d,f)=(2g,3g-w)\quad\text{or}\quad(d,f)=(2g-w,3g).
 $$
-期限为 $d,f,e$ 的任务分别有 $a,b,k$ 项，$e$ 为任意正整数。只要总密度至多为 1，便有三访排程。特别地，这覆盖 $w=k=1$、两组重数都至少为 160 的全部规模及全部 $e$。[排程程序和逐日核验](../scripts/check_perturbed_rare_frames.py)
+The multiplicities of deadlines $d,f,e$ are $a,b,k$ respectively, with arbitrary positive integer $e$. Total density at most 1 guarantees a three-visit schedule. In particular this covers all scales and all $e$ when $w=k=1$ and both ordinary groups have at least 160 tasks. [Scheduling program and day-by-day checks](../scripts/check_perturbed_rare_frames.py)
 
-这里先将[精确 $2g,3g$ 情形的四个小排程](sparse_exact_two_three.md)放在普通列中，再用[五列排程](two_three_frame.md)把每行普通列的起点向前移，使所有受收紧影响的普通任务至少省出 $w$ 天。
+We place the [four small schedules for exact $2g,3g$](sparse_exact_two_three.md) in ordinary columns, then use the [five-column schedules](two_three_frame.md) to advance the start of the ordinary columns across rows so that each affected ordinary task saves at least $w$ days.
 
-## 原五列排程在九行上的性质
+## Properties of the original five-column schedules over nine rows
 
-收紧 $3g$ 时取原表中需要较长期限 $A$ 的排程，它使用 $(a_0,b_0)=(6,6)$ 个普通任务；收紧 $2g$ 时取需要较长期限 $B$ 的排程，它使用 $(4,9)$ 项。两表中都存在三访日期 $(1,2,3)$ 的 $A$ 任务。将前六行的切点向后延续三行，九行的切点为
+When tightening $3g$ use the original schedule requiring the longer deadline for $A$, which uses $(a_0,b_0)=(6,6)$ ordinary tasks. When tightening $2g$ use the schedule requiring the longer deadline for $B$, which uses $(4,9)$ tasks. Both tables have an $A$ task with visits $(1,2,3)$. Extend the cut positions of the first six rows for three more rows. The nine cuts are
 $$
 (c_1,\ldots,c_9)=(3,3,2,2,1,1,0,0,0).
 $$
-对于原日期 $x>0$，记 $R(x)$ 为其之前的切点数：在第 $r$ 行的前 $c_r$ 列取 $r-1$，其余列取 $r$，并置 $R(0)=0$。逐项检查两张表得到：对普通任务的前三访（从零天开始计），若其标准倍数为 $p=2$ 或 $3$，则每一段 $x\to y$ 都有 $R(y)-R(x)\le p$；等于 $p$ 时有 $y-x\le5p$，收紧的那一组还满足 $y-x\le5p-1$。这一检查包括第七、八行的第三访，程序中的 `audit_outer_seeds` 直接从原两张表计算。
+For original day $x>0$ let $R(x)$ count the preceding cuts. In the first $c_r$ columns of row $r$ its value is $r-1$ and in the other columns it is $r$. Set $R(0)=0$. Checking both tables task by task gives the following for the first three visits, counting from day zero. With standard multiplier $p=2$ or $3$, each gap $x\to y$ satisfies $R(y)-R(x)\le p$. At equality with $p$ we have $y-x\le5p$, and for the tightened group $y-x\le5p-1$. This includes third visits in rows seven and eight. The program's `audit_outer_seeds` computes these facts from the two original tables.
 
-每个原列复制成 $w$ 个相邻列，先保留这 $5w$ 列，每行其余 $H=g-5w$ 列插在第 $c_r w$ 个保留列之后。原表每个任务复制成 $w$ 项，仍按列内顺序访问。若一段跨 $p$ 个切点，实日历长度至多为 $pH+5pw=pg$，收紧组至少还能减去 $w$ 天。跨少于 $p$ 个切点时，间隔至多为 $(p-1)H+39w\le pg-w$。最后一步使用 $6g\ge3a+2b\ge400(w+k)$。因此保留列上的任务满足实际期限。
+Replicate each original column into $w$ adjacent columns. Retain these $5w$ columns and insert the remaining $H=g-5w$ columns of each row after retained column $c_r w$. Replicate each original task $w$ times, keeping the within-column order. A gap crossing $p$ cuts has actual length at most $pH+5pw=pg$, with a further saving of at least $w$ days for the tightened group. A gap crossing fewer than $p$ cuts is at most $(p-1)H+39w\le pg-w$. The last step uses $6g\ge3a+2b\ge400(w+k)$. Tasks in the retained columns therefore meet their actual deadlines.
 
-在插入的 $H$ 列中，普通任务将采用其标准截止行数 $p$，并且在正好跨 $p$ 行时局部列号不增加。所有切点 $c_r$ 非增；更重要的是，对前六行的 $A$ 访问总有 $c_{r+2}\le c_r-1$，且对九行内的 $B$ 访问总有 $c_{r+3}\le c_r-1$。若行差为 $p$，收紧任务由此至少提前 $w$ 天。若行差小于 $p$，间隔至多是 $(p-1)g+(H-1)\le pg-w-1$，因为切点非增且同一行内的普通列连续。首访至迟发生在第 $p$ 行的普通列末尾，日期至多为 $pg-(5-c_p)w\le pg-w$。这样插入区内的所有普通任务也都及时。
+In the $H$ inserted columns the ordinary tasks use their standard deadline of $p$ rows, with nonincreasing local column index when visits are exactly $p$ rows apart. All cuts $c_r$ are nonincreasing. In particular, for $A$ visits in the first six rows we have $c_{r+2}\le c_r-1$, and for $B$ visits in the nine rows we have $c_{r+3}\le c_r-1$. At row difference $p$ this advances a tightened task by at least $w$ days. At row difference smaller than $p$ the gap is at most $(p-1)g+(H-1)\le pg-w-1$ because the cuts are nonincreasing and the ordinary columns are consecutive within each row. The first visit occurs no later than the end of the ordinary columns of row $p$, by day $pg-(5-c_p)w\le pg-w$. Thus all ordinary tasks in the insertion also meet their deadlines.
 
-## 密度比整数余量额外给出多少天
+## Additional days provided by density beyond the integer slack
 
-记 $D=6g-3a-2b$。若收紧的是标准倍数为 $p$ 的组，设这组有 $m$ 项，则原密度乘 $6g$ 后得到
+Let $D=6g-3a-2b$. If the group with standard multiplier $p$ is tightened and has $m$ tasks, multiplying the original density by $6g$ gives
 $$
 (D-\delta)e\ge6gk,\qquad \delta=\frac{(6/p)mw}{pg-w}>0 .
 $$
-因此 $D>0$、$e\ge k$。五列排程满足 $3a_0+2b_0=30$，故剥掉占宽 $5w$ 的保留列后，普通列中的整数余量仍是 $D$。
+Hence $D>0$ and $e\ge k$. The five-column schedules satisfy $3a_0+2b_0=30$, so after removing the retained columns of width $5w$, the integer slack in the ordinary columns is still $D$.
 
-先设 $D<3k$，令 $j=\lfloor D/k\rfloor\in\{0,1,2\}$、$s=(j+1)k-D$。在插入区前端照[四个小排程的已知构造](sparse_exact_two_three.md)先取用量 $j$ 的 $s$ 份，再取用量 $j+1$ 的 $k-s$ 份。令 $P=6g/(j+1)$。前 $s$ 个第三类任务的首访至迟为 $P+s+3w$：首访仍位于第 $P/g+1$ 行的插入区前 $s$ 列，切点带来的推迟至多为 $3w$。由 $P\ge2g>D$，
+First suppose $D<3k$. Set $j=\lfloor D/k\rfloor\in\{0,1,2\}$ and $s=(j+1)k-D$. At the front of the insertion use the [construction with four small schedules](sparse_exact_two_three.md), first taking $s$ copies with usage $j$ and then $k-s$ copies with usage $j+1$. Set $P=6g/(j+1)$. The first $s$ third-class tasks appear by $P+s+3w$, since their first visits stay in the first $s$ inserted columns of row $P/g+1$ and the cuts delay them by at most $3w$. By $P\ge2g>D$,
 $$
 e-P\ge\frac{P(s+\delta)}{D-\delta}\ge s+\frac{2g\delta}{3k}.
 $$
-当收紧 $3g$ 时，末项至少为 $4bw/(9k)$；当收紧 $2g$ 时至少为 $aw/k$。两者都大于 $3w$，所以首访及时。它们的两次回访原本分别至多为 $P$ 或 $k$；切点非增，额外的偏移只会缩短间隔。
+When tightening $3g$ the last term is at least $4bw/(9k)$, and when tightening $2g$ it is at least $aw/k$. Both exceed $3w$, so the first visits are on time. The return gaps were already at most $P$ or $k$ respectively. The nonincreasing cuts can only shorten them.
 
-后 $k-s$ 个第三类任务位于普通列最前的 $3k$ 个位置：若 $j=0$，它们的首访至迟为 $3g+3k+3w\le6g$；若 $j=1$，至迟为 $2g+3k+3w\le3g$；若 $j=2$，在第一行即已三访。对应的 $e$ 分别大于 $6g,3g,2g$。后两访间隔分别至多为 $3g,2g,k$，来自同样的小排程和切点单调性。
+The last $k-s$ third-class tasks occupy the first $3k$ ordinary-column positions. For $j=0$ their first visits are at most $3g+3k+3w\le6g$, and for $j=1$ at most $2g+3k+3w\le3g$. For $j=2$ they finish all three visits in row one. The respective values of $e$ exceed $6g,3g,2g$. The return gaps are respectively at most $3g,2g,k$ by the same small schedules and monotonicity of the cuts.
 
-## 当第三类首访可能很早时
+## When the third class may need an early first visit
 
-若 $D\ge3k$，取 $m_0=\min(k,w)$，把保留列中 $m_0$ 个全在开头三访的 $A$ 任务替换成第三类，将同数 $A$ 放到普通列。普通列的余量遂为 $D-3m_0\ge3(k-m_0)$。给其余 $k-m_0$ 项第三类任务都取用量 3 的小排程，放在普通列开头。
+If $D\ge3k$ take $m_0=\min(k,w)$. Replace $m_0$ retained-column tasks of type $A$ whose visits all occur at the start by third-class tasks, moving the same number of $A$ tasks into ordinary columns. The ordinary columns now have slack $D-3m_0\ge3(k-m_0)$. Use small schedules of usage 3 for all remaining $k-m_0$ third-class tasks at the front of the ordinary columns.
 
-由于首行切点就在第 $3w$ 个保留列之后，现可使第三类占据全日历的前 $3k$ 天。若 $k\le w$，将它们的访问排在原 $3w$ 日小块最前，其余开头三访的 $A$ 在块内排完；若 $k>w$，原来的 $3w$ 天以及紧接着的 $3(k-w)$ 个普通列日期已全部属于第三类。在这 $3k$ 天按相同顺序轮转三遍，首访和回访间隔均不超过 $k\le e$。被重新排序的普通 $A$ 在最初 $3w$ 天即完成，期限显然足够。
+The first row's cut follows retained column $3w$, so the third class can occupy the first $3k$ days of the calendar. If $k\le w$, place their visits at the front of the original $3w$-day block and finish the remaining early $A$ tasks within that block. If $k>w$, the original $3w$ days and the next $3(k-w)$ ordinary-column days already belong to the third class. Cycle through this class three times in fixed order during these $3k$ days. First visits and return gaps are at most $k\le e$. The reordered ordinary $A$ tasks finish within the first $3w$ days, well within their deadline.
 
-两种情形中，每类普通任务最多有 $9w$ 项用在保留列、$4k$ 项用在四种小排程中，故均能选到。对剩余的 $a',b'$ 项和剩余 $h$ 个普通列，整数余量给出 $3a'+2b'\le6h$。每列放两项 $A$ 或三项 $B$；若最后一列需同时容纳两类，只可能是一项 $A$ 与一项 $B$，它们在这一列交替访问即可。所有普通 $A$ 在前六行完成，所有普通 $B$ 在前九行完成，正好符合上面的切点估计。最后压紧未用日期即可。
+In both cases each ordinary class uses at most $9w$ tasks in the retained columns and $4k$ in the four small schedules, so enough tasks are available. For the remaining counts $a',b'$ and remaining $h$ ordinary columns the integer slack gives $3a'+2b'\le6h$. Put two $A$ tasks or three $B$ tasks in each column. If the final column must mix classes, it can only contain one $A$ and one $B$, which can alternate there. All ordinary $A$ tasks finish within six rows and all ordinary $B$ tasks within nine, as the cut estimates require. Compact unused days to finish.
 
-**非统一的收紧量。** 同一证明也允许所选组第 $i$ 项收紧 $w_i$ 天，$0\le w_i\le w$，此时 $\delta=\sum_i(6/p)w_i/(pg-w_i)$。若 $\sum_i w_i\ge7kw$，仍有 $2g\delta/(3k)\ge3w$。另一个充分条件为 $g\ge6k(w+1)$：在 $D<3k$ 时已有 $Ps/D\ge4(w+1)s\ge s+3w$，无需正的 $\delta$。其余环节只用到了最大收紧量 $w$。
+**Nonuniform tightening.** The same proof allows task $i$ of the selected group to be tightened by $w_i$ days with $0\le w_i\le w$, giving $\delta=\sum_i(6/p)w_i/(pg-w_i)$. If $\sum_i w_i\ge7kw$, we still have $2g\delta/(3k)\ge3w$. Another sufficient condition is $g\ge6k(w+1)$, since at $D<3k$ we already have $Ps/D\ge4(w+1)s\ge s+3w$ without requiring positive $\delta$. All remaining steps use only the maximum tightening $w$.

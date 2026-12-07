@@ -1,75 +1,75 @@
-# 同时放大期限与重数，以及提前完成一个期限类
+# Scaling deadlines and multiplicities together, and retiring one class early
 
-## 每个固定实例的充分大整数倍都可排
+## All sufficiently large integer dilations of a fixed instance are schedulable
 
-设第 $i$ 类有 $m_i>0$ 个任务，期限为 $d_i$，且 $\sum_i m_i/d_i\le1$。对任意充分大的**整数** $k$，将各类期限变成 $kd_i$、重数变成 $km_i$，可以给每个任务指定一个以其期限为公差的无限等差日期列，且各列两两不交。保留每项的前三次访问并删去空日，即得 3-Visits 排程。证明允许原实例本身没有无限排程。
+Let class $i$ consist of $m_i>0$ tasks with deadline $d_i$ and assume $\sum_i m_i/d_i\le1$. For every sufficiently large **integer** $k$, replace each deadline by $kd_i$ and each multiplicity by $km_i$. Each task can then be assigned an infinite arithmetic progression of dates with its deadline as common difference, with all progressions pairwise disjoint. Keep each task's first three visits and delete idle days to obtain a 3-Visits schedule. The original instance need not itself have an infinite schedule.
 
-先设密度恰为 1。对每个出现在期限中的素数 $p$，令 $s_p$ 为可被 $p$ 整除的期限类数，并记
+First assume density exactly one. For each prime $p$ occurring in a deadline, let $s_p$ count deadline classes divisible by $p$ and put
 
 $$
 H=\sum_{p}(s_p-1).
 $$
 
-满足下式的每个放大倍数都可排。
+Every dilation factor satisfying the following bound is schedulable.
 
 $$
 k\ \ge\ \max\!\left(1,\left\lceil H\max_i\frac{d_i}{m_i}\right\rceil\right).
 $$
 
-### 按日期模 $k$ 分配任务
+### Assigning tasks by date modulo $k$
 
-把日历分成 $k$ 条子序列，第 $h$ 条为 $h,h+k,h+2k,\ldots$，其中 $1\le h\le k$。在一条子序列上给某个任务指定模 $d_i$ 的一个余数，它在原日历上的周期就是 $kd_i$，首访也在前 $kd_i$ 天内。
+Split the calendar into $k$ subsequences, the one indexed $h$ being $h,h+k,h+2k,\ldots$ for $1\le h\le k$. Assigning a task one residue modulo $d_i$ within a subsequence gives it period $kd_i$ on the original calendar and a first visit within $kd_i$ days.
 
-以下证明稍强的命题。给定基准期限 $d_i$ 和任务数 $N_i\ge H d_i$，若 $L=\sum_iN_i/d_i$ 是正整数，则能把任务分成恰好 $L$ 条这样的子序列，每条只使用一类或两类期限，子序列内的任务周期为 $d_i$。取 $N_i=km_i$ 即得定理。
+We prove a slightly stronger statement. Given base deadlines $d_i$ and task counts $N_i\ge H d_i$, if $L=\sum_iN_i/d_i$ is a positive integer, the tasks fit in exactly $L$ such subsequences. Each uses one or two deadline classes, and each task has period $d_i$ within its subsequence. Taking $N_i=km_i$ proves the theorem.
 
-单独为第 $i$ 类分配一条子序列，可以安置 $d_i$ 个任务。若 $q$ 是 $d_i,d_j$ 的公因数，也可以把一条子序列的模 $q$ 余数分为两部分。任选 $c$ 个余数给 $i$ 类，其余给 $j$ 类。第 $i$ 类由此取得 $c\,d_i/q$ 个模 $d_i$ 的余数，每个余数给一个任务。第 $j$ 类同理取得 $(q-c)d_j/q$ 个模 $d_j$ 的余数。这两个集合恰好覆盖整条子序列，密度份额分别为 $c/q$ 和 $1-c/q$。
+A dedicated subsequence for class $i$ holds $d_i$ tasks. If $q$ is a common divisor of $d_i,d_j$, the residues modulo $q$ of one subsequence can also be split in two. Give any $c$ residues to class $i$ and the others to class $j$. Class $i$ then receives $c\,d_i/q$ residues modulo $d_i$, one per task. Likewise class $j$ receives $(q-c)d_j/q$ residues modulo $d_j$. Together these cover the whole subsequence, with density shares $c/q$ and $1-c/q$.
 
-只需先用少量双类子序列，使每类余下的任务数都成为 $d_i$ 的倍数。
+It suffices to use a few two-class subsequences first so each remaining class count is divisible by $d_i$.
 
-1. 把每个 $N_i/d_i$ 模 1 分解成各素数的素数幂分母部分 $\theta_{ip}\in[0,1)$。具体地，若 $q=p^a$ 是整除 $d_i$ 的最高 $p$ 次幂，取 $\theta_{ip}=c/q$，其中 $c\equiv N_i(d_i/q)^{-1}\pmod q$，$0\le c<q$。此公式保证 $N_i-\sum_{p\mid d_i}d_i\theta_{ip}$ 被每个 $p^a$ 整除，故被 $d_i$ 整除。不同素数的分解模 1 唯一，这是因为在和中清除分母后，可以逐个素数幂取模恢复该部分。
-2. 对每个素数 $p$，选一个 $p$ 次数最高的期限类 $j$。对其余每个 $\theta_{ip}=c/q>0$ 的类 $i$，取一条双类子序列，给 $i$ 份额 $c/q$，给 $j$ 份额 $1-c/q$。由 $q\mid d_j$，上段构造适用。由于 $\sum_i N_i/d_i$ 是整数，分解的唯一性给出 $\sum_i\theta_{ip}\equiv0\pmod1$。因此第 $j$ 类总共收到的份额也恰好模 1 等于 $\theta_{jp}$。
-3. 总共至多使用 $H$ 条双类子序列，每条从所涉及的第 $i$ 类取走少于 $d_i$ 个任务。预算 $N_i\ge H d_i$ 足够。由于已分配的份额模 1 等于 $N_i/d_i$，余下任务数是 $d_i$ 的非负整数倍，全部用单类子序列安置即可。每条子序列的总密度是 1，因此最后恰好用了 $L$ 条。
+1. Decompose each $N_i/d_i$ modulo one into components $\theta_{ip}\in[0,1)$ with prime-power denominators. Specifically, if $q=p^a$ is the largest power dividing $d_i$ of the prime $p$, take $\theta_{ip}=c/q$ with $c\equiv N_i(d_i/q)^{-1}\pmod q$ and $0\le c<q$. Then $N_i-\sum_{p\mid d_i}d_i\theta_{ip}$ is divisible by each $p^a$ and hence by $d_i$. The decomposition over distinct primes is unique modulo one. After clearing denominators, reduction modulo each prime power recovers its component.
+2. For each prime $p$ choose a class with maximal $p$-adic exponent, say $j$. For every other nonzero component $\theta_{ip}=c/q>0$ belonging to class $i$, use one two-class subsequence, giving $i$ the share $c/q$ and $j$ the share $1-c/q$. Since $q\mid d_j$ the preceding construction applies. As $\sum_i N_i/d_i$ is an integer, uniqueness of the decomposition implies $\sum_i\theta_{ip}\equiv0\pmod1$. The total share received by class $j$ is therefore also congruent modulo one to $\theta_{jp}$.
+3. This uses at most $H$ two-class subsequences. Each takes fewer tasks from each participating class $i$ than its deadline $d_i$, so the budget $N_i\ge H d_i$ suffices. Since the allocated share agrees modulo one with $N_i/d_i$, the remaining multiplicity is a nonnegative multiple of $d_i$ and fits in dedicated single-class subsequences. Each subsequence has density one, so exactly $L$ are used.
 
-若原密度 $\rho<1$，可加一个期限 $D=\operatorname{lcm}_i d_i$、重数 $D(1-\rho)$ 的辅助类来凑足密度 1，若期限已出现则可合并。对补齐后的实例应用定理，辅助任务的日期可以留空，真实任务仍在指定的等差日期上访问。取各任务的前三次访问，再删去所有空日，就得到连续的有限排程。
+If the original density is $\rho<1$, add an auxiliary class of deadline $D=\operatorname{lcm}_i d_i$ and multiplicity $D(1-\rho)$ to reach density one, merging if that deadline already occurs. Apply the theorem to the augmented instance and leave the auxiliary dates idle. The genuine tasks retain their assigned progressions. Keep their first three visits and delete idle days to obtain a contiguous finite schedule.
 
-**例。** $(2,3,6)$ 的放大实例对每个 $k\ge2$ 都有无限排程。$k=2$ 时两条子序列的基准任务数向量可选 $(2,0,0)$ 和 $(0,2,2)$。$k=3$ 时可选 $(0,3,0)$、$(1,0,3)$、$(2,0,0)$。三元组表示三类各自在这条子序列上分得的任务数，每条的密度都是 1。任意 $k\ge2$ 都能写成 $2u+3v$，取对应份数的这两套分配即可。
+**Example.** The dilations of $(2,3,6)$ have infinite schedules for all $k\ge2$. For $k=2$ choose base task-count vectors $(2,0,0)$ and $(0,2,2)$ in the two subsequences. For $k=3$ use $(0,3,0)$, $(1,0,3)$ and $(2,0,0)$. Each triple gives the counts of the three classes in its subsequence, which has density one. Any $k\ge2$ can be written $2u+3v$, so take the corresponding numbers of copies of these two allocations.
 
-## 固定一个期限类，完成第三访后释放日期
+## Fixing one deadline class and releasing dates after its third visits
 
-选出期限为 $a$、重数为 $m\le a$ 的类。在前 $3a$ 天里，每当
+Choose a class of deadline $a$ and multiplicity $m\le a$. During the first $3a$ days, whenever
 
 $$
 \left\lfloor tm/a\right\rfloor-\left\lfloor(t-1)m/a\right\rfloor=1
 $$
 
-时占用第 $t$ 天。这个模式每 $a$ 天重复，恰好有 $m$ 个被选余数，每个余数交给一个不同任务。至第 $3a$ 天，该类全部退场。对原期限为 $e$ 的其他任务，设
+holds, occupy day $t$. This pattern repeats every $a$ days with exactly $m$ selected residues, each assigned to a distinct task. The class retires by day $3a$. For each other task of original deadline $e$ set
 
 $$
 g(e)=\max\!\left(\left\lfloor(1-m/a)e\right\rfloor,\ e-3m\right).
 $$
 
-**引理。** 若把其余期限改为 $g(e)$ 后存在 3-Visits 排程，则原实例可排。
+**Lemma.** If replacing all other deadlines by $g(e)$ gives a 3-Visits schedule, the original instance is schedulable.
 
-连续 $e$ 天中，用于该类的日期数至多为 $\lceil em/a\rceil$，因为两端的取整差至多为此值，截去第 $3a$ 天之后的预留只会使占用减少。总共也只用了 $3m$ 个日期。因此每个长度为 $e$ 的原日历窗口都至少含 $g(e)$ 个空日。把其余任务的排程依次放在空日上，首访和相邻访问都满足原期限。这个论证也包括从第 1 天开始的窗口。
+In any $e$ consecutive days the chosen class occupies at most $\lceil em/a\rceil$ dates because the difference of the endpoint floors is at most this value, and truncating reservations after day $3a$ can only decrease occupancy. Only $3m$ dates in total are used. Every window of length $e$ on the original calendar thus contains at least $g(e)$ free days. Place the remaining schedule in order on these days. First visits and return gaps then meet the original deadlines. This includes windows beginning on day one.
 
-### 一个互素的三期限族
+### A three-deadline family with a coprime pair
 
-对任意正整数 $t$ 取下表。
+For any positive integer $t$ use the following table.
 
-| 类 | 期限 | 重数 |
+| Class | Deadline | Multiplicity |
 | --- | ---: | ---: |
 | $A$ | $8t$ | $4t$ |
 | $B$ | $12t+1$ | $3t$ |
 | $C$ | $24t+2$ | $6t+1$ |
 
-总密度为 $1/2+(6t+1+6t)/(24t+2)=1$。给 $A$ 预留前 $24t$ 天的偶数日。其余日期上，两种收紧后的期限分别是
+Total density is $1/2+(6t+1+6t)/(24t+2)=1$. Reserve for $A$ the even days of the first $24t$ days. On the remaining dates the two tightened deadlines are
 
 $$
 g(12t+1)=6t,\qquad g(24t+2)=12t+2.
 $$
 
-最后一式用到了退场以后总占用只有 $12t$ 天。按空日的先后次序轮流给 $B,C$ 两类，每一类内部按任务轮转。每个 $B$ 任务每 $6t$ 个空日获一次访问，每个 $C$ 任务每 $12t+2$ 个空日获一次访问。各保留前三次即得所需排程。
+The last equality uses the fact that only $12t$ days in total are occupied before retirement. Alternate the free dates between classes $B,C$ and cycle through the tasks of each class. Each $B$ task is visited every $6t$ free days, and each $C$ task every $12t+2$ free days. Retain the first three visits to obtain the schedule.
 
-同时 $\gcd(8t,12t+1)=1$，该族在**无限** pinwheel 问题中无解。若有无限排程，记录每项距离上次访问的天数，有限状态中必有一个可重复的环。在该环中每项频率至少为其期限的倒数，总密度 1 迫使每项频率都恰好等于该倒数。因此每项的环上间隔都精确等于期限。任选一个 $A$ 任务和一个 $B$ 任务，两个余数类由中国剩余定理必有交点，同一日期冲突。这说明这里用到了三次访问后退场的性质。期限的公因数也表明该族不来自一个小实例的整数倍放大。
+At the same time $\gcd(8t,12t+1)=1$, and this family has no **infinite** pinwheel schedule. An infinite schedule would yield a repeatable cycle among the finitely many states recording time since each task's last visit. Each task's cycle frequency is at least its reciprocal deadline. Total density one forces equality for each task, so every cyclic gap equals its deadline exactly. Choose any task of class $A$ and any task of class $B$. The Chinese remainder theorem forces their two residue classes to intersect, causing a date conflict. Thus the three-visit construction uses retirement after three visits. The common divisor of the deadlines also rules out this family arising as integer dilations of a smaller instance.
 
-**复核。** 对取自 $2,\ldots,9$ 的至多四种互异基准期限，遍历所有 $0\le r_i<d_i$ 且 $\sum_i r_i/d_i$ 为整数的向量，取 $N_i=H d_i+r_i$。共 631 个向量，逐一验证双类子序列在一个公周期中恰好逐日覆盖、最终总数和各类重数都吻合。对三期限族的 $t=1,\ldots,50,101,521$ 逐日生成排程，并检查所有任务的首访和间隔。可运行 [check_dilations.py](../scripts/check_dilations.py) 复核。
+**Verification.** For up to four distinct base deadlines from $2,\ldots,9$, enumerate all vectors satisfying $0\le r_i<d_i$ with integral $\sum_i r_i/d_i$ and take $N_i=H d_i+r_i$. For all 631 vectors the check verifies exact daily coverage by two-class subsequences over a common period, the final total and all class multiplicities. For the three-deadline family it generates schedules day by day for $t=1,\ldots,50,101,521$ and checks each first visit and gap. Run [check_dilations.py](../scripts/check_dilations.py) to reproduce the checks.

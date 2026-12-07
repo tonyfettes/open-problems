@@ -1,46 +1,46 @@
-# 长期限统一为 $2g$ 时的三行排程
+# A three-row schedule with common long deadline $2g$
 
-**定理。** 有 $m$ 个短任务，期限 $d_i\ge g-1$ 为任意正整数。再有 $2r$ 个期限恰为 $2g$ 的任务，其中 $r=g-m\ge0$。记期限为 $g-1$ 的短任务数为 $h$。若密度至多为一，而且 $h=0$ 或 $r\ge h+2$，则有 3-Visits 排程。正偏差 $d_i-g$ 的种数和大小均不限。[构造与逐日检查](../scripts/check_binary_pair_lift.py)
+**Theorem.** Suppose $m$ short tasks have arbitrary positive integer deadlines $d_i\ge g-1$. Add $2r$ tasks of deadline exactly $2g$, where $r=g-m\ge0$. Let $g-1$ have short-task multiplicity $h$. If density is at most one and either $h=0$ or $r\ge h+2$, a 3-Visits schedule exists. Positive offsets $d_i-g$ may have any number of distinct values of arbitrary size. [Construction and day-by-day verification](../scripts/check_binary_pair_lift.py)
 
-## 把对长期限的要求化成首尾两行的位置比较
+## Reducing the long-deadline conditions to positions in the outer rows
 
-将长任务平分为 $X,Y$ 两个列表，各长 $r$。先画三行，每行 $g$ 格。每个短任务每行一次。第一、三行的剩余格按相同顺序填 $X$，第二行的剩余格依次填 $Y$。在三行末尾追加 $Y,X,Y$ 三个列表。
+Split the long tasks equally into lists $X,Y$ of length $r$. Draw three rows of $g$ cells and place each short task once per row. Fill the remaining cells in rows one and three with $X$ in identical order, and those in row two with $Y$ in order. Append the three lists $Y,X,Y$.
 
-若第一行的第 $j$ 个 $X$ 位在第 $u_j$ 列、第三行的第 $j$ 个 $X$ 位在第 $v_j$ 列，只需 $v_j\le u_j$。其第一次回访间隔为 $2g+v_j-u_j$，第二次为 $g+r+j-v_j\le 2g$。若第二行的第 $j$ 个 $Y$ 位在第 $z_j$ 列，则它的首次访问为 $g+z_j\le2g$，两次回访间隔分别为 $2g+j-z_j\le2g$ 和 $2r\le2g$。
+If the position of rank $j$ for $X$ in row one has column $u_j$ and that of rank $j$ for $X$ in row three has column $v_j$, it suffices that $v_j\le u_j$. Its first return gap is $2g+v_j-u_j$ and its second is $g+r+j-v_j\le 2g$. If the position of rank $j$ for $Y$ in row two has column $z_j$, its first visit is $g+z_j\le2g$ and its return gaps are $2g+j-z_j\le2g$ and $2r\le2g$.
 
-因此可让首尾两行的短任务列集合相同，左右移动的短任务彼此交换这些列。中间一行只要求互不撞格。若 $h=0$，各行原样重复即可。以下设 $h>0$。写 $s_i=d_i-g$。短任务密度至多为 $m/g$，而
+Thus the outer rows can use the same set of short-task columns, with left- and right-moving short tasks exchanging columns. Row two need only avoid collisions. If $h=0$, repeat each row unchanged. Assume $h>0$ and write $s_i=d_i-g$. Short-task density is at most $m/g$, while
 $$
 \frac1{g+s}=\frac1g-\frac{s}{g^2}+\frac{s^2}{g^2(g+s)} .
 $$
-故 $\sum_i s_i\ge\sum_i s_i^2/d_i>0$。于是正偏差之和至少为 $h+1$。把部分正偏差向下调，取有效正偏差 $p_1,\ldots,p_k$，使总和恰好为 $h+1$。其余短任务中的非负偏差可当作零。
+so $\sum_i s_i\ge\sum_i s_i^2/d_i>0$. Thus the positive offsets sum to at least $h+1$. Reduce some of them to obtain effective positive offsets $p_1,\ldots,p_k$ totaling exactly $h+1$. Treat the other nonnegative offsets as zero.
 
-## 一组正偏差如何支付同样多的左移
+## Using positive offsets to pay for leftward moves
 
-以下均用从零开始的局部列号。有效偏差为偶数 $p>0$ 时给它一个长 $2p+1$ 的块。正任务三行分别用列 $0,p,2p$。另有 $p$ 个负任务，第一行分占 $2,4,\ldots,2p$，第二、三行各向左一格。中间一行中负任务占奇数列，正任务占偶数列。首尾两行的占用集合都是 $0,2,\ldots,2p$。
+Use zero-based local columns. For an even effective offset $p>0$ use a block of length $2p+1$. The positive task occupies columns $0,p,2p$ in the three rows. Also include $p$ negative tasks starting in $2,4,\ldots,2p$ and moving left by one in each successive row. In the middle row the negative tasks occupy odd columns and the positive task an even column. The occupied columns in both outer rows are $0,2,\ldots,2p$.
 
-把所有奇数正偏差 $p_1,\ldots,p_k$ 合在一块，只要它们非空。置
+Combine all odd positive offsets $p_1,\ldots,p_k$ into one block if any exist. Put
 $$
 H=\sum_{i=1}^k p_i-1,\qquad
 x_1=0,\quad x_j=2\sum_{i<j}p_i-1\ (2\le j\le k),\quad x_{k+1}=2H.
 $$
-取长 $2H+1$ 的块，让第 $j$ 个正任务从第一行的 $x_j$ 到第三行的 $x_{j+1}$，中间列取 $x_1+p_1-1$（首项）或 $x_j+p_j$（其他项）。当 $k=1$ 时这给出 $0,p_1-1,2p_1-2$。当 $k\ge2$ 时，首尾任务的两步总位移各为 $2p_j-1$，内项的两步各为 $p_j$。中间列互异且全为偶数。再放 $H$ 个负任务，起点依次为 $2,4,\ldots,2H$，每行向左一格。它们的中间列全为奇数。端点处，内部节点 $x_2,\ldots,x_k$ 都是奇数，首尾都是同一组奇数列配 $0,2,\ldots,2H$。这也允许 $k=p_1=1$，此时块中只有一个原位不动的任务。
+Use a block of length $2H+1$. Positive task $j$ moves from $x_j$ in row one to $x_{j+1}$ in row three, using middle column $x_1+p_1-1$ for the first task or $x_j+p_j$ for the others. For $k=1$ this gives $0,p_1-1,2p_1-2$. For $k\ge2$ the first and last tasks each move a total of $2p_j-1$ in two steps, and each internal task moves $p_j$ per step. The middle columns are distinct and even. Add $H$ negative tasks starting in $2,4,\ldots,2H$, moving left one place per row. Their middle columns are odd. At the endpoints the internal nodes $x_2,\ldots,x_k$ are odd, and both outer rows occupy the same odd columns together with $0,2,\ldots,2H$. This also covers $k=p_1=1$, giving just one stationary task.
 
-把各块并排。只要有奇数有效偏差，可支付的负任务数恰为 $h$。一个偶数块除参与的短任务外多用 $p$ 格；奇数组合除参与任务外多用 $H+1-k\le H$ 格，故所有块合计多用至多 $h$ 格。把未参与的短任务放在块后并固定不动。$r\ge h+2$ 保证末列仍可留给 $X$，避免期限为 $g-1$ 的任务在第 $g$ 天才首访。
+Place the blocks side by side. If any effective offset is odd, they pay for precisely $h$ negative tasks. Each even block uses $p$ more cells than participating short tasks, and the combined odd block uses $H+1-k\le H$ more. Together they use at most $h$ extra cells. Place the other short tasks after the blocks and fix their positions. By $r\ge h+2$ the last column can still be left to $X$, so no task of deadline $g-1$ starts only on day $g$.
 
-若有效偏差全为偶数，各块可以支付 $h+1$ 个负任务。把最后一块最右侧的负任务当作虚设，按上面构造后删掉它。首尾两行可用 $X$ 列因此各多一格，新格在第三行比第一行向左两格，其余可用列集合相同。按列递增填 $X$，仍有 $v_j\le u_j$。包括虚设任务在内，超过真实短任务数的总格数恰为 $(h+1)+1=h+2$，故放得下。若末列在块中，它就是已删虚设任务的第一行位置；若后面还有普通短任务或未用格，也不会违反首访上限。至此所有任务均已三访。
+If every effective offset is even, the blocks can pay for $h+1$ negative tasks. Treat the rightmost negative task of the final block as a dummy and delete it after construction. This frees one additional column for $X$ in each outer row. In row three this new column lies two positions left of its counterpart in row one, and the other available columns agree. Filling $X$ in increasing column order still gives $v_j\le u_j$. Including the dummy, the total excess of cells over actual short tasks is exactly $(h+1)+1=h+2$, which fits. If the last column belongs to a block, it was the dummy's starting position. If ordinary short tasks or empty cells follow the blocks, first-visit bounds still hold. All tasks now receive three visits.
 
-## 负偏差也有多种大小时
+## Several sizes of negative offset
 
-沿用同一平衡重数及统一长期限。对于每个 $d_i<g$，将 $g-d_i$ 向上取到最近的奇数 $q_i$；对于每个 $d_i>g$，将 $d_i-g$ 向下取到最近的奇数 $p_i$。设 $D=\sum q_i$、$q_{\max}=\max q_i$，并假定至少有一个负偏差。以下两个条件足以构造三访：
+Keep the same balanced multiplicities and common long deadline. For each $d_i<g$ round $g-d_i$ up to the nearest odd integer $q_i$. For each $d_i>g$ round $d_i-g$ down to the nearest odd integer $p_i$. Put $D=\sum q_i$ and $q_{\max}=\max q_i$ and suppose some offset is negative. The following two conditions suffice for three visits:
 $$
 \sum p_i\ge D+1,\qquad r\ge 2D+q_{\max}+3 .
 $$
-特别地，若非零偏差全是奇数，单位密度自动保证第一个条件，因为上面的恒等式给出 $\sum_i(d_i-g)\ge1$。此时两侧都允许任意多种期限。这里的第二个条件按负偏差总量计，而上一节仅以负任务数计。[同一程序中的构造](../scripts/check_binary_pair_lift.py)
+In particular, if all nonzero offsets are odd, unit density guarantees the first condition because the identity above gives $\sum_i(d_i-g)\ge1$. Both sides may then have arbitrarily many distinct deadlines. The second condition here uses total negative offset, while the preceding section uses the number of negative tasks. [Construction in the same program](../scripts/check_binary_pair_lift.py)
 
-保留一部分正项，必要时将最后保留的奇数向下调整到正奇数，使保留的总和为 $D+1$ 或 $D+2$。具体地，当尚缺 $b>0$ 时，取当前上界与大于等于 $b$ 的最小奇数两者的较小者即可。令该总和减一为 $H$。若 $H=D+1$，添加一个 $q=1$ 的虚设负任务。将所有正项放进上一节的奇数块，它们的内部端点均为奇数，中间列均为偶数。现在不再每两格放一个负任务，而依次放入跨度各异的负任务。若此前负偏差之和为 $v$，本项用列
+Retain some positive offsets, reducing the last retained odd value to a positive odd value if needed, to achieve total $D+1$ or $D+2$. When the shortfall is $b>0$, take the smaller of the current upper bound and the least odd integer at least $b$. Write $H$ for the resulting total minus one. If $H=D+1$, add a dummy negative task of size $q=1$. Put all positive tasks in the preceding odd block. Their internal endpoints are odd and middle columns even. Now insert negative tasks with varying spans in succession instead of placing one every two columns. If the sum of negative offsets already placed, in absolute value, is $v$, use columns
 $$
 2v+2q_i,\quad 2v+q_i,\quad 2v.
 $$
-相邻间隔因而各比 $g$ 小 $q_i$ 天，满足实际期限。各负任务的中间列为奇数且严格递增，端点为偶数。所有负任务首行和末行的列集合之差仍恰为用 $2H$ 替换 $0$，所以与正任务合起来，两个集合完全相同。若有虚设任务，删去它并按列递增分派 $X$ 即可。
+The adjacent gaps are each smaller than $g$ by $q_i$ days, satisfying the actual deadline. The negative tasks have strictly increasing odd middle columns and even endpoints. The difference between their occupied column sets in rows one and three still amounts to replacing $2H$ by $0$. With the positive tasks included, the outer sets therefore coincide. If there is a dummy, delete it and assign $X$ in increasing column order.
 
-上述块长 $2H+1\le2D+3$。单列放完其余偏差非负的任务后，最后还可以留 $q_{\max}$ 列，其数量由对 $r$ 的假设保证。这样每个负任务的首访至迟在第 $g-q_{\max}$ 天。每个正任务的初访及回访期限也满足，长任务的验证与第一节相同。
+The block has length $2H+1\le2D+3$. After assigning one column each to the other tasks with nonnegative offset, we can still leave $q_{\max}$ columns at the end by the assumption on $r$. Every negative task then starts by day $g-q_{\max}$. Each positive task also meets its first and return deadlines. The long-task checks are as in the first section.

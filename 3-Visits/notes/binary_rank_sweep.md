@@ -1,25 +1,25 @@
-# 三个排列只需要平方级的位移余量
+# Quadratic displacement slack suffices for three permutations
 
-**定理。** 给真实符号 $i$ 和虚拟符号 $j$ 分别指定整数位移上界 $s_i,v_j$，绝对值都不超过 $W\ge1$。若
+**Theorem.** Give each real symbol $i$ and virtual symbol $j$ integer displacement bounds $s_i,v_j$ respectively, all of absolute value at most $W\ge1$. If
 $$2\sum_i s_i+\sum_j v_j\ge80W^2,$$
-则能排出同一组符号的三个排列。每个真实符号的两次名次增量分别不超过 $s_i$，每个虚拟符号的首末名次增量不超过 $v_j$。
+then there are three permutations of the same symbols such that each real symbol increases its rank by at most $s_i$ on either step and each virtual symbol increases its rank by at most $v_j$ overall.
 
-**排程推论。** 对[接近一倍、两倍的两组期限](binary_bands.md)，配合按实际短任务缺口选择的首尾，只需 $\min(m,r)\ge85(W+3)^2$，也允许奇数个长任务。因此两组各占规模的固定正比例时，可以处理 $w=o(\sqrt g)$。只以净容量为条件的排列定理本身需要平方量级：取 $W$ 个虚拟符号，其中一项上界为 $-W$，其他 $W-1$ 项上界为 $W$。总余量为 $W^2-2W$，但在 $W$ 个位置中不能左移 $W$ 格。
+**Scheduling corollary.** For [two deadline bands near a base and its double](binary_bands.md), choosing end blocks according to the actual short-task deficit requires only $\min(m,r)\ge85(W+3)^2$ and allows an odd number of long tasks. Thus when both groups have size at least a fixed fraction of the scale, the construction handles $w=o(\sqrt g)$. Quadratic order is necessary for a permutation theorem based solely on net capacity. Take $W$ virtual symbols, one with bound $-W$ and the other $W-1$ with bound $W$. Net slack is $W^2-2W$, yet among $W$ positions no symbol can move left by $W$.
 
-## 按容量和需求的大小取块
+## Choosing blocks by capacity and demand
 
-实、虚两类分别有权 2、1。每类的正偏差符号按容量从大到小排好，负偏差符号按需求（负偏差的绝对值）从大到小排好。按负项、正项各自的类型依次处理四种配对。在一次配对中，令 $s$ 为下一项需求。取下表指定数量的正项作为块 $D$，令 $v$ 为其中最小容量。接着取指定数量的负项作为 $N$，若当前负类型只剩更少项便全取。零偏差符号和剩余正项可以保持原位。
+Real and virtual symbols have weights two and one respectively. For each type sort the positive-offset symbols by decreasing capacity and the negative-offset symbols by decreasing demand (absolute offset). Process the four combinations of negative and positive types in turn. In one pairing let $s$ be the next demand. Take the indicated number of positive symbols as block $D$ and write $v$ for its minimum capacity. Then take the indicated number of negative symbols as $N$, using all if fewer remain. Zero-offset symbols and surplus positive symbols can stay fixed.
 
-| 正项、负项 | $|D|$ | $|N|$ 的上限 | 第一行 | 第二行 | 第三行 |
+| Positive, negative | $\lvert D\rvert$ | Maximum $\lvert N\rvert$ | Row one | Row two | Row three |
 |---|---:|---:|---|---|---|
-| 虚、虚 | $s$ | $v$ | $DN$ | $DN$ | $ND$ |
-| 虚、实 | $2s$ | $v$ | $D_1D_2N$ | $D_1ND_2$ | $ND_1D_2$ |
-| 实、虚 | $s$ | $2v$ | $DN_1N_2$ | $N_1DN_2$ | $N_1N_2D$ |
-| 实、实 | $s$ | $v$ | 见下文 | 见下文 | 见下文 |
+| Virtual, virtual | $s$ | $v$ | $DN$ | $DN$ | $ND$ |
+| Virtual, real | $2s$ | $v$ | $D_1D_2N$ | $D_1ND_2$ | $ND_1D_2$ |
+| Real, virtual | $s$ | $2v$ | $DN_1N_2$ | $N_1DN_2$ | $N_1N_2D$ |
+| Real, real | $s$ | $v$ | See below | See below | See below |
 
-第二种取 $|D_1|=|D_2|=s$，第三种取 $|N_1|=\min(v,|N|)$。即使 $N$ 没有取满，负项左移的距离仍由 $D$ 的大小决定，正项右移的距离只会缩短。
+In the second case take $|D_1|=|D_2|=s$, and in the third take $|N_1|=\min(v,|N|)$. Even if $N$ is short, its negative symbols move left by the amount determined by the size of $D$, and the positive symbols move a shorter distance to the right.
 
-实、实配对开头先拿出 $s$ 个正项作为 $D_0$，随后按表连续取 $D_i,N_i$，共 $k$ 对。三行分别为
+For the real-real pairing first take $s$ positive symbols as $D_0$, then take successive pairs $D_i,N_i$ as in the table, for $k$ pairs in total. The rows are
 
 $$
 \begin{array}{l}
@@ -29,15 +29,15 @@ D_0\ (N_1D_1)\ (N_2D_2)\cdots(N_kD_k),\\
 \end{array}
 $$
 
-每个 $N_i$ 两次分别越过 $D_i,D_{i-1}$。按需求递减取块保证二者都包含足够多的正项。每个 $D_i$ 的两次右移分别不超过 $|N_i|,|N_{i+1}|$。按容量递减取块保证后一块也不超过该 $D_i$ 中的最小容量。首尾少发生的一次换位不影响上界。
+Each $N_i$ crosses $D_i,D_{i-1}$ respectively on its two moves. Taking blocks by decreasing demand ensures both contain enough positive symbols. The rightward moves of each $D_i$ are at most $|N_i|,|N_{i+1}|$ respectively. Decreasing capacities ensure that the latter block also fits the minimum capacity in $D_i$. The missing exchanges at the ends only reduce displacement.
 
-## 损耗为何只与宽度的平方有关
+## Bounding the loss by the square of the width
 
-当剩余正项凑不齐所需的 $D$ 时，把它们全放到固定不动的末尾。实、实配对开头若凑不齐 $D_0,D_1$ 也这样做。对固定的一对实虚类型，实际消耗的正容量减去处理掉的负需求，至多为 $18W^2$：
+If too few positive symbols remain to form the required $D$, put them all in a fixed suffix. Do the same if the real-real pairing lacks enough for its initial $D_0,D_1$. For a fixed combination of types, positive capacity consumed minus negative demand processed is at most $18W^2$:
 
-- 一个正项块各容量高于块内最小值的部分，按权求和最多是 $4W$ 乘块内极差。各块来自同一个降序列中的不相交区间，极差总和至多为 $W$，合计至多 $4W^2$。
-- 把一个负项块中的需求视为其最大值，也至多多算 $4W^2$，理由相同。
-- 若各块取满、每个块内都采用上述统一值，表中每行消耗的带权容量与带权需求相等。每种配对只有最后一个负块可能短于规定的上限，少处理的带权需求至多为 $4W^2$。
-- 丢弃的正项不足 $2W$ 项，损失至多 $4W^2$。实、实配对的起始块若使用，再单独算至多 $2W^2$。
+- In each positive block the weighted excess over the minimum capacity is at most $4W$ times its capacity range. The blocks form disjoint intervals in the same sorted list, so these ranges sum to at most $W$, for a total of at most $4W^2$.
+- Counting every demand in a negative block at its maximum likewise overcounts by at most $4W^2$ in total.
+- For full blocks evaluated at these uniform values, each table row uses equal weighted capacity and weighted demand. Only the final negative block per pairing can fall short of its specified maximum, losing at most $4W^2$ weighted demand.
+- Fewer than $2W$ positive symbols are discarded, costing at most $4W^2$. The starting block of a real-real pairing, if used, costs at most another $2W^2$.
 
-若一类负项没能做完，与之配对的两类正项一定都已用尽或丢到末尾。到这一步都没有用到的正容量为零，已处理的四种配对的损耗却至多 $72W^2$，这与初始净容量至少 $80W^2$ 矛盾。拼接各段即得三个排列。[构造与逐个符号复核](../scripts/check_binary_rank_sweep.py)
+If any negative type remains unfinished, both positive types paired with it have been exhausted or discarded to the suffix. No unused positive capacity remains, while all four pairings together lost at most $72W^2$, contradicting initial net capacity at least $80W^2$. Concatenating the segments gives the permutations. [Construction and symbol-by-symbol check](../scripts/check_binary_rank_sweep.py)

@@ -1,33 +1,33 @@
-# 只插回三天的删项归纳
+# Deletion induction with just three reinserted days
 
-设有 $n$ 项任务，密度为 $\rho$。选定一项期限为 $D\ge2$ 的任务，令 $h=D-1$，暂时删去它。对余下的每个期限 $e$，可取 $p\in\{0,1,2,3\}$，把虚拟期限缩为 $e'=e-p\ge1$。写 $s=e-pD$，使得 $e'=ph+s$。若 $p<3$，要求 $s\le h$。以下所有求和均按任务计重数。
+Let $n$ tasks have density $\rho$. Choose a task of deadline $D\ge2$, let $h=D-1$, and temporarily remove it. For each remaining deadline $e$ choose $p\in\{0,1,2,3\}$ and tighten its virtual deadline to $e'=e-p\ge1$. Write $s=e-pD$ so that $e'=ph+s$. For $p<3$ require $s\le h$. All sums below count tasks with multiplicity.
 
-**插回判据。** 假设缩小实例存在一个三访排程，且
+**Reinsertion criterion.** Suppose the smaller instance has a three-visit schedule and
 $$
 \sum_{p<3}\min\!\left(3-p,\,\left\lfloor\frac{3(n-1)}{e'}\right\rfloor\right)\max(0,s)<h .
 $$
-则原实例也有三访排程。
+Then the original instance has a three-visit schedule.
 
-压紧虚拟排程，其长度为 $T=3(n-1)$。对 $1\le c\le h$，仅在虚拟日期 $c,c+h,c+2h$ **之前**各插一天；超出词尾就用空日延长。删去任务的三访放在新插的三天，其实际日期为 $c,c+D,c+2D$。于是待检查的是原任务。虚拟间隔 $(u,t]$ 包含的三个插点数，正是该间隔的增长量，首访取 $u=0$。
+Compact the virtual schedule to length $T=3(n-1)$. For $1\le c\le h$ insert one day immediately **before** each virtual date $c,c+h,c+2h$, extending the word with empty days if necessary. Give the three inserted days to the removed task. Its actual dates are $c,c+D,c+2D$. It remains to check the other tasks. A virtual gap $(u,t]$ increases by the number of insertion points it contains, taking $u=0$ for a first visit.
 
-- $p=3$ 时增长量总是至多三。$p<3$ 且 $s\le0$ 时，间隔长度至多 $ph$，增长量至多 $p$。
-- $p<3$ 且 $0<s\le h$ 时，增长量至多 $p+1$。因此只有**恰长** $e'$ 的间隔，并且包含至少 $p+1$ 个插点，才会违约。固定这种间隔，去掉头 $ph$ 天后，尾部 $s$ 天必须含有一个插点，其列号决定 $c$。每个间隔至多禁用 $s$ 个相位。
-- 同一任务最多有 $\lfloor T/e'\rfloor$ 个恰长间隔，因为其三个间隔互不相交。$p=1$ 时，包含两个插点的间隔必须含虚拟日期 $h$ 或 $2h$，故至多有两个间隔能禁用相位。$p=2$ 时，包含三个插点的间隔必含日期 $h$，只可能有一个。$p=0$ 时保留三个间隔的上界。
+- For $p=3$ the increase is always at most three. If $p<3$ and $s\le0$, the gap length is at most $ph$ and the increase at most $p$.
+- If $p<3$ and $0<s\le h$, the increase is at most $p+1$. A violation therefore requires a gap of **exactly** $e'$ containing at least $p+1$ insertion points. Fix such a gap and remove its first $ph$ days. Its last $s$ days must contain an insertion point whose column specifies $c$. Each gap rules out at most $s$ phases.
+- A task has at most $\lfloor T/e'\rfloor$ full-length gaps, as its three gaps are disjoint. For $p=1$, a gap containing two insertion points must contain virtual day $h$ or $2h$, so at most two gaps can rule out phases. For $p=2$ a gap with three insertion points must contain day $h$, so there is at most one. For $p=0$ retain the upper bound of three gaps.
 
-并集界给出判据。选未禁用的相位完成插回，再删掉空日即可。这与周期插整列的差别在于第三访后立即交还日期，任意大的原期限最多损失三天。[周期插列构造](sparse_harmonic_pumping.md)
+The union bound gives the criterion. Reinsert using a permitted phase and delete empty days. Relative to periodically inserting an entire column, this releases dates immediately after the third visit, so even an arbitrarily large original deadline loses at most three days. [Periodic column insertion](sparse_harmonic_pumping.md)
 
-**密度。** 记虚拟实例的密度为 $\rho'$。逐项相减有
+**Density.** Write $\rho'$ for the virtual density. Subtracting term by term gives
 $$
 h\rho'=D\rho-1-\sum\frac{s}{e(e-p)} .
 $$
-所以虚拟实例可以容忍部分负偏移。采用标准选择 $p=\min(3,\lfloor e/D\rfloor)$ 时，所有 $s\ge0$，若 $\rho\le\delta\le1$，必有 $\rho'\le\delta$。
+Thus the virtual instance can tolerate some negative offsets. Under the standard choice $p=\min(3,\lfloor e/D\rfloor)$ all $s\ge0$, and $\rho\le\delta\le1$ implies $\rho'\le\delta$.
 
-**任意最小反例的限制。** 若在密度至多 $\delta\le1$ 的反例中选任务数最少者，对每个出现的 $D\ge2$，虚拟实例均可排。因此把标准选择代入后，判据左边必须至少是 $D-1$。特别地，取最小期限 $d$，再把取整上界放宽，可得
+**Restriction on any minimal counterexample.** Choose a counterexample with the fewest tasks among those of density at most $\delta\le1$. For every deadline $D\ge2$ that occurs, the virtual instance is schedulable. Substituting the standard choice into the criterion therefore gives a left side of at least $D-1$. In particular, take the minimum deadline $d$ and relax the rounding upper bounds to obtain
 $$
 d-1\le
 2\sum_{d<e<2d}(e-d)
 +\sum_{2d<e<3d}(e-2d).
 $$
-这里无需约束 $[3d,\infty)$ 内的任务数与期限种类。若所有期限都在 $\{d,2d\}\cup[3d,\infty)$ 内，这个实例不能是全局任务数最小的反例。删项后的期限未必仍在此子类，所以此处结论是对最小反例的必要条件。
+This requires no bound on the number of tasks or distinct deadlines in $[3d,\infty)$. If all deadlines lie in $\{d,2d\}\cup[3d,\infty)$, the instance cannot be a globally minimal counterexample in task count. The deadlines after deletion may leave this subclass, so the conclusion is a necessary condition on minimal counterexamples.
 
-[小间隔的穷举检验](../scripts/check_retiring_column.py)独立计算每个相位实际插入的日期，并检查上述禁用相位数的上界。
+The [exhaustive small-gap checker](../scripts/check_retiring_column.py) independently computes the dates inserted for every phase and verifies the bounds on forbidden phases.

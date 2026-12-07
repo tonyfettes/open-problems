@@ -1,48 +1,48 @@
-# 一个公共期限和至多五个任意例外任务
+# A common deadline and at most five arbitrary exceptional tasks
 
-**定理。** 设有 $m$ 个任务的期限同为 $D$，另有至多五个任务，期限均为正整数。只要总密度不超过 1，就有一个 3-Visits 排程。公共任务数和所有期限均无上界。例外任务的期限可以相同，也可以小于、等于或大于 $D$。
+**Theorem.** Suppose $m$ tasks have common deadline $D$, and at most five additional tasks have arbitrary positive integer deadlines. If the total density is at most one, a 3-Visits schedule exists. The common multiplicity and all deadlines are unbounded. Exceptional deadlines may coincide and may lie below, equal to or above $D$.
 
-每项任务需要三个互异的访问日，每天至多访问一项。把第 0 天看作每项任务的起点，首次访问和之后两个间隔都须不超过自身期限。以下构造允许空日，最后删掉空日便得到连续 $3N$ 天的排程，其中 $N$ 为任务数。
+Every task needs three distinct visit dates, with at most one visit per day. Taking day zero as each task's starting point, its first visit and both subsequent gaps must respect its deadline. The construction allows idle days. Deleting them gives a contiguous schedule of $3N$ days, where $N$ counts the tasks.
 
-## 归约到十二种情形
+## Reduction to twelve cases
 
-至多四个例外时，使用已有的[四例外定理](four_exceptional_tasks.md)和[三例外定理](three_exceptional_tasks.md)。以下取恰好五个，期限记为 $1\le t_1\le\cdots\le t_5$。这五个任务单独可排，因为任取其中一项作为公共任务，就能使用四例外定理。这也处理了 $m=0$。
+For at most four exceptions use the [four-exception theorem](four_exceptional_tasks.md) and the [three-exception theorem](three_exceptional_tasks.md). Now take exactly five, with deadlines $1\le t_1\le\cdots\le t_5$. These five alone are schedulable by designating one as a common task and applying the four-exception theorem. This also handles $m=0$.
 
-设 $m\ge1$，记 $r=D-m$，$N=m+5$。密度条件等价于 $\sum_i1/t_i\le r/D$，故 $r\ge1$。当 $r\ge15$ 时，先用 15 天排完五个例外，再将公共任务按同一顺序访问三轮。公共任务中最晚的首访日为 $15+m\le D$，回访间隔为 $m$。当 $r=1,2$ 时，已有定理允许任意多个例外任务。[一个空列](deficiency_reduction.md#one-unoccupied-column) · [两个空列](deficiency_two.md)
+Assume $m\ge1$, and write $r=D-m$ and $N=m+5$. Density is equivalent to $\sum_i1/t_i\le r/D$, so $r\ge1$. When $r\ge15$, schedule the five exceptions in the first 15 days, then visit the common tasks for three rounds in identical order. Their latest first visit is on day $15+m\le D$ and their return gaps equal $m$. When $r=1,2$, existing theorems allow any number of exceptions. [One vacant column](deficiency_reduction.md#one-unoccupied-column) · [Two vacant columns](deficiency_two.md)
 
-余下 $3\le r\le14$。还可以排除下列情形。
+It remains to consider $3\le r\le14$. The following cases can also be excluded.
 
-1. 若 $t_5\ge3N-2$，删去该项，由四例外定理排好剩余 $N-1$ 项，再把删去的任务放在最后三天。其首访恰在第 $3N-2$ 天。
-2. 若 $r\ge4$，则 $D\ge N-1$。若再有 $t_2\ge N-1$，整个实例至多一项期限小于 $N-1$，可以应用[第二小期限定理](second_minimum.md)。
-3. 若 $r=5$，则 $D=N$。若 $t_4\le D$，至多一项期限大于 $N$。恰有一项时应用[唯一长期限定理](one_fast_one_slow.md#任意多个短任务和唯一一个长期限)。否则每个期限都至多 $N$，密度条件迫使所有期限等于 $N$，按同一顺序访问三轮即可。
+1. If $t_5\ge3N-2$, delete that task, schedule the remaining $N-1$ tasks by the four-exception theorem, then put the deleted task on the last three days. Its first visit is exactly on day $3N-2$.
+2. If $r\ge4$, then $D\ge N-1$. If also $t_2\ge N-1$, at most one deadline is below $N-1$, so the [second-smallest-deadline theorem](second_minimum.md) applies.
+3. If $r=5$, then $D=N$. If $t_4\le D$, at most one deadline exceeds $N$. When exactly one does, use the [single-long-deadline theorem](one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline). Otherwise every deadline is at most $N$ and density forces all deadlines to equal $N$. Repeat one ordering for three rounds.
 
-因此对每个 $r=3,\ldots,14$，待证的输入满足
+Thus for each $r=3,\ldots,14$ the remaining inputs satisfy
 
 $$
 D\ge r+1,\qquad 1\le t_1\le\cdots\le t_5\le3N-3,\qquad N=D-r+5 .
 $$
 
-此外，$r\ge4$ 时有 $t_2\le N-2$，$r=5$ 时还有 $t_4\ge D+1$。
+In addition, $r\ge4$ implies $t_2\le N-2$, and $r=5$ also requires $t_4\ge D+1$.
 
-## 由一个访问词构造实际日期
+## Constructing dates from a visit word
 
-在前三个各长 $D$ 天的区段内选择空列 $1\le p_1<\cdots<p_h\le D$。每个其余的列 $c$ 分给一个公共任务，让它在 $c,D+c,2D+c$ 三天访问。证书中的字母 $A,\ldots,E$ 分别代表五个例外，每个字母出现三次。通常 $h=r$。有两个词额外含有三次 $F$，它代表一个期限为 $D$ 的公共任务，此时 $h=r+1$，仍有 $D-h=m-1$ 项固定在列上。由 $m\ge1$ 可知确实有这样一项可选。
+In the first three blocks of $D$ days each, choose vacant columns $1\le p_1<\cdots<p_h\le D$. Assign each other column $c$ to one common task, visiting on days $c,D+c,2D+c$. Certificate letters $A,\ldots,E$ stand for the five exceptions and each occurs three times. Normally $h=r$. Two words additionally contain three copies of $F$ representing a common task of deadline $D$. Then $h=r+1$ and $D-h=m-1$ tasks remain fixed in columns. Such a task exists by $m\ge1$.
 
-按日期列出可用的槽位。前三段依次使用 $jD+p_1,\ldots,jD+p_h$（$j=0,1,2$），随后可用 $3D+1,3D+2,\ldots$。把词写入这份列表的前 $|w|$ 个槽位。所有任务于是都恰好出现三次，日期互异，只需检验首访和回访间隔。
+List available slots in chronological order. In the first three blocks use $jD+p_1,\ldots,jD+p_h$ for $j=0,1,2$ and then use $3D+1,3D+2,\ldots$. Write the word into the first $|w|$ slots. Every task occurs exactly three times with distinct dates, leaving only the first visit and gaps to check.
 
-例如有 57 项期限为 60，另五项的期限为 $(84,105,105,105,105)$，总密度恰为 1。取 $p=(1,37,38,39)$，把词 `FAFFBCDEAABBCCDDEE` 分为 `FAFF | BCDE | AABB | CCDDEE`。前三组各填一段的四个空列，最后六次放在第 181 至 186 天。公共任务 $F$ 在第 $1,38,39$ 天访问，期限为 84 的 $A$ 在第 $37,121,157$ 天访问。其余四个例外按期访问，另外 56 个公共任务各占一列。此例中至少要移动一个公共任务。[全体固定时的下界](fixed_residue_limits.md)
+For example, take 57 tasks of deadline 60 and five with deadlines $(84,105,105,105,105)$, of total density exactly one. Choose $p=(1,37,38,39)$ and split the word `FAFFBCDEAABBCCDDEE` as `FAFF | BCDE | AABB | CCDDEE`. The first three groups fill the four vacant columns of each block. The last six visits occupy days 181 through 186. Common task $F$ is visited on days $1,38,39$, and the task of deadline 84, $A$, on days $37,121,157$. The other four exceptions meet their deadlines and the remaining 56 common tasks occupy one column each. At least one common task must move in this example. [Lower bound with all common tasks fixed](fixed_residue_limits.md)
 
-## 怎样核验所有整数期限
+## Verifying all integer deadlines
 
-对每个词，令 $p_0=0$。把槽位日期统一写作 $jD+p_i+c$，其中尾段第 $c$ 天取 $j=3,i=0$。对某字母期限 $T$，相邻两次访问的三元组记为 $(j,i,c),(j',i',c')$，首次访问前取 $(0,0,0)$。相应约束为
+For each word put $p_0=0$. Write slot dates uniformly as $jD+p_i+c$, with tail day $c$ using $j=3,i=0$. For a letter of deadline $T$, denote consecutive visit triples by $(j,i,c),(j',i',c')$, using $(0,0,0)$ before the first visit. The resulting constraint is
 
 $$
 p_{i'}-p_i\le T-(j'-j)D+c-c' .
 $$
 
-加上 $p_{i-1}-p_i\le-1$ 和 $p_h-p_0\le D$，得到一个差分约束图。每个形如 $p_v-p_u\le b$ 的约束给出权为 $b$ 的有向边 $u\to v$。图中有负环则求和得到矛盾。反之，若无负环，从辅助源点向每个顶点连一条零权边，最短路距离就是一组可行势。减去顶点 0 的势后得到所需的列。所有输入为整数时势也为整数，所以一个词失败当且仅当某个简单有向环的总权重至多为 $-1$，包括长度为一的自环。
+Add $p_{i-1}-p_i\le-1$ and $p_h-p_0\le D$ to obtain a difference-constraints graph. Each inequality $p_v-p_u\le b$ yields an edge of weight $b$ directed $u\to v$. Summing around a negative cycle gives a contradiction. Conversely, if no negative cycle exists, add a source with a zero-weight edge to each vertex. Shortest-path distances then give feasible potentials. Subtract the potential of vertex zero to obtain the columns. Integer inputs give integer potentials, so a word fails exactly when a simple directed cycle has total weight at most $-1$, including a one-edge loop.
 
-为在无上界的期限上验证覆盖，对证书中每个固定非负整数向量 $u$ 施加必要条件。柯西不等式和密度界给出
+To verify coverage for unbounded deadlines, impose a necessary condition for each fixed nonnegative integer vector $u$ in the certificate. Cauchy's inequality and density give
 
 $$
 \left(\sum_i u_i\right)^2
@@ -50,15 +50,15 @@ $$
 \le \frac rD\sum_i u_i^2t_i .
 $$
 
-记 $L_u=r\sum_i u_i^2t_i-D(\sum_i u_i)^2$。由整性，或者 $L_u\ge1$，或者 $L_u=0$。后一种情形要求柯西不等式取等，即五个 $u_it_i$ 全相等。因为 $r,u$ 在本行中已固定，这两个分支都是关于 $D,t_1,\ldots,t_5$ 的线性算术条件。
+Write $L_u=r\sum_i u_i^2t_i-D(\sum_i u_i)^2$. Integrality gives either $L_u\ge1$ or $L_u=0$. In the latter case Cauchy's inequality is tight, requiring all five $u_it_i$ to coincide. Since $r,u$ are fixed in this row, both branches are linear arithmetic conditions on $D,t_1,\ldots,t_5$.
 
-检查程序将本行的参数界和所有上述必要条件，与“每个候选词均有负环”取合取。Z3 对十二行分别返回 `unsat`。因此任何满足原密度约束的整数输入，都有至少一个候选词能构造整数列和实际排程。下表给出各行的证书大小。[完整的权向量和访问词](../scripts/five_exceptional_catalogue.py) · [差分约束和覆盖检查器](../scripts/check_exceptional_words.py)
+The checker conjoins the parameter bounds and these necessary conditions with the requirement that every candidate word have a negative cycle. Z3 returns `unsat` for each of the twelve rows. Thus every integer input satisfying the original density constraint admits at least one candidate word yielding integer columns and a schedule. The table gives the certificate size per row. [Complete weight vectors and visit words](../scripts/five_exceptional_catalogue.py) · [Difference constraints and coverage checker](../scripts/check_exceptional_words.py)
 
 | $r$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 词数 | 14 | 7 | 7 | 17 | 12 | 11 | 10 | 10 | 11 | 11 | 9 | 9 |
-| 权向量数 | 9 | 3 | 5 | 11 | 8 | 8 | 7 | 6 | 5 | 5 | 6 | 6 |
+| Words | 14 | 7 | 7 | 17 | 12 | 11 | 10 | 10 | 11 | 11 | 9 | 9 |
+| Weight vectors | 9 | 3 | 5 | 11 | 8 | 8 | 7 | 6 | 5 | 5 | 6 | 6 |
 
-在 `3-Visits/` 目录运行 `python3 -B scripts/check_five_exceptional.py`，并确保 `z3` 命令可用。它对 $r=3,7,9$ 使用无量词线性整数算术，其余九行把上述整数输入的必要条件放宽到实数后已不可满足。该命令也检验 $D\le15$ 时每个剩余的前四项期限组合，取满足排序和密度界的最小 $t_5$，构造并逐日重放排程，另在 $D=60$ 检查两个允许移动公共任务的词。全尺度结论来自前面的十二个不可满足性检查。[复现脚本](../scripts/check_five_exceptional.py)
+From `3-Visits/` run `python3 -B scripts/check_five_exceptional.py` with `z3` on the command path. The checker uses quantifier-free linear integer arithmetic for $r=3,7,9$. In the other nine rows even the real relaxation of the necessary conditions is unsatisfiable. The command also checks every remaining combination of the first four deadlines with $D\le15$, taking the smallest $t_5$ satisfying order and density, and constructs and replays the schedule day by day. At $D=60$ it checks both words that permit a common task to move. The twelve unsatisfiability checks establish coverage at every scale. [Reproduction script](../scripts/check_five_exceptional.py)
 
-另一份检查只读取同一张词表和柯西权向量。从每个字母的三个日期直接写出列坐标的不等式，用 Fourier–Motzkin 消元逐列配对上下界。列变量出现时系数总为 $1$ 或 $-1$，给定整数参数时，反向恢复每个列坐标的上下界也都是整数。消去全部列后，让 Z3 在每一行寻找使所有词同时失败的整数输入。运行 `python3 -B scripts/audit_five_exceptional.py` 可独立复核全部十二行。[消元检查器](../scripts/audit_five_exceptional.py)
+An independent checker reads only the same word table and Cauchy weight vectors. It derives column inequalities directly from each letter's three dates and eliminates columns by pairing lower and upper bounds using Fourier–Motzkin elimination. Column variables always have coefficient $1$ or $-1$, so for integer parameters reverse substitution gives integer lower and upper bounds for every column. After eliminating all columns, Z3 searches each row for an integer input making all its words fail. Run `python3 -B scripts/audit_five_exceptional.py` for an independent check of all twelve rows. [Elimination checker](../scripts/audit_five_exceptional.py)

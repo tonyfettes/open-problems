@@ -1,45 +1,45 @@
-# 一个公共期限和两个任意期限
+# One common deadline and two arbitrary deadlines
 
-**定理。** 若 $m$ 项任务有相同的正整数期限 $D$，另两项任务 $A,B$ 的期限为 $a\le b$，且
+**Theorem.** If $m$ tasks share a positive integer deadline $D$, two other tasks $A,B$ have deadlines $a\le b$, and
 
 $$
 \frac mD+\frac1a+\frac1b\le1,
 $$
 
-则这些任务有 3-Visits 排程。三个期限之间的比例、公共期限的重数 $m$ 都可以任意。一项或零项例外也成立，此时总共至多两种期限，直接使用[两类任务的虚拟时钟](upper_deadline.md)。
+then the tasks admit a 3-Visits schedule. The deadline ratios and the common multiplicity $m$ are arbitrary. With zero or one exception there are at most two distinct deadlines, so apply the [two-class virtual clocks](upper_deadline.md).
 
-设 $n=m+2$，$r=D-m$。原密度条件等价于 $1/a+1/b\le r/D$，故 $r\ge1$，$D\ge n-1$，且 $rb\ge2D$。相同期限 $a=b$ 已由两类任务的构造覆盖。以下设 $a<b$。
+Let $n=m+2$ and $r=D-m$. The density condition is equivalent to $1/a+1/b\le r/D$, hence $r\ge1$, $D\ge n-1$ and $rb\ge2D$. The two-class construction covers $a=b$. Assume $a<b$ below.
 
-若 $b\ge n-1$，则至多一项任务的期限小于 $n-1$，由[第二小期限定理](second_minimum.md)可排。特别地，$r=1,2$ 时 $b\ge 2D/r\ge D$，都落入这个情形。若 $r\ge6$，先排 $ABABAB$，再使 $m$ 项公共任务按固定次序访问三轮。两个例外任务的期限都至少为 2。公共任务首访至迟在第 $6+m\le D$ 天，此后间隔恰为 $m$。
+If $b\ge n-1$, at most one task has deadline less than $n-1$, so apply the [second-smallest deadline theorem](second_minimum.md). In particular, when $r=1,2$ we have $b\ge 2D/r\ge D$. If $r\ge6$, start with $ABABAB$, then visit the $m$ common tasks in fixed order for three rounds. Both exceptional deadlines are at least 2. The common tasks receive their first visit by day $6+m\le D$ and then have gaps exactly $m$.
 
-只剩 $r=3,4,5$ 且 $b<n-1$。此时 $b\le D-r$。在前三个连续的 $D$ 天块中，选用相同的 $r$ 个空位余数，均以 $1,\ldots,D$ 记。每一块的其余 $D-r=m$ 个位置按固定次序访问公共任务，故各任务首访不晚于 $D$ 且两次回访间隔都等于 $D$。下面给出例外任务所用的日期。最后将未使用的日期删去，三个访问间隔（包括从第零天到首访）都只会缩短。
+It remains to consider $r=3,4,5$ with $b<n-1$. Then $b\le D-r$. Reserve the same $r$ residues in each of the first three consecutive blocks of $D$ days, numbering positions $1,\ldots,D$. Visit the common tasks in fixed order in the other $D-r=m$ slots of each block. Their first visits are by $D$ and both return gaps equal $D$. The days for the exceptional tasks are given below. Delete unused days at the end. Each of the three gaps, including the wait from day zero, can only decrease.
 
-### 三个空位
+### Three free slots
 
-由 $b<D$ 和 $1/a+1/b\le 3/D$ 知 $a>D/2$。再由 $(a+b)(1/a+1/b)\ge4$ 得 $a+b\ge4D/3$。因为 $a<b$，有 $a+2b>\tfrac32(a+b)\ge2D$，故 $a+2b\ge2D+1$。
+From $b<D$ and $1/a+1/b\le 3/D$ we get $a>D/2$. Also $(a+b)(1/a+1/b)\ge4$ implies $a+b\ge4D/3$. Since $a<b$, we get $a+2b>\tfrac32(a+b)\ge2D$, hence $a+2b\ge2D+1$.
 
-令 $q=D-a,\ s=D-b$。预留
+Let $q=D-a,\ s=D-b$. Reserve
 
 $$
 x=1,\qquad y=1+q,\qquad z=1+q+s .
 $$
 
-上面的整数不等式正好给出 $z\le b$。第一块这三个位置访问 $A,A,B$，第二块访问 $A,B,B$。因此 $A$ 首访在第 1 天，回访间隔分别为 $q,a$，其中 $q\le a$。$B$ 首访在第 $z\le b$ 天，回访间隔为 $b,s$，其中 $s\le b$。
+The integer inequality above gives $z\le b$. Visit $A,A,B$ in these three positions in block one and $A,B,B$ in block two. Thus $A$ first appears on day 1 and has return gaps $q,a$, where $q\le a$. Task $B$ first appears on day $z\le b$, and its return gaps are $b,s$, where $s\le b$.
 
-### 四个空位
+### Four free slots
 
-由 $a<b$ 和密度得 $2b>D$，故 $D+1-b\le b$。同时 $b\le D-4$，所以 $b\ge4$。预留余数 $1,2,3,z$，其中 $z=\max(4,D+1-b)\le b$。在第 $1,2,3$ 天访问 $A$，在第 $z,D+1,D+2$ 天访问 $B$。$B$ 的首访和两次回访间隔都不超过 $b$。
+From $a<b$ and the density bound we get $2b>D$, so $D+1-b\le b$. Also $b\le D-4$, hence $b\ge4$. Reserve residues $1,2,3,z$, where $z=\max(4,D+1-b)\le b$. On days $1,2,3$ visit $A$ and on days $z,D+1,D+2$ visit $B$. The first wait and both return gaps for $B$ are at most $b$.
 
-### 五个空位
+### Five free slots
 
-由 $5b\ge2D$ 和 $b\le D-5$ 知 $3b\ge10$，所以 $b\ge4$，且 $3b\ge D+1$。预留余数 $1,2,3,u,v$，其中
+From $5b\ge2D$ and $b\le D-5$ we obtain $3b\ge10$, so $b\ge4$ and $3b\ge D+1$. Reserve residues $1,2,3,u,v$, where
 
 $$
 u=\max(4,D+1-2b),\qquad v=\max(u+1,D+1-b).
 $$
 
-有 $u\le b$，$u<v\le u+b$，而 $u+1\le b+1\le D$、$D+1-b\le D$ 给出 $v\le D$。在第 $1,2,3$ 天访问 $A$，在第 $u,v,D+1$ 天访问 $B$。选取 $v$ 时已保证了 $D+1-v\le b$。这覆盖了全部情形。
+We have $u\le b$ and $u<v\le u+b$. Also $u+1\le b+1\le D$ and $D+1-b\le D$ give $v\le D$. On days $1,2,3$ visit $A$ and on days $u,v,D+1$ visit $B$. The choice of $v$ ensures $D+1-v\le b$. This covers all cases.
 
-例如 $D=30,m=27,a=18,b=24$ 时，$r=3$，取余数 $1,13,19$。$A$ 的日期为 $1,13,31$，$B$ 为 $19,43,49$，其余 27 项任务各占一条周期为 30 的等差序列。
+For example, with $D=30,m=27,a=18,b=24$ we have $r=3$ and use residues $1,13,19$. The visit days for $A$ are $1,13,31$, and for $B$ they are $19,43,49$. Each of the other 27 tasks occupies an arithmetic progression with step 30.
 
-[构造与逐日复核](../scripts/check_two_exceptional_tasks.py)可用 `python3 -B scripts/check_two_exceptional_tasks.py` 运行，逐日复核 89,946 个实际输出的排程。
+Run the [construction and day-by-day checker](../scripts/check_two_exceptional_tasks.py) with `python3 -B scripts/check_two_exceptional_tasks.py` to verify all 89,946 schedules it produces.

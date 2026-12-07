@@ -1,40 +1,40 @@
-# 长期限在短期限的两倍附近
+# Long deadlines near twice the short deadline
 
-**定理。** 给定正整数 $g$，有 $m$ 项任务的期限为 $g$，其余 $\ell$ 项任务的期限各自取自 $\{2g-1,2g,2g+1\}$。若总密度至多为 $1$，则存在 3-Visits 排程。各类的重数均可为零。
+**Theorem.** Fix a positive integer $g$. Suppose $m$ tasks have deadline $g$ and the remaining $\ell$ tasks each have a deadline in $\{2g-1,2g,2g+1\}$. If the total density is at most $1$, a 3-Visits schedule exists. Any class may have multiplicity zero.
 
-当 $m=0$ 时，期限跨度至多为 $2$，已有[小跨度推论](upper_deadline.md)给出排程。以下设 $m\ge1$，记 $r=g-m$。密度保证 $r\ge0$。当 $r=0$ 时短任务已占满密度，故只有这 $g$ 项任务。将它们按相同顺序重复三轮即可。空长任务类也同样直接处理。
+When $m=0$, the deadlines differ by at most $2$, so the [small-span corollary](upper_deadline.md) gives a schedule. Assume $m\ge1$ and write $r=g-m$. The density bound gives $r\ge0$. When $r=0$, the short tasks use all the available density, so these $g$ tasks constitute the entire instance. Repeat them in the same order for three rounds. An empty long-task class is equally straightforward.
 
-对 $0<m<g$，长任务的剩余密度至多为 $r/g$。因每个长任务的期限至多为 $2g+1$，
+For $0<m<g$, the density available to long tasks is at most $r/g$. Since every long deadline is at most $2g+1$,
 $$
 \ell\le (2g+1)r/g=2r+r/g<2r+1.
 $$
-只需讨论 $\ell\le2r-1$ 和 $\ell=2r$。
+It suffices to consider $\ell\le2r-1$ and $\ell=2r$.
 
-## 长任务少于 2r 项
+## Fewer than 2r long tasks
 
-每个长度为 $g$ 的日历块，先将前 $m$ 天按固定次序给短任务。其余 $r$ 天让长任务按固定次序轮转。每个长 $2g$ 的窗口恰好有 $2r$ 个长任务位置，因此每个长 $2g-1$ 的窗口至少有 $2r-1$ 个位置。连续 $\ell$ 个这样的位置覆盖每个长任务，所以它们的首访和回访间隔都不超过 $2g-1$。短任务的间隔为 $g$。各任务保留前三次访问，删去其余日期即可。
+In each calendar block of length $g$, give the first $m$ days to the short tasks in a fixed order. Cycle through the long tasks in a fixed order on the remaining $r$ days. Every window of length $2g$ contains exactly $2r$ long-task slots, so every window of length $2g-1$ contains at least $2r-1$. Any $\ell$ consecutive such slots cover all long tasks, so their first visits and return gaps are at most $2g-1$. Short tasks have gap $g$. Keep the first three visits to each task and remove the remaining days.
 
-## 长任务恰有 2r 项
+## Exactly 2r long tasks
 
-记 $b_-,b_0,b_+$ 为长任务三个期限的重数。将长任务密度与 $2r/(2g)$ 比较可得
+Let $b_-,b_0,b_+$ be the multiplicities of the three long deadlines. Comparing their density with $2r/(2g)$ gives
 $$
 \frac{b_-}{2g-1}\le\frac{b_+}{2g+1}.
 $$
-若 $b_->0$，则 $b_+>b_-$，因而 $b_-<r$；若 $b_-=0$ 也有 $b_-<r$。将长任务按期限升序排序。前 $r$ 个组成列表 $B$，后 $r$ 个组成列表 $A$。这样 $A$ 中每项的期限都至少为 $2g$，$B$ 的最后一项也至少为 $2g$。
+If $b_->0$ then $b_+>b_-$, hence $b_-<r$. If $b_-=0$, we again have $b_-<r$. Sort the long tasks by increasing deadline. Group the first $r$ into list $B$ and the last $r$ into list $A$. Every task in $A$ then has deadline at least $2g$, and the last task in $B$ also has deadline at least $2g$.
 
-令 $S$ 为按固定次序排列的 $m$ 个短任务。依次连接以下六个列表块。前三块各长 $g$ 天，后三块各长 $r$ 天。
+Let $S$ list the $m$ short tasks in a fixed order. Concatenate the following six blocks. Each of the first three has length $g$ days, and each of the last three has length $r$ days.
 
 ```text
 S A  |  S B  |  S A  |  B  |  A  |  B
 ```
 
-$S$ 每项在前三块的相同位置出现，首访至多为 $g$，回访间隔为 $g$。两份长列表中第 $j$ 项（$1\le j\le r$）的日期分别为
+Each task in $S$ occupies the same position in the first three blocks, so its first visit is at most $g$ and its return gaps are $g$. For the task at position $j$ ($1\le j\le r$) in either long-task list, the visit days are
 
-| 任务 | 首访 | 第二访 | 第三访 | 两个回访间隔 |
+| Task | First visit | Second visit | Third visit | Both return gaps |
 |---|---:|---:|---:|---|
 | $A_j$ | $m+j$ | $2g+m+j$ | $3g+r+j$ | $2g,\;2r$ |
 | $B_j$ | $g+m+j$ | $3g+j$ | $3g+2r+j$ | $2g-m,\;2r$ |
 
-$A$ 中每项都有 $2g$ 的期限预算。$B_j$ 在 $j<r$ 时首访至迟为第 $2g-1$ 天，仅 $B_r$ 需到第 $2g$ 天。$B$ 的两个回访间隔均至多为 $2g-1$，包括 $m=1$ 或 $r=1$ 的情形。排程长度为 $3g+3r=3(m+2r)$，每项恰好访问三次。
+Each task in $A$ has a deadline allowance of $2g$. For $B_j$ with $j<r$, the first visit occurs by day $2g-1$. Only $B_r$ must wait until day $2g$. Both return gaps for $B$ are at most $2g-1$, including when $m=1$ or $r=1$. The schedule has length $3g+3r=3(m+2r)$ and visits each task exactly three times.
 
-[Python 构造与检查](../scripts/check_harmonic_perturbations.py)接受 $g,m$ 及按输入编号的长任务期限。运行 `python3 -B scripts/check_harmonic_perturbations.py` 可穷举验证 $1\le g\le17$ 范围内的所有可行密度和重数组合，并逐日检查生成的排程。
+The [Python construction and checker](../scripts/check_harmonic_perturbations.py) accepts $g,m$ and the long deadlines in input order. Run `python3 -B scripts/check_harmonic_perturbations.py` to enumerate every combination of multiplicities satisfying the density bound in the range $1\le g\le17$ and check each resulting schedule day by day.

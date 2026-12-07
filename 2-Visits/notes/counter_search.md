@@ -1,96 +1,96 @@
-# 重数至多为二时的密度 1 定理
+# The density-one theorem at multiplicity at most two
 
-**定理。** 设 $d_1\le\cdots\le d_n$ 是正整数，每个值至多出现两次。若 $\rho=\sum_i 1/d_i\le1$，则有序规范匹配就是一份完整的 2-Visits 排程。期限种数和任务数任意。
+**Theorem.** Let $d_1\le\cdots\le d_n$ be positive integers, with each value occurring at most twice. If $\rho=\sum_i 1/d_i\le1$, ordered canonical matching gives a complete 2-Visits schedule for any number of distinct deadlines and any number of tasks.
 
-对一般的重数二输入，2-Visits 判定已经是强 NP 完全问题。这一限制下，密度至多为 1 的输入却可以在排序后线性时间直接生成排程。这里使用论文的有序匹配构造，其对任意重数的已发表保证是 $\sqrt2-1/2$。[ICALP 2026，第 3 节与引理 42、43](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+Deciding 2-Visits for general inputs of multiplicity two is already strongly NP-complete. Under this restriction, inputs of density at most 1 admit schedules that can be generated in linear time after sorting. We use the paper's ordered matching construction, whose published guarantee for arbitrary multiplicity is $\sqrt2-1/2$. [ICALP 2026, Section 3 and Lemmas 42 and 43](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-## 从失败的匹配取两个前缀
+## Extracting two prefixes from a failed matching
 
-从 $p_{n+1}=2n+1$ 倒推 $p_i=\min(d_i,p_{i+1}-1)$，将剩下的 $n$ 个日期升序写为 $t_1,\dots,t_n$。密度条件给出 $d_i\ge i$，故 $p_i\ge i$。将两次访问放在 $p_i,t_i$。当 $t_i\le p_i$ 时，两次都在期限 $d_i$ 内。唯一可能失败的情形是某个 $t_i>p_i+d_i$。
+Compute $p_i=\min(d_i,p_{i+1}-1)$ backward from $p_{n+1}=2n+1$ and list the remaining $n$ dates in ascending order as $t_1,\dots,t_n$. The density bound gives $d_i\ge i$, hence $p_i\ge i$. Place the two visits on $p_i,t_i$. When $t_i\le p_i$, both occur within deadline $d_i$. The only possible failure is $t_i>p_i+d_i$ for some index.
 
-固定这样一个 $i$，置 $r=d_i$、$h=p_i-i$、$u=p_i+r$。令 $k$ 为不晚于 $u$ 的预留日数。因为 $u<t_i$，截至 $u$ 的空位至多有 $i-1$ 个。于是
+Fix such an index $i$ and set $r=d_i$, $h=p_i-i$, and $u=p_i+r$. Let $k$ count the reserved days no later than $u$. Since $u<t_i$, there are at most $i-1$ slots by $u$. Hence
 
 $$
 0\le h\le i-1,\qquad k\ge u-i+1=r+h+1>i,\qquad p_k-k\le i-1 .
 $$
 
-其中 $h$ 正是截至 $p_i$ 的空位数。对任一 $j$，倒推公式展开为
+where $h$ is exactly the number of slots by $p_i$. For any $j$ the backward recurrence expands to
 
 $$
 p_j-j=\min\bigl(n,\ \min_{s\ge j}(d_s-s)\bigr).
 $$
 
-因此存在 $m\ge i$ 满足 $d_m=m+h$，也存在 $\ell\ge k$ 满足 $d_\ell=\ell+p_k-k\le\ell+i-1$。这里两次最小值都严格小于 $n$。两个见证 $m,\ell$ 的先后次序任意。
+Thus some $m\ge i$ satisfies $d_m=m+h$ and some $\ell\ge k$ satisfies $d_\ell=\ell+p_k-k\le\ell+i-1$. Both minima are strictly below $n$. The two witnesses $m,\ell$ may occur in either order.
 
-## 重数限制对两个前缀的约束
+## Constraints on both prefixes from the multiplicity bound
 
-对于 $z$ 个上界为 $M$、每个值最多出现两次的正整数，其算术平均数至多是 $M-(z-2)/4$。按降序排时，第 $j$ 项距离 $M$ 至少 $\lfloor(j-1)/2\rfloor$。这些距离之和至少为 $z(z-2)/4$。
+For $z$ positive integers bounded above by $M$, each occurring at most twice, the arithmetic mean is at most $M-(z-2)/4$. In descending order, the $j$-th entry lies a distance of at least $\lfloor(j-1)/2\rfloor$ below $M$. These distances sum to at least $z(z-2)/4$.
 
-对前 $m$ 项用此式与调和平均数不等式，有
+Applying this estimate and the harmonic mean inequality to the first $m$ terms gives
 
 $$
 1\ge\rho\ge\frac{m}{m+h-(m-2)/4},
 \qquad m\le4h+2.
 $$
 
-于是 $r\le d_m=m+h\le5h+2$，给出 $\ell\ge k\ge r+h+1\ge(6r+3)/5$。
+Thus $r\le d_m=m+h\le5h+2$, giving $\ell\ge k\ge r+h+1\ge(6r+3)/5$.
 
-再对前 $i$ 项以及第 $i+1$ 至 $\ell$ 项各用一次相同的平均数不等式。两组的上界分别为 $r$ 和 $\ell+i-1$，所以
+Apply the same mean inequality separately to the first $i$ terms and to terms $i+1$ through $\ell$. The upper bounds for these groups are $r$ and $\ell+i-1$, respectively, so
 
 $$
 \rho\ge\frac{4i}{4r-i+2}+\frac{4(\ell-i)}{3\ell+5i-2}
 \ge\frac{4i}{4r-i+2}+\frac{4(6r+3-5i)}{18r+25i-1}.
 $$
 
-最后一步用到第二项随 $\ell$ 递增。右端减去 1，再乘以两个正分母，得到
+The last step uses the fact that the second term increases with $\ell$. Subtract 1 from the right-hand side and multiply by both positive denominators to obtain
 
 $$
 24r^2+(64-114i)r+145i^2-107i+26 .
 $$
 
-将其视为 $r$ 的二次式，首项系数为正，判别式为 $-924i^2-4320i+1600<0$。因此 $\rho>1$，与假设矛盾。所有有序配对均合格，定理得证。
+As a quadratic in $r$, this has positive leading coefficient and discriminant $-924i^2-4320i+1600<0$. Hence $\rho>1$, contrary to the hypothesis. All ordered pairs are valid, proving the theorem.
 
-## 超过两份的任务数固定时，反例搜索可截断
+## Bounding a counterexample search with a fixed number of copies beyond two
 
-对一般实例，记期限 $d$ 的重数为 $m_d$，令
+For a general instance, denote the multiplicity of deadline $d$ by $m_d$ and set
 
 $$
 e=\sum_d(m_d-2)_+,\qquad c=2(e+1).
 $$
 
-**有限归约。** 若密度至多 1 的实例不可排，其中有一个不可排的前缀，任务数小于 $1289c$。前缀的密度和超额重数都不会增大。因此对于任意给定的超额重数预算，密度 1 猜想可由有限搜索判定。
+**Finite reduction.** Every unschedulable instance of density at most 1 has an unschedulable prefix with fewer than $1289c$ tasks. Neither density nor excess multiplicity can increase on taking a prefix. Thus for any given excess multiplicity budget the density-one conjecture can be decided by finite search.
 
-仍取任意有序匹配失败的行 $i$，沿用上面的 $r,h,m,k,\ell$。任意 $z$ 个上界为 $M$ 的期限，其均值至多是 $M-(z-c)/4$。可先删去至多 $e$ 项使每个期限出现至多两次。在 $z\ge e$ 时，其余至少 $z-e$ 项距 $M$ 的总和至少为 $(z-e)(z-e-2)/4\ge z(z-c)/4$，后者为正时直接适用。若 $z(z-c)\le0$，只用均值至多 $M$ 即可。
+Again take any row $i$ at which ordered matching fails, using $r,h,m,k,\ell$ as above. Any $z$ deadlines bounded above by $M$ have mean at most $M-(z-c)/4$. First remove at most $e$ terms so that each deadline occurs at most twice. For $z\ge e$, at least $z-e$ terms remain, and their distances below $M$ sum to at least $(z-e)(z-e-2)/4\ge z(z-c)/4$ whenever the latter is positive. If $z(z-c)\le0$, the simple upper bound $M$ on the mean suffices.
 
-首先，对前 $m$ 项的平均数使用 $\rho\le1$ 得 $m\le 4h+c$。于是 $r\le5h+c$，$\ell\ge(6r+5-c)/5$。同理，用前 $\ell$ 项的上界 $d_\ell\le\ell+i-1$ 得 $\ell\le4(i-1)+c$。
+First, applying $\rho\le1$ to the mean of the first $m$ terms gives $m\le 4h+c$. Thus $r\le5h+c$ and $\ell\ge(6r+5-c)/5$. Similarly, the bound $d_\ell\le\ell+i-1$ for the first $\ell$ terms gives $\ell\le4(i-1)+c$.
 
-其次，若 $r\ge32c$，仍将前 $\ell$ 项拆为大小 $i,\ell-i$ 的两组，得到
+Next, if $r\ge32c$, again split the first $\ell$ terms into two groups of sizes $i,\ell-i$ to obtain
 
 $$
 1\ge \rho \ge \frac{4i}{4r-i+c}+\frac{4(\ell-i)}{3\ell+5i+c-4}
 \ge \frac{4i}{4r-i+c}+\frac{4(6r+5-c-5i)}{18r+25i+2c-5}.
 $$
 
-最后一项由单调性及 $\ell$ 的下界得到。右端减去 1 的分子为
+The last term follows by monotonicity and the lower bound on $\ell$. After subtracting 1, the numerator on the right is
 
 $$
 Q=24r^2-114ri+145i^2+(100-18c)r-(31c+45)i+25c-6c^2 .
 $$
 
-前三项配方后至少为 $(231/145)r^2$。再用 $i\le r$ 得 $Q\ge (231/145)r^2-49cr-6c^2$。对 $r\ge32c$ 右侧为正，得矛盾。因此每个坏行均有 $i\le r<32c$。它的切点满足 $\ell<129c$ 和 $d_\ell\le\ell+i-1<161c$。
+Completing the square in the first three terms gives a lower bound of $(231/145)r^2$. Using $i\le r$ then gives $Q\ge (231/145)r^2-49cr-6c^2$. For $r\ge32c$ the right-hand side is positive, a contradiction. Hence every bad row satisfies $i\le r<32c$. Its cut point satisfies $\ell<129c$ and $d_\ell\le\ell+i-1<161c$.
 
-现在取最后一个坏行 $i$ 和相应的切点 $\ell$。根据其构造 $p_\ell=d_\ell$，所以在任一可行的规范匹配中，前 $\ell$ 个任务只能占前 $\ell$ 个预留日，并且恰好用满它们。各自匹配的空位都至多为 $U=2d_\ell$。令 $B=4U+c<1289c$。
+Now take the last bad row $i$ and its associated cut point $\ell$. By construction $p_\ell=d_\ell$, so in any feasible canonical matching the first $\ell$ tasks must occupy precisely the first $\ell$ reserved days. Their matched slots are all at most $U=2d_\ell$. Set $B=4U+c<1289c$.
 
-当 $n>B$ 时，只保留前 $B$ 个任务。重新倒推的预留日和原来在 $[1,U]$ 内完全相同。事实上，若 $p_j\le U$，其最小值必由某个 $s\ge j$ 取得，$d_s=s+p_j-j$。对前 $s$ 项的均值再用密度界，得 $s\le4(p_j-j)+c\le B$，故这个见证仍在。新旧公式的末端 $B+j,n+j$ 都大于 $U$。若 $p_j>U$，删掉一些参与取最小值的项同样不会产生落入 $[1,U]$ 的新预留日。$j>B$ 的行由 $p_j\ge j$ 也不会影响该段。
+When $n>B$, retain only the first $B$ tasks. The recomputed reserved days agree with the original ones throughout $[1,U]$. Indeed, if $p_j\le U$, its minimum must be attained by some $s\ge j$ with $d_s=s+p_j-j$. Applying the density bound again to the mean of the first $s$ terms gives $s\le4(p_j-j)+c\le B$, so this witness survives. The terminal terms $B+j,n+j$ of both formulas exceed $U$. If $p_j>U$, removing terms from the minimum likewise cannot produce a new reserved day in $[1,U]$. Rows with $j>B$ cannot affect this interval either, by $p_j\ge j$.
 
-假设截断实例可排。其前 $\ell$ 个任务仍被迫用前 $\ell$ 行，并匹配到 $[1,U]$ 内的 $\ell$ 个空位。这些空位在原实例内也存在。按所用空位升序，将它们换成原来的最早 $\ell$ 个空位，每一个只会提前，各行仍然合格。在原实例内，按序配第 $\ell+1$ 项直到最后，因已过最后一个坏行，全都合格。这样就排好了原实例，证明截断保留了不可排性。若 $n\le B$ 则原实例本身已满足任务数上界。
+Suppose the truncated instance has a schedule. Its first $\ell$ tasks must still use the first $\ell$ rows, matched to $\ell$ slots in $[1,U]$. Those slots also exist in the original instance. In increasing order of the slots used, replace them by the original first $\ell$ slots. Each can only move earlier, so every row remains valid. In the original instance, pair the $\ell+1$-th task through the last task in order. All these pairs are valid since they lie beyond the last bad row. This schedules the original instance, proving that truncation preserves unschedulability. If $n\le B$, the original instance itself satisfies the task bound.
 
-最后，在给定超额重数预算内选任务数最少的反例。上述归约将其任务数界定为 $n<2578(e+1)$。其最大期限必小于 $2n-1$，否则可删去该任务，排好其余任务后将它放在最后两日。这样任务数和各期限都已显式有界。
+Finally, take a counterexample of minimum task count within the given excess multiplicity budget. The reduction bounds its task count by $n<2578(e+1)$. Its largest deadline must be less than $2n-1$, since otherwise that task could be removed and placed on the last two days after scheduling the rest. Both the task count and all deadlines are now explicitly bounded.
 
-## 给一个大重数类别留出均匀日期
+## Reserving evenly spaced dates for one high-multiplicity class
 
-设期限 $D$ 有 $m$ 个任务，其余任务的整数期限 $d_i$ 各不相同。令 $\lambda=1-m/D$。若 $\rho\le1$、$\lambda\ge1/2$，且所有其余期限都满足 $\lambda d_i\ge160$，则整个实例可排。这个结论容许 $m$ 任意大。
+Suppose deadline $D$ has $m$ tasks, and the other tasks have pairwise distinct integer deadlines $d_i$. Set $\lambda=1-m/D$. If $\rho\le1$, $\lambda\ge1/2$, and each other deadline satisfies $\lambda d_i\ge160$, then the whole instance is schedulable. This permits arbitrarily large $m$.
 
-先排其余任务。令 $v_i=\lambda d_i$，压缩期限为 $s_i=\lfloor v_i\rfloor$。有 $\sum_i1/v_i\le1$，且不同 $v_i$ 相距至少 $1/2$。在一组压缩期限至多 $M$ 的 $z$ 个任务中，最大的 $v_i$ 小于 $M+1$，其余依次至少小 $1/2$，所以这些实数的均值至多为 $M+1-(z-1)/4=M-(z-5)/4$。上节从有序匹配坏行推出 $r<32c$，用到上界 $M$ 的位置全是对整数期限的比较，平均数估计只用来从下方估计密度。用整数上界约束 $s_i$、对 $v_i$ 作平均数估计并取 $c=5$，相同推导给出坏行必须有 $r=s_i<160$。此外 $\sum_i1/v_i\le1$ 保证 $v_i\ge i$，所以整数 $s_i\ge i$，规范预留日仍全为正。因最短压缩期限已达 160，有序匹配排得下所有这些任务。
+Schedule the other tasks first. Set $v_i=\lambda d_i$ and compress their deadlines to $s_i=\lfloor v_i\rfloor$. We have $\sum_i1/v_i\le1$, and distinct $v_i$ differ by at least $1/2$. Among $z$ tasks with compressed deadlines at most $M$, the largest $v_i$ is less than $M+1$, and successive values decrease by at least $1/2$, so the mean of these real numbers is at most $M+1-(z-1)/4=M-(z-5)/4$. In the preceding derivation of $r<32c$ from a bad ordered row, every use of the upper bound $M$ compares integer deadlines. The mean estimate is used only for a lower bound on density. Bound $s_i$ by the integer upper bound, estimate the mean of $v_i$, and take $c=5$. The same argument implies that a bad row must satisfy $r=s_i<160$. Furthermore, $\sum_i1/v_i\le1$ guarantees $v_i\ge i$, so integrality gives $s_i\ge i$ and all canonical reserved days remain positive. Since the smallest compressed deadline is at least 160, ordered matching schedules all these tasks.
 
-把压缩排程中第 $j$ 天的访问放回真实日期 $\lceil j/\lambda\rceil$。相隔不超过 $s_i$ 个压缩日期的两次访问，在真实日期至多相隔 $\lceil s_i/\lambda\rceil\le d_i$，首次访问也满足同一上界。上述均匀序列在每个长度 $D$ 的对齐日期段中恰有 $D-m$ 项，位置逐段平移 $D$。用其补集的前两个周期按同一顺序服务 $m$ 个期限 $D$ 的任务，首次访问均在头 $D$ 天内，两次访问恰隔 $D$ 天。合并两部分后删去空闲日期即可。
+Place the visit on compressed day $j$ back on actual day $\lceil j/\lambda\rceil$. Two visits at most $s_i$ compressed days apart are at most $\lceil s_i/\lambda\rceil\le d_i$ actual days apart, and the first visit satisfies the same bound. This evenly spaced sequence contains exactly $D-m$ terms per aligned block of length $D$, with positions shifted by $D$ from block to block. Use the first two periods of its complement to serve the $m$ tasks of deadline $D$ in the same order. Every first visit occurs within the first $D$ days and the two visits are exactly $D$ days apart. Merge both parts and remove idle days.

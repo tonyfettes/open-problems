@@ -1,42 +1,42 @@
-# 2-Visits 研究笔记
+# 2-Visits research notes
 
-[一般密度定理](../density_one.md)的早期推导包括[按期限缺口分配预留日](packing_progress.md)、[连续段上的时钟构造](clock_progress.md)和[重数受限时的反例搜索](counter_search.md)。有序匹配的精确重数界另见[重数三的证明](multiplicity_three.md)。
+Early steps toward the [general density theorem](../density_one.md) include [assigning reserved days by deadline deficits](packing_progress.md), the [clock construction for consecutive blocks](clock_progress.md), and [counterexample searches under a multiplicity bound](counter_search.md). For the sharp multiplicity bound for ordered matching, see the [multiplicity-three proof](multiplicity_three.md).
 
-## 特殊情形与其他构造
+## Special cases and other constructions
 
-| 范围 | 已验证的保证 |
+| Scope | Verified guarantee |
 |---|---|
-| 至多三种不同期限，任意任务数 | $\rho\le1$ 时可排，有构造性证明 |
-| 四种期限，最短期限只出现一次 | $\rho\le1$ 时可固定该任务后舍入，[交换证明](fractional_start.md#5-四种期限的最短组) |
-| 四种期限，不晚于第二短期限的预留日比前两类任务多 0 至 3 个 | $\rho\le1$ 时一定可排，[密度不等式与旋转构造](middle_boundary.md) |
-| 任意种期限，在可用预留日数恰好等于累计需求处切开后，每块至多三种期限 | $\rho\le1$ 时可按块独立舍入，[分块证明](fractional_start.md#4-按期限分块选择起点) |
-| 任意任务数，每个期限只出现一次 | $\rho\le\log 4$ 时可排，且此阈值取紧，[日期计数与极值构造](proofs.md#9-各期限只出现一次时的精确阈值) |
-| 任意多种期限，至多 11 个任务 | $\rho\le1$ 时可排 |
-| 任意多种期限，最短期限至少为任务数减一 | $\rho\le1$ 时可排，有显式构造 |
+| At most three distinct deadlines, any number of tasks | Schedulable when $\rho\le1$, with a constructive proof |
+| Four deadlines, shortest deadline occurs once | When $\rho\le1$, fix that task and round the rest. [Exchange proof](fractional_start.md#5-the-shortest-class-with-four-deadlines) |
+| Four deadlines, with 0 to 3 more reserved days by the second deadline than tasks in the first two classes | Schedulable when $\rho\le1$. [Density inequality and rotation construction](middle_boundary.md) |
+| Arbitrarily many deadlines, at most three in each block after splitting wherever the number of eligible reserved days equals cumulative demand | When $\rho\le1$, each block can be rounded independently. [Block proof](fractional_start.md#4-choosing-a-starting-point-by-deadline-blocks) |
+| Any number of tasks, each deadline occurs once | Schedulable when $\rho\le\log 4$, with a sharp threshold. [Date counts and extremal construction](proofs.md#9-the-exact-threshold-when-each-deadline-occurs-once) |
+| Arbitrarily many deadlines, at most 11 tasks | Schedulable when $\rho\le1$ |
+| Any number of tasks, shortest deadline at least the task count minus one | Schedulable when $\rho\le1$, with an explicit construction |
 
-三个期限的证明给出了精确舍入公式。固定短配额后，整数匹配能达到的中期限计数等于分数最优值向下取整。给长环加弦可以把问题递归缩到更短的环。切点的存在来自三个标签在平面三角格上形成的路径。[密度 1 定理与交替环证明](cycle_rounding.md)
+The proof for three deadlines gives an exact rounding formula. With the short quota fixed, the attainable integer matching count for the medium deadline equals the floor of the fractional optimum. Adding a chord to a long cycle reduces the problem recursively to shorter cycles. A path traced by three labels on the planar triangular lattice guarantees a splitting point. [Density-one theorem and alternating-cycle proof](cycle_rounding.md)
 
-已发表的 $\sqrt2-1/2$ 保证适用于任意多种期限。论文在结尾提出能否把它提高到 1。[ICALP 2026 原文，第 5 和 8 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+The published guarantee of $\sqrt2-1/2$ applies to arbitrarily many distinct deadlines. The paper closes by asking whether it can be raised to 1. [ICALP 2026 paper, Sections 5 and 8](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-任意种期限在 $\rho\le1$ 时都有分数排程。三下标线性规划分数可行，等价于将所有期限和重数同步乘以某个正整数后可排。[整数模型、放大与投影的双向证明](proofs.md#8-任意种期限的三下标模型与分数可行性)
+For any number of deadlines there is a fractional schedule when $\rho\le1$. Fractional feasibility of the three-index linear program is equivalent to schedulability after multiplying all deadlines and multiplicities by a common positive integer. [Integer model and proof in both directions by scaling and projection](proofs.md#8-the-three-index-model-and-fractional-feasibility-for-arbitrary-deadlines)
 
-四种期限时，固定环外配对的舍入命题已有反例。在一个密度恰为 1 的实例中，一条十六环内只能分数达标，引入一条环外边就能完成整数排程。[37 任务实例与证明](four_deadlines.md)
+For four deadlines there is a counterexample to rounding while keeping all pairs outside a cycle fixed. In a density-one instance, only fractional assignments within a 16-cycle meet the quotas, but changing one external edge yields an integral schedule. [37-task instance and proof](four_deadlines.md)
 
-五种期限时，可以让任意一条环外边单独加入都无效，达到全部配额恰好要改动两条环外配对。这在密度恰为 1 时也会发生。[81 任务实例、最小改边数与密度 1 构造](exterior_exchange.md)
+With five deadlines, adding any one external edge can be insufficient. Meeting all quotas can require changing exactly two external pairs, even at density exactly 1. [81-task instance, minimum number of changed edges, and density-one construction](exterior_exchange.md)
 
-在全图最大化累计计数之和，能避开上述 37 和 81 任务的局部障碍。另有一个密度为 1 的四期限族，奇数倍时所有达标最优点都是分数点。提高一项紧配额的权重，在相应的普通指派最优面上可以直接选出整数排程。[精确最优值与选点判据](fractional_start.md)
+Maximizing the sum of cumulative counts over the whole graph avoids the local obstructions in the 37- and 81-task instances. Another four-deadline family has density 1, and at odd scales every optimum meeting the quotas is fractional. Increasing the weight of one tight quota allows an integral schedule to be selected directly on the corresponding optimal face of the ordinary assignment problem. [Exact optima and selection criterion](fractional_start.md)
 
-另一种方法用最大流把各类任务精确分给预留日，再用日期前缀的 Hall 割配空位。对密度至多为 1 的 $q$ 期限种类实例，它至少能排好 $n-q+1$ 个完整任务。只有一个日期割可能超载时，最小费用满流可排好全部任务。半整数起点中，若每个可能超载的割至多依赖两个环，选环方向可精确化为 2-SAT。[流构造、缺额界和两个冲突的日期割](flow_rounding.md)
+Another approach uses maximum flow to allocate task classes exactly to reserved days, then matches them to slots using Hall cuts on calendar prefixes. For an instance with $q$ distinct deadlines and density at most 1, this schedules at least $n-q+1$ complete tasks. If at most one calendar cut can be overloaded, a minimum-cost full flow schedules every task. At a half-integral starting point, when each potentially overloaded cut depends on at most two cycles, choosing cycle orientations has an exact 2-SAT formulation. [Flow construction, deficit bound, and two conflicting calendar cuts](flow_rounding.md)
 
-允许在全图上更换预留日的期限时，任意指定的两个日期只要分数可行，就能同时满足其整数容量。在 81 任务实例里，固定环外行的期限后，最少需要八个日期才能证明容量冲突。[双日期证明与最小冲突](flow_rounding.md#6-全图上任意两个日期可以同时保住)
+If deadlines may be reassigned on the whole graph, any two specified dates can meet their integral capacities simultaneously whenever they are fractionally feasible. In the 81-task instance, once deadlines on external rows are fixed, at least eight dates are needed to certify a capacity conflict. [Two-date proof and minimal conflict](flow_rounding.md#6-any-two-dates-can-be-preserved-simultaneously-on-the-full-graph)
 
-从同一实例的单位流出发，互换预留日 34、42 的期限即可同时修好三个超载日。在两种期限的一个密度 1 无限族中，任何改善最早超载日的重新分派，都必须增加一段更早日期的到期数，增加量可以由这些日期的空余容量承担。[按日期选择交换链](calendar_exchange.md)
+Starting from the unit flow for the same instance, exchanging the deadlines on reserved days 34 and 42 repairs three overloaded dates at once. In an infinite two-deadline family of density 1, every reassignment that improves the earliest overloaded date must increase the count due over an earlier interval. Those earlier dates have enough spare capacity to absorb the increase. [Choosing exchange chains by date](calendar_exchange.md)
 
-从任意合法分派出发，在两期限、密度至多 1 的实例中，总能用一次两行互换改善指定的超载日，同时每个日期的超额都不增加。在三期限、密度恰为 1 的实例中，一次严格改善最早超载日并保住全部更早日期，可以要求改变任意多行。该构造有完整排程。[行数下界、窗口计数与显式排程](strict_exchange.md)
+Starting from any legal assignment in a two-deadline instance of density at most 1, a single swap between two rows always improves any specified overloaded date without increasing the excess on any date. In three-deadline instances of density exactly 1, strictly improving the earliest overloaded date while maintaining feasibility at all earlier dates can require changing arbitrarily many rows. The construction has a complete schedule. [Lower bound on changed rows, window counts, and explicit schedule](strict_exchange.md)
 
-## 复现实验
+## Reproducing the experiments
 
-以下命令在 `2-Visits/` 目录运行。需要 Python 3.10 或以上版本。三期限求解器 `cycle_rounding.py` 和独立检查器 `check_cycle_rounding.py` 只用标准库。求解器每个参数是一个任务的期限，输出依次执行的任务编号，从 0 起算。早期枚举程序 `two_visits.py` 的 SMT 分支及其自检需要 PATH 中有 Z3 命令行程序。早期统计使用 Python 3.14.10 和 Z3 4.16.0，密度比较和取整使用整数运算。
+Run these commands from `2-Visits/` with Python 3.10 or later. The three-deadline solver `cycle_rounding.py` and independent checker `check_cycle_rounding.py` use only the standard library. Each solver argument is the deadline of one task. Its output lists task IDs, starting at 0, in execution order. The SMT branch of the early enumeration program `two_visits.py` and its self-check require the Z3 executable on PATH. The original statistics used Python 3.14.10 and Z3 4.16.0, with integer arithmetic for density comparisons and rounding.
 
 ```sh
 python3 -B scripts/cycle_rounding.py 5 7 7 8 8 8 8
@@ -50,29 +50,29 @@ python3 scripts/two_visits.py --max-a 26
 python3 scripts/two_visits.py --general-n 11
 ```
 
-- `--denominator 100` 检验 $99/100$。两个独立枚举程序均得到 1,359,044 个代表实例。其中 40,134 个由最短期限构造覆盖，251,443 个可收紧成两期限实例，其余 1,067,467 个全部生成并逐任务验证了排程。931,113 个使用有序预留日，115,849 个重新分配预留日，11,484 个直接合并各组时钟，9,021 个通过交换时钟排程中的访问日期完成修复。该次运行只用了 Python 标准库。
-- 较快的 `--denominator 50` 检验三种期限下的 $49/50$。解析归约后剩余 29,633 个实例，其中 3,383 个由最短期限至少为 $n-1$ 的构造覆盖，7,303 个可收紧成密度至多 1 的两期限实例，18,947 个生成了排程。全部 18,947 份排程均按原始任务逐日检查。该次运行没有调用 Z3。
-- `--max-a 26` 检验密度 1。944,568 个边界实例全部生成并验证排程。819,533 个使用论文的有序预留日排法，118,582 个重新分配预留日，1,795 个合并各组时钟，4,658 个解码自整数模型。枚举中最大的边界实例有 79 个任务。末尾归约和单调性把这些验证推广到任意任务数。
-- `--general-n 11` 涵盖任意期限种类，共验证 2,513,447 个边界实例。若最大期限至少为 $2n-1$，可以递归排好其余任务，再把最后两天给该任务。否则所有期限至多为 $2n-2$。固定前 $n-1$ 个有序期限，只需检验使密度至多为 1 的最小合法末项。$n=1$ 直接成立。
-- 自检以任意配对穷举对照 11,264 个单组日期集合与期限的组合，再以所有排程词对照 56 个三任务 SMT 实例，包含可排与不可排的输入。此外用宽范围枚举比对两种计算归约，并检验最短期限至少为 $n-1$ 的显式构造。
+- `--denominator 100` checks $99/100$. Two independent enumerators both found 1,359,044 representative instances. The minimum-deadline construction covered 40,134, and 251,443 could be tightened to two-deadline instances. Schedules were generated and checked task by task for all remaining 1,067,467 instances. Of these, 931,113 used ordered reserved days, 115,849 reassigned reserved days, 11,484 directly merged the class clocks, and 9,021 repaired the clock schedule by swapping visit dates. This run used only the Python standard library.
+- The faster `--denominator 50` checks $49/50$ for three deadlines. After the analytical reductions, 29,633 instances remained. The construction for minimum deadline at least $n-1$ covered 3,383, another 7,303 could be tightened to two-deadline instances of density at most 1, and schedules were generated for 18,947. All 18,947 schedules were checked day by day against their original tasks. This run made no Z3 calls.
+- `--max-a 26` checks density 1. Schedules were generated and verified for all 944,568 boundary instances. Of these, 819,533 used the paper's ordered reserved days, 118,582 reassigned reserved days, 1,795 merged the class clocks, and 4,658 decoded schedules from the integer model. The largest boundary instance had 79 tasks. The tail reduction and monotonicity extend these checks to arbitrary task counts.
+- `--general-n 11` covers arbitrary numbers of distinct deadlines, verifying 2,513,447 boundary instances. If the largest deadline is at least $2n-1$, recursively schedule the remaining tasks and give that task the last two days. Otherwise all deadlines are at most $2n-2$. Fix the first $n-1$ sorted deadlines and check only the smallest legal final deadline that gives density at most 1. The case $n=1$ holds directly.
+- The self-check compares against exhaustive arbitrary pairing for 11,264 combinations of a single class's dates and deadline, then compares against all schedule words for 56 three-task SMT instances, both schedulable and unschedulable. A wider enumeration also compares the two computational reductions and checks the explicit construction for minimum deadline at least $n-1$.
 
-独立的 C++ 程序直接遍历较宽的范围 $1\le z\le2b$。它核对目标密度搜索的实例总量及分支计数，不使用 Python 版的 $z$ 紧上界或整段剪枝。验证每个排程的代码在 Python 版 `valid` 函数中。
+The independent C++ program directly scans the wider range $1\le z\le2b$. It checks the total number of instances and branch counts for the target-density search, without the Python version's tight bound on $z$ or pruning of entire ranges. The Python function `valid` verifies each schedule.
 
 ```sh
 c++ -O2 -std=c++17 scripts/audit.cpp -o /tmp/two-visits-audit
 /tmp/two-visits-audit 100
 ```
 
-## 早期构造的适用范围
+## Scope of the early constructions
 
-在密度 1 处，现有归约还允许最短期限任意大。一个具体障碍是，给补充时隙固定任务顺序会漏掉密度 $713/715$ 的可排实例。[例子与合法排程](proofs.md#5-精确判定只需给日期分组)
+At density 1, the reductions still allow an arbitrarily large minimum deadline. One concrete obstacle is that fixing the order of tasks in the complementary slots misses a schedulable instance of density $713/715$. [Example and valid schedule](proofs.md#5-exact-decision-only-requires-grouping-dates)
 
-另一条路线是直接构造三种颜色的日期序列。每类用一个前缀计数 $F$ 描述。该类的日期能否配好，只取决于从第 1 天至第 $d+1$ 天开始的各个窗口中，长度为其期限 $d$ 的窗口是否始终至少有 $2m-F(d)$ 个本类日期。整数模型可据此复原排程。交替环的证明现在保证了单位密度下存在这样的日期序列。
+Another approach directly constructs a sequence of dates in three colors. A prefix count $F$ describes each class. Whether the dates of a class can be paired depends only on whether every window of length equal to its deadline $d$, starting on days 1 through $d+1$, contains at least $2m-F(d)$ dates of that class. The integer model reconstructs a schedule from these windows. The alternating-cycle proof now guarantees the existence of such a sequence at unit density.
 
-对密度至多为 1 的三期限实例，时钟排程中的每个超期至多晚一天。局部交换确实能修很多实例，但即便只晚一天，也可能需要先做一次没有即时收益的交换。期限 $(5,7,8)$、重数 $(1,2,4)$ 给出了一个可复现的例子。[七任务实例](proofs.md#7-一次交换的局限)
+For three-deadline instances of density at most 1, every late visit in the clock schedule is at most one day late. Local swaps repair many instances, but even a one-day delay can require first making a swap with no immediate gain. Deadlines $(5,7,8)$ with multiplicities $(1,2,4)$ give a reproducible example. [Seven-task instance](proofs.md#7-limits-of-a-single-swap)
 
-## 组合计数和密度 1
+## Combinatorial counts and density one
 
-三种确定性规则的独立覆盖数分别是 931,113、1,046,962 和 593,639。它们的成功域可以用预留日区间、Hall 条件和时钟余数来刻画。密度至多为 1 时，只要最短组的有序配对成功，就能通过交换论证保证另外两组可排。还有一个密度恰为 1 的无限族，三种规则在奇数倍上全都失败，但有显式的两轮排程。[计数、交换引理与无限族](combinatorics.md)
+The three deterministic rules independently cover 931,113, 1,046,962, and 593,639 instances. Reserved-day intervals, Hall conditions, and clock remainders characterize where they succeed. At density at most 1, whenever ordered pairing succeeds for the shortest class, an exchange argument guarantees a schedule for the other two classes. An infinite family of density exactly 1 defeats all three rules at odd scales but has an explicit two-round schedule. [Counts, exchange lemma, and infinite family](combinatorics.md)
 
-八环可以直接通过一次交换处理。另一个等价整数规划只需给每个预留日选择期限。[八环的直接证明与区间整数规划](matching.md)
+One swap handles an eight-cycle directly. An equivalent integer program only needs to choose a deadline for each reserved day. [Direct eight-cycle proof and interval integer program](matching.md)

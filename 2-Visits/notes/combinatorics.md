@@ -1,127 +1,127 @@
-# 三种期限的计数与密度 1 的交换引理
+# Counts for three deadlines and a density-one exchange lemma
 
-令期限为 $a<b<c$，重数为 $x,y,z>0$，任务数 $n=x+y+z$。以下用 $d=(a,b,c)$、$m=(x,y,z)$。统计采用 README 中 $0.99$ 验证已经选出的 1,067,467 个代表实例。理论推导单独标明所用密度条件。
+Let deadlines be $a<b<c$, multiplicities $x,y,z>0$, and task count $n=x+y+z$. We use $d=(a,b,c)$ and $m=(x,y,z)$ below. The statistics refer to the 1,067,467 representative instances selected by the $0.99$ verification in the README. Each theoretical argument states its own density hypothesis.
 
-## 1. 用整数不等式数有序排法
+## 1. Counting ordered schedules with integer inequalities
 
-令 $M_0=0$，$M_1=x,M_2=x+y,M_3=n$，并定义
+Let $M_0=0$ and $M_1=x,M_2=x+y,M_3=n$, and define
 
 $$
 H_3=\min(c,2n)-n,\quad H_2=\min(b-M_2,H_3),\quad H_1=\min(a-M_1,H_2).
 $$
 
-由倒序预留规则，第 $i$ 组的预留日恰是连续区间 $[M_{i-1}+H_i+1,M_i+H_i]$。在这段之前恰好有 $H_i$ 个空位。密度至多为 1 保证 $M_i\le d_i$ 和 $H_i\ge0$。第 $k$ 个空位的日期有直接公式
+By the backward reservation rule, the reserved days of group $i$ are exactly the consecutive interval $[M_{i-1}+H_i+1,M_i+H_i]$. Exactly $H_i$ slots precede that interval. Density at most 1 ensures $M_i\le d_i$ and $H_i\ge0$. The date of the $k$-th slot has the explicit formula
 
 $$
 t_k=k+\sum_{j:H_j<k}m_j.
 $$
 
-理由是第 $k$ 个空位之前正好越过了这些组的整段预留日。有序规则给第 $i$ 组第 $k$ 号任务（全局编号）配的预留日为 $k+H_i$。两日之差 $t_k-(k+H_i)$ 在同一组内单调不减。所以只需检验每一组最后一项 $k=M_i$。当空位在预留日之前时，两次都在期限内。
+Indeed, the $k$-th slot follows the entire reserved-day intervals of precisely these groups. The ordered rule assigns reserved day $k+H_i$ to task $k$ (global index) in group $i$. The difference $t_k-(k+H_i)$ between the two dates is nondecreasing within a group. Thus it suffices to check each group's last entry $k=M_i$. When the slot precedes the reserved day, both visits are within the deadline.
 
-写 $E_{ij}$ 为条件 $H_j<M_i$ 且 $M_j>d_i+H_i$。**有序规则失败当且仅当 $E_{12},E_{13},E_{23}$ 至少一个成立。** 这是因为被越过的组构成前缀，且 $j\le i$ 时 $M_j\le M_i\le d_i$。
+Write $E_{ij}$ for the conjunction of $H_j<M_i$ and $M_j>d_i+H_i$. **The ordered rule fails exactly when at least one of $E_{12},E_{13},E_{23}$ holds.** The groups passed form a prefix, and $j\le i$ implies $M_j\le M_i\le d_i$.
 
-| 成立的条件 | 原代表实例数 |
+| Conditions that hold | Original representative instances |
 |---|---:|
-| 均不成立 | 931,113 |
-| 仅 $E_{12}$ | 7,794 |
-| 仅 $E_{13}$ | 84,787 |
-| 仅 $E_{23}$ | 41,686 |
-| $E_{13}$ 和 $E_{23}$ | 2,087 |
+| None | 931,113 |
+| Only $E_{12}$ | 7,794 |
+| Only $E_{13}$ | 84,787 |
+| Only $E_{23}$ | 41,686 |
+| $E_{13}$ and $E_{23}$ | 2,087 |
 
-这一列由参数不等式重新计算。表中未出现的组合在这个代表集合内计数为零。
+These counts were recomputed from the parameter inequalities. Unlisted combinations have count zero in this representative set.
 
-**一个可以手算的切片。** 固定 $n=18$，期限 $(15,18,20)$，纳入所有密度至多为 1 的正重数。密度条件化简为 $3x+y\le18$。所以 $x=1,\ldots,5$ 时，可取的 $y$ 分别有 $15,12,9,6,3$ 个，共 45 个实例。每一个都有 $H_1=H_2=H_3=2$。前两个空位是第 1、2 天，其余空位与按序配对的预留日相隔 $18-2=16$ 天。恰好只有期限 15 的任务需要占用前两个空位。因此有序排法成功当且仅当 $x\le2$，实例数为 $15+12=27$。
+**A slice that can be counted by hand.** Fix $n=18$ and deadlines $(15,18,20)$, including all positive multiplicities with density at most 1. The density bound simplifies to $3x+y\le18$. Thus for $x=1,\ldots,5$ the respective counts of possible $y$ are $15,12,9,6,3$, totaling 45 instances. Each has $H_1=H_2=H_3=2$. The first two slots are days 1 and 2, and each remaining slot is $18-2=16$ days from its ordered reserved day. Exactly the tasks with deadline 15 need the first two slots. Thus ordered scheduling succeeds exactly when $x\le2$, giving $15+12=27$ instances.
 
-更一般地，在 $c\le2n$ 且三组预留日组成一个连续段时，记 $h=c-n$。第 $k$ 个预留日为 $h+k$，第 $k$ 个空位在 $k\le h$ 时为 $k$，否则为 $n+k$。有序规则成功当且仅当期限严格小于 $n-h$ 的任务总数至多为 $h$。固定 $n,a,b,c$ 时，令 $k=x+y$，密度是 $n/c+k(1/b-1/c)+x(1/a-1/b)$。连续段条件、重数为正、密度上限以及有序成功条件，均给出 $k,x$ 的线性不等式。对每个 $k$ 直接数整数区间内的 $x$ 即可。
+More generally, when $c\le2n$ and all three groups' reserved days form one consecutive block, write $h=c-n$. The $k$-th reserved day is $h+k$. The $k$-th slot is $k$ if $k\le h$ and $n+k$ otherwise. The ordered rule succeeds exactly when at most $h$ tasks have deadline strictly less than $n-h$. For fixed $n,a,b,c$, let $k=x+y$. The density is $n/c+k(1/b-1/c)+x(1/a-1/b)$. Consecutiveness, positive multiplicities, the density cap, and ordered success all give linear inequalities in $k,x$. For each $k$ simply count $x$ in the resulting integer interval.
 
-## 2. 重配与时钟的独立覆盖数
+## 2. Independent coverage of rematching and clock schedules
 
-重配规则仍把第 $k$ 个空位 $t_k$ 分给固定的组 $i$，允许从区间 $[t_k-d_i,d_i]$ 选预留日。对每个组前缀 $1,\ldots,i$ 和整数 $s$ 作如下比较：
+The rematching rule still gives the $k$-th slot $t_k$ to the fixed group $i$ but may choose a reserved day in $[t_k-d_i,d_i]$. For each group prefix $1,\ldots,i$ and integer $s$ compare
 
 $$
 \#\{k\le M_i:t_k-d_{g(k)}\ge s\}
-\ \le\ \#\{p\text{ 为预留日}:s\le p\le d_i\},
+\ \le\ \#\{p\text{ a reserved day}:s\le p\le d_i\},
 $$
 
-其中 $g(k)$ 是第 $k$ 个任务的组号。这组条件充要。左边计数的是被迫在该区间内选日的任务。对区间邻域的二分图，Hall 条件只需检验连续区间：任何导致不足的任务子集，其可选日期区间的并可分成不相交的连续段，至少一段也不足。只需取某个实际右端点 $d_i$。若某个下界超过自己的期限，取 $s=d_i+1$ 即可检出。代码中的贪心也精确实现了这个匹配：按期限递增处理当前任务时，若某个解用了较大的合格日，可与占用最小合格日的后续任务交换，双方都合法。
+where $g(k)$ is the group index of task $k$. These conditions are necessary and sufficient. The left side counts tasks forced to select dates in the interval. For a bipartite graph with interval neighborhoods, Hall's condition needs checking only on consecutive intervals. If any subset of tasks has a deficit, the union of its allowed date intervals splits into disjoint consecutive intervals, at least one of which also has a deficit. It suffices to use an actual right endpoint $d_i$. If a lower bound exceeds its own deadline, taking $s=d_i+1$ detects it. The greedy code implements the exact matching. Process tasks in increasing deadline order. If some solution uses a larger eligible day for the current task, swap with the later task occupying the smallest eligible day. Both remain eligible.
 
-利用第 1 节的 $t_k$ 公式，各组的下界 $t_k-d_i$ 是连续整数段。把组边界与三个 $H_j$ 合并，总共至多六段。上述两侧作为 $s$ 的函数均分段线性，只需在每段起点和终点加一处比较。由此可以按参数计数，全程无需分配任何日期。
+By the formula for $t_k$ in Section 1, the lower bounds $t_k-d_i$ within each group form consecutive integer intervals. Splitting at group boundaries and the three $H_j$ gives at most six pieces in all. Both sides above are piecewise linear in $s$, so it suffices to compare them at the start and one past the end of each piece. This counts by parameters without assigning any dates.
 
-时钟规则也可直接算。对第 $i$ 组第 $k$ 个事件（$1\le k\le m_i$），两次访问的虚拟时间之差为 $d_i$。设 $e_{ij}=1$ 当 $j>i$，否则为 0，以复现同刻按组号排列的约定。到该事件时计入排名的第 $j$ 组事件数为
+The clock rule also has a direct calculation. For event $k$ ($1\le k\le m_i$) of group $i$, the virtual time between the visits is $d_i$. Set $e_{ij}=1$ when $j>i$ and zero otherwise to reproduce the group-index tie order. At this event the number of group-$j$ events counted in the rank is
 
 $$
 F_{ij}(k)=\min\left(2m_j,\left\lfloor\frac{k d_i m_j-e_{ij}}{m_i d_j}\right\rfloor\right).
 $$
 
-真实日期差为 $m_i+\sum_{j\ne i}(F_{ij}(k+m_i)-F_{ij}(k))$。密度至多为 1 时，首次访问均及时。间隔超期只可能发生在另外两组的 $d_i m_j/d_j$ 都非整数、向下取整后的总间隔恰好为 $d_i-1$，并且两组在**同一个** $k$ 上都实际贡献向上取整个事件时。有限时钟的末端截断已包含在 $F$ 中。计数器直接检查两个余数条件与截断条件。
+The difference in actual dates is $m_i+\sum_{j\ne i}(F_{ij}(k+m_i)-F_{ij}(k))$. At density at most 1 all first visits meet their deadlines. A gap can be late only if both other groups' $d_i m_j/d_j$ are nonintegral, the total gap after rounding down equals $d_i-1$, and both contribute their rounded-up event counts at **the same** $k$. The finite-clock truncation is included in $F$. The counter checks the two remainder conditions and truncation directly.
 
-| 有序 | 重配 | 原始时钟 | 实例数 |
+| Ordered | Rematching | Original clock | Instances |
 |---|---|---|---:|
-| 成功 | 成功 | 成功 | 503,668 |
-| 成功 | 成功 | 失败 | 427,445 |
-| 失败 | 成功 | 成功 | 78,487 |
-| 失败 | 成功 | 失败 | 37,362 |
-| 失败 | 失败 | 成功 | 11,484 |
-| 失败 | 失败 | 失败 | 9,021 |
+| Success | Success | Success | 503,668 |
+| Success | Success | Failure | 427,445 |
+| Failure | Success | Success | 78,487 |
+| Failure | Success | Failure | 37,362 |
+| Failure | Failure | Success | 11,484 |
+| Failure | Failure | Failure | 9,021 |
 
-时钟的独立覆盖数为 593,639。最后 9,021 是三个充要条件之并的补集。交换修复能找到这批实例的合法排程，由先前逐份验证的排程保证。我们尚无独立刻画带固定种子和步数预算的修复程序成功域的公式。
+The clock independently covers 593,639 instances. The final 9,021 lie outside the union of the three necessary and sufficient conditions. The previously verified individual schedules establish that exchange repair finds legal schedules for these instances. We have no independent formula characterizing where the repair program succeeds for its fixed seed and step budget.
 
-## 3. 从计数得到一个密度 1 的结论
+## 3. A density-one consequence of the counts
 
-**定理。** 对三种期限，若密度至多为 1 且有序规则能给最短期限的 $x$ 个任务全部配好日期，那么整个实例可排，中期限组可以用另一种配法。以下证明对任意任务数成立。
+**Theorem.** For three deadlines, if density is at most 1 and the ordered rule pairs all $x$ shortest-deadline tasks successfully, the entire instance is schedulable, possibly using another pairing for the medium-deadline group. The proof works for any task count.
 
-**分数匹配。** 令 $A$ 为预留日，$T$ 为其补集。在这张二分图中，一条边 $(p,t)\in A\times T$ 可标期限 $d$ 当且仅当 $p\le d$ 且 $t\le p+d$。已知的预留日引理保证每个可排实例都有采取这个划分的排程。[ICALP 2026 第 2.2.1 节，引理 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+**Fractional matching.** Let $A$ be the reserved days and $T$ their complement. In this bipartite graph an edge $(p,t)\in A\times T$ can bear deadline $d$ exactly when $p\le d$ and $t\le p+d$. The reserved-day lemma guarantees that every schedulable instance admits a schedule with this partition. [ICALP 2026, Section 2.2.1, Lemma 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-在密度至多为 1 时，总存在一批完全匹配，每一行和每一列各匹配一次，每个匹配的边均可标 $c$，而标成 $a,b,c$ 的边数在这批匹配中取平均后分别为 $x,y,z$。构造如下。
+At density at most 1 there is always a collection of perfect matchings, each matching every row and column once, such that every edge can be labeled $c$ and the respective average numbers of edges labeled $a,b,c$ are $x,y,z$. The construction follows.
 
-1. 取各期限的公倍数 $L$，同时把三种期限和三个重数都乘以 $L$。各组时钟的刻度 $d_i/m_i$ 不变。某任务的两次事件之间，其他一组的贡献至多为 $Ld_i m_j/d_j$，这个数是整数。因此每个间隔至多 $L\rho d_i\le Ld_i$，首次访问也满足期限。放大后的实例有整数排程。
-2. 对放大后的排程应用预留日引理。第 1 节的公式给出 $M'_i=LM_i,H'_i=LH_i$，故原来的每一个预留日和每一个空位都分别展开成连续 $L$ 天。超过排程长度的期限可在应用引理前截到长度，这个操作与放大相容。
-3. 把放大后每条边的日期投影为 $p=\lceil p'/L\rceil,t=\lceil t'/L\rceil$。可标 $Ld$ 的边投影后可标 $d$。每个顶点关联 $L$ 条边，允许重边。由 Hall 定理，这张正则二分多重图可逐次取出完全匹配，分成 $L$ 份。边保留标签，各标签的总量为 $Lx,Ly,Lz$，即得所述平均值。
+1. Take a common multiple $L$ of the deadlines and multiply the three deadlines and multiplicities by $L$. Each group's clock spacing $d_i/m_i$ is unchanged. Between two events for the same task, another group's contribution is at most $Ld_i m_j/d_j$, an integer. Thus every gap is at most $L\rho d_i\le Ld_i$ and all first visits also satisfy their deadlines. The scaled instance has an integral schedule.
+2. Apply the reserved-day lemma to the scaled schedule. The formula in Section 1 gives $M'_i=LM_i,H'_i=LH_i$, so each original reserved day and slot expands into $L$ consecutive days. Deadlines beyond the schedule length can be capped at that length before applying the lemma. Capping commutes with scaling.
+3. Project the dates of each scaled edge to $p=\lceil p'/L\rceil,t=\lceil t'/L\rceil$. An edge labeled $Ld$ projects to one eligible for $d$. Each vertex has $L$ incident edges, allowing parallel edges. By Hall's theorem we may repeatedly extract perfect matchings from this regular bipartite multigraph to partition it into $L$ matchings. The edges retain their labels, with total label counts $Lx,Ly,Lz$, giving the stated averages.
 
-**交换。** 依次固定最短组的有序配对。当前欲固定的 $(p,t)$ 中，$p$ 是剩余的最小预留日，这条边可标 $a$。若某个匹配当前使用 $(p,t')$ 和 $(p',t)$，换成 $(p,t)$ 和 $(p',t')$。因 $p'\ge p$，所有新边仍可标 $c$。可标 $b$ 的边数也不会减少：若原两条都可标 $b$，则 $p'\le b$ 且 $t'\le p+b\le p'+b$，新两条也都可标 $b$。若原两条中至多一条可标 $b$，新配对中的 $(p,t)$ 已可标 $a\le b$。已固定的边保持不动。
+**Exchange.** Fix the shortest group's ordered pairs in order. In the pair $(p,t)$ currently being fixed, $p$ is the smallest remaining reserved day and the edge can bear $a$. In a matching currently using $(p,t')$ and $(p',t)$, replace them with $(p,t)$ and $(p',t')$. Since $p'\ge p$, all new edges remain eligible for $c$. The number eligible for $b$ also cannot decrease. If both old edges can bear $b$, then $p'\le b$ and $t'\le p+b\le p'+b$, so both new ones can bear $b$. If at most one old edge can bear $b$, the new $(p,t)$ can already bear $a\le b$. Previously fixed edges stay in place.
 
-在所有匹配上做这 $x$ 步。可标 $b$ 的边数平均至少还有 $x+y$，因此必有一个匹配至少有 $x+y$ 条这样的边，其中已经固定了 $x$ 条可标 $a$ 的边。另取 $y$ 条标 $b$，其余标 $c$，完成一个整数排程。实际构造可以在固定短组之后，在剩余允许标 $c$ 的图中求一个使可标 $b$ 边数最大的完全匹配。
+Perform these $x$ steps on every matching. The average number of edges eligible for $b$ is still at least $x+y$, so some matching has at least $x+y$ such edges, including $x$ fixed edges eligible for $a$. Label another $y$ with $b$ and the rest with $c$ to complete an integral schedule. To construct it, fix the shortest group and find a perfect matching in the remaining graph eligible for $c$ that maximizes the number of edges eligible for $b$.
 
-**另一种可消去的情形。** 若恰有 $x$ 个预留日不晚于 $a$，它们在分数匹配中全被短组用满。若恰有 $z$ 个预留日晚于 $b$，这 $z$ 个位置全被长组用满。两种情况下都有一整类预留日的标签已确定。对一个固定标签为 $d$ 的位置 $p$，取剩余空位中最大的 $t^*\le p+d$。可将每个匹配中 $p$ 原来的空位 $t'\le t^*$ 交给原来占用 $t^*$ 的位置，对方的标签仍然可用。这样就能对每个匹配固定同一批边并删去同一整类。留下两种标签时，在各匹配中选可标较小期限的边数至少为其平均需求的一份，就能得到所需配额。
+**Another case that can be eliminated.** If exactly $x$ reserved days are no later than $a$, the fractional matching fully assigns them to the shortest group. If exactly $z$ reserved days are later than $b$, the long group fills all $z$ positions. In either case the labels of an entire class of reserved days are determined. For a position $p$ fixed to label $d$, choose the largest remaining slot $t^*\le p+d$. In each matching give the old slot $t'\le t^*$ of $p$ to the position formerly using $t^*$. Its label remains eligible. This fixes the same edges in each matching and removes the same whole class. With two labels left, choose a matching with at least the average required number of edges eligible for the smaller deadline to meet both quotas.
 
-**反例的必要形状。** 当 $c\ge2n$ 时长组可以放在末尾。设 $c\le2n$。若 $b\le c-z$，整个长组由位置强制。若 $a\le\min(b-y,c-z-y)$，整个短组由位置强制。剩余情形有 $H_1=H_2=H_3=h=c-n$。在这一连续段中，$x\le h$ 或 $a+h\ge n$ 都可用本节定理完成排程。因此三个期限的单位密度反例必须满足
+**Necessary shape of a counterexample.** When $c\ge2n$, the long group can go at the end. Suppose $c\le2n$. If $b\le c-z$, position forces the entire long group. If $a\le\min(b-y,c-z-y)$, it forces the entire short group. The remaining case has $H_1=H_2=H_3=h=c-n$. In this consecutive block, either $x\le h$ or $a+h\ge n$ allows completion by this section's theorem. Thus a unit-density counterexample for three deadlines would have to satisfy
 
 $$
 0<h<x,\quad h+x<a<n-h,\quad h+x+y<b,\qquad h=c-n.
 $$
 
-这里 $h>0$ 是因为三个期限互异且密度至多为 1。这些条件刻画本节交换法留下的区域。后续的任意长环舍入也覆盖此区域。[密度 1 证明](cycle_rounding.md)
+Here $h>0$ follows from the deadlines being distinct and density at most 1. These conditions describe the region left by the present exchange argument. Subsequent rounding for arbitrary cycle lengths covers it as well. [Density-one proof](cycle_rounding.md)
 
-## 4. 三种规则都会漏掉的可排无限族
+## 4. An infinite schedulable family missed by all three rules
 
-取正整数 $s$，令期限为 $(15s,18s,20s)$、重数为 $(5s,3s,10s)$。密度恰为 1，$n=18s$。预留日为 $[2s+1,20s]$。按序分配空位时，有 $16s$ 个任务拿到第 $20s+1$ 天以后的空位（含当天）。对这 $16s$ 个任务，最小可用预留日均至少为 $5s+1$：晚空位的日期为 $18s+k$，而三个组这些任务的最小编号分别为 $2s+1,5s+1,8s+1$。可用的预留日只有 $15s$ 个，故重配和有序规则都失败。
+For a positive integer $s$ take deadlines $(15s,18s,20s)$ and multiplicities $(5s,3s,10s)$. The density is exactly 1 and $n=18s$. The reserved days are $[2s+1,20s]$. Ordered slot assignment gives $16s$ tasks slots on or after day $20s+1$. For all $16s$ tasks the smallest eligible reserved day is at least $5s+1$. The late slots have dates $18s+k$ and the smallest indices of these tasks in the three groups are $2s+1,5s+1,8s+1$ respectively. Only $15s$ reserved days are available, so both rematching and the ordered rule fail.
 
-三种时钟刻度分别为 3、6、2。看短组虚拟时刻 6 的事件。到同一任务再次执行时，它的实际间隔为
+The three clocks have spacings 3, 6, and 2. Consider the short group's event at virtual time 6. Until the same task next runs, its actual gap is
 
 $$
 5s+\lceil15s/6\rceil+\lceil15s/2\rceil.
 $$
 
-两种外部时钟在时刻 6 都有事件。平局按短组在前处理，计数窗口为 $[6,6+15s)$，两种时钟均未截断。奇数 $s$ 时这个间隔是 $15s+1$，原始时钟也失败。
+Both other clocks have events at time 6. With the short group first in the tie order, the counting window is $[6,6+15s)$, and neither clock is truncated. For odd $s$ this gap is $15s+1$, so the original clock fails as well.
 
-**手工排程。** 三个长任务块 $L_1,L_2,L_3$ 各有 $3s$ 个任务，三个短任务块 $S_1,S_2,S_3$ 分别有 $2s,2s,s$ 个任务。其余 $s$ 个长任务和 $3s$ 个中任务组成块 $R$。每个块两轮保持同一内部顺序。
+**An explicit schedule.** The three long-task blocks $L_1,L_2,L_3$ contain $3s$ tasks each. The three short-task blocks $S_1,S_2,S_3$ have sizes $2s,2s,s$ respectively. The other $s$ long tasks and $3s$ medium tasks form block $R$. Keep the same internal order in each block in both rounds.
 
 ```text
-第一轮   L₁ S₁   L₂ S₂   L₃ S₃   R
-第二轮   S₁ L₁   S₂ L₂   S₃ L₃   R
+Round 1   L₁ S₁   L₂ S₂   L₃ S₃   R
+Round 2   S₁ L₁   S₂ L₂   S₃ L₃   R
 ```
 
-短任务首次访问至迟在第 $14s$ 天，间隔为 $18s-3s=15s$。长任务的间隔至多为 $18s+2s=20s$，中任务间隔恰为 $18s$。
+All short tasks receive their first visit by day $14s$ and have gap $18s-3s=15s$. Long-task gaps are at most $18s+2s=20s$, and medium-task gaps equal $18s$.
 
-同一构造适用于 $a<n\le b<c$ 的一类参数。令 $r=n-a$、$u=\lceil x/(c-n)\rceil$。若 $ur\le z$ 且 $ur+x\le a$，就将短任务分为 $u$ 块，每块至多 $c-n$ 个。每块配 $r$ 个长任务，用上述两轮交换。两个条件分别保证长任务够用、短任务首次访问及时。
+The same construction applies to a class of parameters with $a<n\le b<c$. Let $r=n-a$ and $u=\lceil x/(c-n)\rceil$. If $ur\le z$ and $ur+x\le a$, split the short tasks into $u$ blocks of at most $c-n$ each. Pair each block with $r$ long tasks and apply the two-round exchange above. The conditions ensure enough long tasks and timely first visits to short tasks, respectively.
 
-## 复核
+## Verification
 
-以下命令在 `2-Visits/` 目录运行。
+Run the following commands from `2-Visits/`.
 
 ```sh
 python3 -B scripts/method_counts.py --denominator 100
 python3 -B scripts/method_counts.py --cross-check
 ```
 
-第一条命令逐个计算代表参数的组合判据，不生成排程。第二条在 26,233 个小实例上对照原生成器的三种行为，并直接检验无限族的前九个块排程。小实例交叉检查用于核对公式的实现。
+The first command evaluates the combinatorial criteria on each representative parameter tuple without generating schedules. The second compares the three outcomes with the original generators on 26,233 small instances and directly checks the first nine block schedules in the infinite family. This cross-check on small instances verifies the implementation of the formulas.

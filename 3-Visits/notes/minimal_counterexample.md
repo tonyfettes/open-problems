@@ -1,73 +1,73 @@
-# 最小反例的期限跨度
+# Deadline span of a minimal counterexample
 
-固定密度上限 $0<c\le1$。如果这个上限内有 3-Visits 反例，取其中任务数 $n$ 最少的一个。记期限 $a=d_1\le\cdots\le d_n$，$x_i=1/d_i$，$r_i=\sum_{j\le i}x_j$。
+Fix a density bound $0<c\le1$. If a 3-Visits counterexample exists within this bound, choose one with as few tasks $n$ as possible. Write its deadlines as $a=d_1\le\cdots\le d_n$ and set $x_i=1/d_i$ and $r_i=\sum_{j\le i}x_j$.
 
-**定理。** 这个反例满足
+**Theorem.** This counterexample satisfies
 $$
  a<n<(7+4\sqrt3)a<14a,\qquad d_n\le3n-3<42a.
 $$
-因此，证明单位密度猜想时，只需排除期限跨度小于 42 倍的反例。该结论也适用于恰好在密度 1 才出现反例的情形。
+Thus to prove the unit-density conjecture it suffices to rule out counterexamples with longest-to-shortest deadline ratio less than 42. This holds even if counterexamples occur only at density 1.
 
-若 $n\le a$，按固定次序访问三轮即可。若 $d_n\ge3n-2$，由最小性排好其余任务，再把最后一项放在最后三天即可。下文证明 $n/a$ 的上界。
+If $n\le a$, visit the tasks in a fixed order for three rounds. If $d_n\ge3n-2$, schedule all but the last task by minimality and append the last task on the final three days. We now bound $n/a$ from above.
 
-## 分开前后两段
+## Splitting off a prefix
 
-对 $1\le i<n$ 取 $D=d_{i+1}$。若 $D r_i\ge3ci$，由于 $r_i<c$，必有 $D>3i$，且
+For $1\le i<n$ set $D=d_{i+1}$. If $D r_i\ge3ci$, then $r_i<c$ implies $D>3i$ and
 $$
 \sum_{j>i}\frac1{d_j-3i}\le(c-r_i)\frac D{D-3i}\le c.
 $$
-前段和收紧期限的后段任务数都小于 $n$，故各自可排。将后段接在第 $3i$ 天之后仍满足原期限，矛盾。因此对每个 $i<n$ 都有
+The prefix and the suffix with tightened deadlines both have fewer than $n$ tasks and hence have schedules. Appending the suffix after day $3i$ respects the original deadlines, a contradiction. Thus for every $i<n$,
 $$
 r_{i+1}>r_i\left(1+\frac1{3ci}\right)\ge r_i\left(1+\frac1{3i}\right).
 $$
-利用 $(1+1/(3i))^3\ge1+1/i$，从 $i$ 一直乘到 $n-1$，得到 $r_i\le (i/n)^{1/3}$。
+Using $(1+1/(3i))^3\ge1+1/i$ and multiplying from $i$ to $n-1$ gives $r_i\le (i/n)^{1/3}$.
 
-取 $i=1$ 还能得到关于所有期限的平方和界
+Taking $i=1$ also yields a sum-of-squares bound over all deadlines,
 $$
 \sum_{j=1}^n x_j^2>\frac1{3a}. \tag{1}
 $$
-若 $a\le3$，仅第一项就至少为 $1/(3a)$，其他项为正。若 $a>3$，则收紧后的后段密度必大于 $c$，否则直接拼接即可。原后段密度至多为 $c-1/a$，故
+If $a\le3$, the first term alone is at least $1/(3a)$ and all others are positive. If $a>3$, the tightened suffix must have density greater than $c$, or the schedules could be concatenated. The original suffix density is at most $c-1/a$, so
 $$
 \frac1a < \sum_{j>1}\frac{3x_j^2}{1-3x_j}
 \le \frac3{1-3/a}\sum_{j>1}x_j^2.
 $$
-移项并加上 $x_1^2=1/a^2$ 即得 (1)。
+Rearranging and adding $x_1^2=1/a^2$ gives (1).
 
-## 用两个前缀上界控制平方和
+## Bounding the sum of squares with two prefix bounds
 
-令 $F(t)=\min(t/a,(t/n)^{1/3})$。刚才的前缀界与 $x_j\le1/a$ 给出 $r_i\le F(i)$。置 $v_i=F(i)-F(i-1)$ 和 $x_{n+1}=0$。因为 $x_i$ 单调递减，分部求和及柯西不等式给出
+Let $F(t)=\min(t/a,(t/n)^{1/3})$. The preceding prefix bound and $x_j\le1/a$ give $r_i\le F(i)$. Set $v_i=F(i)-F(i-1)$ and $x_{n+1}=0$. Since $x_i$ is nonincreasing, summation by parts and Cauchy–Schwarz give
 $$
 \sum_i x_i^2=\sum_i r_i(x_i-x_{i+1})
 \le\sum_i F(i)(x_i-x_{i+1})
 =\sum_i v_i x_i
 \le\left(\sum_i v_i^2\sum_i x_i^2\right)^{1/2}.
 $$
-所以 $\sum_i x_i^2\le\sum_i v_i^2\le\int_0^n F'(t)^2\,dt$，第二步是在每一个单位区间上用柯西不等式。两支曲线交于 $t_0=a^{3/2}/\sqrt n\in(0,n)$。分别积分得到
+Thus $\sum_i x_i^2\le\sum_i v_i^2\le\int_0^n F'(t)^2\,dt$, where the second inequality uses Cauchy–Schwarz on each unit interval. The two branches meet at $t_0=a^{3/2}/\sqrt n\in(0,n)$. Integrating them separately gives
 $$
 \sum_i x_i^2\le \frac{t_0}{a^2}
  +\frac1{9n^{2/3}}\int_{t_0}^n t^{-4/3}\,dt
  =\frac4{3\sqrt{an}}-\frac1{3n}.
 $$
-结合 (1)，令 $u=\sqrt{n/a}$，得 $u^2-4u+1<0$，即 $n/a<(2+\sqrt3)^2$。
+Combine with (1) and set $u=\sqrt{n/a}$ to obtain $u^2-4u+1<0$, hence $n/a<(2+\sqrt3)^2$.
 
-## 任意严格小于 1 的密度上限都是有限判定
+## Every density bound strictly below 1 is finitely decidable
 
-Gąsieniec 等证明，最短期限为 $a$ 的无限 pinwheel 实例，只要密度至多 $1-3/\sqrt a$ 就有排程。保留每项的前三次访问并压紧，就给出 3-Visits 排程。[Perpetual maintenance of machines，推论 1](https://kclpure.kcl.ac.uk/ws/portalfiles/portal/228593344/BGT_JCSS_AAM_August2023.pdf)
+Gąsieniec et al. proved that an infinite pinwheel instance with shortest deadline $a$ has a schedule whenever its density is at most $1-3/\sqrt a$. Keeping the first three visits to each task and compacting yields a 3-Visits schedule. [Perpetual maintenance of machines, Corollary 1](https://kclpure.kcl.ac.uk/ws/portalfiles/portal/228593344/BGT_JCSS_AAM_August2023.pdf)
 
-故对固定有理数 $c<1$，若存在反例，则有一个反例同时满足 $a<9/(1-c)^2$、$n<14a$、$d_n\le3n-3$。枚举这些整数向量，并穷举有限排程，就能判定 $\rho\le c$ 是否充分。这个有限化在 $c=1$ 时仍给出跨度界，但留下了无界的尺度 $a$。
+Thus for fixed rational $c<1$, if there is a counterexample, there is one satisfying $a<9/(1-c)^2$, $n<14a$, and $d_n\le3n-3$ simultaneously. Enumerate these integer vectors and their finite schedules to decide whether $\rho\le c$ suffices. At $c=1$ the reduction still bounds the deadline ratio but leaves the scale $a$ unbounded.
 
-还有一个推论。若全部不可排实例的密度下确界 $\theta_3<1$，则确实存在密度恰为 $\theta_3$ 的不可排实例。取 $\theta_3<c<1$，把上段对 $c$ 给出的有限参数范围记为 $B$。对每个 $c'\in(\theta_3,c)$，存在一个密度至多 $c'$ 的任务数最小的反例，它也落在同一个 $B$ 中。这个固定有限集合内的最小反例密度因此等于 $\theta_3$。
+Another consequence is that if the infimum of densities of unschedulable instances satisfies $\theta_3<1$, some unschedulable instance attains density $\theta_3$. Take $\theta_3<c<1$ and let $B$ denote the finite parameter range just obtained for $c$. For each $c'\in(\theta_3,c)$, a counterexample with the fewest tasks among those of density at most $c'$ lies in the same $B$. The smallest counterexample density in this fixed finite set must therefore equal $\theta_3$.
 
-## 一个适用于所有实例的数值保证
+## A numerical guarantee for all instances
 
-取 $c=17001/20000=0.85005$。假设有任务数最少的反例。最短期限至多为 3 时已有[密度 1 定理](small_minima.md)。最短期限 $a\ge401$ 时，$1-3/\sqrt{401}>c$。所以只需看 $4\le a\le400$，由跨度定理有 $n<5600$ 和 $d_n<16800$。
+Take $c=17001/20000=0.85005$ and suppose there is a counterexample with the fewest tasks. For minimum deadlines at most 3, the [density-1 theorem](small_minima.md) applies. For minimum deadline $a\ge401$ we have $1-3/\sqrt{401}>c$. It remains to consider $4\le a\le400$, where the span theorem gives $n<5600$ and $d_n<16800$.
 
-最短期限至少为 4 且密度至多 $17/20$ 时，已有无限周期排程。对 $n\ge10$，同一论文第 5 节的十任务引理及其降维引理 甚至只要求去掉最长任务后的密度至多为 $17/20$。这里 $1/d_n>1/20000$，故 $\rho-1/d_n< c-1/20000=17/20$，这就排除了 $n\ge10$。[A Simple Computer-Assisted Proof of the 5/6-Bound for Real-Period Pinwheel Scheduling，第 5 节](https://arxiv.org/html/2611.10624v1#S5)
+When the minimum deadline is at least 4 and density is at most $17/20$, an infinite periodic schedule exists. For $n\ge10$ the ten-task lemma and dimension-reduction lemma in Section 5 of the same paper require only that density after removing the longest task be at most $17/20$. Here $1/d_n>1/20000$, so $\rho-1/d_n< c-1/20000=17/20$, ruling out $n\ge10$. [A Simple Computer-Assisted Proof of the 5/6-Bound for Real-Period Pinwheel Scheduling, Section 5](https://arxiv.org/html/2611.10624v1#S5)
 
-剩下 $n\le9$、$4\le d_i\le3n-3$、$17/20<\rho\le c$。用公分母整数运算枚举有序向量，按当前到期日从早到晚排程，同日选编号最小的任务，再独立检查每项的三个间隔。$n\le6$ 为空，$n=7,8,9$ 分别有 7、85、1001 个向量，全部通过。故 $\rho\le0.85005$ 保证可排。由上一节的下确界推论还有 $\theta_3>0.85005$。[小规模边界检查](../scripts/check_density_band.py)
+This leaves $n\le9$, $4\le d_i\le3n-3$, and $17/20<\rho\le c$. Enumerate sorted vectors by integer arithmetic over a common denominator. Schedule the task with the earliest current due date, breaking ties by smallest task ID, then independently check the three gaps for each task. There are no vectors for $n\le6$ and respectively 7, 85, and 1001 for $n=7,8,9$. All pass. Hence $\rho\le0.85005$ guarantees schedulability. By the infimum result above we also have $\theta_3>0.85005$. [Small-instance boundary checker](../scripts/check_density_band.py)
 
-## 最短期限 5 的最小反例可以排除
+## Ruling out minimum deadline 5 in a minimal counterexample
 
-再取 $c=1$。对一个假设的任务数最少的反例，切分后只要后段的收紧密度至多为 1，就能由最小性得到矛盾。这个规则使用完整偏移 $K=3i$，因为所用的有限 3-Visits 排程只保证其首次访问至迟在收紧后的期限。将 $(K,b,C)=(3i,1,1)$ 加入[前缀切分和子树验证](small_minima.md#最短期限为-4)原有的两个周期规则即可。前缀本身及每个覆盖整棵子树的辅助向量仍须逐日验证。遇到新规则截断的延伸时，收紧后的后段任务数严格小于原实例，故最小性适用。
+Take $c=1$ again. In a hypothetical counterexample with the fewest tasks, a split whose tightened suffix has density at most 1 yields a contradiction by minimality. This rule uses the full offset $K=3i$ because the finite 3-Visits schedule only guarantees first visits by the tightened deadlines. Add $(K,b,C)=(3i,1,1)$ to the two periodic rules for [prefix splitting and subtree verification](small_minima.md#minimum-deadline-4). The prefix itself and each auxiliary vector covering an entire subtree still require day-by-day verification. Whenever the new rule cuts off an extension, the tightened suffix has strictly fewer tasks than the original instance, so minimality applies.
 
-从首项 5 出发，验证器访问的前缀深度至多为 15，92,286 个前缀被辅助向量覆盖，其余前缀也都验证了排程。因此，在所有密度至多为 1 的反例中，任务数最少者的最短期限至少为 6。这条论证利用了跨最短期限的最小性。独立的 $d_1=5$ 子类仍待证明。[复核程序，运行 `python3 -B scripts/check_prefix_subtrees.py 5`](../scripts/check_prefix_subtrees.py)
+Starting at first deadline 5, the verifier reaches prefix depth at most 15. Auxiliary vectors cover 92,286 prefixes, and schedules are verified for every remaining prefix. Thus among all counterexamples of density at most 1, one with the fewest tasks must have minimum deadline at least 6. The argument uses minimality across different minimum deadlines. The $d_1=5$ subclass in isolation remains open. [Verification program, run `python3 -B scripts/check_prefix_subtrees.py 5`](../scripts/check_prefix_subtrees.py)

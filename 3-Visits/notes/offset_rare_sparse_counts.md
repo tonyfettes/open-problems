@@ -1,63 +1,63 @@
-# $2g,3g-1$ 和一个任意期限：小重数情形
+# $2g,3g-1$ and one arbitrary deadline with small multiplicities
 
-本文和[两组各至少六项的五列表](offset_one_rare.md)合起来覆盖所有重数。
+Together with the [five-column table for groups of at least six tasks](offset_one_rare.md), this covers all multiplicities.
 
-**定理。** 至少一个普通类的重数不超过 5 时，密度至多一保证三访可排。以下给出对无限参数的归约及有限证书。
+**Theorem.** If at least one ordinary class has multiplicity at most 5, density at most one guarantees a three-visit schedule. We give a reduction for the unbounded parameters and finite certificates.
 
-设期限 $2g,3g-1$ 的任务数为 $a,b$，第三类只有一项，期限为 $e$，且总密度至多一。记
+Let the counts for deadlines $2g,3g-1$ be $a,b$. The third class consists of one task with deadline $e$. Suppose total density is at most one. Write
 
 $$
 R=6g-3a-2b,\qquad
 e_{\min}=\left\lceil\frac{2g(3g-1)}{g(R-2)+a}\right\rceil .
 $$
 
-这是由密度精确推出的下界，分母必须为正。下文只需考虑 $e=e_{\min}$。任一普通类为空时可用两类时钟；任一重数为 1 时可用[一个公共期限和两项例外任务的构造](two_exceptional_tasks.md)。以下取 $a,b\ge2$。
+This is the exact lower bound imposed by density, and the denominator must be positive. It suffices to consider $e=e_{\min}$. An empty ordinary class permits the two-class clock construction. A singleton permits the [construction for a common deadline and two exceptional tasks](two_exceptional_tasks.md). Assume $a,b\ge2$.
 
-若 $R\ge9$，先给例外任务连续访问三天，再将两普通类按 $2g-3,3g-4$ 的虚拟时钟排程即可。事实上 $3a+2b\le6g-9$，且 $(3g-4)/(3g)\ge(2g-3)/(2g)>0$。所以收紧后的总密度至多为一。现在只需处理 $1\le R\le8$。
+If $R\ge9$, visit the exceptional task on the first three consecutive days, then schedule the ordinary classes with virtual clocks for $2g-3,3g-4$. Indeed $3a+2b\le6g-9$ and $(3g-4)/(3g)\ge(2g-3)/(2g)>0$, so the tightened total density is at most one. This leaves $1\le R\le8$.
 
-## 仅保留小日历中的少数相位
+## Reserving a few phases of a small calendar
 
-从普通类中指定一组作多数类，其期限为 $D$、重数为 $D-r$。另一组有 $z$ 项，期限为 $f$。取整数 $r\le H\le D$，在虚拟日历中安排下列任务：
+Designate one ordinary class as the majority, with deadline $D$ and multiplicity $D-r$. The other contains $z$ tasks of deadline $f$. Take an integer $r\le H\le D$ and schedule the following tasks in a virtual calendar.
 
-- $H-r$ 项期限为 $H$ 的任务；
-- $z$ 项期限为 $F$ 的任务，以及一项期限为 $E$ 的例外任务。
+- $H-r$ tasks of deadline $H$.
+- $z$ tasks of deadline $F$ and one exceptional task of deadline $E$.
 
-只要这个虚拟排程有效，且 $F\le Hf/D,\ E\le He/D$，它就是原问题的证书。将虚拟第 $t$ 天放在实际第 $\lceil tD/H\rceil$ 天，虚拟间隔 $u$ 的实际长度最多为 $\lceil uD/H\rceil$。已用相位每隔 $D$ 天重复，余下 $D-H$ 个模 $D$ 的相位各放一个多数类任务，即补足全部重数。
+A valid virtual schedule satisfying $F\le Hf/D,\ E\le He/D$ certifies the original instance. Place virtual day $t$ on actual day $\lceil tD/H\rceil$. A virtual gap of $u$ lasts at most $\lceil uD/H\rceil$ actual days. The phases used repeat every $D$ days. Give each of the remaining $D-H$ phases modulo $D$ to one majority task to fill out the required counts.
 
-固定较小普通类的重数 $z$ 和 $R$ 后，$r$ 与 $g$ 无关。下面给出能覆盖整条无限参数射线的小日历证书。
+For fixed smaller ordinary multiplicity $z$ and fixed $R$, the value $r$ is independent of $g$. The following small-calendar certificates cover entire infinite parameter rays.
 
-**$b=z$ 有界。** 取 $D=2g$，此时 $r=(2z+R)/3$。在小日历上取
+**Bounded $b=z$.** Take $D=2g$, so $r=(2z+R)/3$. In the small calendar take
 
 $$
 F=\lceil3H/2\rceil-1,\qquad E=\lfloor3H/R\rfloor.
 $$
 
-只要 $g\ge H$，就有 $F\le H(3g-1)/(2g)$。由 $e\ge6g/R$ 得 $E\le He/D$。因而一个适用于这些虚拟期限的排程覆盖全部 $g\ge H$。
+Whenever $g\ge H$, we have $F\le H(3g-1)/(2g)$. From $e\ge6g/R$ we get $E\le He/D$. Thus a schedule for these virtual deadlines covers all $g\ge H$.
 
-**$a=z$ 有界且 $s=R-2>0$。** 取 $D=3g-1$，此时 $r=(3z+s)/2$。小日历中取
+**Bounded $a=z$ with $s=R-2>0$.** Take $D=3g-1$, so $r=(3z+s)/2$. In the small calendar take
 
 $$
 F=\lfloor2H/3\rfloor,\qquad E=\lceil2H/s\rceil-1.
 $$
 
-总有 $F\le 2gH/(3g-1)$，而 $e/(3g-1)\ge 2g/(gs+z)$。所以只需
+We always have $F\le 2gH/(3g-1)$ and $e/(3g-1)\ge 2g/(gs+z)$. It suffices, therefore, that
 
 $$
 g\ge\max\left(\left\lceil(H+1)/3\right\rceil,\
                  \left\lceil zE/(2H-sE)\right\rceil\right).
 $$
 
-分母 $2H-sE$ 为正。若 $R=1$，正密度余量要求 $g<z$。若 $R=2$ 且 $g\ge2z$，则 $e\ge 12g-4>3(a+b)$；排好两普通类后，把例外任务放在末尾三天即可。
+The denominator $2H-sE$ is positive. For $R=1$ a positive density margin requires $g<z$. For $R=2$ and $g\ge2z$ we have $e\ge 12g-4>3(a+b)$, so after scheduling both ordinary classes, use the final three days for the exceptional task.
 
-**$a=2,\ R=4$ 的单独构造。** 此时 $b=3g-5$。当 $g\ge3$ 时 $e_{\min}=3g-3$。在每个 $D=3g-1$ 天块中预留相位 $1,g,g+2,2g+1$，其余相位各放一个期限 $D$ 的任务。两项短任务使用日期 $(1,2g+1,4g+1)$ 和 $(g,3g,5g)$，例外任务使用 $(g+2,4g-1,6g-1)$。这九个日期互不相同，前两个任务的回访间隔都是 $2g$，例外任务的首访与两次间隔分别为 $g+2,3g-3,2g$。较小的 $g$ 如果可行，已在重数至多 1 的范围内。
+**Separate construction for $a=2,\ R=4$.** Here $b=3g-5$. When $g\ge3$, $e_{\min}=3g-3$. In every $D=3g-1$-day block reserve phases $1,g,g+2,2g+1$ and give each remaining phase to one deadline-$D$ task. The two short tasks use days $(1,2g+1,4g+1)$ and $(g,3g,5g)$, and the exceptional task uses $(g+2,4g-1,6g-1)$. These nine days are distinct. The short tasks have return gaps $2g$, and the exceptional task's first visit and return gaps are $g+2,3g-3,2g$. Smaller feasible $g$ already fall in the case with multiplicity at most 1.
 
-## 有限证书的独立复核
+## Independent verification of the finite certificates
 
-对 $2\le z\le5$，逐一取 $R=1,\ldots,8$，只保留能使 $a,b$ 都为整数的组合。除上述单独处理的情形外，共有 22 条需要小日历证书的无限射线。检查程序对每条射线指定 $H$，以精确整数运算求出虚拟期限、重数及开始适用的 $g$，然后生成并逐日核验一个完整的小日历排程。最大的起点是 $g=155$，出现在 $a=5,R=3,H=16$。
+For $2\le z\le5$ take each $R=1,\ldots,8$, retaining only combinations for which both $a,b$ are integers. Apart from the separate case above, 22 infinite rays require small-calendar certificates. The checker assigns $H$ to each ray, computes the virtual deadlines, multiplicities, and starting $g$ by exact integer arithmetic, then generates and checks a complete small schedule day by day. The largest starting point is $g=155$, attained at $a=5,R=3,H=16$.
 
-各起点以下，以及 $a$ 有界且 $R\le2$ 时留下的有限范围，总共有 267 个不同实例；两个普通类都很小的实例可能从两侧查到，按两侧分别计数共 281 次。对其中 8 次，将例外任务放在最后即可。对其余实例，检查程序保存少数类各项任务的三个日期，并独立检查它们互异且满足期限。随后在这些日期的补集中检验期限 $D$ 的多数类能否放入全部 $D-r$ 项。
+Below these starting points and in the finite range left by bounded $a$ with $R\le2$ there are 267 distinct instances. Cases with two small ordinary classes can be found from either side, giving 281 occurrences counting both sides. In eight occurrences the exceptional task can be appended. For the others the checker records three days per minority task and independently verifies distinctness and deadlines. It then checks whether their complement accommodates all $D-r$ majority tasks of deadline $D$.
 
-具体地，记 $W(j)$ 为第 $j+1,\ldots,j+D$ 天中扣除少数类访问后的空位数。除了检查前三个 $D$ 天块合计至少有 $3(D-r)$ 个空位，还检查
+Specifically, let $W(j)$ be the number of free days in $j+1,\ldots,j+D$ after removing minority visits. In addition to checking for at least $3(D-r)$ free slots in the first three $D$-day blocks combined, check
 
 $$
 W(0)+2W(j)\ge3(D-r),\qquad
@@ -65,6 +65,6 @@ W(0)+W(j)+\min_{0\le i\le j}W(D+i)\ge3(D-r)
 \qquad(0\le j\le D).
 $$
 
-由[同期限类的精确秩公式](quota_rounding.md)，这些都是充要条件。若某个少数类访问在第 $t$ 天，则这两个窗口计数只能在 $t,t-D,t-2D$ 处改变，所以对这些临界整数及两个端点扫描即可。小日历嵌入及按截止日生成候选只用来寻找日期；每个有限实例均按上述判据或完整访问词重新验证。运行 `python3 -B scripts/check_offset_rare_sparse.py` 可重现全部有限检查。[复核程序](../scripts/check_offset_rare_sparse.py)
+The [exact rank formula for a common deadline](quota_rounding.md) makes these conditions necessary and sufficient. A minority visit on day $t$ can change the two window counts only at $t,t-D,t-2D$, so it suffices to scan these critical integers and both endpoints. The small-calendar embedding and due-date heuristic only find candidate days. Every finite instance is reverified by this criterion or a complete visit word. Run `python3 -B scripts/check_offset_rare_sparse.py` to reproduce all finite checks. [Checker](../scripts/check_offset_rare_sparse.py)
 
-程序还对全部 267 个有限输入核验完整访问词。在放大已有日期安排时，用同一相位映射嵌入原先所有任务，再把新增的每个模 $D$ 余数给一项新多数类任务。排序、压紧后重新检查每个标签的三次日期。
+The program also verifies complete visit words for all 267 finite inputs. To enlarge an existing arrangement, embed all original tasks by the same phase map, then assign each new residue modulo $D$ to a new majority task. Sort and compact the visits, then recheck the three dates for every label.

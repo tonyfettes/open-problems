@@ -1,42 +1,42 @@
-# 精确的 $2g,3g$ 两组可以容纳一个任意期限
+# Exact $2g,3g$ bands can accommodate one arbitrary deadline
 
-**定理。** 给定 $a$ 项期限 $2g$、$b$ 项期限 $3g$，再给一项任意正整数期限 $e$。若
+**Theorem.** Given $a$ tasks of deadline $2g$, $b$ of deadline $3g$ and one task of arbitrary positive integer deadline $e$, if
 $$
 \frac a{2g}+\frac b{3g}+\frac1e\le1,
 $$
-就存在 3-Visits 排程。$g$ 是任意正整数，两组的重数都可以为零。[构造和逐日验证](../scripts/check_two_three_one_rare.py)
+then a 3-Visits schedule exists. The scale $g$ is any positive integer and either ordinary multiplicity may be zero. [Construction and day-by-day verification](../scripts/check_two_three_one_rare.py)
 
-令 $D=6g-3a-2b$。密度条件等价于 $D\ge1$ 且 $e\ge\lceil6g/D\rceil$。普通组之一为空时只有至多两种期限，用[两类虚拟时钟](upper_deadline.md)即可。以下两种普通期限都出现。
+Let $D=6g-3a-2b$. The density condition is equivalent to $D\ge1$ and $e\ge\lceil6g/D\rceil$. If either ordinary group is empty there are at most two deadlines, so use the [two-class virtual clocks](upper_deadline.md). Assume both ordinary deadlines occur.
 
-**大余量。** 若 $D\ge9$，先给例外任务连续访问三次。把两个普通期限暂时收紧为 $2g-3,3g-3$。其密度至多为
+**Large slack.** If $D\ge9$, give the exceptional task three consecutive visits first. Temporarily tighten the ordinary deadlines to $2g-3,3g-3$. Their density is at most
 $$
 \left(\frac a{2g}+\frac b{3g}\right)\frac{2g}{2g-3}
 =\frac{6g-D}{6g-9}\le1,
 $$
-所以可在后面接两类虚拟时钟的排程。首访多出的三天已计入收紧量，回访间隔无须再付这三天。
+so a two-class virtual-clock schedule can be appended. Tightening covers the three extra days before first visits. Return gaps incur no additional delay.
 
-同样，若有 $k$ 个期限同为 $e$ 的例外任务，$D\ge9k$ 足以先将它们轮转三遍，再用收紧 $3k$ 天的两个普通期限。密度保证 $e\ge k$；在至少一个普通任务存在时，$D\ge9k$ 还保证 $2g>3k$。
+Similarly, for $k$ exceptional tasks of common deadline $e$, the bound $D\ge9k$ suffices to cycle them three times first and then tighten the ordinary deadlines by $3k$ days. Density ensures $e\ge k$. With at least one ordinary task, $D\ge9k$ also ensures $2g>3k$.
 
-**两个直接归并的余量。** $D=2$ 时 $e\ge3g$，$D=3$ 时 $e\ge2g$。相应地把例外任务并入 $3g$ 或 $2g$ 组，密度仍为 1，两类虚拟时钟适用。
+**Two slack values allowing an immediate merge.** If $D=2$ then $e\ge3g$. If $D=3$ then $e\ge2g$. Merge the exception into the $3g$ or $2g$ group, respectively. The merged instance has density exactly one, so the two-class virtual clocks apply.
 
-**其余余量的排程。** 表中的小写字母代表不同的 $2g$ 任务，大写字母代表不同的 $3g$ 任务，$X$ 是期限 $e$ 的例外。先按 $g_0$ 天一行读表中词，再在每行末尾加上 $g-g_0$ 列。每个新增列要么放两个 $2g$ 任务轮转三遍，要么放三个 $3g$ 任务轮转三遍。各表述中的 $a_0,b_0$ 为表中两类普通任务的重数。
+**Schedules for the other slack values.** Lowercase letters in the table denote distinct $2g$ tasks and uppercase letters distinct $3g$ tasks. The label $X$ denotes the exception of deadline $e$. Read each word in rows of $g_0$ days, then add $g-g_0$ columns at the end of each row. Each new column cycles either two $2g$ tasks or three $3g$ tasks for three rounds. The quantities $a_0,b_0$ are the ordinary multiplicities in the table.
 
-| $D$ | 选用条件 | $g_0$ | $(a_0,b_0)$ | 排程词 |
+| $D$ | Condition | $g_0$ | $(a_0,b_0)$ | Schedule word |
 |---|---|---:|---|---|
-| 1 | 全部 | 1 | $(1,1)$ | `aaBaXBBXX` |
+| 1 | All | 1 | $(1,1)$ | `aaBaXBBXX` |
 | 4 | $b\ge4$ | 3 | $(2,4)$ | `XXXabABCDabABaCbDABCD` |
-| 5 | 全部 | 2 | $(1,2)$ | `XXXaABaAaBAB` |
-| 6 | 全部 | 1 | $(0,0)$ | `XXX` |
+| 5 | All | 2 | $(1,2)$ | `XXXaABaAaBAB` |
+| 6 | All | 1 | $(0,0)$ | `XXX` |
 | 7 | $a\ge3$ | 3 | $(3,1)$ | `XXXabcAabcabAcA` |
 | 7 | $b\ge4$ | 3 | $(1,4)$ | `XXXaABCDaABaCDABCD` |
-| 8 | 全部 | 3 | $(2,2)$ | `XXXabABabaAbBAB` |
+| 8 | All | 3 | $(2,2)$ | `XXXabABabaAbBAB` |
 
-对任一行，由 $3a+2b=6g-D$，$a$ 的奇偶性和 $b$ 除以 3 的余数已由 $D$ 唯一决定，且与所列 $(a_0,b_0)$ 一致。在选用条件下 $a\ge a_0,b\ge b_0$，因此
+For each row, $3a+2b=6g-D$ fixes the parity of $a$ and the residue of $b$ modulo 3 in terms of $D$. They agree with $(a_0,b_0)$. The selection conditions give $a\ge a_0,b\ge b_0$, hence
 $$
 \frac{a-a_0}{2}+\frac{b-b_0}{3}=g-g_0 .
 $$
-这恰好给出要新增的列数。每个普通任务在原表里的首访与相邻间隔至多为 $p g_0$，其中小写字母 $p=2$、大写字母 $p=3$；逐项读表即可检验。任意这样一个间隔最多跨过 $p$ 个插列位置，因而在新日历中至多为 $p g$。各新增列的普通任务也逐个满足其期限。
+This is exactly the number of columns to add. In the original table every ordinary task's first wait and return gaps are at most $p g_0$, with $p=2$ for lowercase and $p=3$ for uppercase letters, as can be checked from the words. Such a gap crosses at most $p$ insertion positions and therefore spans at most $p g$ in the new calendar. Ordinary tasks in the added columns also meet their deadlines.
 
-还要检查 $X$。所有 $g_0=3$ 的词都以 `XXX` 开头，插列后它仍在最初三天就完成。$D=5$ 时 $X$ 的日期为 $1,2,g+1$，两个回访间隔至多为 $g\le e$。$D=6$ 时 $X$ 使用同一列的前三行，间隔为 $g=e$ 的允许下界。$D=1$ 时 $X$ 位于单列的第 5、8、9 行，首访至迟为 $5g$，两次间隔都不超过 $3g$，小于等于 $e$。用完所有任务后删除空日即可。
+It remains to check $X$. Every word with $g_0=3$ begins with `XXX`, so the task still finishes within the first three days after expansion. For $D=5$ the $X$ visits occur on $1,2,g+1$ with return gaps at most $g\le e$. For $D=6$ the task $X$ uses the first three rows of the same column, giving gap $g=e$ at the minimum allowed deadline. For $D=1$ the task $X$ uses rows 5, 8 and 9 of one column, starting by $5g$ with both gaps at most $3g$, hence at most $e$. Delete unused days after all tasks finish.
 
-最后两个未落入表内的分支也没有规模限制。$D=4$ 时 $b\equiv1\pmod3$；若 $b=1$，只有一个公共期限 $2g$ 和两个例外任务，可直接用[两个任意例外的定理](two_exceptional_tasks.md)。$D=7$ 时 $a$ 为奇数、$b\equiv1\pmod3$，表外只剩 $a=b=1,g=2$。这时 $e\ge2$；词 `XXaXBaaBB` 合法。至此所有余量均已覆盖。
+The two branches outside the table also have no scale limit. For $D=4$ we have $b\equiv1\pmod3$. If $b=1$ there is one common deadline $2g$ and two exceptions, so apply the [two-exception theorem](two_exceptional_tasks.md). For $D=7$ the count $a$ is odd and $b\equiv1\pmod3$. Only $a=b=1,g=2$ remains outside the table. Here $e\ge2$ and the word `XXaXBaaBB` is valid. This covers every slack value.

@@ -1,58 +1,58 @@
-# 把两个标准期限和一个任意期限缩到较小日历
+# Reducing two standard deadlines and one arbitrary deadline to a smaller calendar
 
-设 $a,b,k$ 项任务的期限分别为 $2g,3g,e$，其中 $g,e,k$ 为正整数。记 $R=6g-3a-2b$。密度至多 1 恰好表示 $R>0$ 且 $e\ge\lceil6gk/R\rceil$。讨论是否有反例时，只需取这个最小允许的 $e$。
+Suppose $a,b,k$ tasks have deadlines $2g,3g,e$, respectively, where $g,e,k$ are positive integers. Write $R=6g-3a-2b$. Density at most 1 means exactly $R>0$ and $e\ge\lceil6gk/R\rceil$. When looking for a counterexample it suffices to take this minimum allowed $e$.
 
-**定理一。** 固定 $k$，若存在反例，则在 $1\le g\le R<9k$ 中已有反例。特别地，对每个 $k$，所有普通组重数和所有例外期限的单位密度猜想都可作有限判定。
+**Theorem 1.** For fixed $k$, if any counterexample exists then one exists with $1\le g\le R<9k$. Thus for every $k$ the density-one conjecture can be decided by a finite search over all ordinary multiplicities and exceptional deadlines.
 
-若 $R\ge9k$，先让例外组轮转三遍，再使用收紧 $3k$ 天的两期限时钟即可。[先排例外组](two_three_one_rare.md)
+If $R\ge9k$, cycle the exceptional group three times first and use the two-deadline clocks tightened by $3k$ days. [Scheduling the exceptional group first](two_three_one_rare.md)
 
-以下给出缩小 $g$ 的操作。取 $h=cR\le g$，其中 $c$ 是任意正整数。设能留下 $a_0\le a,b_0\le b$ 项，满足
+To reduce $g$, take $h=cR\le g$ for any positive integer $c$. Suppose we can retain $a_0\le a,b_0\le b$ tasks satisfying
 $$
  3a_0+2b_0=6h-R,\qquad a_0\equiv a\pmod2,\qquad b_0\equiv b\pmod3 .
 $$
-在长度为 $g$ 的每一行，保留 $h$ 个均匀间隔的格。保留格按序的实际日期为 $F(t)=\lceil tg/h\rceil$，$t=1,2,\ldots$，并取 $F(0)=0$。其余 $g-h$ 列各给一对短任务或一组三个长任务，所需列数恰为 $(a-a_0)/2+(b-b_0)/3=g-h$。每列按固定次序轮转，取前三访。
+In each row of length $g$ retain $h$ equally spaced cells. Their actual dates in order are $F(t)=\lceil tg/h\rceil$, $t=1,2,\ldots$, with $F(0)=0$. Give the remaining $g-h$ columns to short pairs or long triples, which need exactly $(a-a_0)/2+(b-b_0)/3=g-h$ columns. Cycle each column in fixed order, keeping the first three visits.
 
-在保留格中排 $(2h)^{a_0},(3h)^{b_0},(6ck)^k$。这个实例的密度恰好为 1。间隔 $v$ 在实际日期中至多变成 $\lceil vg/h\rceil$ 天。因而 $2h,3h$ 分别恢复到 $2g,3g$，而 $6ck$ 恰恢复到 $\lceil 6gk/R\rceil$。从第零天算起同样成立。合并各列并删空日即可。
+Schedule $(2h)^{a_0},(3h)^{b_0},(6ck)^k$ in the retained cells. Its density is exactly 1. A gap of $v$ becomes at most $\lceil vg/h\rceil$ actual days. Thus $2h,3h$ revert to $2g,3g$ respectively, and $6ck$ reverts to exactly $\lceil 6gk/R\rceil$. The same bound holds from day zero. Merge the columns and delete empty days.
 
-对定理一取 $c=1$。若 $g>R$，总能剥去 $g-R$ 列。原本可剥的列有 $\lfloor a/2\rfloor+\lfloor b/3\rfloor$，这一下界要求等价于
+For Theorem 1 take $c=1$. If $g>R$ we can always remove $g-R$ columns. The number available for removal is $\lfloor a/2\rfloor+\lfloor b/3\rfloor$. The required lower bound is equivalent to
 $$
  3(a\bmod 2)+2(b\bmod 3)\le5R.
 $$
-当 $R\ge2$ 时左侧至多为 7；当 $R=1$ 时两个余数必为 $1,1$，故等号成立。若原实例不可排，在保留格中必得到一个 $g'=R$ 的反例。这证明定理一。
+For $R\ge2$ the left side is at most 7. For $R=1$ the remainders must be $1,1$ and equality holds. If the original instance is infeasible the retained cells must give a counterexample with $g'=R$. This proves Theorem 1.
 
-**已完成的有限判定。** 对 $k=2,3,4,5,6$，逐一取 $1\le R<9k$、$1\le g\le R$，枚举满足等式的 $a,b\ge0$ 并固定最小允许的 $e$。依次得到 737、2,428、5,660、10,966、18,818 个实例。每个实例都生成了有标号的逐日排程，并核验每项恰有三访、首访和两段间隔均在期限内。部分访问词由较小排程扩展，余下通过确定性的搜索找到。因每一项都是正证书，搜索策略是否能发现所有合法排程不影响结论。结合[单项例外的直接证明](two_three_one_rare.md)，任意 $g,a,b,e$、$1\le k\le6$ 均可排。[复核全部 38,609 份排程](../scripts/check_two_three_rare_bases.py)
+**Completed finite checks.** For $k=2,3,4,5,6$, enumerate $1\le R<9k$, $1\le g\le R$ and all $a,b\ge0$ satisfying the count equation, and fix the minimum allowed $e$. This gives 737, 2,428, 5,660, 10,966 and 18,818 instances respectively. Each yielded a labeled day-by-day schedule. The checker verified exactly three visits per task, a timely first visit and both return gaps. Some words were expanded from smaller schedules and the rest found by deterministic search. Each is a positive certificate, so the conclusion is independent of search completeness. Together with the [direct one-exception proof](two_three_one_rare.md), this gives feasibility for arbitrary $g,a,b,e$ and $1\le k\le6$. [Verify all 38,609 schedules](../scripts/check_two_three_rare_bases.py)
 
-## 两个标准期限的密度有下界时不必固定例外数
+## Ordinary densities bounded below with an unbounded number of exceptions
 
-**定理二。** 给定正有理数 $\sigma$，在 $a/(2g)\ge\sigma$、$b/(3g)\ge\sigma$ 的子类中，对任意 $e,k,g$ 的单位密度猜想也可作有限判定。例外类的密度没有下界。
+**Theorem 2.** Given a positive rational $\sigma$, in the subclass $a/(2g)\ge\sigma$, $b/(3g)\ge\sigma$, the density-one conjecture for arbitrary $e,k,g$ also admits a finite decision procedure. No lower bound on exceptional density is required.
 
-只须考虑 $0<\sigma<1/2$，且 $R<9k$。故最小允许的 $e$ 大于 $2g/3$，并且 $k/e\ge R/(12g)$，因为 $6gk/R\ge1$。取整数 $c\ge4/(1-2\sigma)$，并令 $h=cR$。
+It suffices to consider $0<\sigma<1/2$ and $R<9k$. Thus the minimum allowed $e$ exceeds $2g/3$ and $k/e\ge R/(12g)$ because $6gk/R\ge1$. Take an integer $c\ge4/(1-2\sigma)$ and let $h=cR$.
 
-* 若 $g\le h/\sigma$，则 $k/e\ge\sigma/(12c)$。三个期限类都有固定正密度，最小期限至少为 $2g/3$。由[正密度期限类定理](rare_deadline_class.md)可有效求出 $g$ 的上界，超过它时必可排。若几个期限重合，密度份额相加也满足同一下界。
-* 若 $g>h/\sigma$，取满足 $a_0\ge2\sigma h$ 且与 $a$ 同奇偶性的最小整数，再令 $b_0=(6h-R-3a_0)/2$。这给出 $a_0<2\sigma h+2$，且 $b_0/(3h)>1-\sigma-1/(6c)-1/h\ge\sigma$。合同条件由原计数等式给出。两项分别至多 $2h,3h$，原有两组各至少 $2\sigma g,3\sigma g$，所以均取得到。缩小后的两组仍属于指定子类，例外类密度为 $1/(6c)$，例外期限 $6ck>2h/3$。由同一正密度定理，若有反例，缩小后的 $h$ 也有可有效求出的上界。
+* If $g\le h/\sigma$ then $k/e\ge\sigma/(12c)$. All three classes have density bounded below by a fixed positive constant and the minimum deadline is at least $2g/3$. The [positive-density class theorem](rare_deadline_class.md) gives an effective bound on $g$ beyond which every instance is feasible. If deadlines coincide, their combined density shares satisfy the same lower bound.
+* If $g>h/\sigma$, take the least integer satisfying $a_0\ge2\sigma h$ and having the parity of $a$, then set $b_0=(6h-R-3a_0)/2$. This gives $a_0<2\sigma h+2$ and $b_0/(3h)>1-\sigma-1/(6c)-1/h\ge\sigma$. The original count equation supplies the congruences. The counts are at most $2h,3h$ respectively and the original groups have at least $2\sigma g,3\sigma g$ tasks respectively, so both choices are available. The reduced groups remain in the specified subclass, the exceptional density is $1/(6c)$, and its deadline is $6ck>2h/3$. The same positive-density theorem gives an effective upper bound on the reduced $h$ in a counterexample.
 
-两种情形都只需在有界的尺度中寻找满足原子类条件的反例。对有界 $g$，$a,b$ 已有界，$k$ 也可以限制。事实上 $e\ge k/(1-2\sigma)$，当 $k\ge9g/(2\sigma)$ 时有 $e\ge 3(a+b)+k$。先排好两种普通任务，再让例外组轮转三遍即足够。这样剩下的参数都有限。定理二给出终止性，未实施这项不限定 $k$ 的枚举。
+In both cases search only bounded scales for a counterexample satisfying the original subclass conditions. For bounded $g$, both $a,b$ are bounded, and $k$ can also be bounded. Indeed $e\ge k/(1-2\sigma)$. If $k\ge9g/(2\sigma)$ then $e\ge 3(a+b)+k$. Schedule the two ordinary classes first, then cycle the exceptional class three times. This leaves finitely many parameters. Theorem 2 establishes termination. The enumeration with unbounded $k$ has yet to be run.
 
-进一步地，在定理二的假设下，**充分大的 $g$ 全部可排**。若 $4k\le\min(a,b)$，由[四个小排程的直接构造](sparse_exact_two_three.md)可排。否则 $k>\sigma g/2$。若 $e\ge3(a+b)+k$，先排两种普通任务即可；否则 $e<9g+k$，故 $k/e>\sigma/(18+\sigma)$。又有 $e\ge k>\sigma g/2$，三类的最小期限随 $g$ 增长。现在对原实例直接应用正密度期限类定理即可。
+Moreover under Theorem 2 **all sufficiently large $g$ are feasible**. If $4k\le\min(a,b)$ use the [direct four-schedule construction](sparse_exact_two_three.md). Otherwise $k>\sigma g/2$. If $e\ge3(a+b)+k$, schedule the ordinary classes first. Otherwise $e<9g+k$, hence $k/e>\sigma/(18+\sigma)$. Since $e\ge k>\sigma g/2$ the minimum of the three deadlines grows with $g$. Apply the positive-density class theorem directly to the original instance.
 
-## 任意多个已知周期比例
+## Arbitrarily many fixed period ratios
 
-**定理三。** 固定正整数 $p_1,\ldots,p_j$ 以及 $k\ge1$。普通期限为 $p_1g,\ldots,p_jg$，重数 $m_i$ 任意，另有 $k$ 项同一任意期限 $e$。置 $P=\operatorname{lcm}(p_1,\ldots,p_j)$、$p=\min_i p_i$。若该族有单位密度反例，则已有一个满足
+**Theorem 3.** Fix positive integers $p_1,\ldots,p_j$ and $k\ge1$. Ordinary deadlines are $p_1g,\ldots,p_jg$ with arbitrary multiplicities $m_i$. A further $k$ tasks share any deadline $e$. Set $P=\operatorname{lcm}(p_1,\ldots,p_j)$ and $p=\min_i p_i$. If this family contains a density-one counterexample then it has one satisfying
 $$
  1\le g\le j R,\qquad 1\le R<P\bigl(\lceil3k/p\rceil+j\bigr),\qquad
  e=\lceil Pgk/R\rceil,\qquad
  R=Pg-\sum_i(P/p_i)m_i .
 $$
-特别地，无须对普通任务的重数设定上界。对 $p_1=2,p_2=3$，前文给出的界更小。
+In particular the ordinary multiplicities need no a priori bound. For $p_1=2,p_2=3$ the earlier bound is smaller.
 
-记 $t=\lceil3k/p\rceil$。若 $R\ge P(t+j)$，则 $g\ge t+j$，而
+Write $t=\lceil3k/p\rceil$. If $R\ge P(t+j)$ then $g\ge t+j$ and
 $$
  \sum_i\lceil m_i/p_i\rceil < g-R/P+j\le g-t .
 $$
-先轮转完例外组的三访。在剩余日历上，每 $g-t$ 天一行，将每列给至多 $p_i$ 项同类任务轮转，空相位留空。普通任务的回访间隔至多 $p_i(g-t)$，首访加上最初 $3k$ 天仍在 $p_i g$ 以内。
+First cycle the exceptional group through all three visits. In the remaining calendar use rows of $g-t$ days. Assign at most $p_i$ tasks of one class to each column in rotation, leaving unused phases empty. Ordinary return gaps are at most $p_i(g-t)$, and even with the initial $3k$ days first visits are within $p_i g$.
 
-若 $R<P(t+j)$ 且 $g>jR$，取 $h=jR$。可完整剥去的列数为
+If $R<P(t+j)$ and $g>jR$ set $h=jR$. The number of complete removable columns is
 $$
  \sum_i\lfloor m_i/p_i\rfloor=g-R/P-\sum_i\{m_i/p_i\}.
 $$
-这至少是 $g-jR$。事实上 $\sum_i\{m_i/p_i\}\le j(1-1/P)$，而 $jR-R/P\ge j(1-1/P)$。剥去恰好 $g-h$ 列，每列装 $p_i$ 项同期限的任务。把剩余任务放进 $h$ 个均匀分布的格，普通期限改成 $p_i h$，例外期限改为 $Pjk$。缩小实例密度恰为 1，任何排程按 $F(t)=\lceil tg/h\rceil$ 嵌回原日历后都满足原期限，与定理一相同。若反例本来就有 $g\le jR$，直接在该范围检查。因为所有普通重数都不超过 $p_i g$，上述边界确实只留下有限次检查。
+This is at least $g-jR$. Indeed $\sum_i\{m_i/p_i\}\le j(1-1/P)$ and $jR-R/P\ge j(1-1/P)$. Remove exactly $g-h$ columns with $p_i$ tasks of a common deadline per column. Put the remaining tasks in $h$ evenly spaced cells, set the ordinary deadlines to $p_i h$ and the exceptional deadline to $Pjk$. The reduced instance has density exactly 1. Any schedule embeds by $F(t)=\lceil tg/h\rceil$ and meets the original deadlines as in Theorem 1. If the counterexample already has $g\le jR$, check that range directly. Since each ordinary multiplicity is at most $p_i g$ the bounds leave only finitely many checks.

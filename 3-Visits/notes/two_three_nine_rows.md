@@ -1,50 +1,50 @@
-# 两个接近二比三的期限可以吸收第三种任意期限
+# Two deadlines near a 2-to-3 ratio can absorb an arbitrary third deadline
 
-设有 $a$ 项期限 $d$，$b$ 项期限 $f$，另有 $k$ 项同一期限 $e$。所有参数为正整数。设 $M=\max(3d,2f)$，$\Delta=|3d-2f|$。
+There are $a$ tasks of deadline $d$, $b$ of deadline $f$, and a further $k$ with common deadline $e$. All parameters are positive integers. Set $M=\max(3d,2f)$ and $\Delta=|3d-2f|$.
 
-**定理。** 若 $\min(a,b)\ge200(k+\Delta+6)$ 且密度至多 1，则存在 3-Visits 排程。特别地，$d,f$ 与一个精确二比三的两个整数相差有界时，可以容纳任意期限的第三组，只需其重数相对前两组足够小。无须让 $d$ 为偶数或让 $f$ 被 3 整除。[逐日构造和检验](../scripts/check_two_three_heterogeneous.py)
+**Theorem.** If $\min(a,b)\ge200(k+\Delta+6)$ and the density is at most 1, a 3-Visits schedule exists. In particular, if $d,f$ are a bounded number of days away from an exact 2-to-3 ratio, a third group of any deadline can be accommodated when its multiplicity is small enough relative to the first two. This holds for either parity of $d$ and every residue of $f$ modulo 3. [Day-by-day construction and verification](../scripts/check_two_three_heterogeneous.py)
 
-## 外表、内表及其日期上界
+## Outer and inner tables and their date bounds
 
-取[五列的两张六行表](two_three_frame.md)，把列数保持为 5，将实际列出的全部日子画在**九行**中，尾部不足的格留空。各行分别在列 $c=(3,3,2,2,1,1,0,0,0)$ 之后插入普通日历。在原第 $x$ 日之前的切点数记为 $R(x)$，$R(0)=0$。直接检查两张表中的每个首访和回访 $x\to y$，均有 $R(y)-R(x)\le p$，其中短、长分别取 $p=2,3$。取等号时间隔 $y-x\le5p$；在第一张表中全部长任务、第二张表中全部短任务还满足 $y-x\le5p-1$。检查包括第七至第九行的所有访问。对 $p=2,3$ 及 $1\le r\le 2p$，切点还满足 $c_{r+p}\le c_r-1$。
+Take the [two five-column, six-row tables](two_three_frame.md). Keep their width at five and draw all listed days in **nine rows**, leaving unused final cells empty. Insert the ordinary calendar after columns $c=(3,3,2,2,1,1,0,0,0)$ in successive rows. Let $R(x)$ count the cuts preceding original day $x$, with $R(0)=0$. Checking every first and return visit $x\to y$ in both tables gives $R(y)-R(x)\le p$, with $p=2,3$ for short and long tasks respectively. In the equality case $y-x\le5p$. All long tasks in table one and all short tasks in table two also satisfy $y-x\le5p-1$ there. This includes visits in rows seven through nine. For $p=2,3$ and $1\le r\le 2p$ the cuts also satisfy $c_{r+p}\le c_r-1$.
 
-把外表每个格扩成 $L$ 格，每个任务用 $L$ 项同类任务同序替换。每个例外任务占一个内部小表，从[四个小排程](sparse_exact_two_three.md)中选取。一个用量 $j\in\{0,1,2,3\}$、宽度 $h_j$ 的小表，若使用 $a_j,b_j$ 项普通任务，恰有 $3a_j+2b_j+j=6h_j$。它的例外任务三访的行号依次是
+Expand every outer cell to $L$ cells, replacing each task by $L$ tasks of its class in the same order. Give each exceptional task an inner table chosen from the [four small schedules](sparse_exact_two_three.md). An inner table of allocation $j\in\{0,1,2,3\}$ and width $h_j$ using $a_j,b_j$ ordinary tasks satisfies $3a_j+2b_j+j=6h_j$. Its exceptional task's three visit rows are
 $$
 (7,8,9),\quad(4,7,7),\quad(3,5,7),\quad(1,1,1).
 $$
-前三种的例外任务都在该表的第一列首访。每种用量的多份副本按对应列并排，再按用量从小到大并排各组。全部内部小表的总宽 $H_0\le3k$。它们每一行的左端都在外表切点之后。
+In the first three cases the exception starts in the table's first column. Place corresponding columns of copies of each allocation side by side, then place the groups in increasing allocation order. The inner tables have total width $H_0\le3k$. In every row they begin just after the outer cut.
 
-其余普通短任务均分为两个固定列表，长任务均分为三个固定列表，依次在内部小表右侧插入本行轮到的短列表、长列表。短列表只实际访问前六行。为了估计日期，第七至九行也为它们留出对应的空格。两类原有的空位置及各表的尾部也留空，完成后统一删空。设两、三个列表的较小长度分别为 $u,v$，余数分别为 $\alpha\in\{0,1\},\beta\in\{0,1,2\}$。记
+Divide the other ordinary short tasks evenly into two fixed lists and the long tasks into three. To the right of the inner tables insert the short and then the long list due in the row. Short lists are visited only in the first six rows. For date bounds reserve matching empty positions in rows seven through nine. Also leave empty the original vacant positions of both classes and the tails of the tables. Delete all unused positions at the end. Let $u,v$ be the smaller short and long list sizes respectively, with remainders $\alpha\in\{0,1\},\beta\in\{0,1,2\}$. Write
 $$
 G=5L+H_0+u+v,\quad F=3\alpha+2\beta,\quad
 V=3a+2b+\sum_i j_i=6G+F.
 $$
-最后一个等式来自两张外表均有 $3a_0+2b_0=30$。第 $r$ 行长度为 $G+\epsilon_r$，其中两个列表轮到较长者时各加一。任意连续 $p=2,3$ 行的长度至多为 $\lceil pV/6\rceil$。这是因为连续两行的额外格至多 $\alpha+\lceil2\beta/3\rceil=\lceil F/3\rceil$，连续三行至多 $\lceil3\alpha/2\rceil+\beta=\lceil F/2\rceil$。
+The last equality uses $3a_0+2b_0=30$ in both outer tables. Row $r$ has length $G+\epsilon_r$, with one extra position for each class whose longer list is due. Any $p=2,3$ consecutive rows have length at most $\lceil pV/6\rceil$. Indeed, two consecutive rows have at most $\alpha+\lceil2\beta/3\rceil=\lceil F/3\rceil$ extra cells, and three have at most $\lceil3\alpha/2\rceil+\beta=\lceil F/2\rceil$.
 
-由此得到三类上界，下面两份证明均使用它们。
+These identities give three bounds used in both proofs below.
 
-* 外表的一次访问若跨恰好 $p$ 个切点，间隔至多 $\lceil pV/6\rceil$；对于有严格余量的那一类，再减 $L$。跨更少切点时，间隔至多 $45L+(p-1)(G+2)$。
-* 内部小表的普通任务若跨 $p$ 行，其原列不右移，且切点左移至少 $L$ 格，所以间隔至多 $\lceil pV/6\rceil-L$。若跨更少行，或者是首访，则至多为 $(p-1)G+4+3L+3k$，因为这些任务位于本行前 $3L+3k$ 格。余下普通列表跨 $p$ 行时，同项名次固定，长列表前方短列表的长度最多变化一格，故间隔至多 $\lceil pV/6\rceil-L+1$。列表首访在第 $p$ 行结束前至少 $(5-c_p)L$ 格完成。
-* 用量 $j<3$ 的例外任务每次访问（含首访）的间隔至多 $V/(j+1)+3L+3k+6$。从上表行号可见，首访前至多经过 $6/(j+1)$ 整行，相邻行号差也至多为此数；六整行的总长为 $V$，两、三行用上面的取整上界。用量 3 的任务在前 $3L+3k$ 天已完成。如果最前方只有 $s$ 份同用量 $j<3$ 的小表，这 $s$ 项各自的间隔还都至多 $V/(j+1)+3L+s+1$：它们在内部前 $s$ 格首访，跨整行的回访在同列，唯一同一行内的回访只是从第一列到第二列，同副本相距 $s$。
+* An outer visit crossing exactly $p$ cuts has gap at most $\lceil pV/6\rceil$. Subtract $L$ for the class with strict slack. With fewer cuts the bound is $45L+(p-1)(G+2)$.
+* An ordinary task in an inner table spanning $p$ rows does not move right in the original columns, and its cut moves left by at least $L$ cells. Thus the gap is at most $\lceil pV/6\rceil-L$. With fewer rows, or for a first visit, the bound is $(p-1)G+4+3L+3k$ because these tasks occupy the first $3L+3k$ cells of their row. For the remaining ordinary lists, over $p$ rows the within-list rank stays fixed, and the short list preceding a long list changes length by at most one. Thus the gap is at most $\lceil pV/6\rceil-L+1$. First visits finish at least $(5-c_p)L$ cells before the end of row $p$.
+* For an exception of allocation $j<3$ every gap including the first is at most $V/(j+1)+3L+3k+6$. The row indices show that at most $6/(j+1)$ full rows precede its first visit, and successive row indices differ by at most this number. Six full rows have total length $V$. For two or three rows use the rounded bounds above. Allocation-3 tasks finish within the first $3L+3k$ days. If the leading group consists of $s$ tables of the same allocation $j<3$, then each of these $s$ tasks has gaps at most $V/(j+1)+3L+s+1$. They start in the first $s$ inner positions, returns across rows stay in the same column, and the only same-row return goes from column one to column two, a distance of $s$ for a given copy.
 
-## 按容量分配同一期限的例外任务
+## Allocating exceptions with a common deadline by available capacity
 
-取 $L=\Delta+6$，选择 $3d=M$ 时的第一张外表，否则选第二张。因此外表中需要较宽期限的整组都具有期限 $pM/6$。记 $D=M-3a-2b$。若 $D\ge3k$，全部例外任务取用量 3。否则取 $j=\lfloor D/k\rfloor$，$s=(j+1)k-D$，先用 $s$ 份用量 $j$，再用 $k-s$ 份用量 $j+1$。由密度 $D>0$，以上各用量合法，并有 $V\le M$。外表每类至多用 $9L$ 项，内部小表每类至多用 $4k$ 项，重数足够。
+Take $L=\Delta+6$ and choose outer table one if $3d=M$, otherwise table two. Thus the outer class requiring longer deadlines has deadline $pM/6$. Write $D=M-3a-2b$. If $D\ge3k$ give all exceptions allocation 3. Otherwise take $j=\lfloor D/k\rfloor$ and $s=(j+1)k-D$. Start with $s$ copies of allocation $j$ followed by $k-s$ copies of allocation $j+1$. The density condition gives $D>0$, so these allocations are valid and $V\le M$. The outer table uses at most $9L$ tasks per class and the inner tables at most $4k$ per class, within the available multiplicities.
 
-普通任务中，较短的一组相对于对应日期 $pM/6$ 最多差 $\Delta/2$ 天。上节给出的严格余量 $L$ 足以覆盖这一差值和取整。跨更少行或切点的粗界也满足期限，因为 $G\le M/6$、$M\ge3a+2b\ge1000(k+L)$。这核验了全部普通任务。
+For the ordinary class with the smaller scaled deadline, the actual deadline falls short of its corresponding bound $pM/6$ by at most $\Delta/2$ days. The strict slack $L$ covers the difference and rounding. The coarser bounds for fewer rows or cuts also meet the deadlines because $G\le M/6$ and $M\ge3a+2b\ge1000(k+L)$. This verifies all ordinary tasks.
 
-很短的 $e\le\min(d,f)/3$ 可直接先轮转完 $k$ 项例外任务，再排两个临时收紧 $3k$ 的普通期限：由密度得 $k<e$，收紧后的密度至多为 $(1-k/e)d_0/(d_0-3k)\le1$，其中 $d_0=\min(d,f)$。[两期限时钟](upper_deadline.md) 以下 $e>d_0/3\ge(M-\Delta)/9>3L+3k$，因此用量 3 总是可行。
+For a very short $e\le\min(d,f)/3$, cycle the $k$ exceptional tasks three times first, then schedule the ordinary tasks with both deadlines tightened by $3k$. Density gives $k<e$, and the tightened density is at most $(1-k/e)d_0/(d_0-3k)\le1$, where $d_0=\min(d,f)$. [Two-deadline clocks](upper_deadline.md). Henceforth $e>d_0/3\ge(M-\Delta)/9>3L+3k$, so allocation 3 is always feasible.
 
-只需考虑 $D<3k$。令 $P=M/(j+1)$，并设
+It remains to consider $D<3k$. Let $P=M/(j+1)$ and set
 $$
 \eta=M(a/d+b/f)-(3a+2b)\ge 2\Delta\min(a,b)/M .
 $$
-这一下界可按 $M=3d$ 或 $M=2f$ 分别对另一组直接计算。密度给出 $D-\eta\ge Mk/e>0$，于是
+This lower bound follows by evaluating the other group separately for $M=3d$ and $M=2f$. Density gives $D-\eta\ge Mk/e>0$, whence
 $$
 e-P\ge \frac{P(s+\eta)}{D-\eta}
 \ge \frac{M s}{9k}+\frac{2\Delta\min(a,b)}{9k}
 \ge s+3L+1 .
 $$
-末步用了 $s\ge1$ 和前述重数条件。由最前 $s$ 份的上界，低用量任务均及时。较高用量若为 1 或 2，原来的基准分别低于 $P$ 至少 $M/6$，足以支付 $3L+3k+6$；用量 3 已核验。证明完毕。
+The last step uses $s\ge1$ and the assumed multiplicities. By the bound for the leading $s$ copies all lower-allocation tasks are timely. For higher allocation 1 or 2 the original baseline is at least $M/6$ below $P$, enough to pay $3L+3k+6$. Allocation 3 was already checked. This completes the proof.
 
-在三种期限中，若两类贡献各至少为固定 $\sigma>0$，且 $|3d-2f|$ 有固定上界，则当 $d$ 充分大时第三类 $e^k$ 总可排。若重数条件不成立，$k$ 就至少为 $d$ 的某个正比例。若 $e\ge3(a+b)+k$，先排两类普通任务即可；否则 $k/e$ 也有固定正下界。由 $e\ge k$，最小期限随 $d$ 增长，[各期限类正密度定理](rare_deadline_class.md)适用。因此[三个期限的剩余比例](two_populated_periods.md)中，二比三周围的整个有界天数范围都可以排除。
+For three deadlines, suppose two classes each contribute at least a fixed $\sigma>0$ and $|3d-2f|$ is bounded. For sufficiently large $d$ the third class $e^k$ can always be scheduled. If the multiplicity condition fails, $k$ is at least a fixed positive fraction of $d$. If $e\ge3(a+b)+k$, schedule the ordinary tasks first. Otherwise $k/e$ too has a fixed positive lower bound. Since $e\ge k$, the minimum deadline grows with $d$ and the [positive-density class theorem](rare_deadline_class.md) applies. Thus the entire bounded neighborhood of the 2-to-3 ratio is excluded from the [remaining ratios for three deadlines](two_populated_periods.md).

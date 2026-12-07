@@ -1,86 +1,86 @@
-# 在 $g$ 和 $3g$ 两侧容许随规模增长的扰动
+# Allowing deviations near $g$ and $3g$ to grow with scale
 
-**定理。** 有 $m$ 个短任务和 $\ell$ 个长任务，期限分别取自整数区间 $[g-w,g+w]$ 和 $[3g-w,3g+w]$，其中 $1\le w<g$。若密度至多为 1，且 $m\ge4w$、$\ell\ge50w$，则有显式的 3-Visits 排程。因而当两组任务数均占 $g$ 的固定正比例时，可以处理 $w=o(g)$ 的任意扰动。最后一节给出这一线性重数界的证明。
+**Theorem.** Suppose $m$ short tasks and $\ell$ long tasks have deadlines respectively in the integer intervals $[g-w,g+w]$ and $[3g-w,3g+w]$, with $1\le w<g$. If density is at most one and $m\ge4w$ and $\ell\ge50w$, an explicit 3-Visits schedule exists. In particular, when each count is at least a fixed positive fraction of $g$, the construction handles any perturbation of width $w=o(g)$. The final section proves the linear multiplicity bounds.
 
-先在较强的重数假设下说明构造。设
+First consider the construction under stronger multiplicity assumptions. Suppose
 $$
  \rho\le1,\qquad m\ge4w,\qquad \ell\ge120w^2 .
 $$
-区间内允许任意重数，也可有很多不同期限。
+Arbitrary multiplicities and many distinct deadlines are allowed within each band.
 
-记短期限为 $d_i$，长期限升序为 $e_1,\ldots,e_\ell$。在全部短任务完成、全部长任务各做一次时，访问次数为 $T=3m+\ell$。从
+Write the short deadlines as $d_i$ and sort the long deadlines as $e_1,\ldots,e_\ell$. Completing all short tasks and starting each long task requires $T=3m+\ell$ visits. From
 $$
  m/(g+w)+\ell/(3g+w)\le1
 $$
-得到 $T\le3g+3w$ 和 $m\le g+w-\ell/3\le g-w$。因此短任务按固定顺序轮转三轮完全合法。另外 $\ell=T-3m\le3g-w\le e_1$，所以长任务一旦按序开始轮转，其相邻间隔也合法。若 $3m+j\le e_j$ 对每个 $j$ 成立，先做短任务，再按序对长任务做三轮即可。
+we obtain $T\le3g+3w$ and $m\le g+w-\ell/3\le g-w$. Three rounds of the short tasks in fixed order are therefore legal. Also $\ell=T-3m\le3g-w\le e_1$, so once cyclic visits to the long tasks start their gaps are legal. If $3m+j\le e_j$ for every $j$, finish all short tasks first and then give the long tasks three rounds in sorted order.
 
-## 需要推迟多少次短任务末访
+## How many final short-task visits must be delayed?
 
-余下情形置
+In the remaining case put
 $$
  K=\max_j(3m+j-e_j)>0,\qquad D=\lceil T/3\rceil .
 $$
-有 $3g-w<T\le3g+3w$，且 $K\le T-e_1\le4w$。若 $j$ 取得最大值，则 $t=\ell-j=T-e_j-K<4w$。前 $j$ 个长期限不超过 $T-1$，后 $t$ 个不超过 $T+2w$，所以
+Then $3g-w<T\le3g+3w$ and $K\le T-e_1\le4w$. If index $j$ attains the maximum, then $t=\ell-j=T-e_j-K<4w$. The first $j$ long deadlines are at most $T-1$ and the last $t$ at most $T+2w$, so
 $$
  \sum_{i=1}^\ell (e_i-T)\le-\ell+t(2w+1)\le-\ell+12w^2.
 $$
-分别在 $T/3,T$ 处用 $1/x$ 的切线下界估计短、长期限的密度，由 $3m/T+\ell/T=1$ 得
+Using the tangent lower bounds at $T/3,T$ for $1/x$ to estimate the short and long densities, respectively, and using $3m/T+\ell/T=1$ yields
 $$
  9\sum_{i=1}^m(d_i-T/3)+\sum_{i=1}^\ell(e_i-T)\ge0 .
 $$
-一个短任务的正偏差至多为 $g+w-T/3<4w/3$。所以至少 $(\ell-12w^2)/(12w)\ge9w$ 个短任务的期限达到 $D$。选其中 $K$ 项，各占一个模 $D$ 的不同余数，分别为 $D-K+1,\ldots,D$。只取每个余数的前三个日期。这里 $D\ge m$ 且 $m\ge9w$ 保证所选余数有效。
+A short task's positive offset is at most $g+w-T/3<4w/3$. Thus at least $(\ell-12w^2)/(12w)\ge9w$ short tasks have deadline at least $D$. Choose $K$ of them, giving each a distinct residue modulo $D$, namely $D-K+1,\ldots,D$. Use just the first three dates of each residue. Here $D\ge m$ and $m\ge9w$ ensure validity of the selected residues.
 
-## 用这 $K$ 个余数给长任务腾出首访日
+## Using the $K$ residues to make room for first visits to long tasks
 
-在其余日期上，先将剩余 $m-K$ 个短任务按固定顺序做三轮，再把所有长任务按期限升序做三轮。任何长 $\min(d_i,D)$ 的窗口至多含 $K$ 个预留日，故至少含 $\min(d_i,D)-K\ge m-K$ 个空位。这保证了普通短任务的首访和回访。
+On the remaining dates visit the other $m-K$ short tasks for three rounds in fixed order, then visit all long tasks for three rounds of increasing deadline. Any window of length $\min(d_i,D)$ contains at most $K$ reserved dates and hence at least $\min(d_i,D)-K\ge m-K$ vacancies. This ensures first visits and return gaps for ordinary short tasks.
 
-预留任务的第三次访问占据连续的最后 $K$ 天 $3D-K+1,\ldots,3D$。截至第 $e_j$ 天，其后至少还有 $\min(K,(3D-e_j)_+)$ 次预留访问。如果 $3m+j-e_j>0$，它既不大于 $K$，也不大于 $T-e_j\le3D-e_j$。因此前 $e_j$ 天除去已用和已预留给短任务的日期，必至少还容得下 $j$ 次长任务首访。若 $3m+j-e_j\le0$，仅用短任务总共占 $3m$ 天也足够。任一长任务的相邻两访之间只可能插入这 $K$ 项预留任务，实际间隔至多为
+The third visits of reserved tasks occupy the last $K$ consecutive days $3D-K+1,\ldots,3D$. By day $e_j$ at least $\min(K,(3D-e_j)_+)$ reserved visits remain in the future. If $3m+j-e_j>0$, the positive shortfall exceeds neither $K$ nor $T-e_j\le3D-e_j$. Thus the first $e_j$ days, after removing dates already used or reserved for short tasks, have room for at least $j$ long first visits. If $3m+j-e_j\le0$, the total of $3m$ short-task days suffices on its own. Between consecutive visits to a long task only the $K$ reserved tasks can interrupt the cycle, so its actual gap is at most
 $$
  \ell+3K=T-3(m-K)\le T-15w\le 3g-w\le e_1 .
 $$
-由此三访均合法。若排程末尾有空日，将它们一并压紧即可。[逐日构造和复核](../scripts/check_growing_ternary.py)
+All three visits are therefore legal. Compress any remaining idle days at the end. [Day-by-day construction and verification](../scripts/check_growing_ternary.py)
 
-## 用全部访问的期限计数
+## Counting deadlines across all visits
 
-**另一组充分条件。** 对同样的两组期限，若
+**Alternative sufficient conditions.** For the same two deadline groups, if
 $$
 \rho\le1,\qquad g\ge5w^2,\qquad 6w\le m\le g-w,
 $$
-则上述同一构造可排。此处长任务数 $\ell$ 可以任意小；若 $\ell=0$，短任务直接轮转三轮。
+then the same construction gives a schedule. Here the long count $\ell$ may be arbitrarily small. For $\ell=0$ visit all short tasks in three rounds.
 
-对每个短任务，把 $3d_i$ 重复写三次；每个长任务只写一次 $e_j$。所得列表长 $T$，倒数和恰是原密度。令其最大值为 $M$，最小的原长期限为 $e=e_1$。由 $T/M\le\rho\le1$ 得 $T\le M\le3g+3w$。如果 $T\le e$，直接轮转。否则 $k=T-e$ 满足 $1\le k\le4w$。令 $S$ 为 $3d_i\ge T$ 的短任务数，$L$ 为 $e_j\ge T$ 的长任务数。列表中至少为 $T$ 的元素恰有 $3S+L$ 个。
+For each short task write $3d_i$ three times, and for each long task write $e_j$ once. The resulting list has length $T$ and its reciprocal sum is the original density. Let its maximum be $M$ and the smallest original long deadline $e=e_1$. From $T/M\le\rho\le1$ we get $T\le M\le3g+3w$. If $T\le e$, use ordinary rounds. Otherwise $k=T-e$ satisfies $1\le k\le4w$. Let $S$ count short tasks with $3d_i\ge T$ and $L$ count long tasks with $e_j\ge T$. Exactly $3S+L$ list entries are at least $T$.
 
-若用 $D$ 遍历整个列表，则
+Summing over entries $D$ of the list gives
 $$
 1\le T-(T-1)\rho
 =\sum_D\left(1-\frac{T-1}{D}\right)
 \le (3S+L)\frac{M-T+1}{M}.
 $$
-期限的整数性使 $D<T$ 的项均为非正。假如 $S+L<k$，则有
+Integrality of deadlines makes the terms with $D<T$ nonpositive. If $S+L<k$, then
 $$
 M\le3(k-1)(4w-k+1)\le12w^2<3g-w\le M,
 $$
-矛盾。其中第二步是在 $0\le k-1\le4w$ 上估计 $(k-1)(4w-(k-1))$ 的最大值。因此 $S+L\ge k$。
+a contradiction. The second step maximizes over $0\le k-1\le4w$ the quantity $(k-1)(4w-(k-1))$. Thus $S+L\ge k$.
 
-对每个 $3m+j-e_j>0$ 的指标，都有 $e_j<T$，即其后至少还有 $L$ 项。于是
+For each index satisfying $3m+j-e_j>0$, we have $e_j<T$, so at least $L$ tasks follow it. Therefore
 $$
 3m+j-e_j=T-e_j-(\ell-j)\le k-L .
 $$
-这保证算法所需的预留个数 $K$ 不超过 $S$。所选短任务期限均至少为 $\lceil T/3\rceil$。其余短任务的期限以及 $\lceil T/3\rceil$ 都至少为 $m$，所以压缩日历上的轮转仍合法。长任务的间隔至多为
+The necessary number of reservations $K$ is thus at most $S$. The selected short deadlines are all at least $\lceil T/3\rceil$. The other short deadlines and $\lceil T/3\rceil$ are all at least $m$, so cycling on the compressed calendar is legal. The long-task gap is at most
 $$
 \ell+3K=e+k-3m+3K\le e+4k-3m\le e.
 $$
-长任务的首访由上一节相同的预留日期保证。程序的 `construct_by_expanded_deadlines` 入口检验这组条件，随后调用同一个排程器。[构造与逐日复核](../scripts/check_growing_ternary.py)
+The same reserved dates as in the preceding section guarantee long first visits. The program's `construct_by_expanded_deadlines` entry point checks these conditions and calls the same scheduler. [Construction and day-by-day verification](../scripts/check_growing_ternary.py)
 
-## 长、短任务数都只需与扰动宽度成正比
+## Linear multiplicities in the perturbation width suffice for both groups
 
-**加强。** 第一节中的 $\ell\ge120w^2$ 可改为 $\ell\ge50w$，其他条件不变。于是当两类任务数均不低于 $g$ 的固定正比例时，构造覆盖一切 $w=o(g)$；也覆盖足够小的线性宽度。
+**Strengthening.** Replace the first section's $\ell\ge120w^2$ with $\ell\ge50w$ and keep the other assumptions. Thus when both counts are at least a fixed positive fraction of $g$ the construction covers every $w=o(g)$ and also sufficiently small linear widths.
 
-仍用上面的列表、$T,M,K,D$。由 $m\le g+w-\ell/3\le g-w$ 知短任务都容得下普通轮转。若 $K>0$，选达到最大值的 $j$，令 $t=\ell-j$，$\delta=K+t=T-e_j\le4w$，$z=M-T+1\le4w+1$。设 $S$ 为期限至少 $D$ 的短任务数。前 $j$ 个长期限至多为 $T-\delta$，因此
+Use the same list and $T,M,K,D$ as above. The bound $m\le g+w-\ell/3\le g-w$ allows ordinary short-task rounds. If $K>0$, choose an index $j$ attaining the maximum and put $t=\ell-j$, $\delta=K+t=T-e_j\le4w$ and $z=M-T+1\le4w+1$. Let $S$ count short tasks with deadline at least $D$. The first $j$ long deadlines are at most $T-\delta$, so
 $$
-1\le\sum_{D'\text{ 在列表中}}\left(1-\frac{T-1}{D'}\right)
+1\le\sum_{D'\text{ in the list}}\left(1-\frac{T-1}{D'}\right)
 \le (3S+t)\frac zM-j\frac{\delta-1}{T-1}.
 $$
-由 $j\ge46w$、$j/z\ge9$ 及 $M\ge T$，可得 $3S+t\ge M/z+9(\delta-1)$。若 $\delta=1$，则 $t=0,K=1$，从正下界得 $S\ge1$；若 $\delta\ge2$，则 $9(\delta-1)\ge3\delta\ge3K+t$。故确有 $K$ 个期限足够长的任务可预留。
+Using $j\ge46w$, $j/z\ge9$ and $M\ge T$ gives $3S+t\ge M/z+9(\delta-1)$. If $\delta=1$, then $t=0,K=1$ and positivity gives $S\ge1$. If $\delta\ge2$, then $9(\delta-1)\ge3\delta\ge3K+t$. Thus there are indeed $K$ tasks with deadlines large enough for reservation.
 
-还有 $m\ge2K$。当 $K\le2$ 时，它来自 $m\ge4w$；当 $K\ge3$ 时，上式给出 $S\ge3K-3\ge2K$。于是 $m-K\ge m/2\ge2w$，长任务间隔不超过 $\ell+3K=T-3(m-K)\le3g-w$。首访和短任务相邻访问沿用原构造。这个估计保留了前 $j$ 个长期限距离 $T$ 的实际差值，做法也适用于[三组期限同时波动的情形](fully_perturbed_tiers.md)。
+We also have $m\ge2K$. For $K\le2$ this follows from $m\ge4w$, and for $K\ge3$ the preceding inequality gives $S\ge3K-3\ge2K$. Hence $m-K\ge m/2\ge2w$, so the long-task gap is at most $\ell+3K=T-3(m-K)\le3g-w$. First visits and short-task gaps follow the original construction. This bound retains the actual separation of the first $j$ long deadlines from $T$ and also applies when [all three deadline bands vary](fully_perturbed_tiers.md).

@@ -1,238 +1,238 @@
-# $k$-Visits 密度阈值的精确渐近阶：$\theta_k = \frac{5}{6} + \Theta\!\left(\frac{1}{k}\right)$
+# The exact asymptotic order of the $k$-Visits density threshold, $\theta_k = \frac{5}{6} + \Theta\!\left(\frac{1}{k}\right)$
 
-记有限排程问题 **$k$-Visits** 的精确密度阈值为 $\theta_k$，即使得所有满足 $\rho=\sum_{i=1}^n 1/d_i\le\rho_0$ 的正整数期限实例均存在 $k$-Visits 排程（长度 $kn$，每个任务恰出现 $k$ 次，首访和相邻两次访问的间隔均不超过 $d_i$）的 $\rho_0$ 之上确界。
+For the finite scheduling problem **$k$-Visits**, let $\theta_k$ denote the exact density threshold. It is the supremum of the density bounds $\rho_0$ such that every positive integer deadline instance with $\rho=\sum_{i=1}^n 1/d_i\le\rho_0$ admits a $k$-Visits schedule of length $kn$. Each task appears exactly $k$ times, with initial wait and consecutive gaps at most $d_i$.
 
-利用本文推论 3，对每个 $k\ge308$ 都可以确定 $\theta_k=5/6+1/(2k-(k\bmod 2))$。端点已有四任务反例，渐近常数为 $1/2$。[精确阈值及其唯一端点反例](k_visits_sharp.md)
+Using Corollary 3 below, the linked proof determines $\theta_k=5/6+1/(2k-(k\bmod 2))$ for every $k\ge308$. A four-task counterexample attains the endpoint, and the asymptotic constant is $1/2$. [Exact threshold and unique endpoint counterexample](k_visits_sharp.md)
 
-证明使用以下两个无限 Pinwheel 调度结果。
+The proof uses two results on infinite pinwheel scheduling.
 
-- **(P1)**（Kawamura，STOC 2024 / PNAS 2026）：任意密度 $\rho\le\frac{5}{6}$ 的整数期限实例均有无限周期排程。[Kawamura 原文，定理 1 及第 1.1 节](https://www.kurims.kyoto-u.ac.jp/~kawamura/pinwheel/paper_e.pdf)
-- **(P2)**（Fujiwara–Gutowski–Ouchi–Wolff，2026 年 11 月）：任意最小期限 $d_1\ge 4$ 且密度 $\rho\le\frac{17}{20}=0.85$ 的实期限实例均有无限周期排程，特别适用于整数期限。[Fujiwara 等，预印本](https://arxiv.org/abs/2611.10624)
+- **(P1)** (Kawamura, STOC 2024 / PNAS 2026). Every integer-deadline instance of density $\rho\le\frac{5}{6}$ admits an infinite periodic schedule. [Kawamura, Theorem 1 and Section 1.1](https://www.kurims.kyoto-u.ac.jp/~kawamura/pinwheel/paper_e.pdf)
+- **(P2)** (Fujiwara–Gutowski–Ouchi–Wolff, November 2026). Every real-deadline instance with minimum deadline $d_1\ge 4$ and density $\rho\le\frac{17}{20}=0.85$ admits an infinite periodic schedule. This includes integer deadlines. [Fujiwara et al., preprint](https://arxiv.org/abs/2611.10624)
 
-在这两条无限 Pinwheel 定理的基础上，我们证明有限 $k$-Visits 相对 $5/6$ 的“有限时域红利”精确为 $\Theta(1/k)$ 阶。
+Using these results, we prove that the gain in the finite $k$-Visits threshold over $5/6$ is exactly of order $\Theta(1/k)$.
 
 ---
 
-## 主定理
+## Main theorem
 
-**定理 1（精确渐近阶）。** 对任意整数 $k\ge 2$，令
+**Theorem 1 (exact asymptotic order).** For every integer $k\ge 2$, let
 $$
 \varepsilon_k = \min\!\left(\frac{1}{2500},\ \frac{5}{18k+6}\right).
 $$
-则 $k$-Visits 的密度阈值满足双边显式界
+Then the $k$-Visits density threshold satisfies the explicit two-sided bound
 $$
 \frac{5}{6} + \varepsilon_k \ \le\ \theta_k \ \le\ \frac{5}{6} + \frac{1}{\lceil(3k-1)/2\rceil}.
 $$
-特别地，对所有 $k\ge 2$ 均有 $\theta_k = \frac{5}{6} + \Theta\!\left(\frac{1}{k}\right)$，且渐近常数满足
+In particular, for every $k\ge 2$ we have $\theta_k = \frac{5}{6} + \Theta\!\left(\frac{1}{k}\right)$, and the asymptotic constants satisfy
 $$
 \frac{5}{18} \ \le\ \liminf_{k\to\infty}\, k\!\left(\theta_k-\frac{5}{6}\right)
 \ \le\ \limsup_{k\to\infty}\, k\!\left(\theta_k-\frac{5}{6}\right) \ \le\ \frac{2}{3}.
 $$
 
-引理 2 的精确代数界还给出较强的初界。令 $\eta_k=\min(1/2500,5/(15k+6))$，则 $\theta_k\ge5/6+\eta_k$，因而上式的 $\liminf$ 至少是 $1/3$。下文直接证明这个较强的不等式。
+The exact algebraic bound in Lemma 2 gives a stronger preliminary estimate. Set $\eta_k=\min(1/2500,5/(15k+6))$. Then $\theta_k\ge5/6+\eta_k$, so the $\liminf$ above is at least $1/3$. We prove this stronger inequality directly.
 
-同一分类也给出以下无限 Pinwheel 结论。
+The same case analysis also gives a result for infinite pinwheel scheduling.
 
-**推论 2（无限 Pinwheel 中 $5/6$ 障碍核的孤立性）。** 在 (P1)、(P2) 成立的前提下，任何密度 $\rho\le\frac{5}{6}+\frac{1}{2500}$、且排序后的最小期限前缀**既不是 $(2,3)$ 也不是 $(3,4,4)$** 的整数期限实例，都存在无限 Pinwheel 排程（从而对所有 $k$ 都存在 $k$-Visits 排程）。
+**Corollary 2 (isolation of the $5/6$ obstruction cores for infinite pinwheel scheduling).** Assume (P1) and (P2). Every integer-deadline instance of density $\rho\le\frac{5}{6}+\frac{1}{2500}$ whose sorted deadlines **avoid the prefixes $(2,3)$ and $(3,4,4)$** admits an infinite pinwheel schedule, and hence admits a $k$-Visits schedule for every $k$.
 
 ---
 
-## 1. 上界证明：$\{2,3,M\}$ 的精确阈值
+## 1. Upper bound and exact threshold for $\{2,3,M\}$
 
-**引理 1。** 对任意整数 $k\ge 2$，三任务实例 $\{2,3,M\}$ 存在 $k$-Visits 排程当且仅当 $M\ge M^*(k)=\lceil(3k+1)/2\rceil$。从而取 $M=\lceil(3k-1)/2\rceil$ 得
+**Lemma 1.** For every integer $k\ge 2$, the three-task instance $\{2,3,M\}$ admits a $k$-Visits schedule if and only if $M\ge M^*(k)=\lceil(3k+1)/2\rceil$. Taking $M=\lceil(3k-1)/2\rceil$ gives
 $$
 \theta_k \le \frac{1}{2}+\frac{1}{3}+\frac{1}{\lceil(3k-1)/2\rceil}
 = \frac{5}{6}+\frac{1}{\lceil(3k-1)/2\rceil}.
 $$
 
-**证明。** 记三个任务依次为 $A(2),B(3),C(M)$，$c_j$ 表示 $C$ 的第 $j$ 个访问日。
+**Proof.** Denote the tasks by $A(2),B(3),C(M)$, and write $c_j$ for the day of the $j$-th visit to $C$.
 
-- **阻断性质**：只要 $A$ 与 $B$ 在第 $t\ge 2$ 天后都还有剩余访问，第 $t$ 天就不能安排 $C$。否则由 $d_A=2$ 迫使第 $t-1$ 和 $t+1$ 天均为 $A$，形成 `A C A`，导致 $B$ 连续 3 天缺席、首访或间隔至少为 $4>3$，矛盾。
-- 当 $k=2$，只需排除 $M=3$，更小的期限随之排除。若 $M=3$，前三天必须各访问 $A,B,C$ 一次。$A$ 的首次不能在第 3 天。若首次在第 1 天，则至迟在第 3 天必须再访一次。因此它占第 2 天并在第 4 天回访。第 1 天的任务至迟应于第 4 天回访，此时已无可用日期。
-- 以下设 $k\ge3$。若 $B$ 先于 $A$ 在第 $T_B$ 天结束，$[1,T_B]$ 中 $A$ 至少占 $\lfloor T_B/2\rfloor$ 天，故 $T_B\ge 2k-1\ge M^*(k)$。由阻断性质，首个发生在第 2 天或之后的 $C$ 晚于 $T_B$。因此若 $c_1\ge2$，则 $c_1>T_B$，若 $c_1=1$，则 $c_2-c_1\ge T_B$，两者均推出 $M\ge M^*(k)$。余下只论 $A$ 先结束，记其末访日为 $T_A$。同理，首个发生在第 2 天或之后的 $C$ 晚于 $T_A$。
-- 若 $c_1\ge 2$，$[1,T_A]$ 中 $B$ 至少占 $\lfloor T_A/3\rfloor$ 天，故 $T_A-\lfloor T_A/3\rfloor\ge k$。当 $k=2m$ 时 $T_A\ge 3m-1$（若取等则 $B$ 在 $[1,3m-1]$ 仅出现 $m-1$ 次，迫使第 $3m$ 天为 $B$），均得 $c_1\ge 3m+1=M^*(2m)$；当 $k=2m+1$ 时 $T_A\ge 3m+1$，得 $c_1\ge 3m+2=M^*(2m+1)$。
-- 若 $c_1=1$，$[2,T_A]$ 中 $B$ 至少占 $\lfloor T_A/3\rfloor$ 天，故 $(T_A-1)-\lfloor T_A/3\rfloor\ge k$。当 $k=2m$ 时 $T_A\ge 3m+1$，得 $c_2-c_1\ge 3m+1=M^*(2m)$；当 $k=2m+1$ 时 $T_A\ge 3m+2$（取等时第 $3m+3$ 天必为 $B$），得 $c_2-c_1\ge 3m+3>M^*(2m+1)$。
-- 充分性由显式排程给出：$k=2m+1$ 取 $m$ 段 `AAB` + `ACB` + $m$ 段 `CB` + $m$ 个 `C`；$k=2m$ 取 `CAB` + $(m-1)$ 段 `AAB` + `ACB` + $(m-1)$ 段 `CB` + $(m-1)$ 个 `C`。$\square$
+- **Blocking property.** If $A$ and $B$ both have visits remaining after day $t\ge 2$, day $t$ cannot be assigned to $C$. Otherwise $d_A=2$ would force days $t-1$ and $t+1$ both to be $A$, giving `A C A`. Then $B$ would be absent for three consecutive days, with initial wait or return gap at least $4>3$, a contradiction.
+- For $k=2$ it suffices to rule out $M=3$, which also excludes smaller deadlines. With $M=3$ the first three days must each visit a different member of $A,B,C$. The first $A$ cannot be on day 3. If it were on day 1 it would have to recur by day 3. Thus it occupies day 2 and must recur on day 4. The day-1 task also needs a return by day 4, when no day is available.
+- Assume $k\ge3$. If $B$ finishes before $A$ on day $T_B$, then in $[1,T_B]$ the task $A$ occupies at least $\lfloor T_B/2\rfloor$ days, so $T_B\ge 2k-1\ge M^*(k)$. By the blocking property the first $C$ on or after day 2 comes after $T_B$. Thus if $c_1\ge2$ then $c_1>T_B$, and if $c_1=1$ then $c_2-c_1\ge T_B$. Either implies $M\ge M^*(k)$. It remains to consider $A$ finishing first. Let $T_A$ be its last visit day. Again the first $C$ on or after day 2 comes after $T_A$.
+- If $c_1\ge 2$, in $[1,T_A]$ task $B$ occupies at least $\lfloor T_A/3\rfloor$ days, so $T_A-\lfloor T_A/3\rfloor\ge k$. For $k=2m$ we have $T_A\ge 3m-1$. In the equality case $B$ occurs only $m-1$ times in $[1,3m-1]$, forcing day $3m$ to be $B$. In either case $c_1\ge 3m+1=M^*(2m)$. For $k=2m+1$ we have $T_A\ge 3m+1$, giving $c_1\ge 3m+2=M^*(2m+1)$.
+- If $c_1=1$, in $[2,T_A]$ task $B$ occupies at least $\lfloor T_A/3\rfloor$ days, so $(T_A-1)-\lfloor T_A/3\rfloor\ge k$. For $k=2m$ we have $T_A\ge 3m+1$, giving $c_2-c_1\ge 3m+1=M^*(2m)$. For $k=2m+1$ we have $T_A\ge 3m+2$. Equality forces day $3m+3$ to be $B$, so $c_2-c_1\ge 3m+3>M^*(2m+1)$.
+- Explicit schedules prove sufficiency. For $k=2m+1$ take $m$ copies of `AAB`, then `ACB`, then $m$ copies of `CB` and $m$ copies of `C`. For $k=2m$ take `CAB`, then $(m-1)$ copies of `AAB`, then `ACB`, then $(m-1)$ copies of `CB` and $(m-1)$ copies of `C`. $\square$
 
 ---
 
-## 2. 下界证明用到的两个通用工具
+## 2. Two tools for the lower bound
 
-### 工具 A（有限核提前退场）
+### Tool A (finishing a finite core early)
 
-**引理 2。** 设实例前 $s$ 项的期限满足 $d_1\le\cdots\le d_s$ 且 $d_1\ge s$，而剩余任务的密度之和满足 $\sum_{i>s} 1/d_i \le \varepsilon$。若 $\varepsilon \le \frac{5}{5sk+6}$，则整个实例存在 $k$-Visits 排程。
+**Lemma 2.** Suppose the deadlines of the first $s$ tasks satisfy $d_1\le\cdots\le d_s$ and $d_1\ge s$, and the remaining tasks have total density $\sum_{i>s} 1/d_i \le \varepsilon$. If $\varepsilon \le \frac{5}{5sk+6}$, the whole instance admits a $k$-Visits schedule.
 
-**证明。** 在前 $sk$ 天循环排前 $s$ 个任务（周期 $s\le d_1\le\cdots\le d_s$），恰好在第 $sk$ 天令这 $s$ 个任务全部完成 $k$ 次访问并退场。没有剩余任务时排程已经完成。否则 $\varepsilon>0$，对每个剩余任务 $i>s$，由 $1/d_i\le\varepsilon$ 知 $d_i\ge 1/\varepsilon > sk$。从第 $sk+1$ 天起为剩余任务安排期限 $d'_i = d_i - sk$ 的无限 Pinwheel 排程（取前 $k$ 次访问并删去多余天），其首访不晚于 $sk + d'_i = d_i$，相邻间隔不大于 $d'_i < d_i$。有效密度为
+**Proof.** During the first $sk$ days cycle through the first $s$ tasks with period $s\le d_1\le\cdots\le d_s$. By day $sk$ all $s$ tasks have received their $k$ visits and retire. If no tasks remain, we are done. Otherwise $\varepsilon>0$. For each remaining task $i>s$, the bound $1/d_i\le\varepsilon$ gives $d_i\ge 1/\varepsilon > sk$. Starting on day $sk+1$ use an infinite pinwheel schedule for the tightened deadlines $d'_i = d_i - sk$, keeping the first $k$ visits and deleting unused days. Each first visit is by $sk + d'_i = d_i$, and consecutive gaps are at most $d'_i < d_i$. The effective density is
 $$
 \sum_{i>s}\frac{1}{d_i-sk}
 = \sum_{i>s}\frac{1}{d_i(1-sk/d_i)}
 \le \frac{\varepsilon}{1-sk\varepsilon}
 \le \frac{5}{6},
 $$
-其中最后一步等价于 $\varepsilon\le\frac{5}{5sk+6}$。由 (P1) 即得排程。$\square$
+where the last step is equivalent to $\varepsilon\le\frac{5}{5sk+6}$. Now apply (P1). $\square$
 
-### 工具 B（周期模板与自由槽窗口下界）
+### Tool B (periodic templates and free-slot window bounds)
 
-给定周期 $P$ 的循环排程，将若干核心任务安排在部分位置（各核心任务的循环最大间隔不超过其期限），剩下 $F$ 个**自由槽** `*`（按升序记作循环位置集合 $S\subseteq\{1,\ldots,P\}$）。将所有非核心任务排在自由槽序列上：记任意连续 $d$ 天中至少包含的自由槽数为 $w(d)$，则把每个剩余任务 $i$ 的期限缩为整数 $w(d_i)$ 后，只要自由槽上的实例有无限 Pinwheel 排程，代回原日历即给出原实例的无限 Pinwheel 排程（因而也是 $k$-Visits 排程）。
+In a cyclic schedule of period $P$, place some core tasks so that each maximum cyclic gap is at most its deadline. This leaves $F$ **free slots** `*`, with positions in increasing order given by $S\subseteq\{1,\ldots,P\}$. Schedule the noncore tasks on the free-slot sequence. Write $w(d)$ for the minimum number of free slots in any $d$ consecutive days. Give each remaining task $i$ the integer deadline $w(d_i)$. An infinite pinwheel schedule on the free slots yields an infinite schedule in the original calendar, and hence a $k$-Visits schedule.
 
-记自由槽相邻间隔构成的循环序列中，任意连续 $r$ 个间隔之和的最大值为 $g_r$（$1\le r\le F$，且对 $r=qF+t$ 有 $g_r=qP+g_t$）。那么对任意正整数 $d$，
+In the cyclic sequence of gaps between consecutive free slots, let $g_r$ be the largest sum of $r$ consecutive gaps ($1\le r\le F$, and for $r=qF+t$ we have $g_r=qP+g_t$). Then for any positive integer $d$,
 $$
 w(d) = \max\{r\ge 0 : g_r \le d\}.
 $$
-取 $g_0=0$。更一般地，设 $E$ 是一个有限的待排除期限集合。对每个模 $P$ 的余数 $j$，令 $b_j$ 是不在 $E$ 中且至少为 $d_{\min}$ 的最小同余代表。因为 $w(d+P)=w(d)+F$，每个 $d=b_j+mP$ 的比值均处在 $b_j/w(b_j)$ 与 $P/F$ 之间，而且当 $m\to\infty$ 时趋近 $P/F$。因此
+Here $g_0=0$. More generally, let $E$ be a finite set of excluded deadlines. For each residue $j$ modulo $P$ let $b_j$ be the smallest representative outside $E$ that is at least $d_{\min}$. Since $w(d+P)=w(d)+F$, for each $d=b_j+mP$ the ratio lies between $b_j/w(b_j)$ and $P/F$ and tends to $P/F$ as $m\to\infty$. Thus
 $$
 \sup_{d\ge d_{\min},\ d\notin E}\frac d{w(d)}
 =\max\!\left(\frac PF,\ \max_{j=0}^{P-1}\frac{b_j}{w(b_j)}\right).
 $$
-如有 $w(b_j)=0$，将该比值解释为 $+\infty$。下文采用的模板在各自参数范围内都有 $w(d)>0$。当 $E$ 为空，首代表恰好是 $[d_{\min},d_{\min}+P-1]$ 这一个周期。例如自由槽仅有 $16\pmod {16}$、$d_{\min}=133$ 时，最大比值 $143/8$ 在 $d=143$ 取到。
+If $w(b_j)=0$, interpret the ratio as $+\infty$. All templates below have $w(d)>0$ over the relevant ranges. When $E$ is empty, the first representatives form the single period $[d_{\min},d_{\min}+P-1]$. For example, with only the free slot $16\pmod {16}$ and $d_{\min}=133$, the maximum ratio $143/8$ occurs at $d=143$.
 
 ---
 
-## 3. 完整分情形证明（$\rho \le \frac{5}{6}+\eta_k$）
+## 3. Complete case analysis for $\rho \le \frac{5}{6}+\eta_k$
 
-将输入期限排序为 $2\le d_1\le d_2\le\cdots\le d_n$，设 $\rho=\sum_{i=1}^n 1/d_i\le\frac{5}{6}+\eta_k$，其中 $\eta_k = \min(\frac{1}{2500},\frac{5}{15k+6})$。（若 $d_1=1$ 则 $\rho\ge 1>\frac{5}{6}+\eta_k$，不可能。）空实例可直接排程。若 $1\le n\le d_1$，重复按次序访问全部 $n$ 项即可得到无限排程。以下只需处理 $n>d_1$，所用前缀因而非空且足够长。
+Sort the deadlines as $2\le d_1\le d_2\le\cdots\le d_n$ and assume $\rho=\sum_{i=1}^n 1/d_i\le\frac{5}{6}+\eta_k$, where $\eta_k = \min(\frac{1}{2500},\frac{5}{15k+6})$. (If $d_1=1$ then $\rho\ge 1>\frac{5}{6}+\eta_k$, which is impossible.) The empty instance is feasible. For $1\le n\le d_1$, repeatedly visiting all $n$ tasks in order gives an infinite schedule. We may therefore assume $n>d_1$, so every prefix used below exists.
 
-### 情形 1：$d_1\ge 4$
-此时 $\rho\le\frac{5}{6}+\frac{1}{2500}<\frac{17}{20}$，由 (P2) 直接存在无限 Pinwheel 排程。
+### Case 1. $d_1\ge 4$
+Here $\rho\le\frac{5}{6}+\frac{1}{2500}<\frac{17}{20}$, and (P2) gives an infinite pinwheel schedule.
 
-### 情形 2：$d_1=2$
-不可能有 $d_2=2$（否则 $\rho\ge 1$）。
-- **2a（$d_2=3$）**：前缀 $(2,3)$ 密度恰为 $\frac{5}{6}$，剩余密度 $\le\eta_k\le\frac{5}{15k+6}<\frac{5}{10k+6}$，对 $s=2$ 应用引理 2 即可。
-- **2b（$d_2\ge 4$）**：把 $d_1=2$ 放在全部奇数天，偶数天上剩余任务的有效期限为 $\lfloor d_i/2\rfloor$。因 $\sum_{i\ge 2} 1/d_i \le \frac{1}{3}+\eta_k < \frac{2}{5}$，至多含一个 $5$，且不能同时含 $4$ 与 $5$。对所有 $d\ge 4, d\neq 5$ 有 $\frac{1}{\lfloor d/2\rfloor}\le\frac{7}{3d}$。
-  - 若不含 $5$：偶数天密度 $\le\frac{7}{3}(\frac{1}{3}+\eta_k)=\frac{7}{9}+\frac{7}{3}\eta_k<\frac{5}{6}$。
-  - 若恰含一个 $5$（$d_2=5$，余项 $d_i\ge 6$）：偶数天密度 $\le\frac{1}{2}+\frac{7}{3}(\frac{2}{15}+\eta_k)=\frac{73}{90}+\frac{7}{3}\eta_k<\frac{5}{6}$。
-  由 (P1) 均存在无限 Pinwheel 排程。
+### Case 2. $d_1=2$
+We cannot have $d_2=2$, since then $\rho\ge 1$.
+- **2a ($d_2=3$).** The prefix $(2,3)$ has density exactly $\frac{5}{6}$. The remaining density is $\le\eta_k\le\frac{5}{15k+6}<\frac{5}{10k+6}$, so apply Lemma 2 with $s=2$.
+- **2b ($d_2\ge 4$).** Place $d_1=2$ on all odd days. On the even days the remaining tasks have effective deadlines $\lfloor d_i/2\rfloor$. Since $\sum_{i\ge 2} 1/d_i \le \frac{1}{3}+\eta_k < \frac{2}{5}$ there is at most one $5$, and $4$ and $5$ cannot both occur. For every $d\ge 4, d\neq 5$ we have $\frac{1}{\lfloor d/2\rfloor}\le\frac{7}{3d}$.
+  - Without a $5$ the even-day density is $\le\frac{7}{3}(\frac{1}{3}+\eta_k)=\frac{7}{9}+\frac{7}{3}\eta_k<\frac{5}{6}$.
+  - With one $5$ ($d_2=5$ and all other $d_i\ge 6$), the even-day density is $\le\frac{1}{2}+\frac{7}{3}(\frac{2}{15}+\eta_k)=\frac{73}{90}+\frac{7}{3}\eta_k<\frac{5}{6}$.
+  Both cases admit infinite pinwheel schedules by (P1).
 
-### 情形 3：$d_1=3$（此时 $\sum_{i\ge 2} 1/d_i \le \frac{1}{2}+\eta_k$）
+### Case 3. $d_1=3$ (so $\sum_{i\ge 2} 1/d_i \le \frac{1}{2}+\eta_k$)
 
-#### 3a：$d_2=3$
-剩余密度 $\sum_{i\ge 3} 1/d_i \le \frac{1}{6}+\eta_k < \frac{1}{5}$，故所有 $d_i\ge 6$（$i\ge 3$）。把 $d_1,d_2$ 分别放在 $\equiv 1,2\pmod 3$ 的日期；在 $\equiv 0\pmod 3$ 的日期上，所有 $d\ge 6$ 均满足 $\lfloor d/3\rfloor\ge d/4$，故有效密度 $\le 4(\frac{1}{6}+\eta_k)=\frac{2}{3}+4\eta_k<\frac{5}{6}$。由 (P1) 可排。
+#### 3a. $d_2=3$
+The remaining density is $\sum_{i\ge 3} 1/d_i \le \frac{1}{6}+\eta_k < \frac{1}{5}$, hence $d_i\ge 6$ for $i\ge 3$. Place $d_1,d_2$ on days $\equiv 1,2\pmod 3$, respectively. On days $\equiv 0\pmod 3$, every $d\ge 6$ satisfies $\lfloor d/3\rfloor\ge d/4$, so the effective density is $\le 4(\frac{1}{6}+\eta_k)=\frac{2}{3}+4\eta_k<\frac{5}{6}$. Apply (P1).
 
-#### 3b：$d_2=4,\ d_3=4$
-前缀 $(3,4,4)$ 密度恰为 $\frac{1}{3}+\frac{1}{4}+\frac{1}{4}=\frac{5}{6}$，剩余密度 $\le\eta_k\le\frac{5}{15k+6}$，对 $s=3$ 应用引理 2 即可。
+#### 3b. $d_2=4,\ d_3=4$
+The prefix $(3,4,4)$ has density exactly $\frac{1}{3}+\frac{1}{4}+\frac{1}{4}=\frac{5}{6}$. The remaining density is $\le\eta_k\le\frac{5}{15k+6}$, so apply Lemma 2 with $s=3$.
 
-#### 3c：$d_2=4,\ d_3=5$
-剩余密度 $\sum_{i\ge 4} 1/d_i\le\frac{1}{20}+\eta_k<\frac{1}{19}$，故所有 $d_i\ge 20$（$i\ge 4$）。使用周期 $P=10$ 的模板：
+#### 3c. $d_2=4,\ d_3=5$
+The remaining density is $\sum_{i\ge 4} 1/d_i\le\frac{1}{20}+\eta_k<\frac{1}{19}$, so $d_i\ge 20$ for $i\ge 4$. Use a template of period $P=10$.
 ```text
-日 (mod 10):  1  2  3  4  5  6  7  8  9 10
-任务:         A  B  *  A  C  B  A  A  B  C
+Day (mod 10): 1  2  3  4  5  6  7  8  9 10
+Task:         A  B  *  A  C  B  A  A  B  C
 ```
-其中 $A(3)$ 在 $\{1,4,7,8\}$（间隔 $3,3,1,3$）、$B(4)$ 在 $\{2,6,9\}$（间隔 $4,3,3$）、$C(5)$ 在 $\{5,10\}$（间隔 $5,5$），自由槽 `*` 在 $\{3\}\pmod{10}$。对所有 $d\ge 20$ 有 $w(d)=\lfloor d/10\rfloor\ge d/14.5$（最坏在 $d=29$），故有效密度 $\le 14.5(\frac{1}{20}+\eta_k)=0.725+14.5\eta_k<\frac{5}{6}$。由 (P1) 可排。
+Here $A(3)$ occupies $\{1,4,7,8\}$ (gaps $3,3,1,3$), $B(4)$ occupies $\{2,6,9\}$ (gaps $4,3,3$), and $C(5)$ occupies $\{5,10\}$ (gaps $5,5$). The free slot `*` is $\{3\}\pmod{10}$. For every $d\ge 20$ we have $w(d)=\lfloor d/10\rfloor\ge d/14.5$, with the worst case at $d=29$, so the effective density is $\le 14.5(\frac{1}{20}+\eta_k)=0.725+14.5\eta_k<\frac{5}{6}$. Apply (P1).
 
-#### 3d：$d_2=4,\ d_3\ge 6$，且不含 $7$
-剩余密度 $\sum_{i\ge 3} 1/d_i\le\frac{1}{4}+\eta_k$。使用周期 $P=8$ 的模板：
+#### 3d. $d_2=4,\ d_3\ge 6$ with no $7$
+The remaining density is $\sum_{i\ge 3} 1/d_i\le\frac{1}{4}+\eta_k$. Use a template of period $P=8$.
 ```text
-日 (mod 8):  1  2  3  4  5  6  7  8
-任务:        A  B  *  A  *  B  A  *
+Day (mod 8): 1  2  3  4  5  6  7  8
+Task:        A  B  *  A  *  B  A  *
 ```
-其中 $A(3)$ 在 $\{1,4,7\}$（间隔 $3,3,2$）、$B(4)$ 在 $\{2,6\}$（间隔 $4,4$），自由槽 `*` 在 $\{3,5,8\}\pmod 8$（间隔 $2,3,3$，$g=(3,6,8)$）。
-对所有 $d\ge 6, d\notin\{7,10\}$ 有 $\frac{d}{w(d)}\le\frac{13}{4}=3.25$；对所有 $d\ge 20$ 有 $\frac{d}{w(d)}\le 3$；且 $w(10)=3$。因 $3/10>\frac{1}{4}+\eta_k$，至多含两个 $10$：
-- 两个 $10$：余项密度 $\le\frac{1}{20}+\eta_k\Rightarrow d_i\ge 20$，有效密度 $\le\frac{2}{3}+3(\frac{1}{20}+\eta_k)=\frac{49}{60}+3\eta_k<\frac{5}{6}$。
-- 一个 $10$：有效密度 $\le\frac{1}{3}+3.25(\frac{3}{20}+\eta_k)=\frac{197}{240}+3.25\eta_k<\frac{5}{6}$。
-- 零个 $10$：有效密度 $\le 3.25(\frac{1}{4}+\eta_k)=\frac{13}{16}+3.25\eta_k<\frac{5}{6}$。
-由 (P1) 可排。
+Here $A(3)$ occupies $\{1,4,7\}$ (gaps $3,3,2$) and $B(4)$ occupies $\{2,6\}$ (gaps $4,4$). Free slots `*` are $\{3,5,8\}\pmod 8$ (gaps $2,3,3$, $g=(3,6,8)$).
+For every $d\ge 6, d\notin\{7,10\}$ we have $\frac{d}{w(d)}\le\frac{13}{4}=3.25$, for every $d\ge 20$ we have $\frac{d}{w(d)}\le 3$, and $w(10)=3$. Since $3/10>\frac{1}{4}+\eta_k$ there are at most two $10$s.
+- Two $10$s. The residual density satisfies $\le\frac{1}{20}+\eta_k\Rightarrow d_i\ge 20$ and the effective density is $\le\frac{2}{3}+3(\frac{1}{20}+\eta_k)=\frac{49}{60}+3\eta_k<\frac{5}{6}$.
+- One $10$. The effective density is $\le\frac{1}{3}+3.25(\frac{3}{20}+\eta_k)=\frac{197}{240}+3.25\eta_k<\frac{5}{6}$.
+- No $10$s. The effective density is $\le 3.25(\frac{1}{4}+\eta_k)=\frac{13}{16}+3.25\eta_k<\frac{5}{6}$.
+Apply (P1).
 
-#### 3e：$d_2=4,\ d_3\ge 6$，且至少含一个 $7$
-扣除 $\{3,4,7\}$ 后剩余密度 $\le\frac{3}{28}+\eta_k<\frac{1}{9}$，故余项均满足 $d_i\ge 10$。使用周期 $P=16$ 的模板：
+#### 3e. $d_2=4,\ d_3\ge 6$ with at least one $7$
+After removing $\{3,4,7\}$ the residual density is $\le\frac{3}{28}+\eta_k<\frac{1}{9}$, so each remaining task has $d_i\ge 10$. Use a template of period $P=16$.
 ```text
-日 (mod 16):  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
-任务:         A  B  C  A  *  B  A  C  A  B  *  A  C  B  A  *
+Day (mod 16): 1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
+Task:         A  B  C  A  *  B  A  C  A  B  *  A  C  B  A  *
 ```
-其中 $A(3)$ 在 $\{1,4,7,9,12,15\}$（间隔 $3,3,2,3,3,2$）、$B(4)$ 在 $\{2,6,10,14\}$（间隔 $4,4,4,4$）、$C(7)$ 在 $\{3,8,13\}$（间隔 $5,5,6$），自由槽 `*` 在 $\{5,11,16\}\pmod{16}$（间隔 $6,5,5$，$g=(6,11,16)$）。
-- 若不含 $10$（所有余项 $d_i\ge 11$）：对所有 $d\ge 11$ 有 $\frac{d}{w(d)}\le\frac{15}{2}=7.5$，有效密度 $\le 7.5(\frac{3}{28}+\eta_k)=\frac{45}{56}+7.5\eta_k<\frac{5}{6}$。
-- 若含一个 $10$（不可能含两个）：将其安排在自由槽 $\{5,11\}\pmod{16}$（间隔 $6,10\le 10$），剩余自由槽 $\{16\}\pmod{16}$。此时余项密度 $\le\frac{1}{140}+\eta_k\Rightarrow d_i\ge 133$，对所有 $d\ge 133$ 有 $\frac{d}{\lfloor d/16\rfloor}\le 18$，有效密度 $\le 18(\frac{1}{140}+\eta_k)<0.14<\frac{5}{6}$。
-由 (P1) 可排。
+Here $A(3)$ occupies $\{1,4,7,9,12,15\}$ (gaps $3,3,2,3,3,2$), $B(4)$ occupies $\{2,6,10,14\}$ (gaps $4,4,4,4$), and $C(7)$ occupies $\{3,8,13\}$ (gaps $5,5,6$). Free slots `*` are $\{5,11,16\}\pmod{16}$ (gaps $6,5,5$, $g=(6,11,16)$).
+- Without a $10$, all remaining $d_i\ge 11$. For every $d\ge 11$ we have $\frac{d}{w(d)}\le\frac{15}{2}=7.5$, so the effective density is $\le 7.5(\frac{3}{28}+\eta_k)=\frac{45}{56}+7.5\eta_k<\frac{5}{6}$.
+- If a $10$ occurs it is unique. Place it on $\{5,11\}\pmod{16}$ (gaps $6,10\le 10$), leaving $\{16\}\pmod{16}$. The residual density satisfies $\le\frac{1}{140}+\eta_k\Rightarrow d_i\ge 133$. For every $d\ge 133$ we have $\frac{d}{\lfloor d/16\rfloor}\le 18$, giving effective density $\le 18(\frac{1}{140}+\eta_k)<0.14<\frac{5}{6}$.
+Apply (P1).
 
-#### 3f：$d_2\ge 6$，且至多含一个 $7$
-把 $d_1=3$ 放在 $\equiv 1\pmod 3$ 的日期。剩余 $2/3$ 的日期上，每个 $d_i\ge 6$ 对应的有效期限为 $\lfloor 2d_i/3\rfloor\ge 4$。
-对所有 $d\ge 6, d\neq 7$ 均有 $\frac{1}{\lfloor 2d/3\rfloor}\le\frac{5}{3d}$；而 $d=7$ 时 $\frac{1}{4}=\frac{5}{21}+\frac{1}{84}$。因此有效密度
+#### 3f. $d_2\ge 6$ with at most one $7$
+Place $d_1=3$ on days $\equiv 1\pmod 3$. On the remaining fraction $2/3$ of days, each $d_i\ge 6$ has effective deadline $\lfloor 2d_i/3\rfloor\ge 4$.
+For every $d\ge 6, d\neq 7$ we have $\frac{1}{\lfloor 2d/3\rfloor}\le\frac{5}{3d}$. For $d=7$ we have $\frac{1}{4}=\frac{5}{21}+\frac{1}{84}$. The effective density therefore satisfies
 $$
 \sum_{i\ge 2}\frac{1}{\lfloor 2d_i/3\rfloor}
 \le \frac{5}{3}\!\left(\frac{1}{2}+\eta_k\right) + \frac{1}{84}
 = \frac{71}{84} + \frac{5}{3}\eta_k
 < \frac{17}{20} = 0.85,
 $$
-因为 $\frac{17}{20}-\frac{71}{84}=\frac{1}{210}>\frac{5}{7500}$。且最小有效期限 $\ge 4$，由 **(P2)** 直接存在无限 Pinwheel 排程。
+since $\frac{17}{20}-\frac{71}{84}=\frac{1}{210}>\frac{5}{7500}$. The minimum effective deadline is $\ge 4$, so **(P2)** gives an infinite pinwheel schedule.
 
-#### 3g：$d_2\ge 6$，且至少含两个 $7$
-扣除 $\{3,7,7\}$ 后剩余密度 $\le\frac{3}{14}+\eta_k$。使用周期 $P=14$ 的模板：
+#### 3g. $d_2\ge 6$ with at least two $7$s
+After removing $\{3,7,7\}$ the residual density is $\le\frac{3}{14}+\eta_k$. Use a template of period $P=14$.
 ```text
-日 (mod 14):  1  2  3  4  5  6  7  8  9 10 11 12 13 14
-任务:         A  B  *  A  C  *  A  *  B  A  *  C  A  *
+Day (mod 14): 1  2  3  4  5  6  7  8  9 10 11 12 13 14
+Task:         A  B  *  A  C  *  A  *  B  A  *  C  A  *
 ```
-其中 $A(3)$ 在 $\{1,4,7,10,13\}$（间隔 $3,3,3,3,2$）、$B(7)$ 在 $\{2,9\}$（间隔 $7,7$）、$C(7)$ 在 $\{5,12\}$（间隔 $7,7$），自由槽 `*` 在 $\{3,6,8,11,14\}\pmod{14}$（间隔 $3,2,3,3,3$，$g=(3,6,9,12,14)$）。
-对所有 $d\ge 6, d\neq 8$ 有 $\frac{d}{w(d)}\le\frac{11}{3}$，且 $w(8)=2$。因 $2/8>\frac{3}{14}+\eta_k$，至多含一个 $8$：
-- 零个 $8$：有效密度 $\le\frac{11}{3}(\frac{3}{14}+\eta_k)=\frac{11}{14}+\frac{11}{3}\eta_k<\frac{5}{6}$。
-- 一个 $8$：余项密度 $\le\frac{5}{56}+\eta_k$，有效密度 $\le\frac{1}{2}+\frac{11}{3}(\frac{5}{56}+\eta_k)=\frac{139}{168}+\frac{11}{3}\eta_k<\frac{5}{6}$（因 $\frac{1}{168}>\frac{11}{7500}$）。
-由 (P1) 可排。
+Here $A(3)$ occupies $\{1,4,7,10,13\}$ (gaps $3,3,3,3,2$), $B(7)$ occupies $\{2,9\}$ (gaps $7,7$), and $C(7)$ occupies $\{5,12\}$ (gaps $7,7$). Free slots `*` are $\{3,6,8,11,14\}\pmod{14}$ (gaps $3,2,3,3,3$, $g=(3,6,9,12,14)$).
+For every $d\ge 6, d\neq 8$ we have $\frac{d}{w(d)}\le\frac{11}{3}$, and $w(8)=2$. Since $2/8>\frac{3}{14}+\eta_k$ there is at most one $8$.
+- No $8$. The effective density is $\le\frac{11}{3}(\frac{3}{14}+\eta_k)=\frac{11}{14}+\frac{11}{3}\eta_k<\frac{5}{6}$.
+- One $8$. The residual density is $\le\frac{5}{56}+\eta_k$ and the effective density is $\le\frac{1}{2}+\frac{11}{3}(\frac{5}{56}+\eta_k)=\frac{139}{168}+\frac{11}{3}\eta_k<\frac{5}{6}$, since $\frac{1}{168}>\frac{11}{7500}$.
+Apply (P1).
 
-#### 3h：$d_2=5$，且不含 $7$
-- **若至少含一个 $d_j\in\{6,9,12\}$**：把 $d_1=3$ 放在 $\equiv 1\pmod 3$ 的日期。因不含 $7$，对每个 $d_i\ge 5$ 有 $\frac{1}{\lfloor 2d_i/3\rfloor}\le\frac{5}{3d_i}$；而 $d_j\in\{6,9,12\}$ 被 $3$ 整除，满足 $\frac{1}{\lfloor 2d_j/3\rfloor}=\frac{3}{2d_j}=\frac{5}{3d_j}-\frac{1}{6d_j}\le\frac{5}{3d_j}-\frac{1}{72}$。于是有效密度
+#### 3h. $d_2=5$ with no $7$
+- **Suppose some $d_j\in\{6,9,12\}$ occurs.** Place $d_1=3$ on days $\equiv 1\pmod 3$. Since $7$ is absent, every $d_i\ge 5$ satisfies $\frac{1}{\lfloor 2d_i/3\rfloor}\le\frac{5}{3d_i}$. Also $d_j\in\{6,9,12\}$ is divisible by $3$, so $\frac{1}{\lfloor 2d_j/3\rfloor}=\frac{3}{2d_j}=\frac{5}{3d_j}-\frac{1}{6d_j}\le\frac{5}{3d_j}-\frac{1}{72}$. The effective density therefore satisfies
   $$
   \sum_{i\ge 2}\frac{1}{\lfloor 2d_i/3\rfloor}
   \le \frac{5}{3}\!\left(\frac{1}{2}+\eta_k\right) - \frac{1}{72}
   = \frac{5}{6} + \frac{5}{3}\eta_k - \frac{1}{72} < \frac{5}{6}.
   $$
-  由 (P1) 可排。
-- **若 $6,7,9,12$ 均不出现**：扣除 $\{3,5\}$ 后剩余密度 $\le\frac{3}{10}+\eta_k$。使用周期 $P=14$ 的模板：
+  Apply (P1).
+- **If none of $6,7,9,12$ occurs**, removing $\{3,5\}$ leaves residual density $\le\frac{3}{10}+\eta_k$. Use a template of period $P=14$.
   ```text
-  日 (mod 14):  1  2  3  4  5  6  7  8  9 10 11 12 13 14
-  任务:         A  B  *  A  *  B  A  *  *  A  B  *  A  *
+  Day (mod 14): 1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  Task:         A  B  *  A  *  B  A  *  *  A  B  *  A  *
   ```
-  其中 $A(3)$ 在 $\{1,4,7,10,13\}$（间隔 $3,3,3,3,2$）、$B(5)$ 在 $\{2,6,11\}$（间隔 $4,5,5$），自由槽 `*` 在 $\{3,5,8,9,12,14\}\pmod{14}$（间隔 $2,3,1,3,2,3$，$g=(3,5,8,10,13,14)$）。
-  对所有 $d\ge 5$ 且 $d\notin\{6,7,9,12\}$，均有 $\frac{d}{w(d)}\le\frac{11}{4}=2.75$。于是有效密度 $\le 2.75(\frac{3}{10}+\eta_k)=0.825+2.75\eta_k<\frac{5}{6}$（因 $\frac{1}{120}>\frac{2.75}{2500}$）。由 (P1) 可排。
+  Here $A(3)$ occupies $\{1,4,7,10,13\}$ (gaps $3,3,3,3,2$) and $B(5)$ occupies $\{2,6,11\}$ (gaps $4,5,5$). Free slots `*` are $\{3,5,8,9,12,14\}\pmod{14}$ (gaps $2,3,1,3,2,3$, $g=(3,5,8,10,13,14)$).
+  For every $d\ge 5$ with $d\notin\{6,7,9,12\}$ we have $\frac{d}{w(d)}\le\frac{11}{4}=2.75$. The effective density is $\le 2.75(\frac{3}{10}+\eta_k)=0.825+2.75\eta_k<\frac{5}{6}$, since $\frac{1}{120}>\frac{2.75}{2500}$. Apply (P1).
 
-#### 3i：$d_2=5$，且至少含一个 $7$
-注意 $\{3,5,5,7\}$（密度 $\frac{92}{105}$）与 $\{3,5,6,7\}$（密度 $\frac{177}{210}$）均超过 $\frac{5}{6}+\eta_k$，故必有 $d_3=7$。扣除 $\{3,5,7\}$ 后剩余密度 $\sum_{i\ge 4} 1/d_i\le\frac{11}{70}+\eta_k$。使用周期 $P=28$ 的母模板：
+#### 3i. $d_2=5$ with at least one $7$
+Both $\{3,5,5,7\}$ (density $\frac{92}{105}$) and $\{3,5,6,7\}$ (density $\frac{177}{210}$) exceed $\frac{5}{6}+\eta_k$, so $d_3=7$. Removing $\{3,5,7\}$ leaves residual density $\sum_{i\ge 4} 1/d_i\le\frac{11}{70}+\eta_k$. Use the parent template of period $P=28$.
 ```text
-日 (mod 28): 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
-任务:        A B C A * B A * A  C  B  A  *  B  A  *  C  A  B  *  A  B  A  C  *  A  B  *
+Day (mod 28): 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+Task:         A B C A * B A * A  C  B  A  *  B  A  *  C  A  B  *  A  B  A  C  *  A  B  *
 ```
-其中：
-- $A(3)$ 在 $\{1,4,7,9,12,15,18,21,23,26\}$（间隔 $3,3,2,3,3,3,3,2,3,3$）；
-- $B(5)$ 在 $\{2,6,11,14,19,22,27\}$（间隔 $4,5,3,5,3,5,3$）；
-- $C(7)$ 在 $\{3,10,17,24\}$（间隔 $7,7,7,7$）；
-- 自由槽 `*` 在 $S=\{5,8,13,16,20,25,28\}\pmod{28}$（间隔 $3,5,3,4,5,3,5$，$g=(5,9,13,17,21,25,28)$）。
+The positions and cyclic gaps are as follows.
+- $A(3)$ occupies $\{1,4,7,9,12,15,18,21,23,26\}$ (gaps $3,3,2,3,3,3,3,2,3,3$).
+- $B(5)$ occupies $\{2,6,11,14,19,22,27\}$ (gaps $4,5,3,5,3,5,3$).
+- $C(7)$ occupies $\{3,10,17,24\}$ (gaps $7,7,7,7$).
+- Free slots `*` are $S=\{5,8,13,16,20,25,28\}\pmod{28}$ (gaps $3,5,3,4,5,3,5$, $g=(5,9,13,17,21,25,28)$).
 
-按 $d_4$ 分类：
-1. **$d_4=7$**：余项密度 $\le\frac{1}{70}+\eta_k\Rightarrow d_i\ge 69$（$i\ge 5$）。在 $S$ 中将 $d_4=7$ 放到 $\{5,8,13,20,25,28\}$（间隔 $3,5,7,5,3,5\le 7$），剩 $\{16\}\pmod{28}$。对所有 $d\ge 69$ 有 $\frac{d}{\lfloor d/28\rfloor}\le 41.5$，有效密度 $\le 41.5(\frac{1}{70}+\eta_k)<0.61<\frac{5}{6}$。
-2. **$d_4=8$**：余项密度 $\le\frac{9}{280}+\eta_k\Rightarrow d_i\ge 31$（$i\ge 5$）。在 $S$ 中将 $d_4=8$ 放到 $\{5,13,20,28\}$（间隔 $8,7,8,5\le 8$），剩 $\{8,16,25\}\pmod{28}$（间隔 $8,9,11$，$g=(11,20,28)$）。对所有 $d\ge 31$ 有 $\frac{d}{w(d)}\le\frac{38}{3}$，有效密度 $\le\frac{38}{3}(\frac{9}{280}+\eta_k)<0.42<\frac{5}{6}$。
-3. **$d_4\in\{9,10\}$**：直接用 $S$，$w(d_4)=2$；余项密度 $\le\frac{2}{35}+\eta_k\Rightarrow d_i\ge 18$，对所有 $d\ge 18$ 在 $S$ 上有 $\frac{d}{w(d)}\le 5$，有效密度 $\le\frac{1}{2}+5(\frac{2}{35}+\eta_k)=\frac{11}{14}+5\eta_k<\frac{5}{6}$。
-4. **$d_4=11$**：余项密度 $\le\frac{51}{770}+\eta_k\Rightarrow d_i\ge 15$（$i\ge 5$）。
-   - 若不含 $16$：对所有 $d\ge 15, d\neq 16$ 在 $S$ 上有 $\frac{d}{w(d)}\le 5$，且 $w(11)=2$，有效密度 $\le\frac{1}{2}+5(\frac{51}{770}+\eta_k)=\frac{64}{77}+5\eta_k<\frac{5}{6}$（因 $\frac{5}{6}-\frac{64}{77}=\frac{1}{462}>\frac{1}{500}$）。
-   - 若含 $16$（$d_5=16$）：余项密度 $\le\frac{23}{6160}+\eta_k\Rightarrow d_i\ge 240$。在 $S$ 中将 $d_4=11$ 放到 $\{5,16,25\}$（间隔 $11,9,8\le 11$），将 $d_5=16$ 放到 $\{13,28\}$（间隔 $15,13\le 16$），剩 $\{8,20\}\pmod{28}$（间隔 $12,16$）。对所有 $d\ge 240$ 有 $\frac{d}{w(d)}\le 16$，有效密度 $\le 16(\frac{23}{6160}+\eta_k)<0.07<\frac{5}{6}$。
-5. **$d_4=12$**：余项密度 $\le\frac{31}{420}+\eta_k\Rightarrow d_i\ge 14$（$i\ge 5$）。在 $S$ 中将 $d_4=12$ 放到 $\{5,16,25\}$（间隔 $11,9,8\le 12$），剩 $S'=\{8,13,20,28\}\pmod{28}$（间隔 $5,7,8,8$，$g=(8,16,23,28)$）。
-   - 若不含 $14,15$（余项 $d_i\ge 16$）：在 $S'$ 上对所有 $d\ge 16$ 有 $\frac{d}{w(d)}\le 11$，有效密度 $\le 11(\frac{31}{420}+\eta_k)=\frac{341}{420}+11\eta_k<\frac{5}{6}$。
-   - 若含 $14$ 或 $15$（至多一个，因 $2/15>\frac{31}{420}+\eta_k$）：将其放到 $S'$ 中的 $\{8,20,28\}$（间隔 $12,8,8\le 14$），剩 $\{13\}\pmod{28}$。此时余项密度 $\le\frac{1}{140}+\eta_k\Rightarrow d_i\ge 133$，对所有 $d\ge 133$ 有 $\frac{d}{\lfloor d/28\rfloor}\le 35$，有效密度 $\le 35(\frac{1}{140}+\eta_k)<0.27<\frac{5}{6}$。
-6. **$d_4\ge 13$**：在 $S$ 上，对所有 $d\ge 13, d\neq 16$ 有 $\frac{d}{w(d)}\le 5$；对所有 $d\ge 31$ 有 $\frac{d}{w(d)}\le\frac{32}{7}$；且 $w(16)=3$。因 $3/16>\frac{11}{70}+\eta_k$，至多含两个 $16$：
-   - 两个 $16$：余项密度 $\le\frac{9}{280}+\eta_k\Rightarrow d_i\ge 31$，有效密度 $\le\frac{2}{3}+\frac{32}{7}(\frac{9}{280}+\eta_k)=\frac{598}{735}+\frac{32}{7}\eta_k<\frac{5}{6}$。
-   - 一个 $16$：有效密度 $\le\frac{1}{3}+5(\frac{53}{560}+\eta_k)=\frac{271}{336}+5\eta_k<\frac{5}{6}$。
-   - 零个 $16$：有效密度 $\le 5(\frac{11}{70}+\eta_k)=\frac{11}{14}+5\eta_k<\frac{5}{6}$。
+Classify by $d_4$.
+1. **$d_4=7$.** The residual density satisfies $\le\frac{1}{70}+\eta_k\Rightarrow d_i\ge 69$ for $i\ge 5$. In $S$ place $d_4=7$ on $\{5,8,13,20,25,28\}$ (gaps $3,5,7,5,3,5\le 7$), leaving $\{16\}\pmod{28}$. For every $d\ge 69$ we have $\frac{d}{\lfloor d/28\rfloor}\le 41.5$, giving effective density $\le 41.5(\frac{1}{70}+\eta_k)<0.61<\frac{5}{6}$.
+2. **$d_4=8$.** The residual density satisfies $\le\frac{9}{280}+\eta_k\Rightarrow d_i\ge 31$ for $i\ge 5$. In $S$ place $d_4=8$ on $\{5,13,20,28\}$ (gaps $8,7,8,5\le 8$), leaving $\{8,16,25\}\pmod{28}$ (gaps $8,9,11$, $g=(11,20,28)$). For every $d\ge 31$ we have $\frac{d}{w(d)}\le\frac{38}{3}$, giving effective density $\le\frac{38}{3}(\frac{9}{280}+\eta_k)<0.42<\frac{5}{6}$.
+3. **$d_4\in\{9,10\}$.** Use $S$ directly with $w(d_4)=2$. The residual density satisfies $\le\frac{2}{35}+\eta_k\Rightarrow d_i\ge 18$. For every $d\ge 18$ on $S$ we have $\frac{d}{w(d)}\le 5$, giving effective density $\le\frac{1}{2}+5(\frac{2}{35}+\eta_k)=\frac{11}{14}+5\eta_k<\frac{5}{6}$.
+4. **$d_4=11$.** The residual density satisfies $\le\frac{51}{770}+\eta_k\Rightarrow d_i\ge 15$ for $i\ge 5$.
+   - Without a $16$, for every $d\ge 15, d\neq 16$ on $S$ we have $\frac{d}{w(d)}\le 5$, and $w(11)=2$. The effective density is $\le\frac{1}{2}+5(\frac{51}{770}+\eta_k)=\frac{64}{77}+5\eta_k<\frac{5}{6}$, since $\frac{5}{6}-\frac{64}{77}=\frac{1}{462}>\frac{1}{500}$.
+   - With a $16$ ($d_5=16$), the residual density satisfies $\le\frac{23}{6160}+\eta_k\Rightarrow d_i\ge 240$. In $S$ place $d_4=11$ on $\{5,16,25\}$ (gaps $11,9,8\le 11$) and $d_5=16$ on $\{13,28\}$ (gaps $15,13\le 16$), leaving $\{8,20\}\pmod{28}$ (gaps $12,16$). For every $d\ge 240$ we have $\frac{d}{w(d)}\le 16$, giving effective density $\le 16(\frac{23}{6160}+\eta_k)<0.07<\frac{5}{6}$.
+5. **$d_4=12$.** The residual density satisfies $\le\frac{31}{420}+\eta_k\Rightarrow d_i\ge 14$ for $i\ge 5$. In $S$ place $d_4=12$ on $\{5,16,25\}$ (gaps $11,9,8\le 12$), leaving $S'=\{8,13,20,28\}\pmod{28}$ (gaps $5,7,8,8$, $g=(8,16,23,28)$).
+   - Without $14,15$ (all remaining $d_i\ge 16$), on $S'$ every $d\ge 16$ satisfies $\frac{d}{w(d)}\le 11$, giving effective density $\le 11(\frac{31}{420}+\eta_k)=\frac{341}{420}+11\eta_k<\frac{5}{6}$.
+   - If $14$ or $15$ occurs, it is unique since $2/15>\frac{31}{420}+\eta_k$. Place it on the slots $\{8,20,28\}$ of $S'$ (gaps $12,8,8\le 14$), leaving $\{13\}\pmod{28}$. The residual density satisfies $\le\frac{1}{140}+\eta_k\Rightarrow d_i\ge 133$. For every $d\ge 133$ we have $\frac{d}{\lfloor d/28\rfloor}\le 35$, giving effective density $\le 35(\frac{1}{140}+\eta_k)<0.27<\frac{5}{6}$.
+6. **$d_4\ge 13$.** On $S$ every $d\ge 13, d\neq 16$ satisfies $\frac{d}{w(d)}\le 5$, every $d\ge 31$ satisfies $\frac{d}{w(d)}\le\frac{32}{7}$, and $w(16)=3$. Since $3/16>\frac{11}{70}+\eta_k$ there are at most two $16$s.
+   - Two $16$s. The residual density satisfies $\le\frac{9}{280}+\eta_k\Rightarrow d_i\ge 31$ and the effective density is $\le\frac{2}{3}+\frac{32}{7}(\frac{9}{280}+\eta_k)=\frac{598}{735}+\frac{32}{7}\eta_k<\frac{5}{6}$.
+   - One $16$. The effective density is $\le\frac{1}{3}+5(\frac{53}{560}+\eta_k)=\frac{271}{336}+5\eta_k<\frac{5}{6}$.
+   - No $16$s. The effective density is $\le 5(\frac{11}{70}+\eta_k)=\frac{11}{14}+5\eta_k<\frac{5}{6}$.
 
-所有子情形均满足 (P1)，存在无限 Pinwheel 排程。
+Every subcase satisfies (P1) and admits an infinite pinwheel schedule.
 
-至此，含有两个指定前缀之一时，引理 2 给出有限排程。其余情形中的全部密度估计对 $\eta=1/2500$ 仍成立，且每一分支都产生无限周期排程。这分别证明了定理 1 和推论 2。$\blacksquare$
+For either specified prefix, Lemma 2 gives a finite schedule. For all other cases the density estimates still hold with $\eta=1/2500$ and each branch gives an infinite periodic schedule. This proves Theorem 1 and Corollary 2, respectively. $\blacksquare$
 
 ---
 
-## 4. 半径 $1/616$ 的孤立性
+## 4. Isolation at radius $1/616$
 
-**推论 3。** 若整数期限实例的密度至多 $5/6+1/616$，且排序后没有前缀 $(2,3)$ 或 $(3,4,4)$，则存在无限周期排程。因而定理 1 的加强初界也可取 $\eta_k=\min(1/616,5/(15k+6))$。
+**Corollary 3.** An integer-deadline instance of density at most $5/6+1/616$ whose sorted deadlines avoid the prefixes $(2,3)$ and $(3,4,4)$ admits an infinite periodic schedule. Thus the stronger preliminary bound in Theorem 1 also holds with $\eta_k=\min(1/616,5/(15k+6))$.
 
-**证明。** 在第 3 节用 $e=1/616$ 作为超出 $5/6$ 的密度余量。只有 3i 的 $d_4=11$ 分支需要更换排法。将 $d_4=11,12$ 两种情形合并，在 28 天母模板中将此任务放在第 $5,16,25$ 天。循环间隔为 $11,9,8$，两种期限皆可使用。其余任务的密度至多 $31/420+e$，故期限至少为 14。若全都至少为 16，则原 3i-5 的四个自由槽给出有效密度至多 $11(31/420+e)=697/840<5/6$。若含有期限 14 或 15，只可能有一个这样的任务。将它放在第 $8,20,28$ 天，其余任务的密度至多 $31/420+e-1/15=1/140+e$，故期限至少为 115。剩余自由槽仅有 $13\pmod{28}$，对所有 $d\ge115$，精确的最大膨胀系数为 $139/4$。因此有效密度至多 $(139/4)(1/140+e)=3753/12320<5/6$。这里包括余项中含有期限 16 的情形。
+**Proof.** Use $e=1/616$ as the excess over $5/6$ in Section 3. Only branch $d_4=11$ of 3i requires a change of schedule. Combine the cases $d_4=11,12$ by placing the task on days $5,16,25$ in the 28-day parent template. Its cyclic gaps $11,9,8$ fit both deadlines. The remaining density is at most $31/420+e$, so every remaining deadline is at least 14. If all are at least 16, the four free slots of 3i-5 give effective density at most $11(31/420+e)=697/840<5/6$. At most one task can have deadline 14 or 15. Place it on days $8,20,28$. The remaining density is at most $31/420+e-1/15=1/140+e$, so the remaining deadlines are at least 115. Only slot $13\pmod{28}$ remains free. For every $d\ge115$ the exact maximum inflation factor is $139/4$. Thus the effective density is at most $(139/4)(1/140+e)=3753/12320<5/6$. This also covers a deadline of 16 among the remaining tasks.
 
-另外四处仍沿用原模板。下表给出变化后的余项最短期限。最短期限取 $\lceil1/(b+e)\rceil$，其中 $b$ 为表中余项在超额 $e$ 以外的密度预算。最后一列由工具 B 的每余数类首代表公式得到。
+Four other cases retain the original templates. The table gives the new minimum residual deadlines. The minimum is $\lceil1/(b+e)\rceil$, where $b$ is the residual density budget before adding the excess $e$. The final column uses the first representative of each residue class as in Tool B.
 
-| 情形 | $b$ | 余项最短期限 | 自由槽 | $\sup d/w(d)$ |
+| Case | $b$ | Minimum residual deadline | Free slots | $\sup d/w(d)$ |
 |---|---:|---:|---|---:|
-| 3e，含 10 | $1/140$ | 115 | $\{16\}\pmod{16}$ | $127/7$ |
-| 3i，$d_4=7$ | $1/70$ | 63 | $\{16\}\pmod{28}$ | $83/2$ |
-| 3i，$d_4=8$ | $9/280$ | 30 | $\{8,16,25\}\pmod{28}$ | $38/3$ |
-| 3i，$d_4\ge13$ 且含两个 16 | $9/280$ | 30 | 母模板的七个自由槽 | $32/7$ |
+| 3e with a 10 | $1/140$ | 115 | $\{16\}\pmod{16}$ | $127/7$ |
+| 3i, $d_4=7$ | $1/70$ | 63 | $\{16\}\pmod{28}$ | $83/2$ |
+| 3i, $d_4=8$ | $9/280$ | 30 | $\{8,16,25\}\pmod{28}$ | $38/3$ |
+| 3i with $d_4\ge13$ and two 16s | $9/280$ | 30 | Seven free slots of the parent template | $32/7$ |
 
-其余使用的整性下界保持有效。例如 $\lceil1/(1/20+e)\rceil=20$，$\lceil1/(3/28+e)\rceil=10$，$\lceil1/(2/35+e)\rceil=18$。在 3i 中，$(3,5,5,7)$ 和 $(3,5,6,7)$ 的密度仍超过 $5/6+e$。同一分类至此覆盖全部非指定前缀。将 $e=1/616$ 代入各分支，下面汇总同一情形各子分支所得有效密度上界的最大值。情形 1 和 3f 的所排实例最短期限均至少为 4，可以使用 (P2)。
+The other integrality bounds continue to hold. For example, $\lceil1/(1/20+e)\rceil=20$, $\lceil1/(3/28+e)\rceil=10$ and $\lceil1/(2/35+e)\rceil=18$. In 3i, the densities of $(3,5,5,7)$ and $(3,5,6,7)$ still exceed $5/6+e$. This covers all instances outside the two specified prefixes. Substituting $e=1/616$ into each branch gives the following maximum effective density bounds across its subcases. Cases 1 and 3f have minimum effective deadline at least 4 and can use (P2).
 
-| 情形 | 有效密度上界 | 情形 | 有效密度上界 |
+| Case | Effective density bound | Case | Effective density bound |
 |---|---:|---|---:|
 | 1 | $1543/1848$ | 3e | $1005/1232$ |
 | 2b | $3227/3960$ | 3f | $1567/1848$ |
@@ -240,13 +240,13 @@ $$
 | 3c | $4611/6160$ | 3h | $929/1120$ |
 | 3d | $30533/36960$ | 3i | $697/840$ |
 
-唯一达到所用定理边界的分支是 3g 中有一个期限 8，此处 $139/168+(11/3)e=5/6$，(P1) 包含等号。于是得到无限周期排程。对于指定前缀，取 $\eta_k=\min(1/616,5/(15k+6))$，仍可应用引理 2。$\square$
+The only branch attaining the bound of its scheduling theorem is 3g with one deadline 8. Here $139/168+(11/3)e=5/6$, and (P1) includes equality. This gives an infinite periodic schedule. For either specified prefix take $\eta_k=\min(1/616,5/(15k+6))$ and apply Lemma 2. $\square$
 
 ---
 
-## 复核脚本
+## Verification script
 
-[verify_k_visits_theta.py](../scripts/verify_k_visits_theta.py) 使用精确有理数（`fractions.Fraction`）逐一验证了本文全部周期模板的合法性、最大循环间隔、全区间 $[d_{\min},\infty)$ 上的精确 $\sup d/w(d)$（检查每个余数类的首个允许期限）以及分类证明中的密度不等式。有限核引理对所有 $k$ 的结论由引理 2 的代数推导保证。在 `k-Visits/` 目录运行以下命令可重算模板检查。
+[verify_k_visits_theta.py](../scripts/verify_k_visits_theta.py) uses exact rational arithmetic (`fractions.Fraction`) to check all periodic templates, their maximum cyclic gaps, the exact $\sup d/w(d)$ over $[d_{\min},\infty)$ (checking the first allowed deadline in each residue class), and the density inequalities in the classification. Lemma 2 proves the finite-core claim algebraically for every $k$. Run the following command from `k-Visits/` to reproduce the template checks.
 
 ```sh
 python3 -B scripts/verify_k_visits_theta.py

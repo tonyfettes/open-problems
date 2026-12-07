@@ -1,84 +1,84 @@
-# 两组期限相差约两倍时的非平衡计数
+# Unbalanced counts for two deadline bands near a 1:2 ratio
 
-**定理。** 设 $g\ge1$。有 $m$ 项任务的期限属于 $\{g-1,g,g+1\}$，另有 $\ell$ 项任务的期限属于 $\{2g-1,2g,2g+1\}$，实际出现的期限均为正整数。令 $R=2m+\ell$。若 $R\ne2g$ 且总密度 $\rho\le1$，则存在 3-Visits 排程。
+**Theorem.** Let $g\ge1$. Suppose $m$ tasks have deadlines in $\{g-1,g,g+1\}$ and another $\ell$ have deadlines in $\{2g-1,2g,2g+1\}$, with only positive integer deadlines occurring. Put $R=2m+\ell$. If $R\ne2g$ and the total density satisfies $\rho\le1$, a 3-Visits schedule exists.
 
-任一组为空时，期限跨度至多为 2。若最短期限至少为任务数，重复同一顺序三次即可，否则[最大期限定理](upper_deadline.md)适用。以下两组均非空。将每项任务的密度乘以 $2g$，并与短任务记 2、长任务记 1 的计数比较，可得 $R-2g\rho<2\rho$。事实上，短任务的差为 $2(d-g)/d\le2/d$，长任务的差为 $(d-2g)/d\le1/d<2/d$。因此 $R\le2g+1$。若 $R\le2g-2$，可以把所有短期限收紧为 $g-1$，所有长期限收紧为 $2(g-1)$。每项短任务独占模 $g-1$ 的一个余数，每项长任务独占模 $2(g-1)$ 的一个剩余余数。此时 $g\ge2$ 且恰有足够余数，保留各项前三访即可。余下两个情形都是奇数层。
+If either group is empty, the deadline span is at most two. If the shortest deadline is at least the task count, repeat any order three times. Otherwise the [maximum-deadline theorem](upper_deadline.md) applies. Assume both groups are nonempty. Multiply each density contribution by $2g$ and compare with weight two for each short task and one for each long task to obtain $R-2g\rho<2\rho$. Indeed the short-task difference is $2(d-g)/d\le2/d$ and the long-task difference $(d-2g)/d\le1/d<2/d$. Thus $R\le2g+1$. If $R\le2g-2$, tighten all short deadlines to $g-1$ and all long deadlines to $2(g-1)$. Give each short task its own residue modulo $g-1$ and each long task a remaining residue modulo $2(g-1)$. Here $g\ge2$ and enough residues exist. Keep the first three visits per task. The two remaining cases are the odd layers.
 
-## 奇数层的三段日历
+## A three-segment calendar for the odd layers
 
-写 $R=2h+1$，$r=h-m$，则 $\ell=2r+1$ 且 $r\ge0$。选 $r$ 项长任务组成 $X$，余下 $r+1$ 项组成 $Y$。前三段依次长 $h,h+1,h$ 天。第一、三段各容纳每项 $X$ 一次，第二段容纳每项 $Y$ 一次。填妥短任务后，在第三段结束时所有短任务都已退场。再依次接上 $Y,X,Y$ 三个列表，其中 $Y$ 保持第二段的先后次序，$X$ 保持第三段的先后次序。这样每项长任务都恰好访问三次。
+Write $R=2h+1$ and $r=h-m$, so $\ell=2r+1$ and $r\ge0$. Choose $r$ long tasks as $X$ and the remaining $r+1$ as $Y$. Give the first three segments lengths $h,h+1,h$ in order. The first and third each hold one visit per $X$ task, and the second one per $Y$ task. After assigning the short tasks, they all retire at the end of segment three. Append the three lists $Y,X,Y$, keeping $Y$ in segment-two order and $X$ in segment-three order. Every long task then receives exactly three visits.
 
-后续间隔可以统一核对。$Y$ 的第 $j$ 项若在第二段的第 $q_j$ 位首访，则第一次回访间隔为 $R+j-q_j\le R$，第二次为 $2r+1=R-2m$。$X$ 的第 $j$ 项在第三段的第 $p_j$ 位再访，其末次间隔为 $h+r+1+j-p_j\le R-m$。若第二段的前两位都是短任务，则 $q_j\ge j+2$，上面 $Y$ 的首次回访间隔进一步降为至多 $R-2$。
+The later gaps can be checked together. For a $Y$ task of rank $j$ starting at position $q_j$ in segment two, the first return gap is $R+j-q_j\le R$ and the second $2r+1=R-2m$. For an $X$ task of rank $j$ revisited at position $p_j$ in segment three, the last gap is $h+r+1+j-p_j\le R-m$. If segment two starts with two short tasks, then $q_j\ge j+2$ and the first return gap for $Y$ is reduced to at most $R-2$.
 
 ## $R=2g-1$
 
-此时 $h=g-1$。短任务期限为 $h,h+1,h+2$，长任务期限为 $R+v$，$v\in\{0,1,2\}$。所有 $Y$ 到第二段末日 $R$ 首访都来得及。
+Here $h=g-1$. Short deadlines are $h,h+1,h+2$ and long deadlines are $R+v$ with $v\in\{0,1,2\}$. All $Y$ tasks can start as late as the last day of segment two, $R$.
 
-若有一项短任务 $C$ 的期限至少为 $h+1$ 且 $m\ge2$，选另一项短任务 $A$，其余短任务列成 $O$。前三段如下。
+If some short task $C$ has deadline at least $h+1$ and $m\ge2$, choose another short task $A$ and list the others as $O$. Use the first three segments below.
 
 $$
 A\ A\ O\ X\quad\big|\quad C\ A\ O\ Y\quad\big|\quad C\ O\ C\ X .
 $$
 
-$A$ 的两个间隔为 $1,h$。$C$ 首访在 $h+1$，两个间隔为 $h+1,m-1$。$O$ 中各项的两个间隔均为 $h$。$X$ 在第一、三段的轮内位置相同，两次访问恰好相隔 $R$。若 $m=1$ 且该短任务的期限至少为 $h+1$，让它占用模 $h+1$ 的一个余数。每 $2(h+1)$ 天有 $2h$ 个剩余位置，给 $\ell=2h-1$ 项长任务各分一个固定位置。每周期至少有一个位置未被使用，删去空日后各项长任务的首访和回访间隔均至多为 $2h+1$。
+Task $A$ has gaps $1,h$. Task $C$ starts on $h+1$ and has gaps $h+1,m-1$. Tasks in $O$ have both gaps $h$. The positions of $X$ in segments one and three agree, placing their two visits exactly $R$ apart. If $m=1$ and that short deadline is at least $h+1$, give it a residue modulo $h+1$. Each period of $2(h+1)$ days leaves $2h$ positions, of which each of the $\ell=2h-1$ long tasks gets one fixed position. At least one is unused each period. Compress idle dates to give every long task a first visit and return gaps at most $2h+1$.
 
-否则全部短期限为 $h$。若把所有长期限暂时都取为 $R$，密度为 $1+m/(hR)$。恢复其真实期限，单位密度意味着
+Otherwise every short deadline is $h$. Temporarily setting every long deadline to $R$ gives density $1+m/(hR)$. Restoring the actual deadlines, unit density implies
 
 $$
 m\le \sum_{j=1}^{\ell}\frac{h v_j}{R+v_j}<\frac12\sum_{j=1}^{\ell}v_j .
 $$
 
-选 $v$ 最大的 $r$ 项作为 $X$。它们的 $v$ 之和至少为 $m$。若其和至多为 $m-1$，余下 $r+1$ 项中去掉最小者，其他 $r$ 项之和不会超过所选 $r$ 项。最小者至多为 2，于是总和至多为 $2(m-1)+2=2m$，矛盾。
+Take the largest offsets $v$, selecting $r$ tasks as $X$. Their offsets $v$ sum to at least $m$. If their sum were at most $m-1$, discarding the smallest of the remaining $r+1$ entries leaves $r$ whose sum cannot exceed that of the selected $r$ entries. The smallest entry is at most two, giving total at most $2(m-1)+2=2m$, a contradiction.
 
-第一段给每个 $X_j$ 配一个短任务列表 $F_j$ 并排成 $X_j,F_j$，令 $|F_j|\le v_j$，这些容量足以放完全部 $m$ 项短任务。第二段在短任务原位访问它们，全部其他位置给 $Y$。第三段改成每块 $F_j,X_j$。短任务在第三段比第二段左移一格，故两次间隔均为 $h$。$X_j$ 在第三段右移 $|F_j|$ 格，恰好符合期限 $R+v_j$。
+In segment one pair each $X_j$ with a list of short tasks $F_j$ and order the block as $X_j,F_j$ with $|F_j|\le v_j$. These capacities suffice for all $m$ short tasks. Visit the short tasks at the same positions in segment two and give every other cell to $Y$. In segment three use blocks $F_j,X_j$. Short tasks move one position left from segment two to three, so their gaps both equal $h$. Task $X_j$ moves right by $|F_j|$ cells in segment three, satisfying deadline $R+v_j$.
 
 ## $R=2g+1$
 
-此时 $h=g$。记 $f,z,p$ 分别为期限 $h-1,h,h+1$ 的短任务数。长任务的期限写成 $R-w_j$，$w_j\in\{0,1,2\}$，令 $J=\sum_jw_j$。将短期限与 $h$、长期限与 $R$ 比较，单位密度等价于
+Here $h=g$. Let $f,z,p$ count short tasks of deadlines $h-1,h,h+1$ respectively. Write the long deadlines as $R-w_j$ with $w_j\in\{0,1,2\}$ and put $J=\sum_jw_j$. Comparing short deadlines with $h$ and long deadlines with $R$ gives the equivalent unit-density condition
 
 $$
-m\le\sum_{\text{短 }i}\frac{R u_i}{h+u_i}
-       -\sum_{\text{长 }j}\frac{h w_j}{R-w_j},
+m\le\sum_{\text{short }i}\frac{R u_i}{h+u_i}
+       -\sum_{\text{long }j}\frac{h w_j}{R-w_j},
 \qquad u_i=d_i-h .
 $$
 
-因为 $R/(h+1)<2$，$R/(h-1)>2$（仅在该期限出现时使用），且正 $w_j$ 满足 $h/(R-w_j)\ge1/2$，必有 $p>0$ 且 $m<2(p-f)-J/2$。代入 $m=f+z+p$ 得到
+Since $R/(h+1)<2$ and $R/(h-1)>2$ (used only when this deadline occurs), and each positive $w_j$ satisfies $h/(R-w_j)\ge1/2$, we have $p>0$ and $m<2(p-f)-J/2$. Substituting $m=f+z+p$ gives
 
 $$
 p>3f+z+J/2. \tag{1}
 $$
 
-先处理可归入已有定理的边界。若 $m=1$，任务数 $n=2h$，最大期限至多 $n+1$。若 $r=0$，任务数 $n=h+1$，至多一项期限大于 $n$，可用[唯一长期限构造](one_fast_one_slow.md)；若没有这样的任务，密度迫使全部期限等于 $n$。若 $r=1$ 且全部短期限为 $h+1$，则 $n=h+2$，最短期限至少为 $n-1$，可用[最短期限定理](three_visits.md)。以下 $m\ge2,r\ge1$。
+First reduce boundary cases covered by earlier results. If $m=1$, the task count is $n=2h$ and the largest deadline is at most $n+1$. If $r=0$, the count is $n=h+1$ and at most one deadline exceeds $n$, so apply the [single-long-deadline construction](one_fast_one_slow.md). If none exceeds it, density forces every deadline to equal $n$. If $r=1$ and every short deadline is $h+1$, then $n=h+2$ and the smallest deadline is at least $n-1$, so apply the [minimum-deadline theorem](three_visits.md). Assume henceforth $m\ge2,r\ge1$.
 
-### 三段的填法
+### Filling the three segments
 
-称期限 $h+1$ 的短任务为宽松短任务。选其中一项 $C$，让它在第二段的第一位才登场。若有期限 $h-1$ 的任务，选其中一项 $A$ 和另一项宽松短任务 $U$，三段开头排
+Call a short task of deadline $h+1$ relaxed. Choose one, $C$, whose first visit is at the start of segment two. If a task has deadline $h-1$, choose one such $A$ and another relaxed short task $U$. Begin the three segments with
 
 $$
 A\ U\ A\quad\big|\quad C\ A\ U\quad\big|\quad C\ U.
 $$
 
-$A$ 的间隔为 $2,h-1$。本情形 $h\ge3$，因为期限 1 不能与其他任务同时满足单位密度。若没有期限 $h-1$ 的任务，优先选期限 $h$ 的任务作 $A$，否则另选一项宽松短任务，开头排 $A,A\mid C,A\mid C$。两种开头都让第三段比第一、二段少一格。$C$ 的第三次访问稍后放在第三段末位。它的首访在 $h+1$，第二访在 $2h+2$，末访至多再过 $h-1$ 天。
+Task $A$ has gaps $2,h-1$. Here $h\ge3$ because deadline one cannot coexist with other tasks at unit density. If no task has deadline $h-1$, prefer a task of deadline $h$ for $A$, or else choose another relaxed short task. Start with $A,A\mid C,A\mid C$. Both beginnings make segment three shorter by one cell than segments one and two at this point. Task $C$ gets its third visit at the end of segment three. It starts on day $h+1$ and is revisited on day $2h+2$, with its last visit at most $h-1$ days later.
 
-各段中间有下列安排。第二段表内每个 $X$ 的位置都只是给 $Y$ 的空位，不实际访问 $X$。各块中的宽松短任务都不同。
+Use the following arrangements in the middle of each segment. Each $X$ position in segment two stands for a vacancy for $Y$, without visiting $X$. All relaxed short tasks in the blocks are distinct.
 
-| 处理的任务 | 第一段 | 第二段 | 第三段 |
+| Tasks handled | Segment one | Segment two | Segment three |
 | --- | --- | --- | --- |
-| 一项剩余的 $h-1$ 任务 $F$，配两项宽松短任务 $P,Q$ | $P,Q,F$ | $P,F,Q$ | $F,P,Q$ |
-| 一项 $w=2$ 的早登场长任务 $X$，配一项宽松短任务 $P$ | $P,X$ | $X,P$ | $X,P$ |
-| 一项 $w\le1$ 的 $X$ | $X$ | $X$ | $X$ |
-| 一项剩余的期限 $h$ 或 $h+1$ 的短任务 | 原位 | 原位 | 原位 |
+| One remaining task of deadline $h-1$ called $F$, with two relaxed short tasks $P,Q$ | $P,Q,F$ | $P,F,Q$ | $F,P,Q$ |
+| One early-starting long task with $w=2$ called $X$, with a relaxed short task $P$ | $P,X$ | $X,P$ | $X,P$ |
+| One task with $w\le1$ in $X$ | $X$ | $X$ | $X$ |
+| One remaining short task of deadline $h$ or $h+1$ | Same position | Same position | Same position |
 
-第三段各块的起点已经左移一格，故 $F$ 在第一到第二段的间隔为 $h-1$，在第二到第三段的间隔为 $(h+1)-2=h-1$。两种 $X$ 在第一到第三段分别左移两格、一格，满足 $R-w$。表中的宽松短任务在第一到第二段至多右移一格，第二到第三段至多保持原位。其他短任务的两次间隔均为 $h$。
+Each block of segment three already starts one cell earlier. Thus $F$ has gap $h-1$ from segment one to two and $(h+1)-2=h-1$ from segment two to three. The two forms of $X$ move left by two and one cells respectively from segment one to three, meeting $R-w$. The relaxed short tasks in the table move right by at most one from segment one to two, and never move right from segment two to three. The other short tasks have both gaps $h$.
 
-另留 $q\in\{0,1,2\}$ 项宽松短任务作三段的尾部，次序固定。第一段在中间各块后直接接这个尾部。第二段在尾部前再留一个 $Y$ 空位，合计 $r+1$ 个空位。第三段直接接尾部，再加末访 $C$。尾部短任务在第二段右移一格，第三段比第二段左移两格。把 $Y$ 按期限从紧到松分给空位。$q=2$ 时，所有 $Y$ 的首访都不晚于 $R-2$；$q=1$ 时只需有一项 $Y$ 满足 $w\le1$；$q=0$ 时只需有一项 $Y$ 满足 $w=0$，并有另一项满足 $w\le1$。三段的开头已保证所有 $Y$ 的首次回访间隔不超过 $R-2$。其他末访间隔也至多为 $R-2$，因为 $m\ge2$。
+Reserve $q\in\{0,1,2\}$ relaxed short tasks in fixed order for the end of each segment. Append them directly after the middle blocks of segment one. In segment two add one extra $Y$ vacancy before the suffix for a total of $r+1$ vacancies. In segment three append the suffix directly, then the last visit to $C$. Suffix short tasks move one place right in segment two and two places left from segment two to three. Assign $Y$ to vacancies in increasing deadline order. For $q=2$, all $Y$ first visits are by $R-2$. For $q=1$, one $Y$ with $w\le1$ suffices. For $q=0$, one $Y$ must have $w=0$ and a different one must have $w\le1$. The segment beginnings already ensure first return gaps for all $Y$ are at most $R-2$. The other final gaps are at most $R-2$ since $m\ge2$.
 
-### 为什么宽松短任务够用
+### Availability of enough relaxed short tasks
 
-通常令 $q=2$ 并选 $w$ 最小的 $r$ 项作为 $X$。记 $t$ 为其中 $w=2$ 的项数。总有 $t\le J/2$。若 $t>0$，其他 $r+1$ 项的 $w$ 也全部为 2，因而 $J/2\ge t+r+1$。
+Normally set $q=2$ and choose the smallest offsets $w$, taking $r$ tasks as $X$. Let $t$ count those with $w=2$. Always $t\le J/2$. If $t>0$, all other $r+1$ offsets $w$ equal two, so $J/2\ge t+r+1$.
 
-1. 若 $f\ge1$，开头用两项宽松短任务。剩余 $f-1$ 项快任务各用两项，早登场长任务用 $t$ 项，尾部用两项，总计 $2f+2+t$。由 (1) 和 $f\ge1$ 可知足够。
-2. 若 $f=0,z\ge1$，开头只用 $C$，总需求为 $3+t$。$t>0$ 时，由 (1) 及 $J/2\ge t+r+1$ 可知足够。$t=0$ 且 $p<3$ 时，(1) 迫使 $p=2,z=1,J\le1$。改取 $q=1$，任意长任务均有 $w\le1$。
-3. 若 $f=z=0$，则 $p=m>J/2$ 且 $r\ge2$。总需求为 $4+t$。$t>0$ 时，$m>t+r+1$ 给出 $m\ge t+4$。$t=0,m\ge4$ 时也足够。余下 $m=3$ 时，$J\le5$，所以至多两项长任务的 $w=2$。将它们全部放进 $Y$，再在 $Y$ 中留一项 $w\le1$；这可以做到，因为 $r\ge2$ 且 $|Y|=r+1$。此时只需 $q=1$，两项宽松短任务用于开头，另一项用于尾部。$m=2$ 时有 $J\le3$，至多一项 $w=2$，且至少一项 $w=0$。令 $Y$ 包含全部 $w=2$ 的项、一项 $w=0$ 和另一项 $w\le1$。这至多指定三项，且可用的长任务至少有五项。现在 $q=t=0$，两项宽松短任务只用于开头。
+1. If $f\ge1$, the beginning uses two relaxed short tasks. The other $f-1$ fast tasks each use two, early long tasks use $t$ and the suffix uses two, totaling $2f+2+t$. From (1) and $f\ge1$ enough are available.
+2. If $f=0,z\ge1$, the beginning uses only $C$, giving total demand $3+t$. For $t>0$, (1) and $J/2\ge t+r+1$ suffice. For $t=0$ and $p<3$, (1) forces $p=2,z=1,J\le1$. Take $q=1$ instead. Every long task has $w\le1$.
+3. If $f=z=0$, then $p=m>J/2$ and $r\ge2$. Total demand is $4+t$. For $t>0$, the bound $m>t+r+1$ yields $m\ge t+4$. The case $t=0,m\ge4$ also suffices. In the remaining case $m=3$ we have $J\le5$, so at most two long tasks have $w=2$. Put all of them in $Y$ and leave in $Y$ one with $w\le1$, possible because $r\ge2$ and $|Y|=r+1$. Now $q=1$ suffices, with two relaxed short tasks at the beginning and one at the end. For $m=2$, we have $J\le3$, at most one task with $w=2$ and at least one with $w=0$. Choose $Y$ to include all tasks with $w=2$, one with $w=0$ and a different one with $w\le1$. This specifies at most three tasks among at least five long tasks. Now $q=t=0$ and the two relaxed short tasks are used only at the beginning.
 
-所有选取都能完成，故上方奇数层也可排。[构造与独立逐日检查](../scripts/check_harmonic_off_count.py)的 `construct(g, short_ds, long_ds)` 接受按输入编号给出的两组期限。当 $R=2g$ 时自动调用[平衡计数构造](binary_harmonic_exact.md)，因此同一个入口覆盖六个期限值及任意重数。命令 `python3 -B scripts/check_harmonic_off_count.py` 会枚举 $2\le g\le12$ 的 $R=2g-2,2g-1,2g+1$ 三层全部单位密度可行重数，并直接核对每项任务的三次访问。
+All choices can be made, so the upper odd layer is schedulable as well. The [construction and independent day-by-day checker](../scripts/check_harmonic_off_count.py) provides `construct(g, short_ds, long_ds)` taking the two deadline groups by input ID. When $R=2g$ it calls the [balanced-count construction](binary_harmonic_exact.md), so the same entry point handles all six deadlines and arbitrary multiplicities. The command `python3 -B scripts/check_harmonic_off_count.py` enumerates for $2\le g\le12$ all unit-density-feasible counts in the layers $R=2g-2,2g-1,2g+1$ and directly checks every task's three visits.

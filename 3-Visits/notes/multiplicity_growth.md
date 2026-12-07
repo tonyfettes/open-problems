@@ -1,34 +1,34 @@
-# 单位密度反例必须有一个平方根量级的期限重数
+# A unit-density counterexample must have a deadline of square-root multiplicity
 
-**定理。** 存在绝对常数 $c>0$ 和 $a_0$。设一个 3-Visits 实例的密度至多为 1，最短期限为 $a\ge a_0$。若它不可排，则某个整数期限至少出现 $c\sqrt a$ 次。期限跨度和期限种数可以任意大。
+**Theorem.** There are absolute constants $c>0$ and $a_0$ with the following property. If a 3-Visits instance of density at most 1 and minimum deadline $a\ge a_0$ is unschedulable, some integer deadline occurs at least $c\sqrt a$ times. The deadline ratio and number of distinct deadlines may be arbitrarily large.
 
-可以取 $a_0=2^{44}$、$c=5\cdot10^{-7}$。因此，若一族实例的 $a\to\infty$，而最大重数为 $o(\sqrt a)$，则从某一项起全部可排。下文还证明，任何假设的反例中，至少一半的密度落在九个短区间的并里。这些区间在相应期限尺度上的相对宽度为 $O(1/\sqrt a)$。
+We may take $a_0=2^{44}$ and $c=5\cdot10^{-7}$. Thus in a family with $a\to\infty$ and maximum multiplicity $o(\sqrt a)$, all sufficiently late instances are schedulable. We also prove that at least half a unit of density in any hypothetical counterexample lies in the union of nine short intervals. Their widths relative to the corresponding deadline scale are $O(1/\sqrt a)$.
 
-## 每块只需给整数化留六个空位
+## Six spare slots per block suffice for rounding
 
-将日历分块，一种合法模式给某类任务指定三个访问块。一个模式可以多次使用同一块，此时该块的系数是实际访问次数。设有一个分数模式分配，使每个类的模式总量恰好等于该类的整数任务数。可以把它取整，保持每类总量，并使每块的负载至多增加 6。
+Partition the calendar into blocks. A legal pattern assigns three visit blocks to a task of a given class. A pattern can use a block repeatedly, with coefficient equal to its actual visit count. Suppose a fractional allocation gives each class total pattern mass equal to its integer number of tasks. It can be rounded while preserving every class total and increasing each block load by at most 6.
 
-先固定每个变量的整数部分，只调整剩余的分数部分。每一步保留每个类的总量等式，以及当前仍保留的各个块的负载等式。变量到达 0 或 1 时就固定。若有 $v>0$ 个尚未固定的变量，则仍涉及这些变量的类至多有 $v/2$ 个，因为每个类的剩余总量是整数，无法恰好只剩一个严格介于 0 和 1 之间的变量。各块在这些列中的系数总和至多为 $3v$。如果某个仍保留的块，其剩余系数之和至多为 6，就删去该块的等式，以后它的总负载至多增加 6。否则仍保留的块数严格小于 $v/2$。保留的等式数严格小于 $v$，可以沿等式的一个非零零空间方向移动，直到至少一个变量到达边界。每步都删去一个等式或固定一个变量，所以有限步后得证。
+Fix the integer part of each variable and adjust only its fractional part. At each step preserve the class totals and the retained block-load equalities. Fix a variable when it reaches 0 or 1. If $v>0$ variables remain unfixed, they involve at most $v/2$ classes. Each remaining class total is integral, so no class can have exactly one variable strictly between 0 and 1. The sum of all block coefficients in these columns is at most $3v$. If a retained block has remaining coefficients summing to at most 6, drop its equality. Its load can subsequently increase by at most 6. Otherwise fewer than $v/2$ blocks remain. There are then fewer than $v$ retained equalities. Move in a nonzero direction in their null space until some variable reaches a boundary. Each step drops an equality or fixes a variable, proving the claim in finitely many steps.
 
-## 反例给出接近均匀的同余类价格
+## Nearly uniform residue-class prices from a counterexample
 
-取块长 $h=\lfloor\sqrt a\rfloor$，以下取充分大的 $a$，使 $h>6$。给期限 $d$ 分配以块为单位的期限
+Take block length $h=\lfloor\sqrt a\rfloor$, with $a$ large enough that $h>6$. Assign deadline $d$ the following deadline in blocks,
 
 $$
 j(d)=\lfloor d/h\rfloor-1.
 $$
 
-可选的块三元组 $(u,v,w)$ 满足 $1\le u\le j$、$u\le v\le u+j$ 和 $v\le w\le v+j$。每个块实际可容纳 $h$ 次访问。同一任务在同一块内的多次访问按日序安排。这样任意两次相邻访问的间隔至多是 $(j+1)h-1\le d$，首访也满足条件。
+The available block triples $(u,v,w)$ satisfy $1\le u\le j$, $u\le v\le u+j$, and $v\le w\le v+j$. Each block can hold $h$ visits. Order repeated visits to the same task within a block by day. Consecutive visits are at most $(j+1)h-1\le d$ days apart, and the first visit meets its deadline.
 
-如果实例不可排，就不存在容量为 $h-6$ 的分数模式分配，否则上一节给出容量为 $h$ 的整数分配。由有限线性规划对偶，可给各块赋非负价格 $p_t$，满足 $\sum_t p_t=1$。以 $c_j$ 表示合法三元组中的最低总价，价格按访问次数计算，则
+An unschedulable instance has no fractional pattern allocation of capacity $h-6$, since the preceding rounding would give an integer allocation of capacity $h$. Finite linear programming duality gives nonnegative block prices $p_t$ with $\sum_t p_t=1$. Write $c_j$ for the minimum total price of a legal triple, counting repeated visits with multiplicity. Then
 
 $$
 \sum_i c_{j(d_i)}>h-6 .
 $$
 
-具体地，对偶对应的原问题是把所有块的公共容量最小化，同时保持各类任务数。每个类的对偶变量至多为其每个模式的总价，所以可以取最低总价。
+The primal program minimizes the common block capacity subject to the class totals. Each class's dual variable is at most the total price of each of its patterns, so it may be taken to be the minimum such price.
 
-对任意 $1\le u\le j$，等间隔模式 $(u,u+j,u+2j)$ 都合法。记 $b_j=1-jc_j$。由这 $j$ 条模式的总价至多为 1 可知 $b_j\ge0$。另一方面，$d-2h<hj(d)\le d$，所以当 $2h/a\le1/2$ 时，
+For every $1\le u\le j$, the equally spaced pattern $(u,u+j,u+2j)$ is legal. Let $b_j=1-jc_j$. These $j$ patterns have total price at most 1, so $b_j\ge0$. Also $d-2h<hj(d)\le d$, hence when $2h/a\le1/2$,
 
 $$
 \sum_i\frac{b_{j(d_i)}}{d_i}
@@ -36,21 +36,21 @@ $$
 \ <\ \frac{4h}{a}+\frac6h=:E_a .
 $$
 
-同样的界给出 $\rho>(1-2h/a)(1-6/h)$，因而 $\rho\to1$。令 $\eta=4E_a=O(a^{-1/2})$，称 $b_j\le\eta$ 的类为好类。坏类的密度少于 $1/4$，因此好类的密度至少为 $1/2$，这里取 $a$ 足够大使 $\rho\ge3/4$。
+The same bound gives $\rho>(1-2h/a)(1-6/h)$, hence $\rho\to1$. Set $\eta=4E_a=O(a^{-1/2})$ and call a class good if $b_j\le\eta$. Bad classes contribute density less than $1/4$, so good classes contribute at least $1/2$, taking $a$ large enough that $\rho\ge3/4$.
 
-每个好类有两个性质。首先，$3j$ 之后的总价至多为 $b_j$。其次，把全部价格投影到模 $j$ 的剩余类上，每个剩余类的质量至少为 $c_j$。投影由质量 $1-b_j$ 的均匀分布加上质量 $b_j$ 的非负余项构成。
+Each good class has two properties. The total price after $3j$ is at most $b_j$. Also, projecting all prices onto residues modulo $j$ gives each residue mass at least $c_j$. The projection is uniform mass $1-b_j$ plus a nonnegative remainder of mass $b_j$.
 
-令 $j_0$ 为最小的好类期限。前 $3j_0$ 块的总价至少是 $1-\eta$。对任意好类 $j>3j_0$，模 $j$ 投影中的前 $3j_0$ 个剩余类质量之和至多为 $3j_0/j+\eta$，又至少等于前 $3j_0$ 块的总价。因此
+Let $j_0$ be the smallest good block deadline. The first $3j_0$ blocks have total price at least $1-\eta$. For any good class $j>3j_0$, the first $3j_0$ residues modulo $j$ have total mass at most $3j_0/j+\eta$ and at least the total price of the first $3j_0$ blocks. Thus
 
 $$
 j_0\le j\le\frac{3j_0}{1-2\eta}\le4j_0
 $$
 
-对所有好类成立，最后一步用到 $\eta\le1/8$。这解释了为什么定理不要求最长、最短期限之比有界。
+holds for every good class, where the last step uses $\eta\le1/8$. This removes the need for an a priori bound on the longest-to-shortest deadline ratio.
 
-## 接近均匀的价格可用非负窗口权重近似
+## Approximating nearly uniform prices by nonnegative window weights
 
-以下给出一个有限稳定性引理。固定任一块期限 $j$，简记 $c_j=c'$、$b_j=b$。可以构造一个序列 $p^*$，使
+We prove a finite stability lemma. Fix any block deadline $j$ and abbreviate $c_j=c'$ and $b_j=b$. There is a sequence $p^*$ such that
 
 $$
 \sum_t|p^*_t-p_t|\le9b,\qquad
@@ -58,80 +58,80 @@ p^*_t=\sum_{m=0}^{j-1}q_{t-m},\qquad
 q_t\ge0,\quad \sum_tq_t=c',\quad q_1\ge c'/3 .
 $$
 
-其中 $q$ 支撑于 $[1,2j+1]$，$p^*$ 支撑于 $[1,3j]$。在 $b=0$ 时这就给出了精确的非负窗口分解。
+where $q$ is supported on $[1,2j+1]$ and $p^*$ on $[1,3j]$. At $b=0$ this gives an exact nonnegative window decomposition.
 
-**证明。** 对 $s=1,\ldots,j$ 记 $A_s=p_s$、$B_s=p_{j+s}$、$C_s=p_{2j+s}$，以及 $e_s=A_s+B_s+C_s-c'\ge0$。它们满足 $U=\sum_s e_s\le b$，前 $3j$ 块以后恰有质量 $b-U$。记
+**Proof.** For $s=1,\ldots,j$ write $A_s=p_s$, $B_s=p_{j+s}$, $C_s=p_{2j+s}$, and $e_s=A_s+B_s+C_s-c'\ge0$. Then $U=\sum_s e_s\le b$, and the mass beyond the first $3j$ blocks is exactly $b-U$. Set
 
 $$
 A'_s=\min_{t\ge s}A_t,\qquad C'_s=\min_{t\le s}C_t
 $$
 
-两个最小值都只在 $1,\ldots,j$ 取。等间隔模式中首访可以向右移动、末访可以向左移动，所以 $0\le A_s-A'_s\le e_s$ 且 $0\le C_s-C'_s\le e_s$。弱模式 $(s,s,s)$ 给出每个 $A_s\ge c'/3$。另外，对于任意 $s\le v$，合法模式 $(s,j+s,j+v)$ 给出 $B_v\ge C_s-e_s$。结合 $v$ 处的相位总价和非负性，有
+Both minima range only over $1,\ldots,j$. In an equally spaced pattern the first visit may move right and the last visit left, giving $0\le A_s-A'_s\le e_s$ and $0\le C_s-C'_s\le e_s$. The weakly increasing pattern $(s,s,s)$ gives $A_s\ge c'/3$ for each phase. For any $s\le v$, the legal pattern $(s,j+s,j+v)$ gives $B_v\ge C_s-e_s$. Combining this with the phase total at $v$ and nonnegativity yields
 
 $$
 A'_v+C'_s-c'\le A_v+C_s-c'\le e_v+e_s .
 $$
 
-现在选 $\alpha$ 使 $\sum_s (A'_s-\alpha)_++\sum_s(C'_s-(c'-\alpha))_+$ 最小，其中 $(x)_+=\max(x,0)$。它的最小值是所有 $0\le k\le j$ 中“最大的 $k$ 个 $A'$ 之和，加最大的 $k$ 个 $C'$ 之和，减 $kc'$”的最大值。为看出这一点，把两列分别降序写成 $x_i,y_i$。对任意 $\alpha$，截取各列前 $k$ 项均给出所述下界。取 $k$ 为 $x_i+y_i>c'$ 的项数，选 $\alpha$ 使 $x_{k+1}\le\alpha\le x_k$ 且 $y_{k+1}\le c'-\alpha\le y_k$，就达到等号。端点 $k=0,j$ 只保留存在的界。最优点可以取在 $[c'/3,c']$，因为全体 $A'_s\ge c'/3$、全体 $C'_s\ge0$，把区间外的 $\alpha$ 向内移动到最近端点不会增加目标值。
+Choose $\alpha$ to minimize $\sum_s (A'_s-\alpha)_++\sum_s(C'_s-(c'-\alpha))_+$, where $(x)_+=\max(x,0)$. The minimum is the maximum over $0\le k\le j$ of the sum of the largest $k$ entries of $A'$ plus the largest $k$ entries of $C'$ minus $kc'$. To see this, sort the two lists separately in descending order as $x_i,y_i$. For any $\alpha$, their first $k$ terms give the claimed lower bound. Let $k$ be the number of entries with $x_i+y_i>c'$. Choosing $\alpha$ so that $x_{k+1}\le\alpha\le x_k$ and $y_{k+1}\le c'-\alpha\le y_k$ attains equality. At the endpoints $k=0,j$ use only the bounds that exist. An optimum lies in $[c'/3,c']$, since $A'_s\ge c'/3$ and $C'_s\ge0$ hold throughout, and moving any exterior $\alpha$ to the nearest endpoint cannot increase the objective.
 
-由于 $A'$ 不减而 $C'$ 不增，最大的 $k$ 个 $C'$ 在 $s=1,\ldots,k$，最大的 $k$ 个 $A'$ 在 $v=j-k+s$。此配对满足 $s\le v$，故上述最大值至多为 $2U$。定义
+Since $A'$ is nondecreasing and $C'$ nonincreasing, the largest $k$ entries of $C'$ occur at $s=1,\ldots,k$ and the largest $k$ entries of $A'$ at $v=j-k+s$. This pairing satisfies $s\le v$, so the above maximum is at most $2U$. Define
 
 $$
 A^*_s=\min(A'_s,\alpha),\qquad
 C^*_s=\min(C'_s,c'-\alpha),\qquad B^*_s=c'-A^*_s-C^*_s .
 $$
 
-将这三段顺次拼成 $p^*$，之后补零。各项非负，三段的相位和为 $c'$，且 $A^*_1\ge c'/3$。由两次取小的代价，
-$\sum(A_s-A^*_s+C_s-C^*_s)\le4U$。利用 $B_s-B^*_s=e_s-(A_s-A^*_s)-(C_s-C^*_s)$，三段中的绝对误差和至多为 $9U$。算上外部的 $b-U$ 后总误差至多为 $9b$。
+Concatenate these three segments to form $p^*$, followed by zeros. All entries are nonnegative, each phase sums to $c'$ over the three segments, and $A^*_1\ge c'/3$. The losses from taking the two minima give
+$\sum(A_s-A^*_s+C_s-C^*_s)\le4U$. By $B_s-B^*_s=e_s-(A_s-A^*_s)-(C_s-C^*_s)$, the sum of absolute errors over the three segments is at most $9U$. Including the exterior mass $b-U$ bounds total error by $9b$.
 
-为验证卷积分解，把 $p^*$ 向两端补零并取 $q_t=\sum_{\ell\ge0}(p^*_{t-\ell j}-p^*_{t-\ell j-1})$。望远镜求和给出 $p^*_t=\sum_{m=0}^{j-1}q_{t-m}$。在第一段 $q_1=A^*_1$，内部的 $q$ 是 $A^*$ 的非负前向差分。第二段的首项 $q_{j+1}=c'-C^*_1-A^*_j\ge0$，因为两项分别至多为 $c'-\alpha,\alpha$。第二段内部 $q_{j+s}=C^*_{s-1}-C^*_s\ge0$。最后有 $q_{2j+1}=C^*_j$，余项由恒定的相位和全部为零。于是 $j\sum q_t=\sum p^*_t=jc'$，引理得证。
+For the convolution decomposition, extend $p^*$ by zero on both sides and set $q_t=\sum_{\ell\ge0}(p^*_{t-\ell j}-p^*_{t-\ell j-1})$. Telescoping gives $p^*_t=\sum_{m=0}^{j-1}q_{t-m}$. In the first segment $q_1=A^*_1$, and the interior values of $q$ are nonnegative forward differences of $A^*$. The second segment starts with $q_{j+1}=c'-C^*_1-A^*_j\ge0$ because the two subtracted terms are bounded by $c'-\alpha,\alpha$ respectively. Its interior satisfies $q_{j+s}=C^*_{s-1}-C^*_s\ge0$. Finally $q_{2j+1}=C^*_j$, and all remaining terms vanish by the constant phase sum. Hence $j\sum q_t=\sum p^*_t=jc'$, proving the lemma.
 
-## 前五个谐波中至少有一个导数足够大
+## At least one of the first five harmonics has a large derivative
 
-令 $r=hj_0$，把第 $t$ 块映到 $t/j_0$。仅保留前 $3j_0$ 块的价格，得到 $[0,3]$ 上总质量在 $[1-\eta,1]$ 的测度 $\pi_a$。写 $F_a(x)=\int e^{-2\pi ixt}\,d\pi_a(t)$。若 $j$ 是好类，$x=j_0/j\in[1/4,1]$，则
+Let $r=hj_0$ and map block $t$ to $t/j_0$. Keeping only the first $3j_0$ block prices gives a measure $\pi_a$ on $[0,3]$ with total mass in $[1-\eta,1]$. Write $F_a(x)=\int e^{-2\pi ixt}\,d\pi_a(t)$. If $j$ is a good class and $x=j_0/j\in[1/4,1]$, then
 
 $$
 |F_a(kx)|\le 2\eta,\qquad 1\le k\le5.
 $$
 
-事实上，投影中的均匀部分在这些频率处贡献零，因为 $a\ge2^{44}$ 时 $j>5$。质量至多 $\eta$ 的非均匀部分，以及截去的至多 $\eta$ 的价格，分别给出一个误差项。
+Indeed the uniform part of the projection contributes zero at these frequencies, since $a\ge2^{44}$ gives $j>5$. The nonuniform mass of at most $\eta$ and the discarded price of at most $\eta$ each contribute one error term.
 
-**引理。** 当 $a\ge2^{44}$ 时，对每个好类的 $x$ 都有
+**Lemma.** If $a\ge2^{44}$, the frequency $x$ of every good class satisfies
 
 $$
 \max_{1\le k\le5}|F'_a(kx)|\ \ge\ 1/50.
 $$
 
-在每个好类上应用上一节的引理。把 $q_t/c_j$ 放在 $(t-1)/j_0$ 处得到概率测度 $\gamma$，其零点质量至少为 $1/3$。写 $D=j/j_0=1/x$，取非负的费耶尔核
+Apply the stability lemma to each good class. Put mass $q_t/c_j$ at $(t-1)/j_0$ to form a probability measure $\gamma$ with mass at least $1/3$ at zero. Write $D=j/j_0=1/x$ and take the nonnegative Fejér kernel
 
 $$
 \Phi(t)=\frac16\left|\sum_{m=0}^{5}e^{2\pi imt/D}\right|^2
 =1+2\sum_{k=1}^5(1-k/6)\cos(2\pi kt/D).
 $$
 
-因 $\Phi(0)=6$，有 $\int\Phi\,d\gamma\ge2$。常数项之外各系数的绝对值之和是 5，故至少一个 $1\le k\le5$ 满足 $|\widehat\gamma(k/D)|\ge1/5$。离散窗口的傅里叶变换是 $V(u)=\sum_{m=0}^{j-1}\exp(-2\pi imu/j_0)$。由等比级数公式，$V(k/D)=0$ 且
+Since $\Phi(0)=6$, we have $\int\Phi\,d\gamma\ge2$. The nonconstant coefficients have absolute values summing to 5, so some $1\le k\le5$ satisfies $|\widehat\gamma(k/D)|\ge1/5$. The Fourier transform of the discrete window is $V(u)=\sum_{m=0}^{j-1}\exp(-2\pi imu/j_0)$. The geometric-series formula gives $V(k/D)=0$ and
 
 $$
 |V'(k/D)|=\frac{2\pi j/j_0}{|1-\exp(-2\pi ik/j)|}\ \ge\ \frac{Dj}{k}.
 $$
 
-给 $p^*_t$ 用与原价格相同的坐标 $t/j_0$，记其傅里叶变换为 $F^*$。由卷积和窗口零点，$|(F^*)'(k/D)|=c_j|V'(k/D)|\,|\widehat\gamma(k/D)|\ge(1-b_j)/25$。平移 $q$ 一个网格单位在此只影响相位。截断原价格与 $p^*$ 的质量绝对差之和至多为 $9b_j+\eta\le10\eta$，它们都位于 $[0,12]$，所以一阶导数之差至多为 $240\pi\eta$。由于 $\eta\le64/\sqrt a\le1/65536$，有 $(1-\eta)/25-240\pi\eta>1/50$，得证。
+Give $p^*_t$ the same coordinates $t/j_0$ as the original prices and write $F^*$ for its Fourier transform. The convolution and the window zero give $|(F^*)'(k/D)|=c_j|V'(k/D)|\,|\widehat\gamma(k/D)|\ge(1-b_j)/25$. Shifting $q$ by one grid unit affects only the phase here. The sum of absolute mass differences between the truncated prices and $p^*$ is at most $9b_j+\eta\le10\eta$. Both are supported on $[0,12]$, so their first derivatives differ by at most $240\pi\eta$. Since $\eta\le64/\sqrt a\le1/65536$, we have $(1-\eta)/25-240\pi\eta>1/50$, proving the lemma.
 
-## 好期限只能落在常数个短区间里
+## Good deadlines lie in a constant number of short intervals
 
-设 $m_0=1/(50\sqrt2)$，将 $[1/4,1]$ 分成长度至多 $m_0/[50(6\pi)^2]$ 的区间。对一个含好频率的区间，固定其中任一好频率 $x$。由引理，可在某个 $k\le5$ 的 $F_a(k\,\cdot)$ 的实部或虚部中选到函数 $G$，使 $|G'(x)|\ge m_0$。由 $\operatorname{supp}\pi_a\subseteq[0,3]$ 有 $|G''|\le25(6\pi)^2$，故整个区间上导数同号且 $|G'|\ge m_0/2$。区间中的好频率都有 $|G|\le2\eta$，中值定理给出任意两个这样的好频率的距离至多 $8\eta/m_0$。
+Let $m_0=1/(50\sqrt2)$ and partition $[1/4,1]$ into intervals of length at most $m_0/[50(6\pi)^2]$. In an interval containing good frequencies, fix one of them, $x$. By the lemma, for some $k\le5$ either the real or imaginary part of $F_a(k\,\cdot)$ gives a function $G$ with $|G'(x)|\ge m_0$. From $\operatorname{supp}\pi_a\subseteq[0,3]$ we get $|G''|\le25(6\pi)^2$, so throughout the interval the derivative has constant sign and $|G'|\ge m_0/2$. All good frequencies in this interval satisfy $|G|\le2\eta$. By the mean value theorem any two are at distance at most $8\eta/m_0$.
 
-回到整数日期，$d=r/x+O(h)$，且 $1/x$ 在 $[1/4,1]$ 上的导数绝对值至多为 16。因而全部好期限落在常数个长度为 $O(r\eta+h)$ 的区间里，合计至多有 $O(r\eta+h+1)$ 个可能的整数值。另一方面每个好期限均至少为 $r$，而好类密度至少是 $1/2$，故好任务至少有 $r/2$ 个。因为 $r\ge a-2h$、$h=\lfloor\sqrt a\rfloor$ 且 $\eta=O(a^{-1/2})$，所以某个期限的重数至少为
+In integer days, $d=r/x+O(h)$, and the absolute derivative of $1/x$ on $[1/4,1]$ is at most 16. Thus the good deadlines lie in a constant number of intervals of length $O(r\eta+h)$, containing altogether at most $O(r\eta+h+1)$ integer values. Every good deadline is at least $r$ and the good classes have density at least $1/2$, hence there are at least $r/2$ good tasks. By $r\ge a-2h$, $h=\lfloor\sqrt a\rfloor$, and $\eta=O(a^{-1/2})$, some deadline has multiplicity at least
 
 $$
 \frac{r/2}{O(r\eta+h+1)}\ \ge\ c\sqrt a .
 $$
 
-给出一组保守的数值。取 $m_0\ge1/75$ 和 $\pi<4$，可用不超过 $2{,}200{,}000$ 个区间划分频率轴。每个区间内好频率之间的距离至多是 $38{,}400/\sqrt a$。因 $h(j+1)\le d<h(j+2)$ 且 $r\ge a/2$，相应区间至多含 $615{,}000r/\sqrt a$ 个整数期限。两数相乘并用好任务至少有 $r/2$ 个，即得 $c=10^{-13}$。
+For conservative numerical values, take $m_0\ge1/75$ and $\pi<4$. At most $2{,}200{,}000$ intervals suffice to partition the frequency range. Within each interval the good frequencies are at distance at most $38{,}400/\sqrt a$. Since $h(j+1)\le d<h(j+2)$ and $r\ge a/2$, the corresponding interval contains at most $615{,}000r/\sqrt a$ integer deadlines. Multiply the two counts and use the lower bound of $r/2$ good tasks to obtain $c=10^{-13}$.
 
-## 九个区间与更小的截断点
+## Nine intervals and a smaller cutoff
 
-在 $s=j_0$ 这一好类上取稳定性引理给出的 $p^*=\mathbf1_{[0,s-1]}*q$。对任一好类 $j$，将前述费耶尔核改为四项并在模 $j$ 的圆周上应用。因为 $q/c_s$ 在单点的质量至少为 $1/3$，平移这个点到 0 后，四项核的积分至少为 $4/3$，非常数系数的绝对值之和为 3。于是存在 $1\le k\le3$，使 $q/c_s$ 在频率 $k/j$ 的傅里叶系数绝对值至少为 $1/9$。原价格 $p$ 在同一频率上绝对值至多为 $b_j$，且 $\|p-p^*\|_1\le9b_s$。令 $u=j/s\in[1,4]$，由离散窗口几何级数的模长可得
+For the good class $s=j_0$ take $p^*=\mathbf1_{[0,s-1]}*q$ from the stability lemma. For any good class $j$ use the four-term Fejér kernel on the circle modulo $j$. Since $q/c_s$ has mass at least $1/3$ at a single point, translating that point to zero makes the integral of the kernel at least $4/3$. The nonconstant coefficients have absolute values summing to 3. Thus for some $1\le k\le3$ the Fourier coefficient of $q/c_s$ at frequency $k/j$ has absolute value at least $1/9$. The transform of the original prices $p$ has absolute value at most $b_j$ there, and $\|p-p^*\|_1\le9b_s$. Set $u=j/s\in[1,4]$. The magnitude of the discrete-window geometric series gives
 
 $$
 |\sin(\pi k/u)|\le
@@ -139,25 +139,25 @@ $$
 \le \frac{90\pi}{1-\eta}(k/u)\eta .
 $$
 
-取 $k/u$ 最近的整数 $m$。由于 $|\sin\pi y|\ge2\operatorname{dist}(y,\mathbb Z)$，得到 $|k/u-m|\le45\pi(k/u)\eta/(1-\eta)$。在 $\eta\le1/65536$ 时这个距离小于 $1/10$，而 $1/4\le k/u\le3$，故 $1\le m\le3$。于是 $|u-k/m|\le45\pi(k/m)\eta/(1-\eta)<541\eta$。这把所有好期限放进至多九个以 $r k/m$ 为标尺的整数区间。每个区间至多含
+Choose the integer $m$ nearest $k/u$. Since $|\sin\pi y|\ge2\operatorname{dist}(y,\mathbb Z)$, we get $|k/u-m|\le45\pi(k/u)\eta/(1-\eta)$. When $\eta\le1/65536$ this distance is less than $1/10$, and $1/4\le k/u\le3$, so $1\le m\le3$. Hence $|u-k/m|\le45\pi(k/m)\eta/(1-\eta)<541\eta$. This places all good deadlines in at most nine integer intervals with scales $r k/m$. Each interval contains at most
 
 $$
 1082\eta r+h+1\ \le\ 69{,}252r/\sqrt a
 $$
 
-个整数，因为 $h(j+1)\le d<h(j+2)$。用好任务数至少为 $r/2$，得到重数下界 $5\cdot10^{-7}\sqrt a$。进一步限制这些比例如何同时出现，见[谐波期限的定量集中](harmonic_concentration.md)。
+integers, since $h(j+1)\le d<h(j+2)$. With at least $r/2$ good tasks this gives the multiplicity lower bound $5\cdot10^{-7}\sqrt a$. Further restrictions on which ratios can occur together are given in [quantitative concentration of harmonic deadlines](harmonic_concentration.md).
 
-特别地，若固定重数上界为 $M$，任何反例必有 $a\le\max(2^{44},4\cdot10^{12}M^2)$。在该类反例中取任务数最少者，利用[最小反例跨度定理](minimal_counterexample.md)还有 $n<14a$、$d_n<42a$。因此期限互异时取 $M=1$，可把最短期限截断在 $2^{44}$。这里的上界只用来证明有限性。
+In particular, for fixed multiplicity bound $M$ every counterexample satisfies $a\le\max(2^{44},4\cdot10^{12}M^2)$. A counterexample with the fewest tasks in this class also satisfies $n<14a$ and $d_n<42a$ by the [minimal-counterexample span theorem](minimal_counterexample.md). For distinct deadlines take $M=1$ to bound the shortest deadline by $2^{44}$. This bound serves to establish finiteness.
 
-## 公因数允许单独排出一部分任务
+## A common divisor allows a subset to be scheduled separately
 
-设 $G=\gcd_i d_i\ge2$，写 $D_i=d_i/G$。若有一个非空的真子多重集 $S$ 满足 $k=\sum_{i\in S}1/D_i$ 是 $1,\ldots,G-1$ 之一，可以把实例分开。在密度上限 1 下，$S$ 取期限 $kD_i$，补集取期限 $(G-k)D_i$，各自的密度至多为 1。若二者各有 3-Visits 排程，把前者放在每 $G$ 日重复的 $k$ 个剩余类上，后者放在其余 $G-k$ 个剩余类上，每组均依自己排程的先后取日。任一长 $d_i=GD_i$ 的窗口在两条子日历中恰有 $kD_i$ 和 $(G-k)D_i$ 个日期，所以整个排程满足原期限。
+Let $G=\gcd_i d_i\ge2$ and write $D_i=d_i/G$. Suppose a nonempty proper submultiset $S$ satisfies $k=\sum_{i\in S}1/D_i$ with value in $1,\ldots,G-1$. Split the instance. Under the density bound of 1, assign deadlines $kD_i$ to $S$ and $(G-k)D_i$ to its complement. Each subinstance has density at most 1. Given 3-Visits schedules for both, place the first in $k$ residue classes per $G$ days and the second in the remaining $G-k$ classes, taking days in chronological order within each group. Every window of length $d_i=GD_i$ contains exactly $kD_i$ and $(G-k)D_i$ days of the two subcalendars, so the combined schedule respects the original deadlines.
 
-特别地，若期限 $d$ 出现了至少 $d/G$ 次，就可用其中 $d/G$ 个任务取 $k=1$。因此，在密度上限 1 下任务数最少的反例中，每个类的重数严格小于 $d/G$。若某组已经是全体，同期限情形本身可排。故每个期限类的密度小于 $1/G$，至少一半的好密度必须来自超过 $G/2$ 个不同的整数期限。九个区间中任一区间的期限都是 $G$ 的倍数，因而最多有 $1+O(r/(G\sqrt a)+h/G)$ 种。最小反例的跨度界给出 $r<42a$，于是
+In particular, if deadline $d$ occurs at least $d/G$ times, use $d/G$ of those tasks to obtain $k=1$. Thus in a counterexample with the fewest tasks under the density bound of 1, every class has multiplicity strictly below $d/G$. If a group already comprises the entire instance, a common deadline is directly schedulable. Every deadline class therefore has density below $1/G$, so the good density of at least one half requires more than $G/2$ distinct integer deadlines. In each of the nine intervals the deadlines are multiples of $G$, giving at most $1+O(r/(G\sqrt a)+h/G)$ possibilities. The minimal-counterexample span bound gives $r<42a$, so
 
 $$
 G/2 \ <\ 9\bigl(1+O(\sqrt a/G)\bigr),
 \qquad G=O(a^{1/4}).
 $$
 
-这条公因数上界使用了任务数最小性；前面的重数下界适用于任意反例。
+This upper bound on the common divisor uses minimality in the number of tasks. The preceding multiplicity lower bound holds for every counterexample.

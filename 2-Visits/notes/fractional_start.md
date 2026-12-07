@@ -1,123 +1,123 @@
-# 从哪个分数匹配开始舍入
+# Choosing a fractional matching to start rounding
 
-记 $d_1<\cdots<d_q$ 为期限，$Q_j$ 为前 $j$ 类任务的总数。$P$ 是只用最大期限合格边的完全匹配多面体。$R_j(x)$ 对所有能用于 $d_j$ 的边求 $x_e$ 之和。分数达标要求 $x\in P$ 且 $R_j(x)\ge Q_j$，下文只数 $j<q$ 的阈值。密度至多为 1 时有这样的 $x$。[位置匹配模型](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html) [分数构造](cycle_rounding.md#5-回到-2-visits)
+Let $d_1<\cdots<d_q$ be the deadlines and $Q_j$ the total number of tasks in the first $j$ classes. Let $P$ be the perfect matching polytope using only edges eligible for the largest deadline. The count $R_j(x)$ sums $x_e$ over all edges eligible for $d_j$. Fractional feasibility for the quotas requires $x\in P$ and $R_j(x)\ge Q_j$. Below we count only thresholds with $j<q$. Density at most 1 ensures that such a point $x$ exists. [Position Matching model](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html) · [Fractional construction](cycle_rounding.md#5-return-to-2-visits)
 
-## 1. 最大化累计计数之和时，最优值可以是半整数
+## 1. Maximizing the sum of cumulative counts can give a half-integral optimum
 
-取四种期限 $(45,48,50,52)$，重数 $(3,16,5,26)$。共有 50 个任务，密度 $1/15+1/3+1/10+1/2=1$。配额是 $(3,19,24)$。预留日是 $3,\ldots,52$，空位是 $1,2,53,\ldots,100$。
+Take four deadlines $(45,48,50,52)$ with multiplicities $(3,16,5,26)$. There are 50 tasks, density $1/15+1/3+1/10+1/2=1$, and quotas $(3,19,24)$. The reserved days are $3,\ldots,52$ and the slots are $1,2,53,\ldots,100$.
 
-令 $F=R_1+R_2+R_3$。匹配 $A$ 将预留日和空位分别升序配对。匹配 $B$ 只把预留日 $5,6,7,8,9$ 的空位从 $(53,54,55,56,57)$ 改为 $(55,56,57,53,54)$。原来的五条间隔均为 48，现在三条为 50、两条为 45。两个匹配只差一个十环。
+Let $F=R_1+R_2+R_3$. Matching $A$ pairs reserved days and slots in increasing order. Matching $B$ changes only the slots for reserved days $5,6,7,8,9$, from $(53,54,55,56,57)$ to $(55,56,57,53,54)$. The five original gaps were all 48. Now three equal 50 and two equal 45. The matchings differ on just one 10-cycle.
 
-| 起点 | $R_1$ | $R_2$ | $R_3$ | $F$ |
+| Starting point | $R_1$ | $R_2$ | $R_3$ | $F$ |
 |---|---:|---:|---:|---:|
 | $A$ | 2 | 46 | 48 | 96 |
 | $B$ | 4 | 43 | 48 | 95 |
-| 各取一半 | 3 | $89/2$ | 48 | $191/2$ |
+| Half of each | 3 | $89/2$ | 48 | $191/2$ |
 
-**定理。** 把这四种期限和四个重数都乘以任意正整数 $g$。密度仍等于 1，在满足全部配额的解中，
+**Theorem.** Multiply all four deadlines and multiplicities by any positive integer $g$. Density remains 1, and among solutions meeting all quotas,
 
 $$
 \max_{\rm frac} F=191g/2,\qquad
 \max_{\rm int} F=\lfloor 191g/2\rfloor .
 $$
 
-所以每个奇数 $g$ 都给出一个实例，其中最大化 $F$ 的所有达标解都含有分数边。原问题仍有整数排程，$g=1$ 时直接选 $B$ 即可。
+Thus every odd $g$ yields an instance where all qualifying solutions maximizing $F$ have fractional edges. The original problem still admits an integral schedule. When $g=1$, take $B$ directly.
 
-**上界。** 对每条允许的边 $e=(p,t)$ 记 $s(e)$ 为它能用的最短期限。三个相邻期限差为 $3g,2g,2g$，所以对每个完全匹配 $M$，
+**Upper bound.** For each allowed edge $e=(p,t)$ let $s(e)$ be its shortest eligible deadline. The three successive deadline differences are $3g,2g,2g$, so for every perfect matching $M$,
 
 $$
 gW(M)=\sum_{e\in M}(52g-s(e)),\qquad W=3R_1+2R_2+2R_3=2F+R_1.
 $$
 
-下面证明所有完全匹配均有 $W\le194g$。预留日是 $2g+1,\ldots,52g$，空位是 $1,\ldots,2g$ 和 $52g+1,\ldots,100g$。可以依次把最早的 $2g$ 个预留日和最早的 $2g$ 个空位升序配对，且不减少任何 $R_j$。事实上，当前最早行 $p$ 接最早空位 $t$ 时能用最短期限。将原有的 $(p,t'),(p',t)$ 换成 $(p,t),(p',t')$。若两条旧边都能用 $d_j$，则 $p'\le d_j$ 且 $t'\le p+d_j\le p'+d_j$，两条新边也都能用。若原来至多一条能用，第一条新边已足够。同样的论证保住最大期限。
+We show $W\le194g$ for every perfect matching. The reserved days are $2g+1,\ldots,52g$ and the slots are $1,\ldots,2g$ and $52g+1,\ldots,100g$. Successively pair the earliest $2g$ reserved days with the earliest $2g$ slots in increasing order without decreasing any $R_j$. Indeed, the current earliest row $p$ can take the earliest slot $t$ at the shortest deadline. Replace the old $(p,t'),(p',t)$ by $(p,t),(p',t')$. If both old edges are eligible for $d_j$, then $p'\le d_j$ and $t'\le p+d_j\le p'+d_j$, and both new edges are eligible. If at most one old edge is eligible, the first new edge suffices. The same argument preserves eligibility for the largest deadline.
 
-固定这 $2g$ 对后，各条的 $s(e)=45g$。剩余 $48g$ 行的间隔总和与升序匹配 $p\mapsto p+48g$ 相同，为 $(48g)^2$。最后 $4g$ 行中，前 $2g$ 行至少要用 $50g$，后 $2g$ 行至少要用 $52g$。即使分给它们最大的 $4g$ 个空位，间隔总和也至多 $4g\cdot48g$。因此仅最后 $4g$ 行的 $s(e)-(t-p)$ 之和就至少为 $12g^2$。其余边该差值均非负，故
+After these $2g$ pairs are fixed, each has $s(e)=45g$. The sum of gaps on the remaining $48g$ rows equals the sum for the ordered matching $p\mapsto p+48g$, namely $(48g)^2$. Of the last $4g$ rows, the first $2g$ require at least $50g$ and the final $2g$ require at least $52g$. Even giving them the largest $4g$ slots yields a gap sum at most $4g\cdot48g$. Thus on the last $4g$ rows alone, the sum of $s(e)-(t-p)$ is at least $12g^2$. This difference is nonnegative on all other edges, so
 
 $$
 \sum_e s(e)\ge 2g\cdot45g+(48g)^2+12g^2=2406g^2 .
 $$
 
-从 $50g\cdot52g$ 中扣去这个数得到 $W\le194g$，升序匹配取等。由凸性，上界对分数解也成立。代入 $R_1\ge3g$ 即得 $F\le191g/2$。
+Subtracting from $50g\cdot52g$ gives $W\le194g$, with equality for ordered matching. By convexity this bound also holds for fractional solutions. Substituting $R_1\ge3g$ yields $F\le191g/2$.
 
-**达到上界。** 对每个 $r=1,\ldots,g$，把基例中的日期 $u$ 换成 $g(u-1)+r$。各 $r$ 使用互不相交的行和列，同一余数内每条边的最短期限恰好乘 $g$。每个余数各用一半 $A$、一半 $B$，累计计数和分数目标值就是表中第三行的 $g$ 倍。要得到整数排程，在 $k=\lceil g/2\rceil$ 个余数里取 $B$，其余取 $A$。三项计数为 $(2g+2k,46g-3k,48g)$，满足 $(3g,19g,24g)$，目标值为 $96g-k=\lfloor191g/2\rfloor$。
+**Attaining the bound.** For each $r=1,\ldots,g$ replace each base-instance date $u$ with $g(u-1)+r$. The different $r$ use disjoint rows and columns. Within one residue class the shortest eligible deadline of each edge scales exactly by $g$. Use half $A$ and half $B$ in each class. The cumulative counts and fractional objective are $g$ times the third row of the table. For an integral schedule use $B$ in $k=\lceil g/2\rceil$ residue classes and $A$ in the others. The three counts are $(2g+2k,46g-3k,48g)$, satisfying $(3g,19g,24g)$, and the objective is $96g-k=\lfloor191g/2\rfloor$.
 
-## 2. 在同一批候选匹配中，只追一项可能不足的配额
+## 2. Targeting one potentially deficient quota among the same candidate matchings
 
-给每个阈值一个正权重 $w_j$，做普通加权指派，得到最大值 $H(w)=\max_{x\in P}w\cdot R(x)$。记 $P_w$ 为所有达到该值的匹配及其凸组合，即一个最优面。对每项配额计算
+Give each threshold a positive weight $w_j$ and solve the ordinary weighted assignment problem, with optimum $H(w)=\max_{x\in P}w\cdot R(x)$. Let $P_w$ comprise all matchings attaining this value and their convex combinations, an optimal face. For each quota compute
 
 $$
 L_j=\min_{M\in P_w}R_j(M),\qquad U_j=\max_{M\in P_w}R_j(M).
 $$
 
-这些极值都有整数匹配达到。对整数权重，最大化 $(n+1)w\cdot R-R_j$ 或 $(n+1)w\cdot R+R_j$ 就能精确求出它们，因为 $R_j$ 的变化至多为 $n$。
+Integral matchings attain all these extrema. With integer weights, maximizing $(n+1)w\cdot R-R_j$ or $(n+1)w\cdot R+R_j$ gives the exact values because $R_j$ varies by at most $n$.
 
-**选点规则。** 若所有 $L_j\ge Q_j$，直接取任意加权最优的整数匹配。若只有一项 $h$ 可能不足，且 $U_h\ge Q_h$，就在 $P_w$ 里选使 $R_h$ 最大的整数匹配。其他配额由整个面保证。如果已知面里有一个分数达标点，就自动有 $U_h\ge Q_h$。规则对任意期限数成立。
+**Selection rule.** If all $L_j\ge Q_j$, choose any integral weighted optimum. If only one $h$ can fall short and $U_h\ge Q_h$, choose an integral matching maximizing $R_h$ within $P_w$. The entire face guarantees all other quotas. If a fractional point on the face meets the quotas, $U_h\ge Q_h$ holds automatically. This applies to any number of deadlines.
 
-权重可以由配额 LP 给出。最大化 $F$ 并保留 $R_j\ge Q_j$ 时，取最优对偶乘子 $\lambda_j\ge0$。由线性规划对偶性，最优分数点也最大化普通指派的 $\sum_j(1+\lambda_j)R_j$。因此可以在这个普通指派的最优面里重新选点。其整数端点可以超过紧配额，原来的辅助目标 $F$ 也可以下降。
+The quota LP can provide the weights. When maximizing $F$ subject also to $R_j\ge Q_j$, take optimal dual multipliers $\lambda_j\ge0$. By LP duality the optimal fractional point also maximizes $\sum_j(1+\lambda_j)R_j$ in ordinary assignment. We can therefore choose a new point on that optimal face. Its integral endpoints may exceed the tight quotas and the original auxiliary objective $F$ may decrease.
 
-只想提高一项 $h$ 的价格时，用普通指派就能找到相应的面。把匹配放在 $(R_h,F)$ 平面中，先找 $F$ 最大（平局取 $R_h$ 最大）和 $R_h$ 最大（平局取 $F$ 最大）的两端。若两端夹住所需 $Q_h$，用连接两端的直线斜率 $-\lambda$ 最大化 $F+\lambda R_h$。若有严格高于连线的匹配，它的横坐标严格介于两端之间，这是因为两端分别在更小和更大的价格上最优。保留仍夹住 $Q_h$ 的一侧。横坐标均为整数，所以至多缩短 $n$ 次就找到一条支持线。若其他配额也可能不足，仍须检验上面的 $L_j$ 或使用下一节的判据。
+If only the price of one $h$ needs raising, ordinary assignment finds the relevant face. In the $(R_h,F)$ plane, first find the endpoint maximizing $F$ (breaking ties by maximizing $R_h$) and that maximizing $R_h$ (breaking ties by maximizing $F$). If they bracket the desired $Q_h$, use the slope $-\lambda$ of the line joining them to maximize $F+\lambda R_h$. A matching strictly above the line lies horizontally strictly between the endpoints, since the endpoints are optimal at lower and higher prices respectively. Keep the side still bracketing $Q_h$. Horizontal coordinates are integers, so after at most $n$ shortenings we obtain a supporting line. If other quotas can also fall short, check $L_j$ above or use the next section's criterion.
 
-50 任务例子中，$2F+R_1\le194$ 在分数最优点取等，对应 $\lambda_1=1/2$，取整数权重 $w=(3,2,2)$。在 $P_w$ 上，$R_3\le48$，所以 $194\le5R_2+96$。又有 $194\le7R_3$。因此每个整数端点都有 $R_2\ge20$、$R_3\ge28$，已经超过所需的 19 和 24，只有第一项需要选。还有一个整数限制，$3R_1+2R_2+2R_3=194$ 迫使 $R_1$ 为偶数，故面上的整数匹配要满足 $R_1\ge3$，实际至少要取 4。表中的 $B$ 正好取 4。
+In the 50-task example $2F+R_1\le194$ is tight at the fractional optimum, corresponding to $\lambda_1=1/2$. Take integer weights $w=(3,2,2)$. On $P_w$ we have $R_3\le48$, hence $194\le5R_2+96$. We also have $194\le7R_3$. Thus every integral endpoint has $R_2\ge20$ and $R_3\ge28$, exceeding the required 19 and 24. Only the first count needs selection. There is another integrality restriction. The condition $3R_1+2R_2+2R_3=194$ forces $R_1$ even, so an integral matching on the face meeting $R_1\ge3$ must actually take at least 4. The table's $B$ takes exactly 4.
 
-整个放大族也适用这个选法。在 $W=194g$ 的面上有 $R_2\ge98g/5>19g$、$R_3\ge194g/7>24g$，而所有余数都选 $B$ 可得 $R_1=4g$。所以在这个面上最大化 $R_1$ 就一定能排好。
+The selection rule also applies to the whole scaled family. On the face for $W=194g$ we have $R_2\ge98g/5>19g$ and $R_3\ge194g/7>24g$, and choosing $B$ in every residue class gives $R_1=4g$. Thus maximizing $R_1$ on this face always gives a schedule.
 
-这也给出两种适用范围不同的取整。奇偶限制只在 $P_w$ 内使用。对**所有**整数达标匹配，可从 $2F+R_1\le194g$ 和 $R_1\ge3g$ 推得有效不等式 $F\le\lfloor191g/2\rfloor$。把它加回 LP 可以排除奇数倍的原最优面中 $F$ 过高的点，同时保留每份整数排程。这是 Chvátal–Gomory 取整在本问题中的一个实例。[Chvátal 的原文](https://doi.org/10.1016/0012-365X(73)90167-2)
+This gives two rounding arguments of different scope. The parity constraint applies only within $P_w$. For **every** integral matching meeting the quotas, $2F+R_1\le194g$ and $R_1\ge3g$ imply the valid inequality $F\le\lfloor191g/2\rfloor$. Adding it back to the LP cuts off points with excessive $F$ on the original optimal face for odd scales, while retaining every integral schedule. This is an instance of Chvátal–Gomory rounding. [Chvátal's original paper](https://doi.org/10.1016/0012-365X(73)90167-2)
 
-| 实例 | $w$ | 最优面上各 $R_j$ 的最小值 | 所需配额 |
+| Instance | $w$ | Minimum of each $R_j$ on the optimal face | Required quotas |
 |---|---|---|---|
-| 先前的 37 任务实例 | $(1,1,1)$ | $(29,31,35)$ | $(17,20,30)$ |
-| 先前的 81 任务实例 | $(1,1,1,1)$ | $(28,28,34,35)$ | $(10,12,14,16)$ |
-| 本文 50 任务实例 | $(3,2,2)$ | $(2,22,32)$ | $(3,19,24)$ |
+| Earlier 37-task instance | $(1,1,1)$ | $(29,31,35)$ | $(17,20,30)$ |
+| Earlier 81-task instance | $(1,1,1,1)$ | $(28,28,34,35)$ | $(10,12,14,16)$ |
+| 50-task instance in this note | $(3,2,2)$ | $(2,22,32)$ | $(3,19,24)$ |
 
-前两例的普通最优面里每个整数匹配都达标。第三例的第一项在该面上最大可取 24。表中数据可用整数指派复核。[检查程序](../scripts/check_fractional_start.py)
+In the first two examples every integral matching on the ordinary optimal face meets the quotas. In the third, the first count on that face can be as large as 24. Integer assignment reproduces the table. [Verification script](../scripts/check_fractional_start.py)
 
-## 3. 两项可能不足时怎样保住其余配额
+## 3. Preserving the other quotas when two can fall short
 
-给定一个分数达标点 $x$，先固定所有 $x_e=1$ 的配对并移去它们的行和列。对于每个剩余行 $p$，找出它在 $x$ 中用过的最晚空位 $b_p$，在剩余列中允许它取所有 $t\le b_p$。这张图按行都是前缀，包含分数匹配的剩余部分。对各阈值求这张图上所有完全匹配的最小 $R_j$，计入已经固定的配对。
+Given a fractional point $x$ meeting the quotas, fix all pairs with $x_e=1$ and remove their rows and columns. For each remaining row $p$ find its latest slot $b_p$ used in $x$ and allow every remaining column $t\le b_p$. These row neighborhoods are prefixes and include the rest of the fractional matching. For each threshold minimize $R_j$ over all perfect matchings in this graph, including the contributions of fixed pairs.
 
-**判据。** 如果仅有两项或更少的最小值低于配额，则有一份整数排程保留 $x$ 的全部已定配对。两项可能不足时，以这两个阈值的合格边集作为前两个等级、整张剩余图作为第三个等级。它们都是嵌套的行前缀。扣去已定配对的贡献，$x$ 本身是分数见证，三等级舍入定理便给出同时达标的整数匹配。其他项由所求最小值保证。这里重新计算最小值很重要，扩大到更早空位可能引入原加权最优面以外的匹配。[三等级舍入定理](cycle_rounding.md#1-要舍入的是什么)
+**Criterion.** If at most two of these minima fall below quota, an integral schedule preserves all fixed pairs of $x$. For two potentially deficient thresholds, use their eligible edge sets as the first two levels and the entire remaining graph as the third. These are nested row prefixes. Subtracting contributions from fixed pairs, $x$ itself is a fractional witness, so the three-level rounding theorem gives an integral matching meeting both quotas. The computed minima guarantee the rest. Recomputing the minima matters because adding earlier slots can introduce matchings outside the original weighted optimal face. [Three-level rounding theorem](cycle_rounding.md#1-what-is-being-rounded)
 
-对 37 和 81 任务例子，若从原先十六环的中点出发并固定共同配对，按行补入更早空位后，逐项最小值分别为 $(15,17,28)$ 和 $(8,9,12,16)$，两例都有三项可能不足。对本文 50 任务例子的十环中点，同样的检验给出 $(2,43,48)$，只有第一项可能不足。这些最小值由每项各做一次普通指派得到，各项的最小值允许由不同匹配达到。
+For the 37- and 81-task examples, start at the midpoint of the original 16-cycle, fix the common pairs, and add earlier slots within each row. The individual minima are $(15,17,28)$ and $(8,9,12,16)$ respectively. Both examples have three potentially deficient quotas. The same check at the 10-cycle midpoint of the 50-task instance gives $(2,43,48)$, with only the first quota potentially deficient. Each minimum uses one ordinary assignment computation, and different matchings may attain different minima.
 
-## 4. 按期限分块选择起点
+## 4. Choosing a starting point by deadline blocks
 
-把预留日和空位分别升序排列。在每个满足 $|\{p:p\le d_j\}|=Q_j$ 的期限后切一刀，同时在行序和列序的第 $Q_j$ 项后切块。可以选到一个分数达标点，使每个块只使用同一块的行、列和任务。
+Sort the reserved days and the slots separately. Cut after every deadline satisfying $|\{p:p\le d_j\}|=Q_j$, splitting both the row and column orders after entry $Q_j$. There is a fractional point meeting all quotas in which each block uses only rows, columns, and tasks from that block.
 
-为证明这一点，把已有分数匹配的边质量按从短到长的次序分配给期限，使每类恰好用足所需质量，再分解成带标签完全匹配的凸组合。在每个切点处，只有前 $Q_j$ 行可能接前 $Q_j$ 个任务，恰好用满，故分解中每一个匹配都让各行领取本块的期限。若早块某行 $p$ 配了较晚的列 $t$，晚块某行 $p'$ 配了较早的列 $t'$，互换即可。早行得到更早的列，晚行原标签 $d'$ 比早行标签 $d$ 大，故 $t\le p+d\le p'+d'$。按块次序消除逆序，所有匹配就使用相同的列分块，标签和各自的计数始终保持。这与位置匹配的整数分簇归约相容，切点也可以位于一段连续预留日的内部。[ICALP 2026，第 2.2.2 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+To see this, assign the edge masses of an existing fractional matching to deadlines in increasing order, meeting each class demand exactly, then decompose into a convex combination of labeled perfect matchings. At any cut only the first $Q_j$ rows can accept the first $Q_j$ tasks, exactly filling them. Thus each matching in the decomposition assigns every row a deadline from its own block. If row $p$ of an early block takes a later column $t$ and row $p'$ of a late block takes an earlier column $t'$, swap the columns. The early row moves earlier, while the late row's original label $d'$ exceeds the early label $d$, so $t\le p+d\le p'+d'$. Eliminate inversions in block order. All matchings now use the same column partition and keep their labels and individual counts. This is compatible with the integral cluster reduction for Position Matching. A cut may also occur inside a consecutive block of reserved days. [ICALP 2026, Section 2.2.2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-**推论。** 对任意多种期限，若密度至多为 1，且上述每块至多含三种期限，则有整数排程。先取这种不跨块的分数起点，再用三等级定理分别舍入各块。每一块的可用行和列已经分好，只需要该块分数可行，其日期无需再满足一个新的密度假设。
+**Corollary.** For arbitrarily many deadlines, if density is at most 1 and each resulting block contains at most three distinct deadlines, there is an integral schedule. Take the fractional starting point with no crossing between blocks and round each block separately by the three-level theorem. Its rows and columns are already allocated. Each block only needs fractional feasibility and its dates require no new density hypothesis.
 
-例如期限 $(6,7,8,10,11,12)$、重数 $(1,1,2,1,1,2)$ 的预留日是一个连续段 $5,\ldots,12$，但在期限 8 处只有四行可给前四个任务，恰能切为两个各有三种期限的块。同步放大期限和重数后，仍可在同一组边界切开。
+For example, deadlines $(6,7,8,10,11,12)$ and multiplicities $(1,1,2,1,1,2)$ give one consecutive reserved-day block $5,\ldots,12$, but at deadline 8 only four rows can receive the first four tasks. This splits the instance into two blocks of three deadlines each. Scaling deadlines and multiplicities together preserves cuts at the same class boundaries.
 
-## 5. 四种期限的最短组
+## 5. The shortest class with four deadlines
 
-若最短组有 $m$ 个任务，且最早的 $m$ 个预留日和最早的 $m$ 个空位升序配对后均可用最短期限，则可把这 $m$ 对同时固定在分数起点中。依次在每个完全匹配上做第 1 节固定最早行的交换即可，每项累计都不减。删去这 $m$ 对后，另外三种期限仍然分数可行，可以直接舍入。[最早行的交换](combinatorics.md#3-从计数得到一个密度-1-的结论)
+If the shortest class has $m$ tasks and pairing the earliest $m$ reserved days with the earliest $m$ slots in order gives pairs eligible for the shortest deadline, all $m$ pairs can be fixed simultaneously at the fractional starting point. Apply the earliest-row exchange of Section 1 to each perfect matching in sequence. No cumulative count decreases. Removing these $m$ pairs leaves the other three deadlines fractionally feasible and ready for rounding. [Earliest-row exchange](combinatorics.md#3-a-density-one-consequence-of-the-counts)
 
-特别地，**四种期限、密度至多为 1、最短期限只出现一次时一定可排**。把按任务排序的期限记为 $s_1\le\cdots\le s_n$。对 $i<n$，若 $s_i\le i$，前 $i$ 项密度已经至少为 1。对 $i=n$，若 $s_n\le n$，由于期限互异的种类多于一，密度严格大于 1。故每个 $s_i\ge i+1$。倒推预留日得到 $p_i\ge i+1$，第 1 天必为空位，且最早行 $p_1\le s_1$，所以 $(p_1,1)$ 就能固定给唯一的最短任务。
+In particular, **every four-deadline instance of density at most 1 in which the shortest deadline occurs once is schedulable**. Write $s_1\le\cdots\le s_n$ for the sorted task deadlines. For $i<n$, if $s_i\le i$ then the first $i$ terms already have density at least 1. For $i=n$, if $s_n\le n$ then the existence of several distinct deadlines gives density strictly above 1. Thus each $s_i\ge i+1$. The backward recurrence gives $p_i\ge i+1$, so day 1 must be a slot and the earliest row satisfies $p_1\le s_1$. Hence $(p_1,1)$ can be fixed for the unique shortest task.
 
-一般四期限输入中，仍需处理最短组无法这样固定、没有切点、选出的起点又有三个配额可能不足的情形。50 任务族说明辅助目标值有时必须下降。这个族中，下降时仍能保留所构造分数点的全部 $x_e=1$ 配对。
+For general four-deadline inputs, cases remain for this approach where the shortest class cannot be fixed in this way, there is no cut, and three quotas may fall short at the chosen starting point. The 50-task family shows that the auxiliary objective sometimes must decrease. In that family it can decrease while retaining all $x_e=1$ pairs from the constructed fractional point.
 
-## 6. 四种期限的中间分界多一个预留日
+## 6. One surplus reserved day at the middle boundary for four deadlines
 
-**定理。** 设四种期限为 $a<b<c<d$，重数为 $x,y,z,w$，共有 $n=x+y+z+w$ 个任务。记 $Q=x+y$，$A$ 为规范预留日集。若 $\rho\le1$ 且 $|\{p\in A:p\le b\}|=Q+1$，则有整数排程。
+**Theorem.** Let the four deadlines be $a<b<c<d$ with multiplicities $x,y,z,w$ and total task count $n=x+y+z+w$. Write $Q=x+y$ and let $A$ be the canonical reserved-day set. If $\rho\le1$ and $|\{p\in A:p\le b\}|=Q+1$, there is an integral schedule.
 
-**先用已有归约。** 若 $d\ge2n$，先排好前三类，再用最后 $2w$ 天将最长组做两轮。若有任何非末期限满足第 4 节的等量分界，分块后每块至多三种期限。以下设 $d<2n$ 且没有这样的分界。必有 $d>n$，因为四种期限不同，若最大值至多为 $n$，密度就严格大于 1。
+**First apply the existing reductions.** If $d\ge2n$, schedule the first three classes and use the last $2w$ days for two rounds of the longest class. If any nonfinal deadline satisfies the exact-boundary condition of Section 4, splitting gives blocks of at most three deadlines. Assume henceforth $d<2n$ and no such boundary. We must have $d>n$, since four distinct deadlines with maximum at most $n$ would give density strictly above 1.
 
-写 $h=d-n$，预留日是连续的 $h+1,\ldots,d$。事实上，按各个任务排序后，若相邻预留日间有空档，倒推定义便强制空档前的预留日等于该任务的期限。后续所有预留日和期限都严格更大，该处正好可以等量切块。于是空位是 $1,\ldots,h$ 以及 $d+1,\ldots,2n$。如果 $x\le h$ 或 $a\ge n-h$，最早 $x$ 行与最早 $x$ 个空位升序配对均可用 $a$。前 $h$ 个空位早于相应的行，其后按序配对的间隔均为 $n-h$。第 5 节给出完整排程。
+Write $h=d-n$. The reserved days are the consecutive interval $h+1,\ldots,d$. Indeed, in sorted task order, a gap between adjacent reserved days forces the day before the gap to equal its task's deadline by the backward recurrence. All later reserved days and deadlines are strictly larger, giving an exact cut. Thus the slots are $1,\ldots,h$ and $d+1,\ldots,2n$. If $x\le h$ or $a\ge n-h$, pair the earliest $x$ rows and $x$ slots in order. Each pair is eligible for $a$. The first $h$ slots precede their respective rows and all subsequent ordered pairs have gap $n-h$. Section 5 supplies a complete schedule.
 
-**密度迫使 $b>n$。** 剩下 $x\ge h+1$ 且 $a<n-h$。中间分界的条件给出 $b-h=Q+1$。把后两类都按最大期限 $d$ 估计，从下方估计密度，得到
+**Density forces $b>n$.** The remaining case satisfies $x\ge h+1$ and $a<n-h$. The middle-boundary condition gives $b-h=Q+1$. Relax both final classes to the largest deadline $d$ to lower-bound density, obtaining
 
 $$
 bd(\rho-1)\ \ge\ bd\left(\frac{x}{a}+\frac{Q-x}{b}+\frac{n-Q}{d}-1\right)
 =\frac{xd}{a}(b-a)+Q(n-b)-h(h+1).
 $$
 
-若 $b\le n$，前两项可分别用 $(h+1)(b-a)$、$(h+1)(n-b)$ 从下方估计，因为 $x,Q\ge h+1$ 且 $d\ge a$。右端因而至少为 $(h+1)(n-h-a)>0$，与 $\rho\le1$ 矛盾。
+If $b\le n$, the first two terms are bounded below by $(h+1)(b-a)$ and $(h+1)(n-b)$ respectively, since $x,Q\ge h+1$ and $d\ge a$. The right-hand side is therefore at least $(h+1)(n-h-a)>0$, contradicting $\rho\le1$.
 
-**构造排程。** 每个晚行 $p>b$ 一旦领到合格期限 $c$ 或 $d$，就能取任意空位，因为 $p+c>2n$。在 $c$ 处没有等量分界，且至少要容纳前 $Q+z$ 个任务，故有至少 $Q+z+1$ 行不晚于 $c$。扣去不晚于 $b$ 的 $Q+1$ 行，至少还剩 $z$ 行可领 $c$。将 $z$ 个 $c$ 和 $w-1$ 个 $d$ 分给晚行即可。
+**Construct the schedule.** Each late row $p>b$, once assigned an eligible deadline $c$ or $d$, can take any slot because $p+c>2n$. There is no exact boundary at $c$ and the first $Q+z$ tasks must fit there, so at least $Q+z+1$ rows are no later than $c$. Subtracting the $Q+1$ rows no later than $b$ leaves at least $z$ rows eligible for $c$. Assign $z$ copies of $c$ and $w-1$ copies of $d$ to the late rows.
 
-取已有的分数达标解，为各期限分配精确的任务质量。早行 $p\le b$ 用了全部 $x$ 个 $a$、$y$ 个 $b$ 和恰好一个单位的长期限。将这一单位都放宽为 $d$。早行可以占用最早的 $Q+1$ 个空位。删去分数解中的晚行后，若早行还占着较晚的空位，而前 $Q+1$ 个空位尚有余量，就把相应质量移到较早的空位，原标签仍合格。这给出早块内 $a,b,d$ 三种标签的分数见证，配额是 $(x,Q)$。三等级舍入定理给出这个块的整数匹配，晚行任取剩余空位，便得到原任务的全部两次访问。[分数构造与三等级定理](cycle_rounding.md#5-回到-2-visits)
+Take a known fractional point meeting the quotas and allocate exact task mass to each deadline. The early rows $p\le b$ use all $x$ copies of $a$, all $y$ copies of $b$, and exactly one unit of long-deadline mass. Relax this unit to $d$. The early rows can take the earliest $Q+1$ slots. After deleting the fractional late rows, whenever an early row occupies a later slot and one of the first $Q+1$ slots has spare capacity, move the corresponding mass earlier. Its label stays eligible. This gives a fractional witness for the three labels $a,b,d$ within the early block with quotas $(x,Q)$. Three-level rounding gives an integral matching of this block. The late rows take the remaining slots arbitrarily, giving both visits for every original task. [Fractional construction and three-level theorem](cycle_rounding.md#5-return-to-2-visits)
 
-例如期限 $(42,54,56,60)$、重数 $(9,36,2,5)$ 的密度恰为 $3/14+2/3+1/28+1/12=1$。预留日是 $9,\ldots,60$，第 54 天为止有 46 行，前两类只需 45 行。最短组有 9 个，最早的空位只有 8 个，第 9 对的间隔为 44，超过最短期限 42。按本节构造，将 55、56 两行留给期限 56，将 57 至 60 四行留给期限 60。前 46 行只须排 9 个期限 42、36 个期限 54 和 1 个期限 60 的任务。[排程复核](../scripts/check_fractional_start.py)
+For example, deadlines $(42,54,56,60)$ and multiplicities $(9,36,2,5)$ have density exactly $3/14+2/3+1/28+1/12=1$. The reserved days are $9,\ldots,60$. There are 46 rows by day 54 although the first two classes need only 45. The shortest class has nine tasks and there are only eight early slots. The ninth pair has gap 44, exceeding the shortest deadline 42. By this construction, reserve rows 55 and 56 for deadline 56 and rows 57 through 60 for deadline 60. The first 46 rows need only schedule nine tasks with deadline 42, 36 with deadline 54, and one with deadline 60. [Schedule verification](../scripts/check_fractional_start.py)
 
-将依次匹配的行列分组旋转，可以把这个密度结论推广到中间分界多两个或三个预留日。[旋转构造与证明](middle_boundary.md)
+Grouping and rotating the ordered pairs of rows and columns extends this density result to two or three surplus reserved days at the middle boundary. [Rotation construction and proof](middle_boundary.md)

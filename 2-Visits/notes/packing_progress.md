@@ -1,93 +1,93 @@
-# 按期限缺口装入连续的预留日
+# Packing deadline deficits into consecutive reserved days
 
-设 $n<D<2n$，$D$ 是最大期限，$h=D-n$。先考虑规范预留日是整个区间 $[h+1,D]$ 的情形。将每个任务的缺口记为 $g_i=D-d_i$，按 $g_1\ge\cdots\ge g_n=0$ 排列。单位密度条件等价于
+Let $n<D<2n$, let $D$ be the maximum deadline, and set $h=D-n$. First consider canonical reserved days forming the entire interval $[h+1,D]$. Write each task's deficit as $g_i=D-d_i$ and sort them by $g_1\ge\cdots\ge g_n=0$. The unit density condition is equivalent to
 
 $$
 \sum_i\frac{g_i}{D-g_i}\le h .
 $$
 
-行 $p$ 领取缺口 $g$ 必须满足 $p\le D-g$。在日期 $D+v$，这行比领最大期限时多占一格余量，当且仅当 $p-g\le v<p$。对 $1\le D+v\le 2n$ 且可能有正缺口任务到期的日期，全部行领最大期限时的余量为 $h+\min(h,\max(v,0))$。这是因为空位为 $[1,h]\cup[D+1,2n]$，而任何正缺口行的实际截止日晚于 $h$。[日期容量与两期限窗口](strict_exchange.md#2-两种期限下一次交换总能修好所选日期)
+Row $p$ can receive deficit $g$ only if $p\le D-g$. At date $D+v$ this row consumes one more unit of slack than it would with the maximum deadline exactly when $p-g\le v<p$. For $1\le D+v\le 2n$ and dates by which a positive-deficit task could be due, the slack with all rows assigned the maximum deadline is $h+\min(h,\max(v,0))$. Indeed, the slots are $[1,h]\cup[D+1,2n]$, and every positive-deficit row has actual due date later than $h$. [Calendar capacities and two-deadline windows](strict_exchange.md#2-with-two-deadlines-one-swap-always-improves-the-selected-day)
 
-## 1. 最大缺口较大时的构造
+## 1. A construction for large maximum deficit
 
-**定理。** 若 $\rho\le1$ 且 $g_1\ge h^2+1$，则有整数排程，期限种数任意。如果正缺口不全相同，$g_1\ge h^2$ 即可。
+**Theorem.** If $\rho\le1$ and $g_1\ge h^2+1$, there is an integral schedule for any number of distinct deadlines. If the positive deficits are not all equal, $g_1\ge h^2$ suffices.
 
-先只放 $g_i>h$ 的任务，要求任一坐标上这些区间至多有 $h$ 个。将序号唯一写成 $i=th+r$，其中 $1\le r\le h$。取右端点
+First place only the tasks with $g_i>h$ and require at most $h$ of their intervals to cover any coordinate. Write each index uniquely as $i=th+r$, where $1\le r\le h$. Choose right endpoints
 
 $$
 p_i=h+r+\sum_{j=1}^t g_{jh+1}.
 $$
 
-每一组 $h$ 个端点逐行增加 1，跨组时至少增加 $g_{th+1}-(h-1)>0$。余数相同的两组相邻任务的右端点相差 $g_{th+1}\ge g_{th+r}$，所以它们的半开区间互不相交。各个余数形成一条轨道，合起来同时覆盖同一个坐标的区间至多有 $h$ 个。
+Within each group of $h$ endpoints, the endpoints increase by 1 per row. Between groups they increase by at least $g_{th+1}-(h-1)>0$. Consecutive tasks with the same remainder have right endpoints differing by $g_{th+1}\ge g_{th+r}$, so their half-open intervals are disjoint. Each remainder forms a track and, across all tracks, at most $h$ intervals cover any coordinate.
 
-还须证明 $p_i\le D-g_i$。分成 $t$ 个长为 $h$ 的整组，在第 $j$ 组用其下一组首项 $g_{jh+1}$ 下估每一项。每组首项的差合计是 $g_1-g_{th+1}$。再加上末组的 $r$ 项，得到
+We must still show $p_i\le D-g_i$. Divide into $t$ full groups of length $h$ and lower-bound every term of group $j$ by the first term $g_{jh+1}$ of the following group. The differences between the first terms sum to $g_1-g_{th+1}$. Adding the $r$ terms from the final group gives
 
 $$
 h\sum_{j=1}^{t}g_{jh+1}\le \sum_{\ell=1}^i g_\ell-g_1-(r-1)g_i.
 $$
 
-由于 $D-g_\ell\le D-g_i$ 对 $\ell\le i$ 成立，密度条件给出 $\sum_{\ell\le i}g_\ell\le h(D-g_i)$。于是
+Since $D-g_\ell\le D-g_i$ for $\ell\le i$, the density condition gives $\sum_{\ell\le i}g_\ell\le h(D-g_i)$. Thus
 
 $$
 h\bigl(p_i-(D-g_i)\bigr)\le h(h+1)-g_1+(r-1)(h-g_i)\le h(h+1)-g_1.
 $$
 
-若 $g_1\ge h^2+1$，右端至多 $h-1$，左端是 $h$ 的倍数，故 $p_i\le D-g_i$。若正缺口至少有两种大小，上面的面积界严格。因为取等要求前 $i$ 项的缺口全部相同，且其后再无正缺口。两边都是整数，严格性还能多省 1，故 $g_1=h^2$ 也成立。
+If $g_1\ge h^2+1$, the right-hand side is at most $h-1$, and the left-hand side is a multiple of $h$, so $p_i\le D-g_i$. If the positive deficits take at least two sizes, the area bound above is strict. Equality would require all of the first $i$ deficits to be equal and every subsequent deficit to be zero. Both sides are integers, so strictness saves another unit, covering the case $g_1=h^2$ as well.
 
-剩余缺口 $g\le h$ 的任务按期限从短到长，依次使用剩余最早的行。每个长区间端点都在其自身的期限内，且这些任务是期限最短的一段，故删去它们后余下行仍有足够的合格位置。在 $v\le0$ 处，小缺口的区间均未开始。在 $1\le v\le h$，其可能覆盖 $v$ 的端点均在 $[h+1,v+h]$ 中，最多 $v$ 个。在 $v\ge h$，其端点位于 $(v,v+h]$，最多 $h$ 个。加上先前 $h$ 条轨道，处处满足日期容量。
+Place tasks with remaining deficits $g\le h$ on the earliest remaining rows in increasing deadline order. Each long interval ends within its task's own deadline, and these tasks form a prefix of the shortest deadlines. Removing them therefore leaves enough eligible positions for all remaining rows. At $v\le0$ no small-deficit interval has started. At $1\le v\le h$ the endpoints that could cover $v$ all lie in $[h+1,v+h]$, so there are at most $v$. At $v\ge h$ their endpoints lie in $(v,v+h]$, giving at most $h$. Adding the previous $h$ tracks satisfies the calendar capacity everywhere.
 
-## 2. 最大缺口接近 $2h$ 时的构造
+## 2. A construction for maximum deficit close to $2h$
 
-若 $g_1\le2h$，任何满足行资格的期限分派都成功。在 $v<0$ 时，可覆盖 $v$ 的端点在 $[h+1,v+2h]$ 内，最多 $h$ 个。在 $0\le v<h$ 时至多 $h+v$ 个，之后至多 $2h$ 个。
+If $g_1\le2h$, every assignment respecting row eligibility succeeds. For $v<0$, endpoints that can cover $v$ lie in $[h+1,v+2h]$, giving at most $h$. For $0\le v<h$ there are at most $h+v$, and thereafter at most $2h$.
 
-**定理。** $G=g_1=2h+1$ 时，密度至多 1 足以给出完整排程。记 $a=D-G$，缺口 $G$ 和 $G-1$ 的任务数分别为 $x,y$。从密度式中仅保留这两项，得 $2x+2y\le a+1$，另有 $2x\le a$。后一个不等式来自 $(2h+1)x/a\le h$。
+**Theorem.** When $G=g_1=2h+1$, density at most 1 suffices for a complete schedule. Write $a=D-G$ and let $x,y$ be the respective task counts for deficits $G$ and $G-1$. Retaining just these two terms in the density formula gives $2x+2y\le a+1$. We also have $2x\le a$, which follows from $(2h+1)x/a\le h$.
 
-若 $x\le h$，给最早 $x$ 个明确合格的行放缺口 $G$，其余任务按序放置。若 $x>h$，先在行 $h+1,\ldots,2h$ 放缺口 $G$，接着用 $x-h$ 对相邻行，每对先放一个缺口至多 $G-2$ 的任务，再放一个 $G$。最后一个端点是 $2x\le a$。
+If $x\le h$, place deficit $G$ on the earliest $x$ explicitly eligible rows and place the remaining tasks in order. If $x>h$, first put deficit $G$ on rows $h+1,\ldots,2h$, then use $x-h$ pairs of adjacent rows. In each pair place a task of deficit at most $G-2$ followed by one of deficit $G$. The last endpoint is $2x\le a$.
 
-此前用作前驱的 $x-h$ 个任务选缺口至多 $G-2$ 的任务中期限最短者。这种任务有足够多个，因为 $2x+y\le a+1\le D$。剩余任务按期限顺序领剩余最早的行。对任何期限阈值 $d'\ge a+1$，如果所有已固定任务均可用 $d'$，原有的行数支配关系在删去它们之后仍成立。如果尚有前驱的期限超过 $d'$，则所有期限不超过 $d'$ 的剩余任务都属于缺口 $G-1$，至多为 $y$ 个。此时剩下的不晚于 $d'$ 的行数至少为 $a+1-2x\ge y$。因此资格条件也都满足。
+Choose the $x-h$ tasks serving as predecessors from among the shortest deadlines with deficit at most $G-2$. There are enough such tasks since $2x+y\le a+1\le D$. Assign the remaining tasks to the earliest remaining rows in deadline order. For any deadline threshold $d'\ge a+1$, if every fixed task is eligible at $d'$, the original row-count dominance still holds after their removal. If some predecessor has deadline greater than $d'$, all remaining tasks with deadlines at most $d'$ have deficit $G-1$, and there are at most $y$. At least $a+1-2x\ge y$ remaining rows are no later than $d'$. This proves all eligibility conditions.
 
-对任一 $v<0$，覆盖 $v$ 的区间至多有 $h$ 个。对 $v\ge0$，若超过日期容量，就要求行 $p=v+G$ 存在且其缺口恰为 $G$，并且从 $\max(h+1,v+1)$ 到 $p$ 的所有行都覆盖 $v$。当 $p\le2h$ 时有 $v<0$。否则 $p-1$ 是安排好的前驱行，其缺口至多 $G-2$，其区间在 $v$ 之后才开始。故没有超载日。
+For any $v<0$, at most $h$ intervals cover $v$. For $v\ge0$, exceeding capacity would require row $p=v+G$ to exist with deficit exactly $G$, and every row from $\max(h+1,v+1)$ through $p$ to cover $v$. When $p\le2h$, we have $v<0$. Otherwise $p-1$ is a designated predecessor row with deficit at most $G-2$, whose interval starts only after $v$. Thus no date is overloaded.
 
-## 3. 最大期限只比任务数大一或大二
+## 3. Maximum deadline one or two greater than the task count
 
-**推论。** 当 $D=n+1$ 或 $D=n+2$ 且 $\rho\le1$ 时，无论有多少种期限，都有完整排程。
+**Corollary.** If $\rho\le1$ and either $D=n+1$ or $D=n+2$, a complete schedule exists for any number of distinct deadlines.
 
-单一连续簇时，第 1、2 节已覆盖 $h=1,2$ 的每个整数 $g_1$。若 $D\ge2n$，这里 $n\le2$，可以直接使用两期限结论。其余情形按任务升序排列期限 $d_i$。若 $D>n$ 且密度至多 1，必有 $d_i\ge i+1$，否则前 $i$ 项的密度已达到 1 且余下还有任务。故规范预留日至少为 $i+1$。当 $D=n+1$ 时只能连续。当 $D=n+2$ 且有断档时，必有某个 $m<n$ 满足 $d_m=m+1$。密度条件给出
+For a single consecutive block, Sections 1 and 2 cover every integer $g_1$ for $h=1,2$. If $D\ge2n$, then $n\le2$ here and the two-deadline result applies directly. In all other cases, sort the task deadlines as $d_i$. If $D>n$ and the density is at most 1, then $d_i\ge i+1$, since otherwise the first $i$ terms already have density 1 with tasks still remaining. Thus the canonical reserved days are at least $i+1$. When $D=n+1$, they must be consecutive. When $D=n+2$, a gap forces $d_m=m+1$ for some $m<n$. The density condition gives
 
 $$
 \frac m{m+1}+\frac{n-m}{n+2}\le1,\qquad m(n-m-1)\le2.
 $$
 
-若尾段至少有两个任务，则 $n\le4$，已有任意期限的小规模结论。若仅有一个尾任务，则 $D=m+3$，其余 $m$ 个任务满足
+If the tail has at least two tasks, then $n\le4$, within the known small-instance result for arbitrary deadlines. If there is just one tail task, then $D=m+3$ and the other $m$ tasks satisfy
 
 $$
 \sum_{i\le m}\frac{m+1-d_i}{d_i}
 \le(m+1)\left(1-\frac1{m+3}\right)-m=\frac2{m+3}.
 $$
 
-所以 $\sum_{i\le m}(m+1-d_i)\le2(m+1)/(m+3)<2$。前 $m$ 项只有 $m,m+1$ 两种可能，再加尾任务，全实例至多三个期限，由三期限定理可排。[三期限定理](cycle_rounding.md)
+Hence $\sum_{i\le m}(m+1-d_i)\le2(m+1)/(m+3)<2$. The first $m$ terms have just two possible deadlines $m,m+1$, so even with the tail task there are at most three deadlines. The three-deadline theorem gives a schedule. [Three-deadline theorem](cycle_rounding.md)
 
-## 4. 任务数大于 $h^2$ 时合并所有簇
+## 4. Merging all blocks for task counts greater than $h^2$
 
-**定理。** 对任意期限种数，若 $n<D=n+h<2n$，$\rho\le1$ 且 $n>h^2$，则有完整排程。
+**Theorem.** For any number of distinct deadlines, if $n<D=n+h<2n$, $\rho\le1$, and $n>h^2$, there is a complete schedule.
 
-使用单簇时钟构造中较弱的假设。若最大期限被截为 $D'=n+j$，且每项满足 $d'_i\ge i+j$，则规范预留日为 $[j+1,D']$。只要对所有 $d'_i<n$ 成立
+Use the weaker assumptions of the single-block clock construction. If we cap the maximum deadline at $D'=n+j$ and each entry satisfies $d'_i\ge i+j$, the canonical reserved days are $[j+1,D']$. A schedule exists whenever, for every $d'_i<n$,
 
 $$
 \sum_{\ell\le i}(D'-d'_\ell)\le j d'_i,
 $$
 
-就能排好。该前缀条件恰好保证时钟端点不晚于任务期限。其余负载和行资格的证明同单簇构造。[原始时钟与右移端点](clock_progress.md#任意长度的单个连续预留日簇)
+holds. This prefix condition guarantees exactly that clock endpoints occur no later than task deadlines. The rest of the proof of the load and row eligibility bounds is the same as in the single-block construction. [Original clock and rightward shifts of endpoints](clock_progress.md#a-single-block-of-consecutive-reserved-days-of-arbitrary-length)
 
-设 $j=\min_i(d_i-i)$，取达到此最小值的下标 $m$，写 $w=n-m$。密度保证 $j\ge1$。若 $j=h$，已经是单簇。以下 $j<h$，故 $m<n$。用前段最大期限 $m+j$ 和尾段最大期限 $D$ 估算密度，得到
+Set $j=\min_i(d_i-i)$, choose an index $m$ attaining this minimum, and write $w=n-m$. Density guarantees $j\ge1$. If $j=h$, we already have a single block. Henceforth $j<h$, so $m<n$. Estimating density using maximum deadline $m+j$ in the prefix and $D$ in the tail gives
 
 $$
 \frac m{m+j}+\frac wD\le1,\qquad m(w-j)\le jh .
 $$
 
-若 $w\ge j+1$，则 $(m-1)(w-j-1)\ge0$ 导致 $n=m+(w-j)+j\le jh+j+1\le h^2$，矛盾。故 $w\le j$ 且 $d_m=m+j\ge n$。令 $D'=n+j$，每个期限改为 $d'_i=\min(d_i,D')$，其行资格均满足 $d'_i\ge i+j$。
+If $w\ge j+1$, then $(m-1)(w-j-1)\ge0$ implies $n=m+(w-j)+j\le jh+j+1\le h^2$, a contradiction. Thus $w\le j$ and $d_m=m+j\ge n$. Set $D'=n+j$ and replace each deadline with $d'_i=\min(d_i,D')$. All row eligibility conditions $d'_i\ge i+j$ hold.
 
-对一个重前缀 $d'_i=d_i<n$，必有 $i<m$。原密度条件 $\sum_\ell(D-d_\ell)/d_\ell\le h$ 给出 $i(h+1)/(n-1)\le h$，因此 $n-i\ge D/(h+1)>h$，进而 $m-i\ge h-j$。由 $D'\rho-n\le j$ 和 $D'-d_m=w$ 可得
+For a heavy prefix $d'_i=d_i<n$ we must have $i<m$. The original density condition $\sum_\ell(D-d_\ell)/d_\ell\le h$ gives $i(h+1)/(n-1)\le h$, so $n-i\ge D/(h+1)>h$ and then $m-i\ge h-j$. From $D'\rho-n\le j$ and $D'-d_m=w$ we obtain
 
 $$
 \sum_{\ell\le i}\frac{D'-d_\ell}{d_\ell}
@@ -95,4 +95,4 @@ $$
 \le j .
 $$
 
-其中 $i<\ell\le m$ 每项至少为 $w/(m+j)$。其余 $w$ 个尾任务每项至少为 $-(h-j)/D$。前 $i$ 个缺口非负且期限至多为 $d_i$，故所需的前缀面积界成立。单簇构造给出截短期限后的排程，它也满足所有原期限。
+where each term of $i<\ell\le m$ is at least $w/(m+j)$. Each of the remaining $w$ tail tasks contributes at least $-(h-j)/D$. The first $i$ deficits are nonnegative and their deadlines are at most $d_i$, so the required prefix area bound holds. The single-block construction gives a schedule for the capped deadlines, which also meets every original deadline.

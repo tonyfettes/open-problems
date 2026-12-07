@@ -1,33 +1,33 @@
-# 均匀留空在两个临界重数上都可能失败
+# Evenly spaced vacancies can fail at both critical multiplicities
 
-设普通期限分别为 $d,f$，重数分别为 $m,n$，另有一项期限为 $e$ 的任务 $X$。把短任务各固定在一个模 $d$ 的余数上，访问前三轮。令 $r=d-m$。若前 $3d$ 天的空位尽量均匀分布，允许任意循环平移，并在短任务结束后放开全部日期，[均匀日历的定理](separated_period_outlier.md)覆盖 $n\le C-3$，其中 $C=\lceil fr/d\rceil$。密度保证 $n<C$。下面两个构造解释了余下两个重数的困难。
+Let the ordinary deadlines be $d,f$ with multiplicities $m,n$, and let the exceptional task with deadline $e$ be $X$. Assign each short task a residue modulo $d$ for its first three rounds of visits. Put $r=d-m$. If vacancies during the first $3d$ days are spaced as evenly as possible, allowing any cyclic shift and releasing all dates once the short tasks finish, the [balanced-calendar theorem](separated_period_outlier.md) covers $n\le C-3$, where $C=\lceil fr/d\rceil$. Density gives $n<C$. The following constructions explain the difficulty at the two remaining multiplicities.
 
-## $n=C-1$ 的无穷族
+## An infinite family with $n=C-1$
 
-取任意整数 $h\ge1$，令
+For any integer $h\ge1$, take
 
 $$
   d=10h,\quad m=10h-2,\quad f=19h,\quad n=3,\quad
   e=\lceil95h/4\rceil .
 $$
 
-这是给定普通任务后密度允许的最紧整数 $e$，因为 $1-m/d-n/f=4/(95h)$。当 $4\mid h$ 时密度恰为一。这里 $r=2$ 且 $C=4$。短任务在第 $30h$ 天前全部完成。在此前，任何均匀的两条空列给出的日期必为 $u_j=p+(j-1)5h$，其中 $1\le p\le5h$ 且 $1\le j\le6$。
+This is the tightest integer $e$ allowed by density for these ordinary tasks, since $1-m/d-n/f=4/(95h)$. When $4\mid h$ the density is exactly one. Here $r=2$ and $C=4$. The short tasks finish by day $30h$. Until then, any two evenly spaced vacant columns give dates $u_j=p+(j-1)5h$ with $1\le p\le5h$ and $1\le j\le6$.
 
-三项长期限任务都要在第 4 个空位或更早首访。$X$ 要在第 5 个空位或更早首访。若某项长任务在第 1 或第 2 个空位访问后还有访问待做，最迟三个空位后就须回访，因为 $4\cdot5h>19h$，且这两种情况下等到第 $30h+1$ 天也已超期。按 $X$ 首访占的空位 $i$ 分情况。
+All three long tasks must start by vacancy 4, and $X$ must start by vacancy 5. A long task visited at vacancy 1 or 2 that needs another visit must return within three vacancies since $4\cdot5h>19h$, and in either case day $30h+1$ is already too late. Split according to the vacancy used by $X$ for its first visit, indexed by $i$.
 
-* $i=2,3,4$ 时，前四个空位的其余三个必须各作一次长任务首访，而占第 1 个空位的任务也需要在第 4 个空位之前或当日回访。
-* $i=1$ 时，三项长任务在第 2、3、4 个空位首访，第 2 个空位的任务还要占第 5 个空位。由于 $e\le24h<25h$，$X$ 也必须在第 5 个空位或更早回访。
-* $i=5$ 时，在前四个空位内三项长任务均已开始，均未结束，否则需要至少五次访问。其中至少一项最后一次访问在第 2 个空位或更早，它无法等到第 6 个空位。
+* If $i=2,3,4$, the other three of the first four vacancies must start distinct long tasks, and the task at vacancy 1 also needs a return by vacancy 4.
+* If $i=1$, the three long tasks start at vacancies 2, 3 and 4. The task at vacancy 2 also needs vacancy 5. Since $e\le24h<25h$, $X$ too must return by vacancy 5.
+* If $i=5$, all three long tasks have started by vacancy 4 and none has finished, as that would require at least five visits. At least one task was last visited at or before vacancy 2 and cannot wait until vacancy 6.
 
-同一实例只需把两条空列移到 $2h,3h\pmod{10h}$ 就能排。令三项长任务为 $B,C,D$，前三轮的六个空位依次写 $B,C,D,B,C,X$。短任务完成后的六天写 $D,B,C,D,X,X$。长任务 $C$ 的首次回访间隔恰为 $19h$，$D$ 的首次回访间隔为 $18h+1$。$B$ 的两次回访间隔为 $11h,17h+2$。$X$ 的首访在第 $23h$ 天，回访间隔为 $7h+5,1$。这些日期和间隔对 $h=1$ 也成立。
+Moving the vacant columns to $2h,3h\pmod{10h}$ gives a schedule for the same instance. Name the long tasks $B,C,D$ and fill the six vacancies in the first three rounds with $B,C,D,B,C,X$ in order. Use the six days after the short tasks finish for $D,B,C,D,X,X$. The first return gap for $C$ is exactly $19h$, and for $D$ it is $18h+1$. The two return gaps for $B$ are $11h,17h+2$. Task $X$ starts on day $23h$ and has return gaps $7h+5,1$. These dates and bounds also hold for $h=1$.
 
-## $n=C-2$ 的无穷族
+## An infinite family with $n=C-2$
 
-取 $d=24h,m=24h-4,f=39h,n=5,e=26h$，其中 $h\ge1$。三种期限互异，密度恰为一，$C=7$。在均匀日历中，短任务结束前的十二个空位相隔 $6h$ 天。五项长任务必须在第 7 个空位或更早首访，$X$ 必须在第 5 个空位或更早首访。因此到第 7 个空位为止，长任务至多得到一次首访以外的访问，五项都尚未完成。
+Take $d=24h,m=24h-4,f=39h,n=5,e=26h$ with $h\ge1$. The three deadlines are distinct, the density is exactly one and $C=7$. The balanced calendar spaces its twelve vacancies before the short tasks finish by $6h$ days. The five long tasks must start by vacancy 7 and $X$ by vacancy 5. Thus by vacancy 7 the long tasks have received at most one return visit and all five are unfinished.
 
-考虑按空位序号计的三个窗口 $[2,7],[3,8],[4,9]$。每个窗口都必须包含五项长任务。否则，缺席的那一项已在窗口开始之前首访且尚未完成，等到窗口结束以后再回访，间隔至少为 $7\cdot6h>39h$。这些窗口都在短任务结束之前。每个窗口于是至多容纳一次 $X$。然而 $26h<5\cdot6h$，$X$ 的相邻两次访问最多相隔四个空位。若它在第 2 至第 5 个空位首访，最先的两访必同属上述某个窗口；若它在第 1 个空位首访，则后两访必同属某个窗口。故所有均匀相位都失败。
+Consider the three windows of vacancy indices $[2,7],[3,8],[4,9]$. Each must contain all five long tasks. Indeed, an absent task must have started before the window and still be unfinished. Returning after the window would give a gap of at least $7\cdot6h>39h$. All these windows precede completion of the short tasks. Each therefore contains at most one visit to $X$. Yet $26h<5\cdot6h$, so consecutive visits to $X$ are at most four vacancy indices apart. If its first visit is at vacancy 2 through 5, one of these windows contains its first two visits. If it starts at vacancy 1, one contains its last two visits. Every balanced phase therefore fails.
 
-改用模 $24h$ 的四条空列 $4h,8h,11h,15h$，将前三个空位全部给 $X$。五项长任务的日期可以直接取为
+Instead, modulo $24h$ take the four vacant columns $4h,8h,11h,15h$ and give the first three vacancies to $X$. The five long tasks can use the dates
 
 $$
 \begin{aligned}
@@ -36,22 +36,22 @@ $$
 \end{aligned}
 $$
 
-前 $72h$ 天列出的日期恰好占满这四条空列的前三轮。五项长任务均在 $39h$ 天内首访，最大回访间隔为 $\max(37h+2,33h+5)\le39h$。
+The listed dates in the first $72h$ days exactly fill these four columns for three rounds. All five long tasks start within $39h$ days, and the largest return gap is $\max(37h+2,33h+5)\le39h$.
 
-## 小例子与有限复核
+## A small example and finite verification
 
-取 $d=6,m=2,f=10,n=5,e=7$，密度为 $41/42$。这里 $r=4,C=7$。均匀留空要求两个短任务的列相隔三个位置，只有 $\{1,4\},\{2,5\},\{3,6\}$ 三种情况。对每种情况，枚举 $X$ 的日期，再允许五项长任务使用任意合法三元组，均无解。把短任务放在第 5、6 列，令 $X$ 在第 7、14、21 天访问，五项长任务就可以用
+Take $d=6,m=2,f=10,n=5,e=7$ with density $41/42$. Here $r=4,C=7$. Balanced vacancies require the two short-task columns to be three positions apart, leaving just the three possibilities $\{1,4\},\{2,5\},\{3,6\}$. In each case enumerate the dates for $X$ and allow the five long tasks any legal triples. No solution exists. Put the short tasks in columns 5 and 6 instead and visit $X$ on days 7, 14 and 21. The five long tasks can use
 
 $$
 (1,2,3),\quad(4,13,15),\quad(8,16,22),\quad(9,19,23),\quad(10,20,24).
 $$
 
-有限检查可以允许任意空日。为此只需枚举最早的 $3(n+1)$ 个空位。若一个排程跳过其中的空位 $s$，取所有非短任务最后使用的日期 $t>s$。将占用 $t$ 的任务的前两访和 $s$ 排序，仍然是合法的三访。如果 $s$ 在旧首访之前，新增间隔至多是旧首访日；如果在前两访之间，它将合法间隔分成两段；如果在旧中访之后，最后一段变短。反复替换就会占满这段空位前缀。[完整枚举与排程复核](../scripts/check_balanced_obstruction.py)
+The finite check can allow arbitrary idle days. It suffices to enumerate the first $3(n+1)$ vacancies. If a schedule skips a vacancy $s$ in this prefix, let $t>s$ be the latest date used by any non-short task. Take the first two visits of the task occupying $t$, add $s$, and sort the three dates. The resulting visits are legal. If $s$ precedes the old first visit, the new gap is bounded by the old first-visit date. Between the first two visits it splits a legal gap, and after the old middle visit it shortens the last gap. Repeating this replacement fills the prefix. [Exhaustive check and schedule verification](../scripts/check_balanced_obstruction.py)
 
-还有一个可以直接排除的端点。设 $f<3d$ 且 $n=3r-1$，则 $f=3d-s$，$s$ 为正整数。密度给出 $rs<d$ 及
+One more endpoint can be excluded directly. Suppose $f<3d$ and $n=3r-1$. Write $f=3d-s$ with $s$ a positive integer. Density gives $rs<d$ and
 
 $$
  e\ge\frac{3d-s}{1-rs/d}=3d+\frac{(3r-1)s}{1-rs/d}.
 $$
 
-若 $s\ge2$，右边至少为 $3d+6r-2=3(m+n)+1$，可以先排完两类普通任务，再连续排 $X$ 三次。$s=1$ 已由[近整数倍构造](near_harmonic_outlier.md)覆盖。另一方面，若 $n\le r$，则 $m+n\le d$，除 $X$ 外所有期限都至少为任务总数减一，[第二小期限定理](second_minimum.md)即适用。因此在两种普通期限加一项例外的模型中，剩余候选必须同时满足 $f<3d$、$r+1\le n\le3r-2$ 和 $n\in\{C-2,C-1\}$。
+If $s\ge2$, the right-hand side is at least $3d+6r-2=3(m+n)+1$. Schedule both ordinary classes first, then visit $X$ on three consecutive days. The case $s=1$ follows from the [near-integer-ratio construction](near_harmonic_outlier.md). On the other hand, if $n\le r$, then $m+n\le d$, and every deadline except that of $X$ is at least the total number of tasks minus one. The [second-smallest-deadline theorem](second_minimum.md) applies. The remaining candidates with two ordinary deadlines and one exception must therefore satisfy $f<3d$, $r+1\le n\le3r-2$ and $n\in\{C-2,C-1\}$ simultaneously.

@@ -1,38 +1,38 @@
-# 单位密度反例必须含有稀少的期限类
+# A unit-density counterexample must contain a rare deadline class at large scales
 
-设 $a$ 为最小期限，$m_d$ 为期限 $d$ 的任务数，只在 $m_d>0$ 的类型上取最小值。
+Let $a$ be the minimum deadline and $m_d$ the number of tasks with deadline $d$. Minima over classes use only those with $m_d>0$.
 
-**定理一。** 给定 $\sigma>0$，若每类贡献的密度均满足 $m_d/d\ge\sigma$，则密度至多 1、$a$ 充分大的实例均有 3-Visits 排程。无需限制期限跨度，也无需假定不同期限之间相隔足够多天。因此，沿任何 $a\to\infty$ 的单位密度反例序列，$\min_d m_d/d\to0$。
+**Theorem 1.** Fix $\sigma>0$. If every class contributes density $m_d/d\ge\sigma$, then every instance of density at most 1 with sufficiently large $a$ has a 3-Visits schedule. Neither a bounded deadline ratio nor a minimum separation between distinct deadlines is required. Thus along any sequence of unit-density counterexamples with $a\to\infty$, we have $\min_d m_d/d\to0$.
 
-**证明。** 类数 $q\le1/\sigma$。[先前的集中与构造结果](separated_deadlines.md)把足够大时所有尚可能不可排的实例限制在两个中心 $2g,3g$ 各自的 $O_\sigma(1)$ 天内，且两组均非空。这里 $g$ 可取为整数，舍入尺度仅使宽度增加常数。两组分别有至少 $\sigma a$ 个任务。由[同时允许两组波动的六行构造](two_three_frame.md)，当 $a$ 足够大时这些实例也可排。证明中所有充分大条件都来自显式的有限不等式，截断值可有效求取。
+**Proof.** The number of classes satisfies $q\le1/\sigma$. The [preceding concentration and construction results](separated_deadlines.md) restrict all sufficiently large potential counterexamples to within $O_\sigma(1)$ days of two centers $2g,3g$, both occupied. We may take $g$ integral since rounding the scale adds only a constant to the width. Each group has at least $\sigma a$ tasks. The [six-row construction allowing both groups to vary](two_three_frame.md) schedules these instances for sufficiently large $a$. All size requirements come from explicit finite inequalities, so the cutoff is computable.
 
-**定理二。** 对任意给定的正有理数 $\sigma$，上述子类在**全部规模**的单位密度猜想是可判定的。
+**Theorem 2.** For every fixed positive rational $\sigma$ the unit-density conjecture for this subclass is decidable **at all scales**.
 
-取一个任务数最少的反例，期限种类写成 $d_1<\cdots<d_q$。若相邻两类满足 $D=d_{j+1}\ge3d_j$，设前 $j$ 类共有 $i$ 项，密度为 $r$。有 $i\le d_j r$，故 $Dr\ge3i$。尾段非空意味着 $r<1$，所以 $D>3i$。用前 $3i$ 天先排完前段，后段的期限统一收紧为 $d-3i$。其密度至多
+Choose a counterexample with the fewest tasks and write its distinct deadlines as $d_1<\cdots<d_q$. If two adjacent classes satisfy $D=d_{j+1}\ge3d_j$, suppose the first $j$ classes have $i$ tasks of density $r$. Then $i\le d_j r$ and hence $Dr\ge3i$. The nonempty suffix implies $r<1$, thus $D>3i$. Use the first $3i$ days for the prefix and uniformly tighten suffix deadlines to $d-3i$. The suffix density is at most
 $$
  (1-r)D/(D-3i)\le1 .
 $$
-两段均保留完整的期限类，且后段收紧提高每一类的密度份额。因此两段都仍属于同一子类，任务数更少，必可排。拼接得到矛盾。这给出最小反例的 $d_q\le3^{q-1}a$。定理一限制 $a$，$q\le1/\sigma$，而任务数 $n\le d_q$。由此只需枚举有界的正整数输入并精确检验其访问词。这里没有执行这个一般的有限枚举。
+Both parts retain whole deadline classes and tightening the suffix increases each class's density contribution. Both parts stay in the subclass and have fewer tasks, so both have schedules. Concatenating gives a contradiction. Thus a minimal counterexample satisfies $d_q\le3^{q-1}a$. Theorem 1 bounds $a$, we have $q\le1/\sigma$, and the number of tasks satisfies $n\le d_q$. It suffices to enumerate bounded positive integer inputs and check their visit words exactly. This general finite enumeration has not been carried out here.
 
-## 不保证每类密度时的重数估计
+## A multiplicity estimate without a per-class density bound
 
-**定理三。** 给定 $B\ge1$。任何 $d_{\max}\le Ba$ 的单位密度反例都有一个期限类，其重数
+**Theorem 3.** Fix $B\ge1$. Every unit-density counterexample with $d_{\max}\le Ba$ has a deadline class of multiplicity
 $$
  m_*:=\min_d m_d\le C_B(qa)^{2/3},
 $$
-其中 $C_B$ 只依赖 $B$。特别地，此类反例必有 $m_*\le C'_B a^{4/5}$。对整个猜想的任务数最少的反例可取 $B=42$。[最小反例的跨度界](minimal_counterexample.md)
+where $C_B$ depends only on $B$. In particular every such counterexample has $m_*\le C'_B a^{4/5}$. For a counterexample with the fewest tasks to the full conjecture one can take $B=42$. [Minimal-counterexample span bound](minimal_counterexample.md)
 
-由[逐日配额舍入及其对偶](quota_rounding.md)，反例具有一组日期价格，各类的非负缺口 $b_d$ 满足
+By [daily quota rounding and its dual](quota_rounding.md), a counterexample admits day prices with nonnegative class deficits $b_d$ satisfying
 $$
  \sum_d (m_d/d)b_d<4q/(3a),\qquad
  b_d\le4Bq/(3m_*) .
 $$
-反设 $m_*>C_B(qa)^{2/3}$。始终有 $q\le n\le Ba$，故 $q/m_*=O_B(1/C_B)$，可令全部缺口小于[有限比例稳定性引理](harmonic_concentration.md#一对低缺口期限的比值)所用的绝对阈值。也可假设 $a$ 足够大，因为 $a$ 有界时单独加大 $C_B$ 即可。现在直接用实际日期，对最小期限 $a$ 及任何其他期限应用该引理。全部 $d$ 与 $a\{1,2\}$ 或 $a\{1,3/2,3\}$ 中相应位置相距至多 $O_B(qa/m_*)$ 天；同一实例共用一个模板。将中心尺度舍入为整数后可统一取宽度
+Suppose instead $m_*>C_B(qa)^{2/3}$. Since $q\le n\le Ba$, we have $q/m_*=O_B(1/C_B)$, so all deficits can be made smaller than the absolute threshold in the [finite ratio stability lemma](harmonic_concentration.md#ratios-between-two-deadlines-with-small-deficits). We may take $a$ sufficiently large, since bounded $a$ can be handled by increasing $C_B$. Apply the lemma directly on actual days to the minimum deadline $a$ and every other deadline. Every $d$ is within $O_B(qa/m_*)$ days of the corresponding position in either $a\{1,2\}$ or $a\{1,3/2,3\}$, with one template for the entire instance. Rounding the central scale to an integer gives a common width of
 $$
  w\le c_B(1+qa/m_*).
 $$
-在一个中心时，若 $a<n$，则 $a<n\le d_{\max}$，所以各期限到 $n$ 的距离也是 $O(w)$。因 $n\ge m_*$ 且 $m_*\gg_B w$，应用[单组构造](single_cluster_frame.md)；若 $n\le a$ 直接轮转。
+With one center, if $a<n$ then $a<n\le d_{\max}$, so all deadlines are within $O(w)$ of $n$. Since $n\ge m_*$ and $m_*\gg_B w$, apply the [single-group construction](single_cluster_frame.md). If $n\le a$ use round robin directly.
 
-对每个非空中心，至少有 $m_*$ 项任务。选大 $C_B$，有 $m_*\ge C(w+1)^2$，其中 $C$ 可超过以下各构造中的绝对常数。这来自 $m_*^3>C_B^3(qa)^2$。此外 $a\ge m_*/B$，故也可保证 $a\ge C'(w+1)^2$。依次应用[两倍期限](binary_bands.md)、[二比三期限](two_three_frame.md)或[包含最短与三倍最长两端的构造](fully_perturbed_tiers.md)，涵盖两个模板的全部非空子集。每种情况都产生排程，证明了第一个界。
+Each occupied center has at least $m_*$ tasks. Choosing $C_B$ large gives $m_*\ge C(w+1)^2$, with $C$ as large as the absolute constants in the constructions below require. This follows from $m_*^3>C_B^3(qa)^2$. Also $a\ge m_*/B$, so we can ensure $a\ge C'(w+1)^2$. The constructions for [double deadlines](binary_bands.md), [deadlines in ratio two to three](two_three_frame.md), and [both the shortest and triple-length extremes](fully_perturbed_tiers.md) cover all occupied subsets of the two templates. Each produces a schedule, proving the first bound.
 
-最后 $q m_*\le n\le Ba$，所以 $m_*\le C_B(Ba^2/m_*)^{2/3}$，即得第二个界。
+Finally $q m_*\le n\le Ba$ gives $m_*\le C_B(Ba^2/m_*)^{2/3}$, yielding the second bound.

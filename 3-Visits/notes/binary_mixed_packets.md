@@ -1,20 +1,20 @@
-# 同时约束两次位移和首末位移的三个排列
+# Three permutations with bounds on successive and overall displacements
 
-给每个真实符号一个整数 $s_i$，给每个虚拟符号一个整数 $v_i$，绝对值均至多 $W\ge1$。要将全部符号排成三个排列，每个真实符号的两次名次增量都不超过 $s_i$，每个虚拟符号的首末名次增量不超过 $v_i$。置
+Give every real symbol an integer $s_i$ and every virtual symbol an integer $v_i$, all of absolute value at most $W\ge1$. We seek three permutations of all symbols such that each real symbol increases its rank by at most $s_i$ on either step and each virtual symbol increases its rank by at most $v_i$ overall. Put
 $$
 N=2\sum_i s_i+\sum_i v_i .
 $$
-**引理。** 若 $N\ge100(W+1)^4$，这样的三个排列存在。[构造程序中的 `packet_rows`](../scripts/check_binary_mixed_packets.py)
+**Lemma.** If $N\ge100(W+1)^4$, such permutations exist. [Construction routine `packet_rows`](../scripts/check_binary_mixed_packets.py)
 
-将真实符号的带符号容量记为 $2s_i$，虚拟符号的记为 $v_i$。只需处理正容量 $P$ 和负容量 $-Q$ 的相配符号。先从容量为 $2s$ 的每种正真实符号中预留至多 $J=W(W+1)/2$ 项，不足时全部预留。对每对正负类型，从剩余项中尽量取出“$Q$ 项正符号及 $P$ 项负符号”的整批。以下将这两个列表记作 $D,B$。
+Give real symbols signed capacities $2s_i$ and virtual symbols signed capacities $v_i$. It suffices to match positive capacity $P$ with negative capacity $-Q$. For each positive real type with capacity $2s$, first reserve up to $J=W(W+1)/2$ symbols, or all of them if fewer exist. For each pair of opposite-sign types, extract as many whole batches of $Q$ positive and $P$ negative symbols as possible from the unreserved symbols. Denote these lists by $D,B$.
 
-* 两者皆虚拟时，三行分别取 $DB,DB,BD$。各项的首末增量恰为 $P,-Q$。
-* 正项真实、负项虚拟时，将 $B=B_1B_2$ 等分，中间行改为 $B_1DB_2$。正项每次右移 $P/2$。
-* 正项虚拟、负项真实时，将 $D=D_1D_2$ 等分，中间行改为 $D_1BD_2$。负项每次左移 $Q/2$。
-* 两者皆真实时写 $P=2s,Q=2q$。每一批拆成两组，每组含 $q$ 个正符号、$s$ 个负符号。对同一对类型的所有组共用一份 $q$ 项的预留正符号。用[三行中的连续交换](fixed_width_packets.md)排列，每个负项两次各左移 $q$，每个正项每次至多右移 $s$。每种正真实类型需用的预留总数至多 $\sum_{q=1}^W q=J$。若它能参与一整批，则预留后还有这种符号，说明最初为它留足了 $J$ 项。
+* If both types are virtual, take rows $DB,DB,BD$. The respective overall displacements are exactly $P,-Q$.
+* If the positive type is real and the negative virtual, split $B=B_1B_2$ equally and use $B_1DB_2$ for the middle row. Each positive symbol moves right by $P/2$ per step.
+* If the positive type is virtual and the negative real, split $D=D_1D_2$ equally and use $D_1BD_2$ for the middle row. Each negative symbol moves left by $Q/2$ per step.
+* If both types are real, write $P=2s,Q=2q$. Split each batch into two groups, each with $q$ positive and $s$ negative symbols. All groups of this pair of types share one reserve of $q$ positive symbols. Use [successive exchanges in three rows](fixed_width_packets.md). Every negative symbol moves left by $q$ twice, and every positive symbol moves right by at most $s$ per step. The total reserve needed per positive real type is at most $\sum_{q=1}^W q=J$. If it participates in a whole batch, some symbols were left after reserving, so its original reserve was the full $J$.
 
-各段三行等长，可直接依次连接。记处理完所有类型对后，未使用且未预留的正、负容量绝对值总和为 $P_0,D_0$。有 $P_0-D_0\ge N-2J^2$，因为每批恰好耗去相等的正负容量。若某一负类型剩余至少 $2W$ 项，每种正类型就都剩余不足 $2W$ 项，否则这对类型还能取出一批。正类型各自的容量之和至多 $3J$，故 $P_0\le3(2W-1)J$，矛盾。因此 $D_0\le3(2W-1)J$，由 $N$ 的下界得 $P_0\ge 2W D_0$。每项正容量至多为 $2W$，剩余正符号至少有 $D_0$ 项。
+Each segment has equal lengths in all three rows, so concatenate them. After processing all type pairs, let $P_0,D_0$ be the remaining unreserved positive capacity and absolute negative capacity. Then $P_0-D_0\ge N-2J^2$ because each batch consumes equal amounts of both signs. If at least $2W$ symbols of one negative type remain, fewer than $2W$ symbols of every positive type remain, since otherwise another batch of that pair could have been extracted. The sum of the capacities of the distinct positive types is at most $3J$, hence $P_0\le3(2W-1)J$, a contradiction. Therefore $D_0\le3(2W-1)J$, and the lower bound on $N$ gives $P_0\ge 2W D_0$. Each positive capacity is at most $2W$, leaving at least $D_0$ positive symbols.
 
-为一个剩余真实负项 $i$ 取两个各含 $-s_i$ 个正符号的列表 $L,R$，用三行 $LRi,LiR,iLR$。为虚拟负项取 $-v_i$ 个正符号 $L$，用三行 $Li,Li,iL$。每项正符号只需右移一格一次。剩余符号固定不动，完成构造。
+For each remaining negative real symbol $i$ take two lists of $-s_i$ positive symbols called $L,R$ and use rows $LRi,LiR,iLR$. For each negative virtual symbol take $-v_i$ positive symbols as $L$ and use rows $Li,Li,iL$. Each positive symbol moves right by only one position once. Fix all remaining symbols in place to finish.
 
-当长期限任务有 $2r$ 项、短任务有 $m$ 项时，令 $h=m+r$，把期限最长的 $r$ 个长期限任务作为虚拟符号，余下 $r$ 项在第二行的虚拟位置首访。真实符号在三行各出现一次，虚拟符号在第一、三行各出现一次。三行之后依次访问第二行的长任务、第三行的长任务、第二行的长任务，保持各自的行内次序。对 $s_i=d_i-h,v_i=e_i-2h$，三行中的两次短间隔及虚拟符号第一次回访正由上述位移控制。还需处理各行首尾。下面的[两组期限定理](binary_bands.md)通过少数单独安排的任务同时处理首尾和 $N$ 原本很小的输入。
+With $2r$ long tasks and $m$ short tasks, put $h=m+r$. Use the $r$ largest-deadline long tasks as virtual symbols. The remaining $r$ start in the virtual positions of row two. Real symbols occur in every row and virtual symbols in rows one and three. After the three rows, visit the long tasks from row two, then those from row three, then those from row two again, preserving the respective row orders. With $s_i=d_i-h,v_i=e_i-2h$, the displacements bound both short-task gaps in the rows and the first return of each virtual symbol. The row boundaries still need attention. The [two-band theorem](binary_bands.md) places a few tasks individually to handle both the boundaries and inputs whose initial $N$ is small.

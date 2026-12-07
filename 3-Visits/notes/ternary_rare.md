@@ -1,47 +1,47 @@
-# 两个公共期限接近三倍时，吸收任意第三种期限
+# Two common deadlines near a three-to-one ratio accommodate an arbitrary third deadline
 
-**定理。** 设三类任务的期限为 $d,f,e$，重数为 $a,b,k$，令 $w=|f-3d|$。若 $k\ge1$、$a,b\ge20(k+w)$ 且总密度至多为一，则全部任务可以三访。对 $f=3d$ 以及偏差的两个方向使用同一构造，$e$ 可以是任意正整数。特别地，当两类普通任务的重数占 $d$ 的正比例时，定理涵盖 $k+w=o(d)$。[排程程序和逐日核验](../scripts/check_ternary_rare.py)
+**Theorem.** Suppose three deadline classes $d,f,e$ have multiplicities $a,b,k$, and write $w=|f-3d|$. If $k\ge1$, $a,b\ge20(k+w)$, and total density is at most one, every task can receive three visits. The same construction covers $f=3d$ and deviations on either side, with arbitrary positive integer $e$. In particular if both ordinary multiplicities are bounded below by a positive proportion of $d$, the theorem covers $k+w=o(d)$. [Scheduling program and daily verification](../scripts/check_ternary_rare.py)
 
-记 $M=\max(3d,f)$，$D=M-3a-b$。由密度条件，
+Write $M=\max(3d,f)$ and $D=M-3a-b$. By the density condition,
 $$
 3a+b+\frac{Mk}{e}\le \frac{Ma}{d}+\frac{Mb}{f}+\frac{Mk}{e}\le M .
 $$
-因此 $D>0$、$e\ge Mk/D$，且 $e\ge k$。另外，$d\ge a\ge20(k+w)$，故 $2d\le f\le4d$。对两个公共期限各自的空余量，有
+Thus $D>0$, $e\ge Mk/D$, and $e\ge k$. Also $d\ge a\ge20(k+w)$, so $2d\le f\le4d$. The spare capacities for the two common deadlines satisfy
 $$
 d-a\ge db/f\ge b/4\ge5(k+w),\qquad
 f-b\ge fa/d\ge2a.
 $$
 
-## 给第三类安排恰当数目的早期访问
+## Scheduling the required number of early visits to the third class
 
-对第三类的一组任务，选择整数 $t\in\{0,1,2,3\}$ 作为其每项在第 $M$ 天之前及当天的访问次数。若 $t\le2$，在以下三个日期之后依次访问该组的全部任务，组内顺序固定：
+For a group of third-class tasks choose integer $t\in\{0,1,2,3\}$ as the number of visits each receives by day $M$. If $t\le2$, visit all tasks in the group in a fixed order after each of the following three dates,
 $$
 \left\lceil\frac{rM}{t+1}\right\rceil,\qquad r=1,2,3 .
 $$
-若 $t=3$，在最初日期将该组连续轮转三遍。
+If $t=3$, cycle through the group for three consecutive rounds at the start of the calendar.
 
-当 $D\ge3k$ 时全取 $t=3$，首访和间隔都至多为 $k\le e$。当 $D<3k$ 时，令 $j=\lfloor D/k\rfloor$、$s=(j+1)k-D$。最前 $s$ 项取 $t=j$，其余 $k-s$ 项取 $t=j+1$。遇到相同的起始日期，先访问 $t=j$ 的任务。这样在第 $M$ 天及之前，总访问数恰为 $js+(j+1)(k-s)=D$。具体地，各个不等的正起始时刻在取整前相隔至少 $M/6\ge10(k+w)$，每个起始时刻后最多有 $k$ 项任务；日历开头的三轮最多占 $3k$ 天。因此不同日期块互不重叠，且紧挨 $M$ 之后的块全部位于第 $M$ 天以后。
+If $D\ge3k$ use $t=3$ throughout. First visits and gaps are at most $k\le e$. If $D<3k$ set $j=\lfloor D/k\rfloor$ and $s=(j+1)k-D$. Give the first $s$ tasks $t=j$ and the remaining $k-s$ tasks $t=j+1$. At a shared starting date schedule tasks with $t=j$ first. The total visits by day $M$ are exactly $js+(j+1)(k-s)=D$. Indeed distinct positive starting times differ by at least $M/6\ge10(k+w)$ before rounding. At most $k$ tasks follow each start, and the initial three rounds occupy at most $3k$ days. Thus distinct blocks do not overlap, and a block starting immediately after $M$ lies entirely after day $M$.
 
-写 $P=M/(j+1)$。由密度有
+Write $P=M/(j+1)$. Density gives
 $$
 e\ge \frac{Mk}{D}=P+\frac{Ps}{D}\ge P+s,
 $$
-因为 $P\ge M/3\ge d\ge D$。于是前 $s$ 项的首访在 $\lceil P\rceil+s$ 前完成，相邻回访间隔至多 $\lceil P\rceil$。若后组的 $t=j+1$ 为 1 或 2，其三个日期之间的间距和首访至多为 $\lceil M/(j+2)\rceil+k$，这里包括同一日期上前组优先造成的推迟。由 $P-M/(j+2)\ge M/6\ge10(k+w)$，该数也小于 $e$ 的下界 $P$。若 $t=3$，它们均在最初按序轮转三遍。至此第三类的全部访问已经排定。
+since $P\ge M/3\ge d\ge D$. Thus the first $s$ tasks first appear by $\lceil P\rceil+s$ with return gaps at most $\lceil P\rceil$. If the later group's $t=j+1$ equals 1 or 2, its first visits and gaps are at most $\lceil M/(j+2)\rceil+k$, including delays from giving the first group priority at shared starts. Since $P-M/(j+2)\ge M/6\ge10(k+w)$, this is also below $P$, a lower bound for $e$. If $t=3$ the group cycles three times at the start. All third-class visits are now scheduled.
 
-## 给长期限留出首访日
+## Reserving first-visit days for long tasks
 
-令 $h=M-f$。若 $h>0$，便有 $M=3d$ 且 $h=w$。选 $h$ 项短任务，各取一个余数 $x\in\{d-h+1,\ldots,d\}$，分别在 $x,d+x,2d+x$ 访问。每次间隔都是 $d$，第三访都晚于第 $f$ 天。当 $h=0$ 时无须预留。
+Let $h=M-f$. If $h>0$ then $M=3d$ and $h=w$. Select $h$ short tasks, each with its own residue $x\in\{d-h+1,\ldots,d\}$, and visit it on $x,d+x,2d+x$. Every return gap is $d$, and all third visits fall after day $f$. No reservation is needed when $h=0$.
 
-这些短任务日期与第三类访问互不相交。事实上 $h>0$ 时，预留日期只在 $d,2d,3d$ 各自前面的长 $h$ 区间内（含右端点）。第三类的正起始时刻在取整前是 $M/6=d/2$ 的整数倍，实际访问从向上取整后的下一天才开始。同一锚点的访问因此在短任务预留区间之后，不同锚点间有至少 $10(k+w)$ 的距离。最初三轮也早于全部短任务预留日。
+The short reservations are disjoint from third-class visits. For $h>0$, the reserved days lie in the intervals of length $h$ ending at $d,2d,3d$ (inclusive). Positive starting times of the third class are multiples of $M/6=d/2$ before rounding, and visits begin the day after rounding up. Visits at the same anchor therefore follow the short reservations. Different anchors are at least $10(k+w)$ apart. The three initial rounds also precede all short reservations.
 
-在其余日期上，先将剩余 $a-h$ 项短任务轮转三遍，接着将全部 $b$ 项长任务轮转三遍。对普通短任务，从第零天起的每段首访或访间距至多为
+On the other days cycle first through the remaining $a-h$ short tasks three times, then through all $b$ long tasks three times. Each ordinary short task's first visit or gap, counting from day zero, is at most
 $$
 (a-h)+3(k+h)\le d .
 $$
-这是因为普通短任务只需经过至多一个本组轮次，全日历上外加的预留日期只有 $3(k+h)$ 个。长任务开始轮转后，其回访间隔同理至多 $b+3(k+h)\le f$。
+since it waits at most one round of its own group and the entire calendar contains only $3(k+h)$ extra reserved days. Once the long tasks start cycling, their return gaps are similarly at most $b+3(k+h)\le f$.
 
-到第 $f$ 天，短任务总共至多占用了 $3a-h$ 天，第三类至多占用 $\min(D,3k)$ 天。因此长任务可用的首访位置至少为
+By day $f$ the short tasks have used at most $3a-h$ days and the third class at most $\min(D,3k)$. Thus the available first-visit slots for long tasks number at least
 $$
 f-(3a-h)-\min(D,3k)\ge M-3a-D=b .
 $$
-这保证每项长任务首访及时。全部预留日期都可预先排序，用普通任务依次填空，最后直接输出非空日期的任务即可。
+This guarantees every long task appears on time. Sort all reserved days in advance, fill gaps with ordinary tasks in order, and output the tasks on nonempty days.

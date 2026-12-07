@@ -1,58 +1,58 @@
-# 时间块分数排程何时用满容量
+# When fractional block schedules use all the capacity
 
-把日历分成等长的块。同一任务在同一个块内可以访问多次，之后要给这些访问分派不同的实际日期。以下定理精确刻画这个分数模型在密度 1 时何时还有余量。
+Partition the calendar into blocks of equal length. A task may visit the same block several times, with distinct actual days assigned later. The theorem characterizes exactly when this fractional model has slack at density 1.
 
-给定整数块期限 $d$ 和正的任务量 $m_d$，令 $a$ 为最短期限。一个期限 $d$ 的模式是
+For integer block deadlines $d$ with positive task quantities $m_d$, let $a$ be the shortest deadline. A pattern for deadline $d$ is
 $$
 1\le u\le d,\quad u\le v\le u+d,\quad v\le w\le v+d.
 $$
-给每个模式分配非负权重，使每类的权重和为 $m_d$。一个模式在同一块内的多次访问要逐次计入负载。以 $z$ 表示可能达到的最小峰值负载，全部模式只用到前 $3\max d$ 块。
+Assign nonnegative weights to patterns, summing to $m_d$ for each class. Count each repeated visit to a block separately toward its load. Write $z$ for the minimum attainable peak load. Every pattern lies within the first $3\max d$ blocks.
 
-**定理。** 若 $\sum_d m_d/d=1$，则 $z\le1$。等号成立当且仅当所有出现的期限都整除某个正整数 $T\le3a$。换言之，出现的期限全部属于 $\{a,2a\}$ 或 $\{a,3a/2,3a\}$。第二个集合只取其中的整数。
+**Theorem.** If $\sum_d m_d/d=1$ then $z\le1$. Equality holds if and only if every deadline present divides some positive integer $T\le3a$. Equivalently, all deadlines present belong to $\{a,2a\}$ or to $\{a,3a/2,3a\}$, taking only integer entries of the second set.
 
-## 公共日期价格
+## Common day prices
 
-把任务量 $m_d/d$ 放在每个相位 $(s,s+d,s+2d)$ 上，$1\le s\le d$，给出峰值至多为 1 的分配。反过来，有限线性规划对偶给出
+Assign mass $m_d/d$ to each phase pattern $(s,s+d,s+2d)$ for $1\le s\le d$ to obtain an allocation of peak at most 1. Conversely finite linear programming duality gives
 $$
 z=\max_{p_t\ge0,\ \sum_t p_t=1}\ \sum_d m_d c_d,
-\qquad c_d=\min_{(u,v,w)\text{ 合法}}(p_u+p_v+p_w).
+\qquad c_d=\min_{(u,v,w)\text{ legal}}(p_u+p_v+p_w).
 $$
-这是给每块定价后选择本类最便宜的模式，再对总价取最大值。反方向的证书也很直接。若公共倍数 $T\le3a$ 存在，把总价均匀分在前 $T$ 块。期限 $d$ 的任务第 $r$ 次访问至迟在第 $rd$ 块，因此在前 $T$ 块至少访问 $T/d\le3$ 次。每个任务至少付 $1/d$，故 $z=1$。
+Given block prices, choose the cheapest pattern in each class and maximize the resulting total over prices. The converse certificate is direct. If a common multiple $T\le3a$ exists, distribute total price uniformly over the first $T$ blocks. A task of deadline $d$ needs its $r$-th visit by block $rd$, hence at least $T/d\le3$ visits in the first $T$ blocks. Each task pays at least $1/d$, so $z=1$.
 
-下面证明必要性。设 $z=1$ 并取最优价格。平均所有相位的价格得 $c_d\le \sum_{t\le3d}p_t/d\le1/d$。由总密度为 1 且每个 $m_d>0$，每一类都必须取等号。特别地，价格仅在前 $3a$ 块有质量，且
+For necessity assume $z=1$ and take optimal prices. Averaging over phases gives $c_d\le \sum_{t\le3d}p_t/d\le1/d$. Since total density is 1 and every $m_d>0$, equality must hold for every class. In particular all price mass lies in the first $3a$ blocks, and
 $$
 p_s+p_{s+d}+p_{s+2d}=1/d\qquad(1\le s\le d). \tag{1}
 $$
-弱模式 $(1,1,1)$ 给出 $p_1\ge1/(3a)$。
+The weakly increasing pattern $(1,1,1)$ gives $p_1\ge1/(3a)$.
 
-## 每个期限都给出非负的区间权重
+## Each deadline gives nonnegative interval weights
 
-将 $p$ 在日历外延拓为零。固定一个 $d$，令
+Extend $p$ by zero outside the calendar. Fix a deadline $d$ and set
 $$
 q_t=\sum_{k\ge0}(p_{t-kd}-p_{t-kd-1}).
 $$
-这一定义给出 $p_t=\sum_{j=0}^{d-1}q_{t-j}$。以下证明每个 $q_t\ge0$。
+This gives $p_t=\sum_{j=0}^{d-1}q_{t-j}$. We prove that every $q_t\ge0$.
 
-- $q_1=p_1$。在最优相位三元组中把首访从 $s$ 向右移一块（$s<d$），仍合法，所以 $p_1,\ldots,p_d$ 单调不减。故 $2\le t\le d$ 时 $q_t\ge0$。
-- 同理，把末访 $2d+s$ 向左移一块（$s>1$），可知 $p_{2d+1},\ldots,p_{3d}$ 单调不增。对 $2\le s\le d$，由 (1) 得 $q_{d+s}=p_{2d+s-1}-p_{2d+s}\ge0$。
-- 边界处，将首个相位 $(1,d+1,2d+1)$ 的末访移到 $2d$，得 $p_{2d}\ge p_{2d+1}$。所以 $q_{d+1}=p_1+p_{d+1}-p_d=p_{2d}+p_{3d}-p_{2d+1}\ge0$。由 (1) 还有 $q_{2d+1}=p_{3d}$。其余 $t>2d+1$ 的值均为零。
+- $q_1=p_1$. In an optimal phase triple move the first visit from $s$ one block to the right ($s<d$). It remains legal, so $p_1,\ldots,p_d$ is nondecreasing. Thus for $2\le t\le d$ we have $q_t\ge0$.
+- Likewise moving the last visit $2d+s$ one block left ($s>1$) shows that $p_{2d+1},\ldots,p_{3d}$ is nonincreasing. For $2\le s\le d$ equation (1) gives $q_{d+s}=p_{2d+s-1}-p_{2d+s}\ge0$.
+- At the boundary move the last visit of the first phase $(1,d+1,2d+1)$ to $2d$ to get $p_{2d}\ge p_{2d+1}$. Hence $q_{d+1}=p_1+p_{d+1}-p_d=p_{2d}+p_{3d}-p_{2d+1}\ge0$. Equation (1) also gives $q_{2d+1}=p_{3d}$. All remaining values for $t>2d+1$ vanish.
 
-因此 $q$ 是非负序列，总质量为 $1/d$，其中第一块至少有 $1/(3a)$ 的质量。
+Thus $q$ is nonnegative with total mass $1/d$ and at least $1/(3a)$ mass in its first block.
 
-另取一个期限 $b$。由 (1)，$p$ 在模 $b$ 的各剩余类上质量相等，故差分 $p_t-p_{t-1}$ 模 $b$ 后处处为零。但这个差分也是 $q_t-q_{t-d}$，故 $q$ 模 $b$ 后的分布在加 $d$ 时不变。含第一块的轨道有 $b/\gcd(b,d)$ 个不同的剩余类，每一类的质量都至少是 $1/(3a)$。与总质量 $1/d$ 比较，得到
+Take another deadline $b$. By (1), $p$ gives equal mass to every residue modulo $b$, so the projection of the difference $p_t-p_{t-1}$ modulo $b$ vanishes everywhere. The same difference is $q_t-q_{t-d}$, so the projected distribution of $q$ modulo $b$ is invariant under addition of $d$. The orbit of the first block contains $b/\gcd(b,d)$ residues, each of mass at least $1/(3a)$. Comparing with total mass $1/d$ gives
 $$
 \operatorname{lcm}(b,d)\le3a. \tag{2}
 $$
-取 $d=a$，任一期限与 $a$ 的比值只能为 $1,3/2,2,3$。由 (2)，$2a$ 不能与 $3a/2$ 或 $3a$ 同时出现。因此所有期限同时整除 $2a$ 或同时整除 $3a$，证毕。
+Take $d=a$. Every deadline divided by $a$ must belong to $1,3/2,2,3$. By (2), $2a$ cannot occur together with either $3a/2$ or $3a$. Thus all deadlines divide $2a$ or they all divide $3a$, as required.
 
-## 把严格余量变成逐日整数排程
+## Turning strict slack into an integer daily schedule
 
-假设 $m_d$ 都是整数且 $z<1$。取有理可行解，乘以足够大的公分母 $L$，使每个模式的数量为整数，每一块的访问总数至多为某个整数 $H<L$。给每一块内的访问编号 $1,\ldots,H$，同一任务落在同一块的访问按先后编号。
+Suppose all $m_d$ are integers and $z<1$. Multiply a rational feasible solution by a sufficiently large common denominator $L$ so every pattern count is integral and the total visits per block are bounded by an integer $H<L$. Number the visits within each block using $1,\ldots,H$, ordering repeated visits to the same task chronologically.
 
-给定放大系数 $k$，取 $q=\lceil k/L\rceil$。把每一块扩成 $q$ 段，每段 $H$ 天。第 $j$ 份任务在每个块内都使用第 $j$ 段，并按刚才的编号执行。一个任务如果跨越 $r$ 个块，两个日期之差至多为 $rqH+H-1$；首访至多为 $dqH$。同块访问也有互异日期。于是每个期限 $d$ 有 $qLm_d$ 个任务，可按需删去多余任务并压紧日历。因为 $H/L<1$，对于所有足够大的 $k$，即使把放大后的期限 $kd$ 减去固定比例、或将放大后的任务量增加一个足够小的固定比例，仍能用此法排程。
+For scale factor $k$ take $q=\lceil k/L\rceil$. Expand each block into $q$ segments of $H$ days. Copy $j$ uses segment $j$ in every block, with the numbering above. When a task crosses $r$ blocks its visits are at most $rqH+H-1$ days apart, and the first visit is at most $dqH$. Visits within the same block also get distinct days. This gives $qLm_d$ tasks for each deadline class $d$. Remove excess tasks as needed and compact the calendar. Since $H/L<1$, for all sufficiently large $k$ the method still works after decreasing each scaled deadline $kd$ by a sufficiently small fixed proportion or increasing scaled task quantities by such a proportion.
 
-例如，基准期限 $(3,4,6)$、重数 $(1,2,1)$ 的密度为 1，最小公倍数 12 超过 $3a=9$。有一个只用 12 个模式的证书，$L=28,H=27$。对每个 $k\ge981$，上面构造能排期限 **$(3k-1,4k-1,6k-1)$**、重数 $(k,2k,k)$ 的实例。因为 $k-27\lceil k/28\rceil\ge9$，故对 $d\ge3$ 有 $dqH+H-1\le kd-1$。这些输入的密度严格大于 1。检查程序从模式表生成实际日期并验证访问次数和间隔。[模式表及复核程序](../scripts/check_block_lifting.py)
+For example, base deadlines $(3,4,6)$ with multiplicities $(1,2,1)$ give density 1 and least common multiple 12, exceeding $3a=9$. A certificate using just 12 patterns has $L=28,H=27$. For every $k\ge981$ the construction schedules deadlines **$(3k-1,4k-1,6k-1)$** with multiplicities $(k,2k,k)$. Since $k-27\lceil k/28\rceil\ge9$, for $d\ge3$ we have $dqH+H-1\le kd-1$. These instances have density strictly above 1. The checker generates actual dates from the patterns and verifies visit counts and gaps. [Pattern table and checker](../scripts/check_block_lifting.py)
 
-[分数对偶复核程序](../scripts/check_phase_prices.py)直接把公共日期价格的可行性写成有理线性不等式，核对取自 1 至 9 的全部 511 个非空期限集合。
+The [fractional dual checker](../scripts/check_phase_prices.py) encodes feasibility of common day prices as rational linear inequalities and checks all 511 nonempty subsets of deadlines from 1 through 9.
 
-一般大整数输入的期限可以随任务数改变。[大规模实例的极限](large_period_limits.md)说明如何在这种情形下保留公共价格的整除限制。
+In large integer instances the deadlines can vary with the number of tasks. The [limit theorem for large instances](large_period_limits.md) shows how the common-price divisibility restriction persists in that setting.

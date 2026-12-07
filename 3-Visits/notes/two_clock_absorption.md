@@ -1,42 +1,42 @@
-# 两个公共期限怎样吸收少数更长任务
+# Absorbing a few longer tasks with two common deadlines
 
-**定理。** 有 $m\ge1$ 项期限 $d$ 的任务，$n\ge1$ 项期限 $f\ge d$ 的任务，以及 $k\ge1$ 项期限至少为 $e$ 的例外任务。假设 $m/d+n/f\le1$。令
+**Theorem.** There are $m\ge1$ tasks of deadline $d$, $n\ge1$ tasks of deadline $f\ge d$, and $k\ge1$ exceptional tasks with deadlines at least $e$. Assume $m/d+n/f\le1$. Let
 
 $$
 S=f-n-\lceil fm/d\rceil,\qquad
 J=\max(0,3k-S),\qquad \eta=Jd/m .
 $$
 
-若 $\eta\le f$ 且
+If $\eta\le f$ and
 
 $$
  e\ \ge\ 3m+\min\bigl(3n,\lfloor(3d+\eta)n/f\rfloor\bigr)+k ,
 $$
 
-则全部任务有 3-Visits 排程。特别地，$m\ge3k$ 且 $e\ge3d+3kd/m+k$ 足够。当最短公共类的密度至少为固定 $\sigma>0$，固定 $k$ 项额外任务只要期限都至少为 $3d+(3/\sigma+1)k$，就能在 $m\ge3k$ 时加入。这是相对于较短公共期限 $d$ 的界，第二个公共期限 $f$ 可任意大。
+then all tasks admit a 3-Visits schedule. In particular, $m\ge3k$ and $e\ge3d+3kd/m+k$ suffice. If the shorter common class has density at least a fixed $\sigma>0$, then $k$ additional tasks with deadlines at least $3d+(3/\sigma+1)k$ can be included whenever $m\ge3k$. This bound is relative to the shorter common deadline $d$. The second common deadline $f$ can be arbitrarily large.
 
-## 构造与证明
+## Construction and proof
 
-短公共类在虚拟时刻 $jd/m$ 产生访问，长公共类在虚拟时刻 $jf/n$ 产生访问，$j=1,2,\dots$。同类标签轮转，同一时刻短类排在长类前。合并并按序给事件分配真实日期。对长类，某个标签的两个连续事件相隔 $f$ 单位虚拟时间，真实间隔至多为 $n+\lceil fm/d\rceil=f-S$ 天。首访也满足同一上界。对短类同理，间隔与首访至多为 $m+\lceil dn/f\rceil\le d$。特别地，$S\ge0$。[两类虚拟时钟](upper_deadline.md)
+Generate short-class visits at virtual times $jd/m$ and long-class visits at times $jf/n$ for $j=1,2,\dots$. Cycle through the labels of each class and put short events first in a tie. Merge the events and assign them consecutive real days. For a long label, successive events are $f$ apart in virtual time, giving a real gap of at most $n+\lceil fm/d\rceil=f-S$ days. The first visit satisfies the same bound. Similarly, short labels have initial waits and gaps at most $m+\lceil dn/f\rceil\le d$. In particular, $S\ge0$. [Two virtual clocks](upper_deadline.md)
 
-只保留各标签的前三个事件。所有短类事件到虚拟时刻 $3d$ 都已经完成。取 $U=3d+\eta$，在所有时刻不晚于 $U$ 的保留事件之后，插入 $k$ 项例外任务按固定次序轮转三遍。前面的真实事件数正好是
+Keep only the first three events of each label. All short events finish by virtual time $3d$. Take $U=3d+\eta$. After all retained events at or before $U$, insert three rounds of the $k$ exceptional tasks in fixed order. The number of real events before insertion is exactly
 
 $$
 P=3m+\min(3n,\lfloor Un/f\rfloor).
 $$
 
-例外任务首访都不晚于第 $P+k\le e$ 天，之后的间隔是 $k\le e$。
+All exceptional tasks receive their first visit by day $P+k\le e$ and subsequent gaps are $k\le e$.
 
-短公共类已经完成。尚需检查长公共类跨过插入块的间隔。设虚拟终点为 $\beta>U$，前一次长事件在 $\alpha\le U$。若这是回访，则 $\beta-\alpha=f$，区间 $(\alpha,\beta]$ 与 $(3d,\infty)$ 的交至少长 $\min(f,\eta)=\eta$。若这是首访，则取 $\alpha=0$，并由 $\beta>U$ 直接得到同一下界。这个半开区间中至少包含 $\lfloor m\eta/d\rfloor=J$ 个原短时钟事件。这些事件在计算原长类真实间隔上界时都被计入，因为相同时刻短事件排列在长事件之前。截取前三访时已将这些短事件全部删除，故即使添加 $3k$ 天，间隔仍至多为 $f-S-J+3k\le f$。其余首访与间隔没有增加。
+The short class has finished. Consider a long-class gap crossing the inserted block. Let its virtual endpoint be $\beta>U$ and the preceding event for that label be at $\alpha\le U$. For a return visit, $\beta-\alpha=f$, and the intersection of $(\alpha,\beta]$ with $(3d,\infty)$ has length at least $\min(f,\eta)=\eta$. For a first visit take $\alpha=0$. The same lower bound follows from $\beta>U$. That intersection is half-open and contains at least $\lfloor m\eta/d\rfloor=J$ events of the original short clock. These events counted toward the original long-class gap bound because short events precede long ones at ties. Keeping only the first three visits removed all these events. Even after adding $3k$ days the gap is at most $f-S-J+3k\le f$. All other first-visit dates and gaps can only decrease.
 
-最后，当 $m\ge3k$ 时有 $\eta\le 3kd/m\le d\le f$。由公共类密度条件得 $P\le3d(m/d+n/f)+\eta n/f\le3d+\eta$，给出简化条件。
+Finally, when $m\ge3k$ we have $\eta\le 3kd/m\le d\le f$. The density condition on the common classes gives $P\le3d(m/d+n/f)+\eta n/f\le3d+\eta$, yielding the simpler condition.
 
-## 三个期限时怎样使用这个界
+## Applying the bound to three deadlines
 
-对一般猜想的任务数最小反例，设最短期限为 $a$，则每个期限小于 $42a$。当期限种数为固定的 $q$ 时，对实际日期应用定量谐波集中，得到某个尺度 $L$ 和一组谐波比例 $\mathcal H$，使得每个期限 $e$ 的重数 $k$ 均满足
+In a counterexample to the general conjecture with the fewest tasks, let $a$ be the shortest deadline. Every deadline is less than $42a$. For a fixed number $q$ of distinct deadlines, quantitative harmonic concentration on the actual dates yields a scale $L$ and a set of harmonic ratios $\mathcal H$ such that the multiplicity $k$ of each deadline $e$ satisfies
 
 $$
 k\min(1,\operatorname{dist}(e/L,\mathcal H))\le Cq\, e/a\le42Cq.
 $$
 
-因此一个期限若与所有相容谐波位置都相差固定的正比例，其重数必有常数上界。对三个期限，若另外两个类的密度有正下界，且这个例外期限满足 $e\ge(3+\epsilon)d$，则尺度充分大时上面的吸收构造排除了反例。这里 $d$ 是另外两类中的较短期限。若偏差只有 $o(d)$，上述集中估计允许例外类重数增长。[期限跨度](minimal_counterexample.md) · [定量谐波集中](harmonic_concentration.md)
+Thus a deadline separated from every compatible harmonic position by a fixed relative distance has bounded multiplicity. With three deadlines, suppose the two other classes have densities bounded below by a positive constant and the exceptional deadline satisfies $e\ge(3+\epsilon)d$. At sufficiently large scale the absorption construction rules out a counterexample. Here $d$ is the shorter of the two other deadlines. For a deviation of only $o(d)$ the concentration bound allows the exceptional multiplicity to grow. [Deadline span](minimal_counterexample.md) · [Quantitative harmonic concentration](harmonic_concentration.md)

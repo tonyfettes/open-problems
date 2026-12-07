@@ -1,76 +1,76 @@
-# 精确阈值扩展到 $k\ge94$
+# Extending the exact threshold to $k\ge94$
 
-**定理。** 令 $b_k=2k-(k\bmod 2)$。对每个 $k\ge94$，
-$\theta_k=5/6+1/b_k$；在端点，唯一的反例（不计任务顺序）仍为
-$(3,4,4,b_k)$。这里沿用[原证明](k_visits_sharp.md)的有限排程模型和
-[两个 Pinwheel 定理 (P1)、(P2)](k_visits_theta.md)。[Agda 顶层定理](../agda/KVisits.agda)给出阈值的两个方向及端点反例的唯一性。
+**Theorem.** Let $b_k=2k-(k\bmod 2)$. For every $k\ge94$,
+$\theta_k=5/6+1/b_k$, and the unique endpoint counterexample up to reordering is
+$(3,4,4,b_k)$. We use the finite scheduling model of the [original proof](k_visits_sharp.md) and
+[pinwheel theorems (P1) and (P2)](k_visits_theta.md). The [top-level Agda theorem](../agda/KVisits.agda) gives both threshold inequalities and uniqueness at the endpoint.
 
-## 第三个前缀
+## The third prefix
 
-取 $e=1/188$。在密度至多 $5/6+e$ 时，下表证明，除排序前缀
-$(2,3)$、$(3,4,4)$、$(3,4,7,9)$ 外，所有实例均有无限排程。前两种前缀
-由[现有有限论证](k_visits_sharp.md#从一个尾部任务推广到任意多个)处理，
-包括端点的唯一反例；以下只需处理第三种。
+Take $e=1/188$. At density at most $5/6+e$, the table below gives an infinite schedule for every instance except those with sorted prefixes
+$(2,3)$, $(3,4,4)$ or $(3,4,7,9)$. The first two prefixes
+are covered by the [existing finite argument](k_visits_sharp.md#from-a-single-tail-task-to-an-arbitrary-tail),
+including the unique endpoint counterexample. It remains to handle the third.
 
-四项 $(3,4,7,9)$ 的密度为 $5/6+1/252$，可以循环排成
-**ABDABC**（字母按期限顺序对应）。截取各项前 $k$ 次访问并压紧，得到长度
-$4k$ 的核心排程。若尾部非空，其密度 $r$ 满足
-$r\le 1/b_k-1/252\le 4/2961$，且 $b_k<252$，因而 $k<126$。
-于是 $4kr\le 504\cdot4/2961<1$。每个尾部期限 $d$ 都满足
-$1/d\le r$，故 $d-4k>0$。将尾部期限统一减去 $4k$，新密度不超过
+The four tasks $(3,4,7,9)$ have density $5/6+1/252$ and admit the cyclic schedule
+**ABDABC**, with letters assigned in deadline order. Keep the first $k$ visits to each task and compact the schedule to obtain a core of length
+$4k$. If the tail is nonempty, its density $r$ satisfies
+$r\le 1/b_k-1/252\le 4/2961$, and $b_k<252$, hence $k<126$.
+Thus $4kr\le 504\cdot4/2961<1$. Each tail deadline $d$ satisfies
+$1/d\le r$, so $d-4k>0$. Subtract $4k$ from every tail deadline. The new density is at most
 $$
 \sum_d\frac{1/d}{1-4k/d}\le\frac r{1-4kr}
    \le \frac4{945}<\frac56.
 $$
-用 (P1) 排程，再截取并压紧为有限排程，可直接接在核心之后：首访增加
-$4k$ 日，回访间隔不增加。若尾部为空，只用核心排程即可。
+Schedule the tightened tail using (P1), then truncate and compact it. Appending it to the core delays the first visits by
+$4k$ days and preserves the return gaps. If the tail is empty, the core alone suffices.
 
-[Agda 证明](../agda/KVisits/Exceptional94.agda)采用同一构造，并复用已有的收紧引理。由 $r\le4/2961<1/600$ 可得每个尾部期限至少为 600。尾部非空时核心至多占 504 天，因此 $d/(d-4k)\le16$，收紧后的密度至多为 $16/600<5/6$。
+The [Agda proof](../agda/KVisits/Exceptional94.agda) uses the same construction and reuses the deadline-tightening lemma. Since $r\le4/2961<1/600$, every tail deadline is at least 600. With a nonempty tail the core occupies at most 504 days, so $d/(d-4k)\le16$ and the tightened density is at most $16/600<5/6$.
 
-因此，对 $k\ge94$（即 $b_k\ge188$），这个前缀也不产生新反例。
-小于端点的所有密度均可排，且旧四任务障碍在端点仍不可排，得证。
+Thus for $k\ge94$ (equivalently, $b_k\ge188$) this prefix contributes no new counterexample.
+Every density below the endpoint is feasible, and the original four-task obstruction is infeasible at the endpoint. This proves the theorem.
 
-## 周期分类的改动
+## Changes to the periodic case analysis
 
-沿用[原分类第 3、4 节](k_visits_theta.md)、自由槽计数 $w(d)$ 和母模板。
-先排入模板的任务从密度预算中扣除；若改为在自由槽上调度某项，则按
-$1/w(d)$ 计入有效密度。对于正的剩余预算 $R$，其余期限至少为
-$\lceil1/R\rceil$；所有倍率均可在模周期的首个允许期限上取最大值。
-[Agda 分类表](../agda/KVisits/IsolationTable.agda)按排序后的下一个期限逐支拆分，并检查每个叶子的周期模板、倍率和密度预算。下表按原证明的情形汇总上界。配套的
-[核验脚本](../scripts/verify_k_visits_94.py)重算期限下界、倍率及有理数不等式。
+We use [Sections 3 and 4 of the original classification](k_visits_theta.md), the free-slot count $w(d)$ and the parent templates.
+Subtract the density of tasks placed in a template from the budget. A task scheduled on the free slots instead contributes
+$1/w(d)$ to the effective density. For a positive remaining budget $R$, all remaining deadlines are at least
+$\lceil1/R\rceil$. In each residue class modulo the period, the multiplier attains its maximum at the first allowed deadline.
+The [Agda classification table](../agda/KVisits/IsolationTable.agda) branches on the next sorted deadline and checks the periodic template, multipliers and density budget at each leaf. The following table summarizes the bounds using the case numbers of the original proof. The
+[verification script](../scripts/verify_k_visits_94.py) recomputes the deadline lower bounds, multipliers and rational inequalities.
 
-| 情形 | 本次处理 | 有效密度上界 |
+| Case | Argument | Upper bound on effective density |
 |---|---|---:|
-| 1 | 最短期限至少 4，直接用 (P2) | $473/564$ |
-| 2b | 如原证明，按是否有期限 5 分支 | $6967/8460$ |
-| 3a | 如原证明 | $97/141$ |
-| 3c | 尾部预算 $1/20+e<1/18$；无 19 沿用周期 10，有 19 时唯一，使用表下模板 | $377/470$ |
-| 3d | 自由槽 $(3,5,8)\bmod8$。零个或两个 10 沿用原方法。有一个 10 时再数 13：其余允许期限的倍率至多 3；若恰有两个 13，则改用表下模板。三个 10 或在一个 10 后再有三个 13 都超预算。 | $587/705$ |
-| 3e | 扣除 $(3,4,7)$ 后无期限 8；若有期限 9，交给上节的有限论证。否则，有 10 就按原样放入 $(5,11)\bmod16$；无 10 时在 $(5,11,16)\bmod16$ 上单独计入至多一个期限 15（$w(15)=2$），其余倍率至多 7。 | $1157/1410$ |
-| 3f | 无 7 时倍率 $5/3$；有一个 7 时，单独计入它及至多三个 10（$w(7)=4,w(10)=6$），其余倍率至多 $13/8$。若恰有三个 10，余项期限至少为 17，倍率降至 $19/12$。最短有效期限至少为 4，用 (P2)。 | $22343/26320$ |
-| 3g | 无 8 沿用原模板。有一个 8 后余量小于 $1/10$；无 11 则从期限 12 检查倍率，有 11 时它唯一，使用表下模板。 | $8501/10528$ |
-| 3h | 含 6、9 或 12 的分支不变。否则把至多三个期限 11 单独计入（$w(11)=4$）；其余倍率至多 $8/3$。若有三个 11，则余项期限至少为 31，倍率降为 $5/2$。 | $3439/4136$ |
-| 3i | 见下。 | $13157/15792$ |
+| 1 | Minimum deadline at least 4. Apply (P2) directly. | $473/564$ |
+| 2b | As in the original proof, branch on the presence of deadline 5. | $6967/8460$ |
+| 3a | As in the original proof. | $97/141$ |
+| 3c | The tail budget is $1/20+e<1/18$. Without a 19 use the period-10 template. If a 19 occurs it is unique. Use the template below. | $377/470$ |
+| 3d | Use free slots $(3,5,8)\bmod8$. Zero or two 10s are covered by the original argument. With one 10, count the 13s. Other allowed deadlines have multiplier at most 3. With exactly two 13s use the template below. Three 10s, or one 10 and three 13s, exceed the budget. | $587/705$ |
+| 3e | After removing $(3,4,7)$ there is no 8. If there is a 9, apply the finite argument above. Otherwise place a 10, if present, on $(5,11)\bmod16$ as before. Without a 10, charge at most one 15 separately on $(5,11,16)\bmod16$ ($w(15)=2$). All other multipliers are at most 7. | $1157/1410$ |
+| 3f | Without a 7 the multiplier is $5/3$. With one 7, charge it and at most three 10s separately ($w(7)=4,w(10)=6$). Other multipliers are at most $13/8$. With exactly three 10s the remaining deadlines are at least 17 and the multiplier drops to $19/12$. The minimum effective deadline is at least 4, so apply (P2). | $22343/26320$ |
+| 3g | Without an 8 use the original template. After one 8 the remaining budget is less than $1/10$. Without an 11 check multipliers starting at deadline 12. If an 11 occurs it is unique. Use the template below. | $8501/10528$ |
+| 3h | Cases containing 6, 9 or 12 use the original argument. Otherwise charge at most three 11s separately ($w(11)=4$). Other multipliers are at most $8/3$. With three 11s the remaining deadlines are at least 31 and the multiplier drops to $5/2$. | $3439/4136$ |
+| 3i | See below. | $13157/15792$ |
 
-3i 中，$(3,5,5,7)$ 和 $(3,5,6,7)$ 仍超出密度预算，故 $d_3=7$。
-若没有第四项，母模板直接可用。否则按 $d_4$ 分支：
+In 3i, $(3,5,5,7)$ and $(3,5,6,7)$ still exceed the density budget, so $d_3=7$.
+With no fourth task, the parent template applies directly. Otherwise branch on $d_4$.
 
-- $d_4=7$：用表下模板，尾部上界 $7611/26320$。
-- $d_4=8$：沿用原自由槽 $(8,16,25)\bmod28$，尾部上界 $13311/26320$。
-- $d_4=9,10$：用母模板，$w(d_4)=2$，余项期限至少 17、倍率至多 5，合计
-  $1069/1316$。
-- $d_4=11,12$：放在 $(5,16,25)\bmod28$，余下 $(8,13,20,28)$。
-  此时剩余密度小于 $1/12$，故下一项期限至少为 13。若有期限 13、14 或 15，三者合计至多一项，可放在 $(8,20,28)$（最大间隔 12），
-  尾部上界 $3403/6580$。否则余项期限至少 16：无 22 时倍率至多
-  $21/2$，上界 $781/940$；有 22 时它唯一，$w(22)=2$，其余倍率至多
-  $35/4$，合计 $2465/3102$。
-- $d_4\ge13$：按 16 的个数分支。零个或一个在母模板上计入，有效密度分别
-  至多 $1069/1316$ 和 $13157/15792$。恰有两个，改用表下模板，上界
-  $493/752$；三个超预算。
+- $d_4=7$. Use the template below. The tail bound is $7611/26320$.
+- $d_4=8$. Keep the original free slots $(8,16,25)\bmod28$. The tail bound is $13311/26320$.
+- $d_4=9,10$. Use the parent template with $w(d_4)=2$. The remaining deadlines are at least 17 and the multiplier is at most 5, giving a total of
+  $1069/1316$.
+- $d_4=11,12$. Place it on $(5,16,25)\bmod28$, leaving $(8,13,20,28)$.
+  The remaining density is less than $1/12$, so the next deadline is at least 13. At most one task can have deadline 13, 14 or 15. Place it on $(8,20,28)$ (maximum gap 12).
+  The tail bound is $3403/6580$. Otherwise all remaining deadlines are at least 16. Without a 22 the multiplier is at most
+  $21/2$, giving a bound of $781/940$. If a 22 occurs it is unique, with $w(22)=2$. Other multipliers are at most
+  $35/4$, giving a total of $2465/3102$.
+- $d_4\ge13$. Branch on the number of 16s. Charge zero or one on the parent template. The effective density is at most
+  $1069/1316$ or $13157/15792$, respectively. With exactly two, use the template below for a bound of
+  $493/752$. Three exceed the budget.
 
-所有新增周期模板如下（字母依期限顺序对应，星号是自由槽）：
+The new periodic templates are listed below. Letters follow deadline order and asterisks denote free slots.
 
-| 期限 | 循环字 | 循环最大间隔 |
+| Deadlines | Cyclic word | Maximum cyclic gaps |
 |---|---|---|
 | $(3,4,5,19)$ | `*BACABDACBABCA` | $(3,4,5,14)$ |
 | $(3,4,10,13,13)$ | `*ABCAEBADABEACBADAB` | $(3,4,10,11,13)$ |
@@ -78,14 +78,14 @@ $\lceil1/R\rceil$；所有倍率均可在模周期的首个允许期限上取最
 | $(3,5,7,7)$ | `*ABDABCADBAC` | $(3,5,7,7)$ |
 | $(3,5,7,16,16)$ | `*ABCABEACBAD` | $(3,5,7,12,12)$ |
 
-## 为什么不能只扩大原周期孤立半径
+## Why the original periodic isolation radius cannot be increased further
 
-在 $e=1/252$ 时，第三个前缀没有尾部，故它也有无限排程；其他分类由上表
-覆盖。反过来，对任意更大的余量，可在 $(3,4,7,9)$ 后加一个足够大的期限。
-将额外任务的访问投影为空日。四任务的年龄状态从 $(0,0,0,0)$ 起步：每天访问
-的一项清零，其余年龄加一，任何年龄均须严格小于对应期限。
-核验脚本枚举可达状态，并验证每条空日边的终点都无法回到起点，因而不存在
-包含空日的可达循环。有限状态图上不可能无限经过空日，故没有加第五项的
-无限排程。因此原两前缀命题的最大孤立半径恰为 $1/252$。
+At $e=1/252$ the third prefix has no tail, so it too admits an infinite schedule. The table above covers all other cases.
+Conversely, for any larger margin one can append a sufficiently large deadline to $(3,4,7,9)$.
+Project visits to that extra task onto idle days. The four-task age vector starts at $(0,0,0,0)$. Each day,
+reset the visited task's age to zero and increment all other ages. Every age must remain strictly below its deadline.
+The verification script enumerates reachable states and verifies that the target of each idle-day edge cannot reach its source. Hence no
+reachable cycle contains an idle day. In a finite state graph no infinite path can use infinitely many idle days, so the five-task instance has no
+infinite schedule. The largest isolation radius for the original two-prefix statement is therefore exactly $1/252$.
 
-Agda 对同一上界给出了局部证明。取任意连续 11 天，将四项以外的访问统一记为空日。穷尽所有满足期限窗口的片段可知，第 6 天必须访问这四项之一。因此第五项从排程的第 6 天起再也无法出现。在半径 $1/252$ 处，四项本身可循环排程，其他实例由分类表覆盖。Agda 以每个任务在每个期限窗口内都出现来表述无限可排性。[窗口证书](../agda/KVisits/IdleWindow.agda) · [精确孤立半径](../agda/KVisits/IsolationRadius.agda)
+Agda gives a local proof of the same upper bound. Consider any 11 consecutive days, treating visits outside the four tasks as idle days. Enumeration of the fragments satisfying the deadline windows shows that day 6 must visit one of the four tasks. Thus a fifth task can never appear from day 6 onward. At radius $1/252$ the four tasks alone admit a cyclic schedule, and the classification table covers all other instances. Agda expresses infinite feasibility by requiring each task to occur in every window of its deadline length. [Window certificate](../agda/KVisits/IdleWindow.agda) · [Exact isolation radius](../agda/KVisits/IsolationRadius.agda)

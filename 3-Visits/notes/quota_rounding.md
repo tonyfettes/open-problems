@@ -1,12 +1,12 @@
-# 在逐日日历上取整：每种期限增加四次分数访问就足够
+# Rounding on the daily calendar with four extra fractional visits per deadline
 
-设期限 $d$ 的重数为整数 $m_d$，共有 $q$ 种不同期限。允许空日，并使用日历 $1,\ldots,3\max d$。一个期限 $d$ 的**弱三元组**是三个整数日期 $(u,v,w)$，其中 $1\le u\le d$、$u\le v\le u+d$ 且 $v\le w\le v+d$。弱三元组允许日期重合，重复访问同一天时须重复计算负载。
+Let deadline $d$ have integer multiplicity $m_d$, with $q$ distinct deadlines. Allow empty days in the calendar $1,\ldots,3\max d$. A **weak triple** for deadline $d$ consists of integer dates $(u,v,w)$ satisfying $1\le u\le d$, $u\le v\le u+d$, and $v\le w\le v+d$. Dates may coincide, with repeated visits counted separately toward day load.
 
-**定理。** 如果每种期限 $d$ 的弱三元组可以分数分配到总权重 $m_d+\tfrac43$，并且每天的总负载至多为 1，则原实例有 3-Visits 排程。每类增加的 $\tfrac43$ 个任务对应四次访问。所得整数排程给每个任务安排三个互异日期，每天至多安排一个任务。
+**Theorem.** Suppose weak triples for each deadline $d$ admit a fractional allocation of total weight $m_d+\tfrac43$ with total load at most 1 on every day. Then the original instance has a 3-Visits schedule. The extra $\tfrac43$ tasks per class correspond to four visits. The integer schedule assigns three distinct days to every task and uses at most one task per day.
 
-## 额外日期存在时，一个期限类能排多少项任务
+## Capacity of a deadline class with extra days available
 
-固定 $d$。给定可选日期集合，先与 $[1,3d]$ 取交集，记为 $S$，因为更晚的日期不能用于该期限的任何访问。令 $W(j)=|S\cap[j+1,j+d]|$。在 $S$ 上可安排的期限 $d$ 任务的最大数目为
+Fix $d$. Intersect the set of available days with $[1,3d]$ and call it $S$, since any later day is too late for any visit in this class. Put $W(j)=|S\cap[j+1,j+d]|$. The maximum number of deadline-$d$ tasks that can be scheduled on $S$ is
 
 $$
 \left\lfloor\frac{1}{3}\min\left\{
@@ -16,59 +16,59 @@ $$
 \right\}\right\rfloor . \tag{1}
 $$
 
-上界可直接看出。任何可行的 $m$ 个任务占用一个大小为 $3m$ 的子集，其窗口计数满足[同期限类的精确窗口定理](class_dates.md#三个区间的精确计数条件)，而增加可选日期只会增加这些计数。
+The upper bound is immediate. Any feasible set of $m$ tasks occupies a subset of size $3m$ satisfying the [exact window theorem for a common deadline](class_dates.md#exact-counts-for-three-intervals), and adding available days can only increase the window counts.
 
-反过来，若右侧至少为 $m$，取 $S$ 中最早的 $3m$ 天构成 $S'$。下面验证 $S'$ 满足精确窗口定理。记 $E,M,L$ 分别为 $S$ 在三个连续长度 $d$ 的区间中的日期余数，都用 $1,\ldots,d$ 表示。下标 $\ge z$、$<z$、$[v,z)$ 表示在相应范围内的个数。对 $S'$ 的集合加撇。若 $m=0$ 或 $S'$ 完全落在首段，可以直接分组。
+Conversely, if the right side is at least $m$, take the earliest $3m$ days of $S$ to form $S'$. We show that $S'$ satisfies the exact window theorem. Let $E,M,L$ be the residues of the dates of $S$ in three successive intervals of length $d$, represented by $1,\ldots,d$. Subscripts $\ge z$, $<z$, and $[v,z)$ count elements in the indicated ranges. Use primes for the sets of $S'$. If $m=0$ or $S'$ lies entirely in the first segment, group the dates directly.
 
-- **截点在第二段。** 已保留全部 $E$，以及 $M$ 中最小的 $U=3m-|E|$ 个日期。对 $z=1,\ldots,d+1$，有 $M'_{<z}=\min(M_{<z},U)$。由原集合的第一族窗口下界，
-  $2(E_{\ge z}+M_{<z})\ge U$。若 $M_{<z}\le U$，改用 $M'$ 不改变左侧。若 $M_{<z}>U$，仅 $2M'_{<z}=2U$ 就足够。因此保留后的第一族仍成立。第二族的余数形式要求 $E_{\ge z}+M'_{[v,z)}\ge L'_{\ge v}$，而这里 $L'$ 为空。
-- **截点在第三段。** $E,M$ 全部保留，第一族窗口下界完全不变。记 $\ell'=3m-|E|-|M|$，保留的 $L'$ 是 $L$ 中最小的 $\ell'$ 个，因此 $L'_{\ge v}=\max(0,\ell'-L_{<v})$。将 $W(0)+W(j)+W(d+i)\ge 3m$ 展开，在 $z=j+1,\ v=i+1$ 时正好给出
-  $E_{\ge z}+M_{[v,z)}\ge\ell'-L_{<v}$。左侧非负，故也至少为 $L'_{\ge v}$，得到第二族。
+- **Cutoff in the second segment.** Keep all of $E$ and the smallest $U=3m-|E|$ dates of $M$. For $z=1,\ldots,d+1$ we have $M'_{<z}=\min(M_{<z},U)$. By the first family of window bounds on the original set,
+  $2(E_{\ge z}+M_{<z})\ge U$. If $M_{<z}\le U$, replacing the original set by $M'$ leaves the left side unchanged. If $M_{<z}>U$, the term $2M'_{<z}=2U$ suffices on its own. Thus the first family still holds. The second family in residue form requires $E_{\ge z}+M'_{[v,z)}\ge L'_{\ge v}$, and here $L'$ is empty.
+- **Cutoff in the third segment.** Keep all of $E,M$. The first family of window bounds is unchanged. Put $\ell'=3m-|E|-|M|$. The retained set $L'$ consists of the smallest $\ell'$ dates of $L$, so $L'_{\ge v}=\max(0,\ell'-L_{<v})$. Expanding $W(0)+W(j)+W(d+i)\ge 3m$ with $z=j+1,\ v=i+1$ gives exactly
+  $E_{\ge z}+M_{[v,z)}\ge\ell'-L_{<v}$. The left side is nonnegative and hence at least $L'_{\ge v}$, proving the second family.
 
-于是 $S'$ 可以分成 $m$ 个合法三元组。选取最早日期还有一个直接解释。若某个可行划分用了一个可以提前的最大日期 $c$，则它是所属三元组 $(a,b,c)$ 的末访。用任何尚未使用的较早日期 $t$ 代替 $c$ 并将这三天排序仍然合法。若 $t<a$，用到 $a-t\le d$。若 $a<t<b$ 或 $b<t<c$，被切开或缩短的间隔原本就至多为 $d$。反复交换，任何可排的 $m$ 都能改为只用最早的 $3m$ 天。
+Thus $S'$ splits into $m$ legal triples. Selecting the earliest days also has a direct interpretation. If a feasible partition uses a largest day $c$ that can be moved earlier, it is the last visit of its triple $(a,b,c)$. Replace $c$ by any unused earlier day $t$ and sort the triple. It remains legal. If $t<a$ use $a-t\le d$. If $a<t<b$ or $b<t<c$, the original gap being split or shortened was at most $d$. Repeated exchanges let any feasible $m$ use only the first $3m$ days.
 
-## 弱三元组也满足两个窗口不等式
+## Weak triples also satisfy both window inequalities
 
-给弱三元组的三个访问各计一次，即使有日期相等也如此。它在三个区间中产生多重集 $E,M,L$。对这个三元组，两个窗口不等式的右侧都是 3。它们等价于下面的余数计数，其中 $1\le v\le z\le d+1$，
+Count all three visits of a weak triple separately, even at coincident dates. They yield multisets $E,M,L$ in the three intervals. Both window inequalities have right side 3 for this triple. They are equivalent to the following residue counts for $1\le v\le z\le d+1$,
 
 $$
 2(E_{\ge z}+M_{<z})\ge |M|+|L|,
 \qquad E_{\ge z}+M_{[v,z)}\ge L_{\ge v}.
 $$
 
-若第二、三段中有任何访问，就必有一次从第一段跨到第二段。这次跨越的第二段余数要么小于 $z$，要么对应的第一段日期至少为 $z$，所以第一式左侧至少为 2，右侧至多为 2。若第三段有访问，则三次访问必各处于一段，形成实际日期 $(e,d+y,2d+x)$，其中 $e\ge y\ge x$。若 $x\ge v$，则 $y\in[v,z)$ 或 $e\ge z$，故第二式也成立。其余情况右侧为零。这就验证了重合访问也可以在分数证书中使用。
+A visit in segment two or three requires a crossing from the first to the second segment. The second-segment residue of the crossing is below $z$ or the corresponding first-segment date is at least $z$. The left side of the first inequality is therefore at least 2 and its right side at most 2. A visit in segment three forces one visit per segment, at actual dates $(e,d+y,2d+x)$ with $e\ge y\ge x$. If $x\ge v$ then $y\in[v,z)$ or $e\ge z$, so the second inequality also holds. In all other cases its right side is zero. This verifies that coincident visits may enter the fractional certificate.
 
-## 用一个二分图同时取整各类的前缀
+## Simultaneous prefix rounding by bipartite matching
 
-将分数模式按“期限类、日期”合并，令 $x_{d,t}$ 为第 $t$ 天此类访问的总质量。每列之和至多为 1，每一行总量为整数 $3m_d+4$。记第 $d$ 行前 $t$ 天的累积量为 $P_d(t)$。
+Aggregate fractional patterns by deadline class and day. Write $x_{d,t}$ for the mass of visits of a class on day $t$. Every column sums to at most 1 and each row has integer total $3m_d+4$. Let $P_d(t)$ denote cumulative mass in row $d$ over the first $t$ days.
 
-在每一行的质量轴上切出单位段 $(r-1,r]$，每段对应二分图左侧的一个点，右侧的点是日期。若单位段和 $(P_d(t-1),P_d(t)]$ 有正长度的交，就把它连到日期 $t$。以交的长度为边权给出一个分数匹配，每个左点的关联边权之和为 1，每个右点的关联边权之和至多为 1。由 Hall 定理存在覆盖全部左点的整数匹配。将匹配的日期赋给该单位段所属的类，记所得日期集合为 $S_d$。不同类的集合互不相交，且只可能选中 $t\le3d$ 的日期。
+Divide each row's mass axis into unit segments $(r-1,r]$. Each is a left vertex of a bipartite graph whose right vertices are days. Join a unit segment to day $t$ if it has positive-length intersection with $(P_d(t-1),P_d(t)]$. The lengths of intersection give a fractional matching of total incident weight 1 at each left vertex and at most 1 at each right vertex. Hall's theorem gives an integer matching covering all left vertices. Assign each matched day to the class of its unit segment, producing date sets $S_d$. Different classes have disjoint sets and can select only days $t\le3d$.
 
-前 $t$ 天必须取得前 $\lfloor P_d(t)\rfloor$ 个单位段的全部匹配，也不可能取得编号大于 $\lceil P_d(t)\rceil$ 的单位段。因此每个类在每个日期前缀上的访问数都是累积量向下或向上取整。$W(0)$ 是一个有固定左端的前缀，其误差绝对值严格小于 1。其他每个窗口都是两个前缀的差，误差绝对值严格小于 2。
+The first $t$ days must contain the matches for the first $\lfloor P_d(t)\rfloor$ unit segments and cannot contain a match for a segment numbered above $\lceil P_d(t)\rceil$. Thus each class's count on each day prefix is either the floor or the ceiling of its cumulative mass. The initial window $W(0)$ is a prefix with absolute error strictly below 1. Every other window is the difference of two prefixes with absolute error strictly below 2.
 
-任一类在分数解中，每个窗口和 $W(0)+2W(j)$ 或 $W(0)+W(j)+W(d+i)$ 都至少为 $3m_d+4$，因为此类的每个弱三元组都贡献至少 3。整数匹配后这两个窗口和都损失严格少于 5，因此均严格大于 $3m_d-1$。两者都是整数，故均至少为 $3m_d$，而 $|S_d|=3m_d+4$ 保持不变。由 (1)，类 $d$ 可以挑出 $m_d$ 个合法的互不相交的三元组。逐类合并，删去空日即得到原实例的排程。
+For any class, both fractional window sums $W(0)+2W(j)$ and $W(0)+W(j)+W(d+i)$ are at least $3m_d+4$, since every weak triple contributes at least 3. Each sum loses strictly less than 5 after integer matching, so both strictly exceed $3m_d-1$. Being integers, both are at least $3m_d$, and $|S_d|=3m_d+4$ is preserved. By (1) class $d$ can select $m_d$ disjoint legal triples. Combine the classes and remove empty days to obtain the required schedule.
 
-### 何时每类增加一个任务就够
+### When one extra task per class suffices
 
-若每类只有 $m_d+1$ 的分数任务量，但匹配能使每个首窗口的整数计数都至少为原来的 $P_d(d)$，则其余两项窗口的总损失严格小于 4。同样的整数性给出窗口和至少为 $3m_d$。当所有 $P_d(d)$ 都是整数时，这一条件自动成立。一般情况下，对每个非整数 $P_d(d)$，只允许横跨该点的单位段匹配到不晚于第 $d$ 天的邻点。在这个缩小的二分图中找覆盖所有单位段的匹配，就能检验并实现这一条件。
+Suppose each class has fractional task quantity only $m_d+1$, but the matching makes each initial window's integer count at least its original $P_d(d)$. Then the other two window terms lose strictly less than 4 in total. Integrality again gives a window sum at least $3m_d$. The condition holds automatically if all $P_d(d)$ are integers. For each noninteger $P_d(d)$, restrict the unit segment straddling it to neighbors no later than day $d$. A matching covering all unit segments in this smaller graph tests and implements the condition.
 
-随意选取单位段匹配并不保证一个额外任务足够。例如取 $d=4,m_d=1$，在以下七个弱三元组上分别赋予 $1,1,1,2,2,1,4$ 个六分之一单位的权重，
+An arbitrary matching need not make one extra task suffice. For example take $d=4,m_d=1$ and assign the following seven weak triples weights of $1,1,1,2,2,1,4$ sixths respectively,
 
 $$
 (1,2,2),\ (1,3,7),\ (2,2,2),\ (3,7,9),\ (3,7,11),\ (4,8,11),\ (4,8,12).
 $$
 
-总任务量为 2。将每天的质量乘以 6，得到 $(2,5,5,5,0,0,5,5,2,0,3,4)$。六个单位段可以依次匹配到第 $1,2,7,8,11,12$ 天，每条边的重叠长度都为正。此时 $W(0)=2$ 且 $W(2)=0$，由 (1) 甚至排不出一个任务。这个例子只排除了“任取匹配”的推论，其他匹配仍可能成功。
+giving total task quantity 2. Daily masses multiplied by 6 are $(2,5,5,5,0,0,5,5,2,0,3,4)$. The six unit segments can be matched in order to days $1,2,7,8,11,12$ with positive overlap on every edge. Then $W(0)=2$ and $W(2)=0$, so by (1) even one task cannot be scheduled on these days. This example rules out the arbitrary-matching claim. Other matchings may still succeed.
 
-## 期限类数较少时的价格误差
+## Price error with few deadline classes
 
-若原实例不可排，则上述增加需求的有限线性规划必不可行。为每天赋非负价格 $p_t$ 且 $\sum_t p_t=1$，记 $c_d$ 为一个期限 $d$ 的弱三元组的最低总价。由最小化峰值负载的线性规划对偶，可选到价格使
+If the original instance is unschedulable, the finite linear program with augmented demands must be infeasible. Give days nonnegative prices $p_t$ with $\sum_t p_t=1$, and write $c_d$ for the minimum total price of a weak triple of deadline $d$. By duality for the minimum peak-load program, prices can be chosen such that
 
 $$
 \sum_d(m_d+\tfrac43)c_d>1 .
 $$
 
-用 $d$ 个等间隔模式取平均得 $c_d\le1/d$。记 $b_d=1-dc_d\ge0$、$H=\sum_{d:m_d>0}1/d$。对于密度 $\rho=\sum_dm_d/d\le1$ 的反例，便有
+Averaging the $d$ equally spaced patterns gives $c_d\le1/d$. Write $b_d=1-dc_d\ge0$ and $H=\sum_{d:m_d>0}1/d$. For a counterexample of density $\rho=\sum_dm_d/d\le1$ we then have
 
 $$
 \sum_d\frac{m_d}{d}b_d
@@ -77,6 +77,6 @@ $$
 \qquad a=\min d. \tag{2}
 $$
 
-这组价格直接定义在实际日期上。应用[有限价格稳定性](multiplicity_growth.md#接近均匀的价格可用非负窗口权重近似)和[谐波比例的集中](harmonic_concentration.md)时，不需要再承担向时间块取整的期限误差。特别地，固定 $q$，若各类期限不超过 $Ba$、且每类密度均至少为固定 $\sigma>0$，则由 (2) 得每个 $b_d=O_{q,\sigma}(1/a)$。对两类应用正弦估计，其相对比例到有界分子、分母的整数比的误差为 $O_{q,\sigma}(1/a)$。因此在这些假设下，假想反例的各个期限与共同谐波模板的误差都是 $O_{B,q,\sigma}(1)$ **天**。这一步仍然要解决模板附近的整数排程。
+These prices are defined on actual days. Applying [finite price stability](multiplicity_growth.md#approximating-nearly-uniform-prices-by-nonnegative-window-weights) and [concentration of harmonic ratios](harmonic_concentration.md) incurs no deadline error from rounding to blocks. In particular fix $q$. If every class deadline is at most $Ba$ and every class contributes density at least a fixed $\sigma>0$, equation (2) gives $b_d=O_{q,\sigma}(1/a)$ for each class. Applying the sine estimate to two classes places their relative ratio within $O_{q,\sigma}(1/a)$ of a rational with bounded numerator and denominator. Thus under these assumptions every deadline of a hypothetical counterexample is within $O_{B,q,\sigma}(1)$ **days** of a common harmonic template. Integer scheduling near that template remains to be addressed.
 
-**独立有限复核。** 对每个 $1\le d\le7$ 遍历 $S\subseteq[1,3d]$ 的所有子集，包括基数不是 3 的倍数的子集，共 2,396,744 组。子集动态规划允许丢弃最大日期，也允许删除使用最大日期的任一合法三元组并让答案加一。每组都与 (1) 的整数值相符。同一范围内的全部 1,092 个弱三元组也逐项通过了窗口不等式。 可在 `3-Visits/` 目录运行 `c++ -std=c++20 -O2 scripts/check_class_dates.cpp -o /tmp/check_class_dates && /tmp/check_class_dates` 重现以上两项检查。[检查程序](../scripts/check_class_dates.cpp)
+**Independent finite verification.** For each $1\le d\le7$ enumerate all subsets $S\subseteq[1,3d]$, including sizes not divisible by 3, for 2,396,744 cases. Subset dynamic programming may discard the largest day or remove any legal triple using it and add one to the answer. Every case agrees with the integer value from (1). All 1,092 weak triples in the same range also satisfy the window inequalities. From `3-Visits/` run `c++ -std=c++20 -O2 scripts/check_class_dates.cpp -o /tmp/check_class_dates && /tmp/check_class_dates` to reproduce both checks. [Checker](../scripts/check_class_dates.cpp)

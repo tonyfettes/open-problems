@@ -1,20 +1,20 @@
-# $g,2g\pm1$ 和一个任意期限：两端的小重数
+# $g,2g\pm1$ and one arbitrary deadline with small multiplicities at the extremes
 
-**定理。** 有 $m$ 项期限 $g$ 的任务，$n$ 项期限 $D=2g+c$ 的任务（$c=-1$ 或 $1$），另有一项期限 $e$。在密度至多一的条件下，只要 $m\le2$ 或 $g-m\le2$，就可三访。
+**Theorem.** Suppose $m$ tasks have deadline $g$ and $n$ have deadline $D=2g+c$ ($c=-1$ or $1$), with one additional task of deadline $e$. At density at most one, three visits are schedulable whenever $m\le2$ or $g-m\le2$.
 
-若 $m,n$ 中有一个为零，直接用两类时钟。若其中一个为一，就用[一个公共期限和两项例外的定理](two_exceptional_tasks.md)。下文取 $m,n\ge2$。令 $r=g-m$，$R=2r-n$。密度给出
+If either of $m,n$ is zero, use the two-class clock construction. If either equals one, use the [theorem for one common deadline and two exceptions](two_exceptional_tasks.md). Assume $m,n\ge2$. Set $r=g-m$ and $R=2r-n$. The density bound gives
 
 $$
 Rg+cr>0,\qquad e\ge e_0=\left\lceil\frac{g(2g+c)}{Rg+cr}\right\rceil .
 $$
 
-由于 $r<g$，必有 $R\ge0$，在 $c=-1$ 时必有 $R\ge1$。先设 $g\ge6$。
+Since $r<g$, necessarily $R\ge0$, and when $c=-1$ we must have $R\ge1$. First suppose $g\ge6$.
 
-## 只有两项期限为 $g$ 的任务
+## Only two tasks of deadline $g$
 
-此时 $m=2,\ r=g-2$，可为两个短任务 $A,B$ 和例外任务 $X$ 使用 $D-n=4+R+c$ 个模 $D$ 的余数。下表给出它们的实际日期。最后一列是这九个日期共占用的不同余数个数。其余余数足够给每个长期限任务各分配一条周期为 $D$ 的等差数列。
+Here $m=2,\ r=g-2$. The two short tasks $A,B$ and the exceptional task $X$ can use $D-n=4+R+c$ residues modulo $D$. The table gives their actual visit days. The last column counts the distinct residues occupied by these nine days. The remaining residues suffice to give each long task an arithmetic progression of period $D$.
 
-| $c$ | $R$ | $A$ 的日期 | $B$ 的日期 | $X$ 的日期 | 所用余数 |
+| $c$ | $R$ | Days for $A$ | Days for $B$ | Days for $X$ | Residues used |
 | ---: | ---: | --- | --- | --- | ---: |
 | $+1$ | $0$ | $1,2,3$ | $4,g+2,2g+2$ | $2g+3,2g+4,2g+5$ | 5 |
 | $+1$ | $1$ | $1,2,3$ | $4,g+3,2g+3$ | $g,2g+2,2g+4$ | 6 |
@@ -22,20 +22,20 @@ $$
 | $-1$ | $2$ | $1,2,3$ | $g,2g,2g+1$ | $g+1,2g+2,3g-1$ | 5 |
 | $-1$ | $\ge3$ | $1,g+1,2g+1$ | $g,2g,2g+2$ | $2,3,4$ | 6 |
 
-各行九个日期均互异，$A,B$ 的三个间隔均不超过 $g$。表中五行依次只要求 $e\ge2g+3,\ g+2,\ 2,\ g+1,\ 2$。第一行的密度下界大于 $2g+5$，第二行的下界大于 $g+1$，第四行的下界大于 $g$；只要求 $e\ge2$ 的两行由其他任务的密度为正即可保证。
+The nine days in each row are distinct, and the three gaps for each of $A,B$ are at most $g$. The five rows require only $e\ge2g+3,\ g+2,\ 2,\ g+1,\ 2$, respectively. The density lower bound on the exceptional deadline exceeds $2g+5$ in row one, $g+1$ in row two, and $g$ in row four. For the two rows requiring only $e\ge2$, positivity of the other tasks' density suffices.
 
-余下 $c=-1,R=1$ 的情形中，$n=2g-5$，且 $e\ge g(2g-1)/2\ge3(m+n)+1$。先用两类时钟排完普通任务，再把 $X$ 放在最后三天。
+In the remaining case $c=-1,R=1$ we have $n=2g-5$ and $e\ge g(2g-1)/2\ge3(m+n)+1$. Schedule the ordinary tasks using the two-class clocks, then put $X$ on the last three days.
 
-## 短任务只剩一列或两列未占用
+## Short tasks leave only one or two columns free
 
-现在 $r=g-m\le2$，且 $n\ge2$。由 $R\ge0$ 得 $n\le2r$。
+Now $r=g-m\le2$ and $n\ge2$. From $R\ge0$ we get $n\le2r$.
 
-- 若 $n=2r$，必须 $c=1$，且 $e\ge g(2g+1)/r$。当 $g\ge6,r\le2$ 时，这给出 $e\ge3(m+n)+1$，可以在全部普通任务之后安排 $X$。这已涵盖 $r=1$。
-- 若 $r=2,n=2$，则 $e\ge g$。事实上密度下界为 $g(2g+c)/(2g+2c)$，在 $c=1$ 时严格大于 $g-1$，在 $c=-1$ 时严格大于 $g$。全部 $N=g+1$ 项任务的期限都至少为 $N-1$，已有[最短期限定理](three_visits.md)。
-- 若 $r=2,n=3$，将三项长任务与 $X$ 分为两对 $U,V$。每个 $g$ 天块留出第 3、4 列，其他列按同一次序给 $m$ 项短任务，连续排三块。三个块的空位依次写入 $U,V,U'$，再追加 $V,U',V$。若 $c=1$，$U$ 取两项普通长任务，$U'=U$；若 $c=-1$，取 $U=(X,L)$，其中 $L$ 是普通长任务，再令 $U'=(L,X)$。
+- If $n=2r$ we must have $c=1$ and $e\ge g(2g+1)/r$. For $g\ge6,r\le2$ this yields $e\ge3(m+n)+1$, so $X$ can follow all ordinary tasks. This covers $r=1$.
+- If $r=2,n=2$ then $e\ge g$. Indeed the density lower bound is $g(2g+c)/(2g+2c)$, which strictly exceeds $g-1$ for $c=1$ and $g$ for $c=-1$. All $N=g+1$ tasks have deadline at least $N-1$, so the [minimum-deadline theorem](three_visits.md) applies.
+- If $r=2,n=3$, partition the three long tasks and $X$ into pairs $U,V$. In each $g$-day block reserve columns 3 and 4, giving the others to the $m$ short tasks in fixed order. Use three such blocks. Put $U,V,U'$ in their respective free slots, then append $V,U',V$. If $c=1$, let $U$ consist of two ordinary long tasks and take $U'=U$. If $c=-1$, take $U=(X,L)$ with ordinary long task $L$ and set $U'=(L,X)$.
 
-在最后一种构造中，$c=1$ 时 $e\ge2g-2$，$c=-1$ 时 $e\ge2g+1$；将密度下界 $g(2g+c)/(g+2c)$ 代入即可。$V$ 的首访在第 $g+3,g+4$ 天，都不晚于 $2g-2$；之后两次间隔为 $2g-2,4$。$U$ 在第一块首访，等序时第一次回访间隔为 $2g$，换序时 $L$ 提前一格且 $X$ 推后一格。它们的最后一次间隔都是 $g$。
+In the last construction, $c=1$ gives $e\ge2g-2$ and $c=-1$ gives $e\ge2g+1$ by substituting into the density lower bound $g(2g+c)/(g+2c)$. The tasks in $V$ first appear on days $g+3,g+4$, both no later than $2g-2$, and their subsequent gaps are $2g-2,4$. The tasks in $U$ first appear in block one. In the same order the first return gap is $2g$. With reversed order $L$ moves one slot earlier and $X$ one slot later. Their last gaps both equal $g$.
 
-## 小尺度
+## Small scales
 
-对 $1\le g\le5$ 和两个偏移方向，逐个枚举普通重数，分母为正时取最紧的整数 $e_0$。这 150 个实例都生成了完整访问词，并逐日核验任务的三次访问及各自期限。程序还实现了上述各行的排程构造，另有 10,400 个较大尺度的端点实例经过同一核验。[构造和检查程序](../scripts/check_near_binary_sparse.py)
+For $1\le g\le5$ and both signs of the offset, enumerate ordinary multiplicities and take the tightest integer $e_0$ whenever the denominator is positive. Complete visit words for all 150 instances were generated and checked day by day for three visits and every deadline. The program implements the table constructions and verifies 10,400 larger endpoint instances in the same way. [Construction and checker](../scripts/check_near_binary_sparse.py)

@@ -1,24 +1,24 @@
-# 接近二比三的两种普通期限和固定个数同期限例外可作有限判定
+# Finite decision for two ordinary deadlines near a 2:3 ratio and a fixed number of exceptions with a common deadline
 
-**定理。** 给定非负整数 $W$ 和正整数 $k$。对所有满足 $|3d-2f|\le W$ 的正整数 $d,f$，任意多个期限 $d$ 和 $f$ 的任务，以及 $k$ 项同一任意期限 $e$ 的任务，密度至多 1 是否保证三访可排，可以判定。算法若找到反例可以输出原始整数期限及重数。把二比三改为一比三，并将偏差条件改为 $|3d-f|\le W$，同样成立。此处不对一般 $W,k$ 声称所有有限检查都通过。
+**Theorem.** Fix a nonnegative integer $W$ and a positive integer $k$. For every pair of positive integers $d,f$ satisfying $|3d-2f|\le W$, take arbitrary multiplicities of ordinary deadlines $d$ and $f$ and exactly $k$ tasks with a common arbitrary deadline $e$. It is decidable whether density at most one guarantees a three-visit schedule throughout this family. The algorithm can return the original integer deadlines and multiplicities of a counterexample. The result also holds for a 1:3 ratio with deviation bound $|3d-f|\le W$. Whether all the finite checks succeed for general $W,k$ is left open.
 
-以二比三为例。若某个普通类为空，只需两期限时钟。枚举 $3d-2f$ 的有限个值，再按 $d$ 的奇偶性分支，可以写成 $d=2g+s,f=3g+t$，其中 $s,t$ 固定，各期限均须为正。用 $M=\max(3d,2f)$ 和 $D=M-3a-2b$。每个 $g$ 下的 $a,b$ 都由密度限制。只须检查
+Consider the 2:3 case. If an ordinary class is empty, the two-deadline clock suffices. Enumerate the finitely many values of $3d-2f$ and split according to the parity of $d$. Write $d=2g+s,f=3g+t$ with fixed $s,t$ and require positive deadlines. Put $M=\max(3d,2f)$ and $D=M-3a-2b$. For each $g$ the density bounds $a,b$. It suffices to check
 $$
  e_{\min}=\left\lceil\frac{kdf}{df-af-bd}\right\rceil,
  \qquad df-af-bd>0 .
 $$
 
-对充分大的 $g$ 有 $M/\min(d,f)\le4$。若 $D\ge12k$，普通密度不能仅由 $D$ 直接上界，因为其中一组可能略短。其真实空余量为
+For sufficiently large $g$ we have $M/\min(d,f)\le4$. When $D\ge12k$, the ordinary density cannot be bounded directly from $D$ alone because one deadline may be slightly shorter. The actual slack is
 $$
  M(1-a/d-b/f)=D-\eta,\quad
  \eta=(M/d-3)a+(M/f-2)b\le W ,
 $$
-末步因其中一项为零，另一项至多为 $W$ 乘一个不超过 1 的密度份额。因此只要 $D\ge 12k+W$，收紧两个普通期限 $3k$ 天后密度仍至多 1。具体地，$1-a/d-b/f\ge12k/M\ge 3k/\min(d,f)$，所以在例外组前三轮之后可以接收紧的两期限时钟。这里普通类非空，且可预先限制到 $\min(d,f)>3k$。较小的 $g$ 直接枚举。
+In the last step one term vanishes and the other is bounded by $W$ times a density share of at most one. Thus when $D\ge 12k+W$, tightening both ordinary deadlines by $3k$ days still gives density at most one. Indeed, $1-a/d-b/f\ge12k/M\ge 3k/\min(d,f)$, so the tightened two-deadline clock can follow the first three rounds of exceptional tasks. Both ordinary classes are nonempty here, and we may restrict attention to $\min(d,f)>3k$. Enumerate smaller $g$ directly.
 
-其余 $D$ 只取 $1,\ldots,12k+W-1$。若 $a,b\ge200(k+W+6)$，[九行构造](two_three_nine_rows.md)给出排程。因此总可以固定 $D$ 和其中一个**有界重数**，另一个重数由 $3a+2b=M-D$ 给出，是 $g$ 的有理仿射函数。加入必要的同余及非负条件。对每条这样的参数射线，只存在一个重数可随 $g$ 增长的公共期限类，此外还有固定个数的例外任务。
+The remaining values of $D$ are $1,\ldots,12k+W-1$. If $a,b\ge200(k+W+6)$, the [nine-row construction](two_three_nine_rows.md) gives a schedule. Thus we can fix $D$ and one **bounded multiplicity**. The other multiplicity is determined by $3a+2b=M-D$ as a rational affine function of $g$. Impose the necessary congruence and nonnegativity conditions. Along each resulting parameter ray, just one common-deadline class has multiplicity that may grow with $g$, and the number of exceptional tasks is fixed.
 
-逐射线代入 $e_{\min}$。分母 $df-af-bd$ 为有理系数的至多一次多项式：两种普通期限的首项系数为 $2,3$，而 $3a+2b=M-D=6g+O(1)$ 消去了二次项。对分母最终非正的射线，剩下的正参数只有有限多个。若分母最终为正常数，$e_{\min}$ 按二次增长，而普通任务总数只按一次增长。所以充分大时，先排两种普通任务，再让这 $k$ 项轮转三遍即可，所需条件只是 $e_{\min}\ge3(a+b)+k$。这些截点都可以由多项式比较求出。
+Substitute along each ray into $e_{\min}$. The denominator $df-af-bd$ is a polynomial of degree at most one over the rationals. The leading coefficients of the ordinary deadlines are $2,3$, and $3a+2b=M-D=6g+O(1)$ cancels the quadratic term. If the denominator is eventually nonpositive, only finitely many admissible positive parameter values remain. If it is eventually a positive constant, $e_{\min}$ grows quadratically while the total ordinary multiplicity grows linearly. For sufficiently large parameters, schedule the ordinary classes first and then cycle through the $k$ exceptions three times. This requires only $e_{\min}\ge3(a+b)+k$. Polynomial comparisons give all these cutoffs.
 
-若分母有正的一次项，作多项式除法，得取整前的值 $Ag+B+C/(ug+v)$，各系数有理。按 $A,B$ 的公共分母取 $g$ 的同余类，$Ag+B$ 的小数部分固定。剩项符号最终固定且趋于零，所以过了可计算的界，$e_{\min}$ 在每个同余类上都是已知有理仿射函数；小数部分恰为零时按余项的符号决定是否加一。
+If the denominator has a positive linear coefficient, polynomial division expresses the unrounded value as $Ag+B+C/(ug+v)$ with rational coefficients. Split the values of $g$ into residue classes modulo a common denominator of $A,B$. The fractional part of $Ag+B$ is then fixed. The remainder eventually has constant sign and tends to zero, so beyond a computable bound $e_{\min}$ is a known rational affine function on each residue class. When the fractional part is zero, the sign of the remainder determines whether to add one.
 
-现在可以在全部规模上判定排程。给固定个数的例外任务各设三个整数日期，要求互异、有序并满足各自期限，所有约束对 $g$ 与日期均为线性。设多数类期限为 $H$、重数为 $m$。在 $[1,3H]$ 中扣去例外日期后，检验[齐次期限的精确窗口条件](quota_rounding.md)。任一窗口的可用天数都是 $H$ 减去落入其中的标记日期数，可按每个日期在不在窗口作有限析取。对例外日期作存在量化，对窗口端点作全称量化，遂得一个刻画可排性的 Presburger 公式。求是否存在该射线上的合法 $g$ 使此公式为假，即是可判定的整数加法理论；没有遗留的有理密度条件。此步骤也可直接使用[有界个数例外的日期编码](fixed_exception_count.md)。一比三时改取 $M=\max(3d,f),D=M-3a-b,\eta\le W$，同样有 $M/\min(d,f)\le4$；将大重数分支换为[一比三构造](ternary_rare.md)，以上消去二次项及固定日期的证明逐步成立。
+We can now decide schedulability at every scale. Assign three integer dates to each of the fixed exceptional tasks, requiring distinct dates, chronological order and the respective deadline bounds. All constraints are linear in $g$ and the dates. Let the majority deadline be $H$ with multiplicity $m$. Remove the exceptional dates from $[1,3H]$ and apply the [exact window condition for a common deadline](quota_rounding.md). The number of available days in any window is $H$ minus the number of marked dates it contains. A finite disjunction records which dates fall inside. Existentially quantify the exceptional dates and universally quantify the window endpoints to obtain a Presburger formula for schedulability. Existence of an admissible $g$ on the ray for which the formula fails is decidable in integer additive arithmetic. All rational density conditions have already been eliminated. Equivalently, use the [date encoding for a bounded number of exceptions](fixed_exception_count.md). For the 1:3 case take $M=\max(3d,f),D=M-3a-b,\eta\le W$, again giving $M/\min(d,f)\le4$. Use the [1:3 construction](ternary_rare.md) for the large-multiplicity case. The same cancellation and fixed-date argument then applies.

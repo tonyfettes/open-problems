@@ -1,64 +1,64 @@
-# 少数任务偏离整数谐波时的显式有限界
+# An explicit finite bound for a few deviations from integer harmonics
 
-**定理。** 设 $m$ 个短任务和偶数个长任务满足 $2m+\ell=2h$。短任务的标准期限为 $h$，长任务的标准期限为 $2h$。至多 $k$ 个任务的实际期限偏离其标准期限，偏移是绝对值至多 $W$ 的整数，且所有实际期限为正。固定 $k,W\ge1$。若这个子类中有密度至多一的 3-Visits 反例，则必有一个反例满足
+**Theorem.** Suppose $m$ short tasks and an even number of long tasks satisfy $2m+\ell=2h$. Their standard deadlines are $h$ and $2h$ respectively. At most $k$ tasks have actual deadlines differing from the standard by integer offsets of absolute value at most $W$, and all actual deadlines are positive. Fix $k,W\ge1$. If this subclass has a 3-Visits counterexample of density at most one, then it has one satisfying
 
 $$
 h\le W+4kW^2 .
 $$
 
-因此该子类的单位密度猜想可有效判定；短任务和长任务的重数都无须预先限制。零个偏移时，按每列一个短任务或两个交替的长任务分配即可。下面的证明还给出从小排程生成大排程的办法。
+Thus the unit-density conjecture is effectively decidable for this subclass without prior bounds on either multiplicity. With no deviations, give each column to one short task or two alternating long tasks. The proof also builds large schedules from small ones.
 
-## 在每个长度 $h$ 的时间块中插入同一列
+## Inserting the same column into every block of length $h$
 
-为每个任务指定正整数 $p_i$，期限写成 $p_i h+s_i$。设已有一个可行排程，允许空日。把第零天到首访也视为一个访问间隔。从 $h$ 个列号中选择 $c$，在每个连续 $h$ 天的块中，紧接原来第 $c$ 列**之前**插入一天。对于原来从第 $u$ 天至第 $t$ 天的间隔，其增加量为 $(u,t]$ 中原列号等于 $c$ 的天数。该说法也适用于 $u=0$。
+Give each task a positive integer $p_i$ and write its deadline as $p_i h+s_i$. Start with a feasible schedule, allowing empty days, and count the interval from day zero to the first visit as a gap. Among $h$ column indices choose $c$. In each consecutive block of $h$ days insert one day immediately **before** original column $c$. A gap from day $u$ to $t$ grows by the number of original days in $(u,t]$ whose column is $c$. This also holds for $u=0$.
 
-若 $t-u\le p_i h$，增加量至多为 $p_i$，任何一列都可选。否则 $s_i>0$，在 $(u,t]$ 去掉前 $p_i h$ 天，余下至多 $s_i$ 天；避开这些天的列号即可。一个任务只有三个间隔，所有任务总共至多禁用
+If $t-u\le p_i h$, the increase is at most $p_i$ for any column. Otherwise $s_i>0$. Remove the first $p_i h$ days of $(u,t]$. At most $s_i$ remain, and it suffices to avoid their columns. Each task has just three gaps, so all tasks together exclude at most
 
 $$
 3\sum_i\max(0,s_i)
 $$
 
-个列号。因此只要 $h$ 大于这个数，就有一个共同的可选列，使所有原任务的每个间隔最多增加 $p_i$。它们的新期限正好是 $p_i(h+1)+s_i$。
+columns. If $h$ exceeds this count there is a common permitted column such that every original task's gaps increase by at most $p_i$. Their new deadlines are precisely $p_i(h+1)+s_i$.
 
-所有新插入的日期形成周期为 $h+1$ 的等差数列，首项为 $c$。任选正整数 $p$，使 $p$ 个新任务在这条数列上轮转，截取各自的前三访。每个新任务的首访和回访间隔都不超过 $p(h+1)$。原任务及新任务的日期互异，删掉空日可得压紧的完整排程。于是 $p=1$ 时可新增一个标准短任务，$p=2$ 时可新增两个标准长任务。
+The inserted days form an arithmetic progression of period $h+1$ starting at $c$. For any positive integer $p$, cycle through $p$ new tasks on this progression and keep their first three visits each. Each new first visit and return gap is at most $p(h+1)$. Original and new visits use distinct dates. Delete empty days for a compact full schedule. Thus $p=1$ adds one standard short task, and $p=2$ adds two standard long tasks.
 
-## 密度只取决于例外任务和尺度
+## Density depends only on the exceptions and scale
 
-固定所有非零偏移的清单 $(p_i,s_i)$，其中 $p_i=1,2$。标准期限的总密度由平衡等式恒为一。设 $A=\sum_i s_i/p_i^2$，按各个例外任务分别计算，可得精确等式
+Fix the list $(p_i,s_i)$ of all nonzero offsets, with $p_i=1,2$. The balance equality gives total density one at standard deadlines. Put $A=\sum_i s_i/p_i^2$. Calculating each exceptional task's contribution gives the exact identity
 
 $$
 h^2(\rho-1)=-A+\sum_i\frac{s_i^2}{p_i^2(p_i h+s_i)}.
 $$
 
-只要实际期限均为正，和式为正且随 $h$ 严格递减。$A\le0$ 时这个非空清单没有单位密度实例。$A>0$ 时 $A\ge1/4$。对 $h>W$，和式至多为 $kW^2/(h-W)$。因此 $h\ge H=W+4kW^2$ 时，这个清单的所有平衡实例密度都至多一；且 $H>3kW$，上述插列引理适用。
+For positive actual deadlines the sum on the right is positive and strictly decreasing in $h$. If $A\le0$ the nonempty list admits no unit-density instance. If $A>0$ then $A\ge1/4$. For $h>W$ the sum is at most $kW^2/(h-W)$. Thus at $h\ge H=W+4kW^2$ every balanced instance with this list has density at most one. Also $H>3kW$, so the insertion lemma applies.
 
-设例外清单中有 $a$ 个短任务、$b$ 个长任务。标准短任务数记为 $x$，标准长任务数唯一写成 $(b\bmod2)+2y$。因此 $h=a+\lceil b/2\rceil+x+y$。对于任何 $h>H$ 的实例，从 $x,y$ 中去掉合计 $h-H$ 个单位，得到尺度恰为 $H$ 的实例。它具有同一个例外清单，密度仍至多一。如果这个边界实例有排程，逐个加回标准短任务或成对的标准长任务即可得到原实例的排程。这证明了有限界。
+Suppose the exceptional list contains $a$ short and $b$ long tasks. Let $x$ count standard short tasks and write the number of standard long tasks uniquely as $(b\bmod2)+2y$. Thus $h=a+\lceil b/2\rceil+x+y$. From any instance with $h>H$ remove a total of $h-H$ units from $x,y$ to obtain scale exactly $H$. The exceptional list is unchanged, so density is still at most one. Given a schedule for this boundary instance, restore standard short tasks individually or standard long tasks in pairs to schedule the original instance. This proves the finite bound.
 
-实际检验可以使用更小的界。对每个 $A>0$ 的清单，令 $h_0$ 为容得下这些例外任务、实际期限为正且上式给出 $\rho\le1$ 的最小尺度。密度允许的尺度恰是 $h\ge h_0$。只需检查
+A smaller bound suffices for verification. For each list with $A>0$ let $h_0$ be the smallest scale accommodating the exceptions, making actual deadlines positive, and giving $\rho\le1$ in the identity above. The permitted scales are exactly $h\ge h_0$. Consider the scales
 
 $$
 h_0\le h\le \max\!\left(h_0,\,1+3\sum_i\max(0,s_i)\right)
 $$
 
-之间各个标准任务数的分拆。底层检查可以穷举有限长度的访问词。该有限化本身不对任意 $k,W$ 的判定结果作假设。
+It suffices to check all splits into standard task counts in this range. The base check can enumerate finite visit words. This reduction does not assume an outcome for arbitrary $k,W$.
 
-## 两个已经完成判定的无限子类
+## Two infinite subclasses decided
 
-当 $W=2,\ k\le4$ 或 $W=3,\ k\le3$ 时，所有符合条件的实例都有排程。对每份例外清单，全部偏移非负时直接用标准排程，$A\le0$ 时没有满足密度的实例。其余清单按上一节的区间逐个检查所有重数分拆，并对得到的每个访问词直接检查访问次数、首访及相邻间隔。
+For $W=2,\ k\le4$ or $W=3,\ k\le3$ every qualifying instance is schedulable. For each exceptional list with nonnegative offsets, use the standard schedule. If $A\le0$ there are no instances satisfying the density bound. For every remaining list, check all multiplicity splits in the preceding interval and directly verify every generated word's counts, first visits, and return gaps.
 
-| $W$ | 最多例外任务数 | 实际逐项复核的有限实例数 | 从紧邻的小尺度实例插列得到的排程数 |
+| $W$ | Maximum exceptions | Finite instances individually verified | Schedules obtained by insertion from the next smaller scale |
 | ---: | ---: | ---: | ---: |
 | 2 | 4 | 9,101 | 8,403 |
 | 3 | 3 | 8,359 | 7,492 |
 
-其余访问词由已有构造、虚拟时钟、按到期日访问、交换两次访问或从更小的排程插列取得。搜索只用于产生候选，结论使用逐日检验通过的排程以及插列引理。[复核程序](../scripts/check_sparse_harmonic_pumping.py)的两个参数依次为 $W,k$；在 `3-Visits/scripts/` 目录用 Python 3 分别运行参数 $(2,4)$ 和 $(3,3)$ 可复现上表。
+The remaining visit words come from existing constructions, virtual clocks, earliest-due-date schedules, swapping two visits, or inserting a column into a smaller schedule. Search supplies candidates. The conclusion uses words verified day by day and the insertion lemma. The [checker](../scripts/check_sparse_harmonic_pumping.py) takes $W,k$ in order. From `3-Visits/scripts/` run it with Python 3 using arguments $(2,4)$ and $(3,3)$ to reproduce the table.
 
-## 其他整数谐波
+## Other integer harmonics
 
-同一插列引理对任意固定有限正整数集 $P$ 中的 $p_i$ 都成立。假定平衡条件为 $\sum_i1/p_i=h$，并设 $L=\operatorname{lcm}(P)$。有 $A>0$ 时 $A\ge1/L^2$，故 $h\ge W+L^2kW^2$ 就能保证该清单的密度至多一。对每一组，固定标准任务数模 $p$ 的余数，一单位额外计数就是 $p$ 个标准任务，使 $h$ 增加 1。各余数指定后的最小尺度至多为 $k+|P|$，所以取
+The same insertion lemma applies to $p_i$ in any fixed finite set $P$ of positive integers. Suppose the balance condition is $\sum_i1/p_i=h$ and put $L=\operatorname{lcm}(P)$. If $A>0$ then $A\ge1/L^2$, so $h\ge W+L^2kW^2$ guarantees density at most one for the list. In each group fix the residue of the standard-task count modulo $p$. One further unit is $p$ standard tasks and increases $h$ by 1. Once residues are fixed the minimum scale is at most $k+|P|$, so taking
 
 $$
 H_P=\max(W+L^2kW^2,\ 3kW+1,\ k+|P|)
 $$
 
-即可沿用上述归约。这也给出平衡的 $2:3:6$ 模板在少数任务偏离标准期限时的有限判定。
+gives the same reduction. This also decides the balanced $2:3:6$ template for a bounded number of deviations from standard deadlines.

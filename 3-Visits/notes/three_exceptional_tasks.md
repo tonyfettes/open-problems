@@ -12,7 +12,7 @@ Put $r=D-m$ and $N=m+3$. When $m=0$ the three tasks alone are schedulable. Indee
 
 * If $c\ge3(m+2)+1$, schedule everything except the last task by the two-exception theorem and append its three visits. Hence assume $c\le3D+6-3r$.
 * When $r=1$, density and $c\le3D+3$ give $c\ge3D$ and $a\ge3D(D+1)/(D+3)>2D$ for $D>3$. Reserve column 1 modulo $D$ and assign the first three slots to the tasks of deadlines $c,b,a$, respectively. Give these same tasks two rounds starting on day $3D+1$. Their first return gaps are $3D,2D+1,D+2$. The other tasks keep their columns. When $D\le3$, use the [small-minimum theorem](small_minima.md).
-* For $r\ge2$ we have $D\ge N-1$. If $b\ge N-1$, the [second-smallest-deadline theorem](second_minimum.md) applies. This covers $r=2$, since two deadlines below $D$ would already exceed the remaining density $2/D$. For $r=3$ the common deadline equals $N$. In the remaining case $a,b<N-1$ the density inequality forces $c>N$. The [unique-long-deadline theorem](one_fast_one_slow.md#任意多个短任务和唯一一个长期限) applies.
+* For $r\ge2$ we have $D\ge N-1$. If $b\ge N-1$, the [second-smallest-deadline theorem](second_minimum.md) applies. This covers $r=2$, since two deadlines below $D$ would already exceed the remaining density $2/D$. For $r=3$ the common deadline equals $N$. In the remaining case $a,b<N-1$ the density inequality forces $c>N$. The [unique-long-deadline theorem](one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline) applies.
 * For $r\ge9$, first schedule the three exceptions alone in nine days. Then cycle the $m$ identical-deadline tasks three times. Their last first visit is on day $9+m\le D$.
 
 ## Four to eight free columns

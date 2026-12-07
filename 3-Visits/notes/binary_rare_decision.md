@@ -1,59 +1,59 @@
-# 两倍期限的有界偏移，加上定数个同期限例外
+# Bounded offset from twice the deadline, with a fixed number of common-deadline exceptions
 
-**定理。** 固定整数 $s$ 和正整数 $k$。给 $a$ 项期限 $g$、$b$ 项期限 $2g+s$，以及 $k$ 项任意同一期限 $e$。是否存在密度至多 1 的三访反例可以判定，$a,b,g,e$ 都没有规模上界。下面给出终止性证明，未对一般 $s,k$ 执行判定。
+**Theorem.** Fix an integer $s$ and a positive integer $k$. Take $a$ tasks of deadline $g$, $b$ of deadline $2g+s$, and $k$ with an arbitrary common deadline $e$. Existence of a three-visit counterexample of density at most one is decidable, with $a,b,g,e$ all unbounded. The proof below gives termination. The procedure has yet to be run for general $s,k$.
 
-有界 $g$ 时 $a,b$ 有界，只检验最小的密度合法 $e$。故可取 $g$ 大于仅依赖 $s,k$ 的常数。记 $f=2g+s,\ R=2g-2a-b$。由密度有 $2a+b\le M=\max(2g,f)$，故 $R\ge-|s|$。若 $R\ge 9k+2|s|$，注意 $M(a/g+b/f)-(2a+b)\le|s|$；因而普通组的密度余量至少为 $(R-|s|)/M\ge 3k/g$。可以先轮转例外组，再接收紧 $3k$ 天的两期限时钟。只剩下有限多个 $R$。
+For bounded $g$ the multiplicities $a,b$ are bounded, and only the least density-feasible $e$ needs checking. We can therefore assume $g$ exceeds a constant depending only on $s,k$. Put $f=2g+s,\ R=2g-2a-b$. Density gives $2a+b\le M=\max(2g,f)$, hence $R\ge-|s|$. If $R\ge 9k+2|s|$, observe that $M(a/g+b/f)-(2a+b)\le|s|$. Thus the ordinary groups leave density slack at least $(R-|s|)/M\ge 3k/g$. Cycle through the exceptions first, then use the two-deadline clock tightened by $3k$ days. Only finitely many $R$ remain.
 
-## 前三行只有有界个数的特殊任务
+## A bounded number of exceptional tasks in the first three rows
 
-固定 $R$，置 $C=1+|R|+|s|+k,\ K=20C,\ J=3(K+k)$。若 $a$ 或 $b$ 小于 $100C$，只有一类任务数量无界，可以直接对其余有界个标签猜日期，用[相同期限的窗口判据](quota_rounding.md)检验余下日期。得到关于 $a,b,g,e$ 的 Presburger 可排性公式。以下 $a,b\ge100C$。
+Fix $R$ and put $C=1+|R|+|s|+k,\ K=20C,\ J=3(K+k)$. If $a$ or $b$ is below $100C$, only one class has unbounded multiplicity. Guess dates for the bounded number of other labels and test the remaining dates with the [common-deadline window criterion](quota_rounding.md). This gives a Presburger schedulability formula in $a,b,g,e$. Assume henceforth $a,b\ge100C$.
 
-将一份排程压紧，前 $3g$ 天画成三行，每行 $g$ 格。确有这么多访问，因为 $a+b+k-g=(b-R)/2+k>0$。第 $2g$ 天结束时，每项短任务至少两访；尚未首访的长任务至多 $\max(0,s)$ 项。按每项短任务应有两访、长任务应有一访计，超过基准的访问数至多 $|R|+\max(0,s)$。先标记全部未达或超过基准的普通任务，其数目 $P\le2C$。其余短任务在三行各出现一次：若第二访在首行，第三访就至迟在第 $2g$ 天，早已标记。其余长任务在前两行总共恰好一访。
+Compress a schedule and lay out its first $3g$ days as three rows of $g$ cells. There are enough visits since $a+b+k-g=(b-R)/2+k>0$. By the end of day $2g$ each short task has received at least two visits, and at most $\max(0,s)$ long tasks have yet to start. Relative to a baseline of two visits per short task and one per long task, the total excess is at most $|R|+\max(0,s)$. Mark every ordinary task below or above baseline. Their count satisfies $P\le2C$. Every remaining short task occurs once in each row. Indeed, a second visit in row one would force the third by day $2g$, already marked. Every remaining long task occurs exactly once in the first two rows together.
 
-设未标记短任务数为 $a_0$，首访在第一行的未标记长任务数为 $x$。按第一行的 $g$ 格，有 $a_0+x\ge g-3(P+k)$。这 $x$ 项的第二访至迟在第 $3g+s$ 天，故第三行缺少的第二访至多 $\max(0,s)$ 个。这些任务也单独标记。第三行中，除了 $a_0$ 个短任务第三访和上述已经按时发生的长任务第二访，最多还剩 $3(P+k)+\max(0,s)$ 个格。再标记其间所有多用格子的长任务。加起来被标记的普通任务不超过 $K$。剩下只有三种模式：
+Let $a_0$ count the unmarked short tasks and $x$ the unmarked long tasks that start in row one. Counting its $g$ cells gives $a_0+x\ge g-3(P+k)$. These $x$ tasks require second visits by day $3g+s$, so row three can miss at most $\max(0,s)$ of them. Mark these separately. Apart from $a_0$ third visits of short tasks and the timely second visits just counted, row three has at most $3(P+k)+\max(0,s)$ cells left. Mark all long tasks taking extra cells there. In total at most $K$ ordinary tasks are marked. Only three patterns remain:
 $$
  A:123,\qquad E:13,\qquad Y:2 .
 $$
-右侧只列前三行的访问。普通 $E$ 此后还需一次，普通 $Y$ 还需两次。
+The right-hand side lists only visits in the first three rows. Each ordinary $E$ needs one further visit and each ordinary $Y$ two.
 
-## 有限状态扫描前三行
+## A finite-state scan of the first three rows
 
-对所有标记任务及 $k$ 个例外，猜每次访问的行或“第三行以后”。按列同时读取三行，每格只能属于一种普通模式或一个指定标记。用[正则语言的计数像](fixed_width.md)取得各模式的总数、列数 $g$ 以及各行内标记的确切列号；所有标记访问的顺序、期限，以及尾部标记日期的互异性均为关于这些计数与日期变量的线性条件。
+For all marked tasks and the $k$ exceptions, guess the row of each visit or designate it as after row three. Read three rows simultaneously by column, assigning each cell one ordinary pattern or a specified mark. The [counting image of the regular language](fixed_width.md) records pattern totals, column count $g$ and exact columns of marks within rows. Order and deadline constraints on marked visits, and distinctness of marked tail dates, are linear in these counts and date variables.
 
-对于一个行前缀，以 $A_i(t),E_i(t)$ 表示第 $i$ 行前 $t$ 格的相应个数。普通任务可按秩配对：短任务三行内按同序连接，要求 $A_2(t)-A_1(t),A_3(t)-A_2(t)\ge0$；早长任务首行至第三行的列号最多右移 $s$，要求 $E_1(t)\le E_3(t+s)$，在列区间外以端点计数，并在末尾要求对应总数相等。这里 $s<0$ 时还须禁止目标行最后 $-s$ 列出现 $E$，以覆盖源列上界 $g$；$t=g$ 的等式检验也能保证这一点。$Y$ 的首访还须不晚于 $f$，即 $s<0$ 时在第二行的最后 $-s$ 格禁用 $Y$。这些条件既必要又足够，因为各次访问的可配上界对前一次日期单调。
+For a row prefix write $A_i(t),E_i(t)$ for the corresponding counts in row $i$ through column $t$. Match ordinary tasks by rank. Short tasks follow the same order in all three rows, requiring $A_2(t)-A_1(t),A_3(t)-A_2(t)\ge0$. Early long tasks can increase their columns by at most $s$ from row one to row three, requiring $E_1(t)\le E_3(t+s)$. Extend counts by endpoint values outside the row and require corresponding totals to agree at the end. For $s<0$ forbid entries in the last $-s$ columns of the target row of type $E$ to cover the maximum source column $g$. Testing the equality at $t=g$ also ensures this. Tasks of type $Y$ must start by $f$, so when $s<0$ forbid the last $-s$ cells of row two to $Y$. These conditions are necessary and sufficient because compatible next-visit upper bounds are monotone in the preceding date.
 
-差 $E_3(t)-E_1(t)$ 至少为 $-|s|$。把它和两个短类差相加，恰得第三行与第一行前缀中未标记访问数的差，绝对值至多为 $J$。故每个差都有只依赖 $J,|s|$ 的上下界。对 $s\ne0$ 再保存最近 $|s|$ 列，即可用有限状态检验三个配对的全部条件。
+The difference $E_3(t)-E_1(t)$ is at least $-|s|$. Together with the two short-class differences it sums to the difference in unmarked prefix visits between rows three and one, of absolute value at most $J$. Thus each difference has upper and lower bounds depending only on $J,|s|$. For $s\ne0$ additionally retain the last $|s|$ columns. A finite state can then check all three matchings.
 
-## 第三行以后还有哪些约束
+## Constraints after row three
 
-固定第三行之后的标记日期（共至多 $J$ 个）。每个 $Y,E$ 在尾部的第一次回访都有已知到期日，即上次访问加 $f$。若有可行尾部，则可用的最早 $y+x'$ 个尾部日按到期顺序足以完成所有这些回访，其中 $y,x'$ 分别为未标记 $Y,E$ 的个数。因为一切 $Y$ 的上次访问都比 $E$ 更早，这个顺序是第二行中的 $Y$ 依次在前、第三行中的 $E$ 依次在后。反过来，填好这一轮后，只剩 $Y$ 的最后访问需要安排，再让所有 $Y$ 按同序占最早的空日即可。其间隔至多为 $y+x'+J\le b+J\le 2g+s$，因为 $b=2g-2a-R$ 且 $a\ge100C$。因此仅须核验尾部第一轮的到期日。
+Fix the marked dates after row three, of which there are at most $J$. Each $Y,E$ has a known deadline for its first tail return, namely its previous visit plus $f$. If any feasible tail exists, the earliest $y+x'$ available tail dates suffice for these returns in deadline order, where $y,x'$ count unmarked tasks of types $Y,E$ respectively. All previous visits to $Y$ precede those to $E$, so the order is the $Y$ tasks from row two followed by the $E$ tasks from row three, each in row order. Conversely, after this round only the last visits of $Y$ remain. Assign all $Y$ tasks the earliest free dates in the same order. Their gaps are at most $y+x'+J\le b+J\le 2g+s$ since $b=2g-2a-R$ and $a\ge100C$. Only the due dates of the first tail round need checking.
 
-设第三行某个 $E$ 的列为 $v$，其在该行的秩为 $u\le v$。尾部第一次回访不晚于 $3g+y+u+J$。因为第二行至少包含 $a-K$ 个普通短任务，$y\le g-a+K$，故该回访自动及时。第二行第 $v$ 列的 $Y$ 若为第 $u$ 项，尾部第一次回访日期为 $3g+u+z$，其中 $z$ 是该次访问之前的尾部标记数。期限条件恰为 $v-u\ge z-s$。数值 $v-u$ 就是该列之前（含本列）非 $Y$ 格子的数目，可用截断到 $J+|s|$ 的有限计数器。
+For an $E$ in column $v$ of row three, write its rank as $u\le v$. Its first tail return is by $3g+y+u+J$. Row two contains at least $a-K$ ordinary short tasks, so $y\le g-a+K$ and the return is automatically timely. For a row-two task in column $v$ of type $Y$ and rank $u$, its first tail return is on day $3g+u+z$, where $z$ counts preceding tail marks. The deadline condition is exactly $v-u\ge z-s$. The value $v-u$ counts non-$Y$ cells up to and including this column and can be tracked by a finite counter capped at $J+|s|$.
 
-还须保证猜测的 $z$ 对应实际日期。将尾部标记的顺序猜作 $t_1<\cdots<t_l$，取 $t_i>3g$。给每个 $Y,E$ 符号各赋一个介于 0 与 $l$ 的 $z$，要求沿前述到期顺序非降。两类各自的非降及 $Y$ 最大值不超过 $E$ 最小值均可有限状态检验。在正则语言的计数像上对每个 $i$ 加入
+The guessed $z$ must also agree with the actual dates. Guess tail marks in order $t_1<\cdots<t_l$ with $t_i>3g$. Assign each $Y,E$ symbol a value between zero and $l$ for $z$, nondecreasing in deadline order. Finite state checks monotonicity within each type and that the largest $Y$ value is at most the smallest $E$ value. In the counting image impose for every $i$
 $$
  \#\{Y,E:z<i\}=\min(y+x',\ t_i-3g-i).
 $$
-右侧正是第 $t_i$ 天之前能排进第一轮的非标记访问数，这些线性分支约束保证了所有猜测一致。允许尾部有空日时，检验通过后统一压紧。综上，对固定 $s,k,R$，可排参数是有效半线性集，取补即可表示不可排参数。
+The right side counts the unmarked first-round visits that fit before day $t_i$, and these piecewise linear constraints enforce consistency of all guesses. If idle tail dates are allowed, compress after checking. Thus for fixed $s,k,R$ the schedulable parameters form an effective semilinear set, whose complement describes unschedulability.
 
-## 一条二次不等式筛选密度
+## Filtering density with one quadratic inequality
 
-关键是已经固定 $R$。由 $b=2g-2a-R$，原密度条件可写成
+The value $R$ is already fixed. Substituting $b=2g-2a-R$, write the original density condition as
 $$
  e\bigl[g(R+s)-as\bigr]\ \ge\ k g(2g+s).
 $$
-括号中的量是 $gf-af-bg$，对合法正参数上式自动要求它为正。不可排参数的每个线性集可代入 $v=v_0+\sum_i n_i v_i,\ n_i\in\mathbb N$，上式于是只有**一条**有理系数二次不等式。Del Pia、Dey 和 Molinaro 的定理保证，线性有理约束及一个二次不等式的整数可行性可判定。依次检查有限多个线性集，即得到所需算法。[Mixed-integer Quadratic Programming is in NP，定理 1](https://arxiv.org/abs/1407.4798)
+The parenthesized quantity is $gf-af-bg$, which the inequality forces to be positive for admissible positive parameters. Substitute $v=v_0+\sum_i n_i v_i,\ n_i\in\mathbb N$ for each linear set of unschedulable parameters. This leaves **one** rational quadratic inequality. A theorem of Del Pia, Dey and Molinaro gives decidability of integer feasibility for rational linear constraints and one quadratic inequality. Check the finitely many linear sets in turn to obtain the algorithm. [Mixed-integer Quadratic Programming is in NP, Theorem 1](https://arxiv.org/abs/1407.4798)
 
-## 三种期限中的两类各有固定正密度
+## Two of the three deadline classes have density bounded below
 
-**推论。** 给定正有理数 $\sigma$ 和正整数 $k$。给定两个普通期限 $d\le f$ 和任意例外期限 $e$，普通类 $a/d,b/f\ge\sigma$、第三类重数为 $k$，单位密度猜想在全部规模上可判定，且可输出存在的反例。这里的有限判定尚未执行。
+**Corollary.** Fix a positive rational $\sigma$ and a positive integer $k$. For ordinary deadlines $d\le f$ and arbitrary exceptional deadline $e$, suppose ordinary densities satisfy $a/d,b/f\ge\sigma$ and the third multiplicity is $k$. The unit-density conjecture is decidable at all scales in this family, and an existing counterexample can be returned. This finite decision procedure has yet to be run.
 
-只需考虑 $f<9d$。事实上，当 $f\ge9d$ 时，若 $e\ge3d$，先排期限 $d$ 的一组；若 $e<3d$，先排 $d,e$ 两组。两种分法中，两段各自至多两类，后段的最小期限 $D$ 至少是前段最大期限的三倍。前段共 $i$ 项、密度为 $r$，则 $Dr\ge3i$。将后段统一收紧 $3i$ 天后，其密度仍至多为 $(1-r)D/(D-3i)\le1$，两期限时钟可拼接。故有界的 $d$ 只留下有界的 $a,b,f$，再取最小合法 $e$ 即可。
+It suffices to consider $f<9d$. Indeed, when $f\ge9d$, if $e\ge3d$ schedule the $d$ group first, and if $e<3d$ schedule the $d,e$ groups first. In both splits each part has at most two classes, and the minimum deadline $D$ in the latter is at least three times the largest in the former. If the first part has $i$ tasks and density $r$, then $Dr\ge3i$. Tighten all second-part deadlines by $3i$ days. Their density stays at most $(1-r)D/(D-3i)\le1$, so concatenate two-deadline clocks. Thus bounded $d$ leaves bounded $a,b,f$, after which take the least legal $e$.
 
-对于充分大的 $d$，由[两种正密度期限的限制及九行构造](two_populated_periods.md)，只剩两种带有有效常数上界的偏差，即 $f=d+s$ 或 $f=2d+s$，$|s|\le C_\sigma$。两倍的情形已由上文处理；限制两类的密度下界只须额外施加两个线性不等式。
+For sufficiently large $d$, the [restrictions on two positive-density classes and the nine-row construction](two_populated_periods.md) leave only two offsets with effective constant bounds: $f=d+s$ or $f=2d+s$ with $|s|\le C_\sigma$. The double-deadline case is handled above. Enforce the two density lower bounds with two extra linear inequalities.
 
-一倍的情形固定 $R=d-a-b$。令 $s\ge0$，由密度有 $R\ge-s$；若 $R\ge 6k+2s$ 且 $d$ 足够大，先排例外组，再排收紧 $3k$ 的普通类即可，因为以 $M=f$ 计，普通组的剩余密度至少为 $(R-s)/M\ge3k/d$。其余 $R$ 有界，对 $N=a+b+k$，两个普通期限就是 $N+R-k$、$N+R-k+s$。由[单组有界偏移且有定数个标记任务的三行扫描](binary_band_decision.md)，可排性是有效半线性关系：保留总列数、普通任务数量及标记列号后，例外期限 $e$ 可以直接作为自由整数变量放入三个标记日期的线性约束。该扫描对给定仿射期限的特殊化只在原文最后筛选密度时才用到。这里取补后施加原密度的一条二次不等式
+For the equal-base case fix $R=d-a-b$. Put $s\ge0$. Density gives $R\ge-s$. If $R\ge 6k+2s$ and $d$ is large enough, schedule the exceptions first and the ordinary classes tightened by $3k$ afterward. Indeed, with $M=f$ the ordinary density slack is at least $(R-s)/M\ge3k/d$. The remaining $R$ are bounded, and with $N=a+b+k$ the ordinary deadlines are $N+R-k$ and $N+R-k+s$. The [three-row scan for a single bounded-offset group and a fixed number of marked tasks](binary_band_decision.md) gives an effective semilinear schedulability relation. Retain the number of columns, ordinary counts and marked columns, and use the exceptional deadline $e$ as a free integer variable in the linear constraints for the three marked dates. The cited scan requires specified affine deadlines only for its final density filter. Here take the complement and impose the single quadratic inequality for original density,
 $$
  e[d(R+s)-as]\ge k d(d+s),
 $$
-如上一节处理即可。所有按 $\sigma,k$ 限定的有限规模与偏差都可以枚举，得到推论。
+as in the preceding section. All finite sizes and offsets bounded in terms of $\sigma,k$ can be enumerated, proving the corollary.

@@ -1,83 +1,83 @@
-# 大期限下可能出现的极限比例
+# Possible limiting ratios for large deadlines
 
-**定理。** 考虑一列密度至多为 1 的 3-Visits 实例。设各实例最短期限为 $a\to\infty$，且最长与最短期限之比有同一个常数上界 $B$。若这些实例都不可排，则对任何收敛子列，密度加权的期限分布
+**Theorem.** Consider a sequence of 3-Visits instances of density at most 1. Suppose their shortest deadlines satisfy $a\to\infty$ and their longest-to-shortest deadline ratios share a constant upper bound $B$. If all instances are unschedulable, then every subsequential weak limit of the density-weighted deadline distributions
 $$
 \mu_a=\sum_i\frac1{d_i}\delta_{d_i/a}
 $$
-的弱极限都是一个概率测度，且存在 $s\ge1$ 使其支撑是下列某一集合的子集。
+is a probability measure whose support is contained in one of the following sets for some $s\ge1$.
 $$
 \{s,2s\},\qquad \{s,3s/2,3s\}. \tag{1}
 $$
-例如，若三个比例 $1,4/3,2$ 都保留正的极限密度，则该列从某一项起一定可排（假设整列归一化分布收敛）。比例 $s$ 是最小的正质量极限期限。单独一个最短任务贡献的密度可以趋于零，因而 $s$ 可以大于 1。
+For example, if all three ratios $1,4/3,2$ retain positive limiting density and the normalized distributions converge along the whole sequence, then all sufficiently late instances are schedulable. The ratio $s$ is the smallest limiting deadline with positive mass. A single shortest task may contribute vanishing density, so $s$ can exceed 1.
 
-证明先把日期分块，把整数不可排性传递给近乎用满容量的分数排程，再从公共日期价格推出 (1)。所用的有限线性规划和定价公式见[时间块定理](phase_prices.md)。
+We group days into blocks. Integer infeasibility forces fractional schedules to use almost all the capacity. Common day prices then imply (1). See the [time-block theorem](phase_prices.md) for the finite linear program and pricing formula.
 
-## 从逐日整数排程到块价格
+## From integer daily schedules to block prices
 
-取整数块长 $h=\lfloor a^{5/6}\rfloor$，置 $\epsilon=h/a$。将期限 $d_i$ 收紧为以块为单位的 $j=\lfloor d_i/h\rfloor-1$，相同的 $j$ 合并为任务量 $m_j$。只需考虑足够大的 $a$，此时 $j\ge1$。使用允许多次访问落在同一块的三元组模式。若一个整数分配在每块至多使用 $h$ 个日期，把块内的访问任意排开（同一任务按序）即可。相邻访问的间隔至多是 $(j+1)h-1\le d_i$，首次访问也及时。
+Take integer block length $h=\lfloor a^{5/6}\rfloor$ and put $\epsilon=h/a$. Tighten each deadline $d_i$ to $j=\lfloor d_i/h\rfloor-1$ in block units, grouping identical values of $j$ into quantities $m_j$. It suffices to consider large enough $a$ that $j\ge1$. Use triple patterns that allow multiple visits in the same block. If an integer allocation uses at most $h$ days per block, arrange the visits arbitrarily within each block, maintaining their order for each task. Consecutive visits are at most $(j+1)h-1\le d_i$ days apart, and the first visit is also on time.
 
-共有 $O_B(\epsilon^{-4})$ 个“期限、三元组”模式。任何分数分配都可以把每个模式的数量向上取整，再按类删除多出的任务。这使任何块的访问数至多增加 $3$ 倍模式总数，即 $o(h)$。故若原实例不可排，分数最小峰值至少为 $h-o(h)$。取最优对偶价格 $p_t\ge0$，$\sum_tp_t=1$，令 $c_j$ 为合法弱三元组的最小价格。相位三元组给出 $jc_j\le1$。由于 $hj\ge d_i-2h$，总块密度满足
+There are $O_B(\epsilon^{-4})$ deadline–triple patterns. Round up the count of each pattern in any fractional allocation, then remove excess tasks within each class. This increases the visit count in any block by at most $3$ times the total number of patterns, or $o(h)$. Hence infeasibility of the original instance implies that the minimum fractional peak is at least $h-o(h)$. Take optimal dual prices $p_t\ge0$ with $\sum_tp_t=1$, and let $c_j$ be the minimum price of a legal weakly increasing triple. The phase triples give $jc_j\le1$. Since $hj\ge d_i-2h$, the total block density satisfies
 $$
 \sum_j\frac{m_j}{hj}\le(1-2h/a)^{-1}\sum_i\frac1{d_i}\le1+o(1).
 $$
-又因 $\sum_jm_jc_j/h\ge1-o(1)$，有
+Using $\sum_jm_jc_j/h\ge1-o(1)$, we obtain
 $$
 \sum_j\frac{m_j}{hj}(1-jc_j)\longrightarrow0,\qquad
 \sum_j\frac{m_j}{hj}\longrightarrow1. \tag{2}
 $$
-将 $m_j/(hj)$ 放在 $j\epsilon$ 上所得的测度，与原 $\mu_a$ 有相同弱极限。这来自位置误差至多 $2\epsilon$，以及权重的相对误差趋于零。
+The measure assigning mass $m_j/(hj)$ to $j\epsilon$ has the same weak limit as the original $\mu_a$. The position error is at most $2\epsilon$, and the relative weight error tends to zero.
 
-取子列，使价格测度 $\pi_a=\sum_t p_t\delta_{t\epsilon}$ 也弱收敛到某个概率测度 $\pi$；这些测度都支撑于固定有界区间。对 $\mu=\lim\mu_a$ 支撑中的任一 $D$，可在该子列中再选取期限 $j$ 使得 $j\epsilon\to D$ 且 $jc_j\to1$。事实上，$D$ 的每个邻域在极限中都有正质量，而由 (2) 有固定正价格缺口的期限总质量趋于零。对逐渐缩小的邻域作对角选择即可。针对不同 $D$ 的提取不会改变已经固定的 $\pi$。
+Pass to a subsequence on which the price measures $\pi_a=\sum_t p_t\delta_{t\epsilon}$ also converge weakly to a probability measure $\pi$. All are supported on a fixed bounded interval. For each $D$ in the support of $\mu=\lim\mu_a$, we can further select deadlines $j$ along a subsequence such that $j\epsilon\to D$ and $jc_j\to1$. Indeed every neighborhood of $D$ has positive limiting mass, whereas (2) implies that the total mass of deadlines with a fixed positive price deficit tends to zero. Choose diagonally from shrinking neighborhoods. The extractions for different $D$ preserve the already fixed $\pi$.
 
-## 极限价格的密度
+## Density of the limiting price measure
 
-固定上述 $D$ 和对应的 $j$。每个相位 $1\le u\le j$ 在前三个周期内都有 $p_u+p_{u+j}+p_{u+2j}\ge c_j$。因此 $3j$ 之后的总价至多为 $1-jc_j$。将全部价格按 $t\bmod j$ 折叠，每个剩余类至少有 $c_j$ 的质量。折叠分布是均匀分布乘以 $jc_j$，再加上质量 $1-jc_j$ 的非负测度。对任意连续的 1 周期函数 $g$，将其应用到 $t/j=(t\epsilon)/(j\epsilon)$ 并取极限，就得到 $\pi$ 模 $D$ 是圆周上的均匀概率测度，且 $\pi$ 支撑于 $[0,3D]$。特别地，$\pi$ 对勒贝格测度绝对连续（零测集在有限个周期中折叠后仍是零测集）。写 $\pi=f(t)\,dt$，则几乎处处有
+Fix $D$ and the corresponding $j$. Each phase $1\le u\le j$ satisfies $p_u+p_{u+j}+p_{u+2j}\ge c_j$ over the first three periods. The total price after $3j$ is therefore at most $1-jc_j$. Fold all prices by $t\bmod j$. Each residue class has mass at least $c_j$, so the folded distribution is the uniform distribution scaled by $jc_j$ plus a nonnegative measure of mass $1-jc_j$. Evaluate any continuous 1-periodic function $g$ at $t/j=(t\epsilon)/(j\epsilon)$ and pass to the limit. Then $\pi$ modulo $D$ is uniform probability measure on the circle, and $\pi$ is supported on $[0,3D]$. In particular $\pi$ is absolutely continuous with respect to Lebesgue measure, since folding a null set over finitely many periods preserves nullity. Write $\pi=f(t)\,dt$. Almost everywhere,
 $$
 f(x)+f(x+D)+f(x+2D)=1/D\quad(0<x<D). \tag{3}
 $$
 
-对于 $0<x\le D$，$x\le y\le x+D$，$y\le z\le y+D$，只要三点均为 $f$ 的正坐标勒贝格点，就有
+For $0<x\le D$, $x\le y\le x+D$, and $y\le z\le y+D$, whenever all three coordinates are positive Lebesgue points of $f$,
 $$
 f(x)+f(y)+f(z)\ge1/D. \tag{4}
 $$
-证明时先取严格满足各不等式的三元组附近的三个小区间，使它们的直积仍严格可行。充分细的块网格中，取自这些区间的每个三元组的价格和都至少为 $c_j$。对三个区间的网格点独立平均，再除以 $\epsilon$ 并取极限，得到三个区间上 $f$ 的平均值之和至少为 $1/D$，因为 $c_j/\epsilon\to1/D$。对边界三元组，先朝任一固定的严格可行三元组移动比例 $\eta$，再在三个新坐标周围分别取半径 $c\eta$ 的区间，选充分小的固定 $c>0$ 使直积严格可行。这些区间的长度与它们到原坐标的距离同阶。由原坐标是勒贝格点，令 $\eta\downarrow0$ 即得 (4)。这一步包括重合坐标和恰好隔一个期限的情形。
+First take small intervals around the coordinates of a strictly feasible triple whose product remains strictly feasible. On a sufficiently fine block grid every triple drawn from these intervals has total price at least $c_j$. Average independently over the grid points in each interval, divide by $\epsilon$, and pass to the limit. The three interval averages of $f$ sum to at least $1/D$ since $c_j/\epsilon\to1/D$. For a boundary triple, move a fraction $\eta$ of the way toward any fixed strictly feasible triple. Around each new coordinate take an interval of radius $c\eta$, with fixed $c>0$ sufficiently small that the product is strictly feasible. The interval lengths are comparable to their displacement from the original coordinates. Those coordinates are Lebesgue points, so letting $\eta\downarrow0$ gives (4). This includes coincident coordinates and gaps of exactly one deadline.
 
-## 从公共区间价格读出比例
+## Recovering the ratios from common interval prices
 
-在 (3) 的等价相位中向右移动首访或向左移动末访，由 (4) 得 $f$ 在 $(0,D)$ 有单调不减代表，在 $(2D,3D)$ 有单调不增代表。具体地，对任意两个好相位 $x<y$，比较 $(x,x+D,x+2D)$ 和 $(y,x+D,x+2D)$，再比较 $(y,y+D,y+2D)$ 和 $(y,y+D,x+2D)$ 即可，由 (3) 中间一段也有有界变差。将 $f$ 在区间之外延拓为零，其分布导数 $df$ 是有限符号测度。用 $\tau_D$ 表示向右平移 $D$。令
+In a phase triple attaining equality in (3), move the first visit right or the last visit left. By (4), $f$ has a nondecreasing representative on $(0,D)$ and a nonincreasing representative on $(2D,3D)$. For any two good phases $x<y$, compare $(x,x+D,x+2D)$ with $(y,x+D,x+2D)$, then $(y,y+D,y+2D)$ with $(y,y+D,x+2D)$. By (3) the middle segment also has bounded variation. Extend $f$ by zero outside the interval. Its distributional derivative $df$ is a finite signed measure. Write $\tau_D$ for translation to the right by $D$. Set
 $$
 \nu_D=\sum_{k\ge0}\tau_{kD}\,df.
 $$
-此和在每个有界区间内局部有限，且 $df=(I-\tau_D)\nu_D$。下面说明 $\nu_D$ 实际是支撑于 $[0,2D]$ 的非负测度。
+This sum is locally finite on bounded intervals, and $df=(I-\tau_D)\nu_D$. We claim that $\nu_D$ is a nonnegative measure supported on $[0,2D]$.
 
-在 $(0,D)$ 上，这来自首段单调性。在 $(D,2D)$ 上，它是末段 $-df$ 的平移，由 (3) 得到。在后续开区间中，由 (3) 的导数可知它为零。在 0 处的原子为 $f(0+)$。在 $D$ 处，原子为 $f(0+)+f(D+)-f(D-)$。将合法三元组趋向 $(0+,D+,2D-)$，用 (4) 再减去 (3) 在 $D-$ 的极限，得到这个原子至少为 $f(3D-)\ge0$。在 $2D$ 处，由 (3) 两端极限可知原子为 $f(3D-)$。在 $3D$ 及后续整周期端点，各个跳跃的总和为零。于是
+On $(0,D)$ this follows from monotonicity on the first segment. On $(D,2D)$, equation (3) identifies it with a translate of $-df$ from the last segment. On subsequent open intervals it vanishes by differentiation of (3). The atom at 0 is $f(0+)$. At $D$ the atom is $f(0+)+f(D+)-f(D-)$. Take legal triples tending to $(0+,D+,2D-)$ in (4) and subtract the limit of (3) at $D-$. The atom is at least $f(3D-)\ge0$. At $2D$ the two endpoint limits of (3) give an atom of $f(3D-)$. At $3D$ and subsequent period boundaries, the jumps sum to zero. Thus
 $$
-f=\mathbf1_{[0,D]}*\nu_D\quad\text{几乎处处},\qquad \nu_D(\mathbb R)=1/D .
+f=\mathbf1_{[0,D]}*\nu_D\quad\text{almost everywhere},\qquad \nu_D(\mathbb R)=1/D .
 $$
-前式两边有相同分布导数且都在负半轴为零，积分给出后式。
+Both sides of the first identity have the same distributional derivative and vanish on the negative half-line. Integration gives the second identity.
 
-现在取 $s=\min\operatorname{supp}\mu$。把三个坐标取在趋于 $0+$ 的同一个好点，(4) 给出 $f(0+)\ge1/(3s)$。对任意两个支撑值 $D,E$，比较
+Now take $s=\min\operatorname{supp}\mu$. Let all three coordinates coincide at a good point tending to $0+$. Equation (4) gives $f(0+)\ge1/(3s)$. For any two support values $D,E$, compare
 $$
 (I-\tau_D)\nu_D=df=(I-\tau_E)\nu_E.
 $$
-投影到模 $E$ 的圆周后，右端为零，所以 $\nu_D$ 的投影在加 $D$ 时不变。模 $E$ 的 0 处至少有 $1/(3s)$ 的原子。若 $D/E$ 无理，其轨道有无穷多个等质量原子，与总质量 $1/D$ 矛盾。若轨道长度为 $v$，则 $vD\le3s$，且 $vD$ 是 $D,E$ 的最小正公共倍数。先取 $D=s$，然后比较其余支撑值，正如[有限价格证明](phase_prices.md)的最后一步，得到 (1)。
+Project onto the circle modulo $E$. The right side vanishes, so the projection of $\nu_D$ is invariant under addition of $D$. The atom at zero modulo $E$ has mass at least $1/(3s)$. If $D/E$ were irrational, its orbit would yield infinitely many equal-mass atoms, contradicting total mass $1/D$. If the orbit has length $v$, then $vD\le3s$, and $vD$ is the least positive common multiple of $D,E$. First take $D=s$ and then compare the remaining support values as in the last step of the [finite price argument](phase_prices.md) to obtain (1).
 
-## 正好取这些整数期限时
+## When the integer deadlines have exactly these ratios
 
-至多两个期限时可直接使用[两期限虚拟时钟构造](upper_deadline.md)。若三种期限齐全，它们写成 $2g,3g,6g$。设重数为 $A,B,C$，密度条件即 $3A+2B+C\le6g$，可以补入最长的虚任务使之取等号。用模 $g$ 的剩余类分成 $g$ 条子日历，每条用期限 $2,3,6$。每条子日历可以装两个期限 2 的任务，或三个期限 3 的任务。若 $\lceil A/2\rceil+\lceil B/3\rceil\le g$，分别给两类分配子日历，每条可按 6 日周期用最长任务填满。否则写 $A=2u+r, B=3v+t$，由容量有 $r=t=1, u+v=g-1,C=1$。剩下的一条子日历按 `AABACBCBC` 排期限 $(2,3,6)$。丢掉虚任务并压紧即可。因此精确期限取 (1) 时已可排。极限定理仍允许期限在这些比例附近有随规模变化的偏差，也允许少数偏离这些比例的任务。
+With at most two deadlines, apply the [two-deadline virtual-clock construction](upper_deadline.md). If all three occur, write them as $2g,3g,6g$ with multiplicities $A,B,C$. The density condition is $3A+2B+C\le6g$. Add dummy tasks of the longest deadline to obtain equality. The residue classes modulo $g$ partition the calendar into $g$ subcalendars with deadlines $2,3,6$. Each can hold two deadline-2 tasks or three deadline-3 tasks. If $\lceil A/2\rceil+\lceil B/3\rceil\le g$, assign separate subcalendars to these two classes and fill each with longest-deadline tasks on a six-day cycle. Otherwise write $A=2u+r, B=3v+t$. Capacity gives $r=t=1, u+v=g-1,C=1$. In the remaining subcalendar, use `AABACBCBC` for deadlines $(2,3,6)$. Discard dummy tasks and compact. Thus exact deadlines in (1) are schedulable. The limit theorem also allows scale-dependent perturbations near these ratios and a vanishing minority of tasks away from them.
 
-## 固定期限重数上界时，密度 1 可作有限判定
+## Density 1 is finitely decidable under a multiplicity bound
 
-若每个整数期限至多出现 $M$ 次，则归一化区间 $[x,x+\delta]$ 上的密度至多为 $M(\delta+1/a)$。因此 $a\to\infty$ 时的极限没有原子，与 (1) 矛盾。对于有界期限跨度和固定 $M$，所有充分大的最短期限实例都可排。
+If each integer deadline occurs at most $M$ times, the density in any normalized interval $[x,x+\delta]$ is at most $M(\delta+1/a)$. The limit as $a\to\infty$ is therefore atomless, contradicting (1). For bounded deadline ratios and fixed $M$, all instances with sufficiently large minimum deadline are schedulable.
 
-这里的“充分大”还可以有效求出，尽管直接算法的规模很大。先在重数至多 $M$ 的反例中取任务数最少者。[跨度定理](minimal_counterexample.md)仍适用，因为删去前缀、将尾部所有期限减去同一个整数，都保持重数上界。故只需考虑 $d_n<42a$。
+This cutoff is computable, although the direct algorithm is large. Choose a counterexample with the fewest tasks among those of multiplicity at most $M$. The [span theorem](minimal_counterexample.md) still applies, since removing a prefix and subtracting the same integer from all suffix deadlines preserve the multiplicity bound. It suffices to consider $d_n<42a$.
 
-从整数 $Q=2$ 起递增，考虑 $Q-1\le j\le84Q$ 的所有块任务量向量 $b_j$，满足
+Starting at integer $Q=2$ and increasing it, consider all block quantity vectors $b_j$ for $Q-1\le j\le84Q$ that satisfy
 $$
 0\le b_j\le M,\qquad \sum_j b_j/(j+2)\le1.
 $$
-计算这个有界有理多面体上分数最小峰值 $z(b)$ 的最大值 $Z_Q$。对偶公式说明 $z(b)$ 是 $b$ 的凸函数，所以只需枚举顶点并解有限有理线性规划。一定能遇到 $Z_Q<1$。否则沿着 $Q\to\infty$ 取趋于 1 的最优峰值（上界为 $1+2/(Q-1)$），以 $\epsilon=1/Q$，将 $b_j/j$ 放在 $j/Q$。由对偶价格开始的上述证明逐字适用，给出 (1)。但 $b_j\le M$ 保证极限无原子，矛盾。
+Compute the maximum $Z_Q$ of the minimum fractional peak $z(b)$ over this bounded rational polytope. The dual formula makes $z(b)$ convex in $b$, so it suffices to enumerate the vertices and solve finite rational linear programs. Eventually $Z_Q<1$. Otherwise along $Q\to\infty$ take optimal peaks tending to 1 (they are bounded above by $1+2/(Q-1)$). Put $\epsilon=1/Q$ and assign mass $b_j/j$ to $j/Q$. The preceding proof from the dual prices onward gives (1), yet $b_j\le M$ forces an atomless limit, a contradiction.
 
-对找到的 $Q$，令 $P$ 为全部弱三元组模式数。若 $a\ge2Q$，取 $h=\lfloor a/Q\rfloor$，原实例归并后的 $j$ 全在指定范围，每个组包含至多 $h$ 种原始期限，所以 $b_j=m_j/h\le M$。由 $d_i<(j+2)h$ 可知上述密度约束也成立。当 $h(1-Z_Q)\ge3P$ 时，向上取整即给出整数排程。这给出 $a$ 的可计算截断点。剩余的 $a,n,d_n$ 全都有界，逐个枚举有限排程即可判定该重数范围内的密度 1 命题。
+For the resulting $Q$ let $P$ count all weakly increasing triple patterns. If $a\ge2Q$, take $h=\lfloor a/Q\rfloor$. The grouped deadlines $j$ are in the specified range and each group contains at most $h$ distinct original deadlines, so $b_j=m_j/h\le M$. The density constraint follows from $d_i<(j+2)h$. When $h(1-Z_Q)\ge3P$, rounding up yields an integer schedule. This gives a computable cutoff for $a$. All remaining $a,n,d_n$ are bounded, so enumerating the finite schedules decides the density-1 statement for this multiplicity bound.
 
-此处证明的是存在终止的判定算法。特别地，互异期限对应 $M=1$，其有限部分仍须排除或找到反例。
+This proves the existence of a terminating decision algorithm. In particular, distinct deadlines correspond to $M=1$. Its finite portion still requires ruling out or finding a counterexample.

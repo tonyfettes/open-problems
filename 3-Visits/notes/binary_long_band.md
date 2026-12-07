@@ -1,46 +1,46 @@
-# 短期限固定时，怎样用一组长任务给另一组让位
+# How long tasks make room for each other when the short deadline is fixed
 
-**定理。** 设有 $m$ 项期限为 $g$ 的任务，以及 $2r$ 项期限在 $[2g-w,2g+w]$ 的任务，其中 $r=g-m$、$1\le w<g$ 且总密度至多为 1。满足以下任一条件时，有显式 3-Visits 排程。
+**Theorem.** Suppose $m$ tasks have deadline $g$ and $2r$ tasks have deadlines in $[2g-w,2g+w]$, where $r=g-m$, $1\le w<g$ and the total density is at most one. Either condition below gives an explicit 3-Visits schedule.
 
-- $m\ge2w$ 且 $r\ge5w$。
-- $m\ge27w$，此时 $r$ 可任意小。
+- $m\ge2w$ and $r\ge5w$.
+- $m\ge27w$, allowing arbitrarily small $r$.
 
-特别地，若短任务占 $g$ 的固定正比例，则容许任意 $w=o(g)$，包括长任务数有界的情形。若没有长任务，直接将短任务轮转三次。以下设 $r\ge1$。
+In particular, if short tasks account for a fixed positive fraction of $g$, any $w=o(g)$ is allowed, including when the number of long tasks is bounded. With no long tasks, cycle through the short tasks three times. Below assume $r\ge1$.
 
-## 把两行之间的换位留给期限较长的一半
+## Giving the longer-deadline half freedom to move between rows
 
-令 $H=2g$。将 $2r$ 个长任务按期限排序，前一半记为 $Y$，后一半记为 $X$。前三行各长 $g$，选 $r$ 个等间距的位置留给长任务。每行前后各至少有 $w$ 个短任务，其余位置放入短任务，三行位置相同。三行中的长任务依次用 $X$ 的第一种顺序、$Y$ 的固定顺序和 $X$ 的第二种顺序。再接上三个连续列表 $Y,X,Y$，其中 $X$ 沿用第二种顺序。
+Put $H=2g$. Sort the $2r$ long tasks by deadline, calling the first half $Y$ and the second $X$. Give each of the first three rows length $g$ and reserve $r$ equally spaced positions for long tasks. Leave at least $w$ short tasks at each end. Fill the remaining positions with short tasks, identically in all rows. Use a first ordering of $X$, a fixed ordering of $Y$ and a second ordering of $X$ for the long positions in the three rows. Append the consecutive lists $Y,X,Y$, retaining the second ordering of $X$.
 
-短任务每隔 $g$ 天访问。$Y$ 的第 $j$ 个任务在第二行的列 $p_j$ 首访，有 $j+w\le p_j\le g-w$。它的首访日不超过 $H-w$，第一次回访间隔为 $H+j-p_j\le H-w$，最后一个间隔为 $2r=H-2m\le H-w$。$X$ 的首访在第一行，从第三行到末访的间隔为 $g+r+j-p_j\le H-w$。所以只需让每个 $X_i$ 的列号从第一行到第三行增加至多 $v_i=e_i-H$。
+Each short task is visited every $g$ days. Within $Y$ the task of rank $j$ starts in column $p_j$ of row two, where $j+w\le p_j\le g-w$. It starts by $H-w$, has first return gap $H+j-p_j\le H-w$ and final gap $2r=H-2m\le H-w$. Tasks in $X$ start in row one and have gap $g+r+j-p_j\le H-w$ from row three to their final visits. Thus each $X_i$ need only increase its column from row one to row three by at most $v_i=e_i-H$.
 
-若 $X$ 中所有 $v_i\ge0$，两次用相同顺序即可。否则设 $K=-\min_{i\in X}v_i>0$，把 $X$ 中的正偏差称为容量，把负偏差的绝对值称为需求。记总容量为 $P$，总需求为 $D$。由 $m/g+2r/H=1$，单位密度和 $1/(H+v)\ge 1/H-v/H^2$ 给出全部长任务的偏差和非负。所有 $Y$ 的偏差均至多为 $-K$，所以
+If all members of $X$ have $v_i\ge0$, repeat the same order. Otherwise put $K=-\min_{i\in X}v_i>0$. Among $X$, call positive offsets capacities and the absolute values of negative offsets demands. Write $P$ for total capacity and $D$ for total demand. Since $m/g+2r/H=1$, unit density and $1/(H+v)\ge 1/H-v/H^2$ imply that the sum of all long-task offsets is nonnegative. Every member of $Y$ has offset at most $-K$, so
 
 $$P\ge D+rK. \tag{1}$$
 
-## 扎成一组的正偏差任务怎样移位
+## Moving batches of positive-offset tasks
 
-暂在等距位置的序号上操作。设每格间距为 $L$ 天，容量变成 $\lfloor v_i/L\rfloor$，需求变成 $\lceil -v_i/L\rceil$。若 $k$ 个容量任务各能右移 $h$ 格，就能让 $h$ 个需求至多为 $k$ 的任务各左移 $k$ 格。第一行将这 $k$ 个容量任务放在前面，第三行交换两组的先后次序。
+For now work with indices of the equally spaced positions. With step size $L$ days, capacity becomes $\lfloor v_i/L\rfloor$ and demand becomes $\lceil -v_i/L\rceil$. If $k$ capacity tasks can each move right by $h$ positions, then $h$ tasks of demand at most $k$ can each move left by $k$ positions. Put the $k$ capacity tasks first in row one, then reverse the order of the two groups in row three.
 
-把容量按降序排列。将需求向上取整到少数几个指定的档位 $k$，然后逐档处理。对每档取接下来的 $k$ 个容量任务，每组能处理的需求数是组内最小容量和本档剩余需求数中的较小者。记最大档位为 $B$，单项容量至多为 $U$。若算法中途用光容量，浪费的容量至多为
+Sort capacities in decreasing order. Round demands up to one of a few specified levels $k$, then process one level at a time. Take the next $k$ capacity tasks for each batch. It can serve the smaller of its minimum capacity and the number of demands remaining at this level. Let the maximum level be $B$ and the maximum individual capacity $U$. If the algorithm runs out of capacity before finishing, the wasted capacity is at most
 
-$$\bigl(B+\textstyle\sum_{\rm 档位}k\bigr)U. \tag{2}$$
+$$\bigl(B+\textstyle\sum_{\text{levels }k}k\bigr)U. \tag{2}$$
 
-确实，同一组的容量较其最小值多出的部分至多是 $B$ 乘本组首尾容量之差。各组来自同一降序列中不相交的连续区间，这部分浪费之和至多为 $BU$。此外每一档的最后一组可能没有用满，也可能在失败时凑不足 $k$ 项，至多再浪费 $kU$。因此若总容量达到取整后的总需求加上 (2)，算法必成功。零偏差项和无须使用的容量项保持原位。
+Indeed, within each batch the sum of capacities above its minimum is at most $B$ times the difference between its largest and smallest capacities. The batches occupy disjoint intervals in one sorted list, so this waste totals at most $BU$. Also the last batch at each level may not be fully used, or fewer than $k$ tasks may remain at failure, wasting at most another $kU$ at that level. Thus total capacity at least the total rounded demand plus (2) guarantees success. Zero-offset tasks and unused capacity tasks stay fixed.
 
-若 $r\ge5w$，取 $L=1$，将需求分成 $\lfloor K/2\rfloor,K$ 两档，忽略零档。取整使每项额外增加至多 $K/2$，总增加不超过 $rK/2$。式 (2) 至多为 $(5/2)Kw\le rK/2$，故 (1) 保证成功。长任务占据连续 $r$ 列即可，因 $m\ge2w$ 能在其两侧各留出 $w$ 列。
+If $r\ge5w$, use $L=1$ and round demands to the two levels $\lfloor K/2\rfloor,K$, ignoring a zero level. Each demand rises by at most $K/2$ and their total by at most $rK/2$. Bound (2) is at most $(5/2)Kw\le rK/2$, so (1) ensures success. Use $r$ consecutive columns for the long tasks. Since $m\ge2w$, at least $w$ columns remain at each end.
 
-## 长任务很少时，用固定的短任务拉开列间距
+## Spacing out columns with fixed short tasks when long tasks are scarce
 
-以下设 $r<5w$、$m\ge27w$。令 $L_0=\lceil10w/r\rceil$。若 $K\le2L_0$，取间距 $L=K$，所有需求只占一格。设正容量项有 $p$ 个，负偏差项有 $q$ 个。缩放后的总容量至少为 $P/K-p\ge r-p\ge q$，故单独一个容量任务依次拿走其容量所能覆盖的需求即可。为拉开相邻长任务列所需的短任务数为
+Suppose $r<5w$ and $m\ge27w$. Put $L_0=\lceil10w/r\rceil$. If $K\le2L_0$, choose spacing $L=K$ so every demand is one position. Let $p$ and $q$ count positive-capacity and negative-offset tasks. The scaled capacity is at least $P/K-p\ge r-p\ge q$, so each capacity task can take as many successive demands as its capacity permits. The number of short tasks required between adjacent long-task columns is
 
 $$(r-1)(K-1)<20w+r\le25w.$$
 
-另外留下首尾各 $w$ 项后，短任务仍足够。
+Enough short tasks remain after reserving another $w$ at each end.
 
-若 $K>2L_0$，取 $L=L_0$。这样至多需要 $10w$ 项短任务用于间隔。记 $B=\lceil K/L\rceil\ge3$，$U=\lfloor w/L\rfloor$，所以 $r\ge10U$。缩放时每个有正负偏差的 $X$ 任务带来小于 1 的取整损失。由 (1)，缩放后的总容量减总需求至少为 $r(K/L-1)$。
+If $K>2L_0$, take $L=L_0$. Spacing then uses at most $10w$ short tasks. Write $B=\lceil K/L\rceil\ge3$ and $U=\lfloor w/L\rfloor$, so $r\ge10U$. Scaling incurs a rounding loss below one for each $X$ task with nonzero offset. By (1), the scaled capacity minus demand is at least $r(K/L-1)$.
 
-若 $B=3$，按 $1,2,3$ 分档，无需再增加需求。式 (2) 至多为 $9U\le r$，而 $K/L>2$。若 $B\ge4$，分为 $\lfloor B/2\rfloor,B$ 两档，每项再增加至多 $\lfloor(B-1)/2\rfloor$。缩放和分档后，每项平均仍有至少
+If $B=3$, use levels $1,2,3$, requiring no further demand increase. Bound (2) is at most $9U\le r$, and $K/L>2$. If $B\ge4$, use the two levels $\lfloor B/2\rfloor,B$, adding at most $\lfloor(B-1)/2\rfloor$ to each demand. After scaling and rounding to levels, the average remaining capacity per task is at least
 
 $$B-2-\lfloor(B-1)/2\rfloor\ge B/4$$
 
-的剩余容量。总剩余至少为 $rB/4\ge(5/2)BU$，覆盖 (2)。由此得到两种顺序。访问词的每一天和各任务的初访、回访间隔均可直接复核。[构造与验证程序](../scripts/check_binary_long_band.py)
+The total remaining capacity is at least $rB/4\ge(5/2)BU$, covering (2). This gives both orderings. Every day of the schedule and each task's first visit and return gaps can be verified directly. [Construction and checker](../scripts/check_binary_long_band.py)

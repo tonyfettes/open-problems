@@ -1,33 +1,33 @@
-# 最短期限至多为 4 的密度 1 定理
+# Density 1 suffices for minimum deadline at most 4
 
-**定理。** 在 3-Visits 中，若最短期限至多为 3 且总密度至多为 1，则存在合法排程。任务数和期限种数可以任意大。以下是用四条排程作有限证书的证明。最短期限为 1 时，密度约束只允许这一项任务。
+**Theorem.** A 3-Visits instance with minimum deadline at most 3 and total density at most 1 has a legal schedule. The number of tasks and of distinct deadlines may be arbitrarily large. The proof uses four schedule words as finite certificates. When the shortest deadline is 1 the density constraint allows just that one task.
 
-## 周期排程可以提前一天开始访问所有任务
+## Starting all tasks one day earlier in a periodic schedule
 
-设整数周期为 $e_j$ 的任务有一个无限周期排程，且 $\sum_j1/e_j<1$。在周期中均匀选一天结束时切开，从次日重新编号为第 1 天。任务 $j$ 的首次访问至迟为第 $e_j$ 天。只有在它的两次访问恰好相隔 $e_j$ 天，且切点正好在这段间隔开始时，它才恰在第 $e_j$ 天出现。每段这样的间隔只产生一个坏切点，故坏切点所占比例至多 $1/e_j$。所有任务的坏切点合起来所占比例小于 1。因此存在同一个切点，让每个任务都在第 $e_j-1$ 天或之前出现。
+Suppose tasks of integer periods $e_j$ have an infinite periodic schedule and $\sum_j1/e_j<1$. Cut at the end of a uniformly chosen day of the schedule period and renumber the next day as day 1. Task $j$ appears by day $e_j$. It appears exactly on day $e_j$ only if the two visits around the cut are exactly $e_j$ days apart and the cut falls at the start of that gap. Each such gap gives just one bad cut, so their proportion is at most $1/e_j$. The union of bad cuts over all tasks has proportion below 1. A common cut therefore makes every task appear by day $e_j-1$.
 
-给前 $i$ 项安排 $3i$ 天。剩余任务取收紧的期限 $e_j=d_j-(3i-1)>0$。若 $\sum_{j>i}1/e_j\le5/6$，Kawamura 的定理给出周期排程。在上述切点开始，保留每项的前三次访问并压紧日历。接在前缀后，每项首次访问日最多是 $3i+e_j-1=d_j$，之后的间隔至多为 $e_j$。[Kawamura，定理 1 及第 1.1 节](https://www.kurims.kyoto-u.ac.jp/~kawamura/pinwheel/paper_e.pdf)
+Give the first $i$ tasks $3i$ days. Tighten the other deadlines to $e_j=d_j-(3i-1)>0$. If $\sum_{j>i}1/e_j\le5/6$, Kawamura's theorem gives a periodic schedule. Start at the cut above, keep the first three visits per task, and compact. Appended to the prefix, each task first appears by $3i+e_j-1=d_j$ with return gaps at most $e_j$. [Kawamura, Theorem 1 and Section 1.1](https://www.kurims.kyoto-u.ac.jp/~kawamura/pinwheel/paper_e.pdf)
 
-## 前缀怎样覆盖任意长的输入
+## How prefixes cover inputs of arbitrary length
 
-将期限升序排列。已读前 $m$ 项，总密度为 $r$，余量为 $R=1-r$。假设下一项为 $D$，其后所有期限均至少为 $D$。对每个切分位置 $1\le i\le m$，置 $K=3i-1$。若已读尾部某个 $d_j\le K$，跳过这个切分位置。否则置
+Sort deadlines in increasing order. Suppose the first $m$ entries have been read, with density $r$ and remaining capacity $R=1-r$. Suppose the next deadline is $D$, so all later deadlines are at least $D$. For every split position $1\le i\le m$ set $K=3i-1$. Skip this split if some deadline in the known suffix satisfies $d_j\le K$. Otherwise set
 
 $$
 h=\frac56-\sum_{i<j\le m}\frac1{d_j-K}.
 $$
 
-当 $D>K$ 时，未读部分的收紧密度至多为 $RD/(D-K)$。因此若 $h>R>0$ 且 $D\ge\lceil Kh/(h-R)\rceil$，这个切分位置可处理此后的任意延伸。前 $i$ 项的排程已经由该前缀自己的证书给出。若 $R=0$，也无须继续。
+When $D>K$, the unread part has tightened density at most $RD/(D-K)$. Thus if $h>R>0$ and $D\ge\lceil Kh/(h-R)\rceil$, the split handles any subsequent extension. The first $i$ tasks have a schedule from their prefix's own certificate. If $R=0$ no continuation is needed either.
 
-所以每个前缀只须检查从 $\max(d_m,\lceil1/R\rceil)$ 起、严格小于各个可用上界之最小值的整数 $D$。取 $i=m$ 总有 $h=5/6>R$，因为首项贡献的密度至少是 $1/3$。从单项前缀出发，在生成每个前缀时先验证它自身的排程，再按这个区间生成子前缀。每个输入或走到一个已验证前缀，或在首次越过上界时由上述切分构造排好。
+At each prefix check only integers $D$ from $\max(d_m,\lceil1/R\rceil)$ up to but strictly below the least available upper bound. Choosing $i=m$ always gives $h=5/6>R$ because the first entry contributes at least $1/3$ density. Start from a singleton prefix, verify its schedule at each node, then generate children in this range. Every input either ends at a verified prefix or is scheduled by the split construction the first time it reaches the cutoff.
 
-| 最短期限 | 按长度递增的前缀数 | 合计 |
+| Minimum deadline | Prefix counts by increasing length | Total |
 |---|---|---:|
 | 2 | 1, 3, 5 | 9 |
 | 3 | 1, 7, 36, 140, 522, 1925, 6200, 12932, 3701 | 25,464 |
 
-## 四条排程证书
+## Four schedule certificates
 
-从一行中任选若干字母，删去其他任务的全部访问，再把剩下的日期从 1 开始编号。每个字母的三个间隔（含从第 0 天到首次访问）中的最大值，就是它需要的最小期限。将这些值升序排列，只要逐项不超过一个输入的升序期限，按对应次序给字母重新命名便得到该输入的排程。
+Select any subset of letters from a row, delete every visit to the unselected tasks, and renumber the remaining days from 1. The largest of the three gaps for each letter, counting from day 0 to its first visit, is its minimum required deadline. Sort these values. If they are componentwise at most the sorted deadlines of an input, renaming letters in corresponding order gives a schedule for that input.
 
 ```text
 AAABCDBECFBDGCHIEDFGEFHIGHI
@@ -36,26 +36,26 @@ ABCABDABCDCD
 AAADBCEFGBDCBEFCDGEFG
 ```
 
-例如第三行直接覆盖 $(3,3,6,6)$。四行的所有字母子集覆盖了表中的每个前缀。检查程序从原始字符串重算所需期限，以精确有理数生成整棵前缀树。运行 `python3 -B scripts/check_small_minima.py` 即可复核。[证书检查程序](../scripts/check_small_minima.py)
+For example, the third row directly covers $(3,3,6,6)$. The letter subsets of the four rows cover every prefix in the table. The checker recomputes required deadlines from the original strings and generates the entire prefix tree with exact rational arithmetic. Run `python3 -B scripts/check_small_minima.py` to reproduce the verification. [Certificate checker](../scripts/check_small_minima.py)
 
-## 最短期限为 4
+## Minimum deadline 4
 
-**进一步的定理。** 最短期限为 4 的任意单位密度实例也可排。这里仍采用前面的切分规则，增加两种对后续任务的估计。
+**Further theorem.** Every unit-density instance with minimum deadline 4 is also schedulable. Keep the preceding split rule and add two estimates for subsequent tasks.
 
-第一，当收紧后的最短期限至少为 4，可把周期排程保证从 $5/6$ 改为 $17/20$。在位置 $i$ 记录一对 $(C,b)$，分别取 $(5/6,1)$ 和 $(17/20,4)$，要求每项收紧期限至少为 $b$。仍令 $K=3i-1$ 和 $h=C-\sum_{i<j\le m}1/(d_j-K)$。若 $h>R$，所有 $D\ge\max(K+b,\lceil Kh/(h-R)\rceil)$ 的延伸都可以切分。取所有可用切分位置的这些界之最小值减一，即得到延伸还需检查的最大下一期限 $U$。[周期排程的 $17/20$ 定理](https://arxiv.org/abs/2611.10624)
+First, if the tightened minimum deadline is at least 4, the periodic scheduling guarantee improves from $5/6$ to $17/20$. At position $i$ record a pair $(C,b)$, either $(5/6,1)$ or $(17/20,4)$, requiring each tightened deadline to be at least $b$. As before set $K=3i-1$ and $h=C-\sum_{i<j\le m}1/(d_j-K)$. If $h>R$, every extension with $D\ge\max(K+b,\lceil Kh/(h-R)\rceil)$ admits the split. Take the minimum such bound over available splits and subtract one to get the largest next deadline $U$ still requiring examination. [The $17/20$ theorem for periodic schedules](https://arxiv.org/abs/2611.10624)
 
-第二，可用一条排程同时证明一个前缀和它的全部未切分延伸。先求这些延伸的最大长度上界 $N$。从当前长度 $m$、密度余量 $R$ 和期限上界 $U$ 开始。如果 $U<d_m$ 或 $1/U>R$ 就停止。否则假定加入一项，令 $R\gets R-1/U$，长度加一，并只用新前缀末尾的 $(17/20,4)$ 切分规则计算新的 $U$。这个过程中的 $R$ 始终是实际可用余量的上界，因为延伸一项至少消耗 $1/U$。新切分规则给出的期限上界对余量单调不减，所以得到的 $U$ 也始终安全。这里每个前缀的余量至多为 $3/4<17/20$。检查程序对每个前缀实际迭代到停止。
+Second, one word can certify a prefix and all its unsplit extensions. First bound their maximum length by $N$. Start with current length $m$, residual density $R$, and deadline bound $U$. Stop if $U<d_m$ or $1/U>R$. Otherwise assume one task is added, set $R\gets R-1/U$, increase the length by one, and compute a new $U$ using only the $(17/20,4)$ split rule at the end of the new prefix. Here $R$ always bounds the actual remaining capacity above since one extension costs at least $1/U$. The new split rule's bound is nondecreasing in residual capacity, so $U$ also remains a valid upper bound. Every prefix here has remaining capacity at most $3/4<17/20$. The checker iterates to termination for each prefix.
 
-用初始余量 $R$ 构造一个长度为 $N$ 的向量。保留已读前缀，对 $1\le j\le N-m$ 取
+Use the initial residual capacity $R$ to construct a vector of length $N$. Keep the known prefix and for $1\le j\le N-m$ take
 $$
 e_{m+j}=\max(d_m,\lceil j/R\rceil).
 $$
-这是任何延伸的对应期限的下界，因为前 $j$ 个新增任务贡献至少 $j/d_{m+j}$ 的密度。因此，只要这个向量有排程，删去多余任务、压紧日期，就证明了整个前缀下所有未切分延伸可排。这个辅助向量自身可以超过单位密度。若没有找到它的排程，则只验证当前前缀，并继续检查实际子前缀。
+This lower-bounds the corresponding deadline in any extension since the first $j$ new tasks contribute density at least $j/d_{m+j}$. If the vector has a schedule, deleting excess tasks and compacting certifies all unsplit extensions below the prefix. The auxiliary vector itself may exceed unit density. If no schedule is found for it, verify just the current prefix and continue with its actual children.
 
-用精确有理数重放，按前缀长度得到下表。验证器检查每次使用的排程的全部日期。找到辅助向量排程仅用作提前结束搜索的充分条件。
+Replaying with exact rationals gives the table by prefix length. The verifier checks all dates in every schedule used. Finding a schedule for an auxiliary vector is only a sufficient condition for pruning the search.
 
-| 长度 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| Length | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 检查的前缀 | 1 | 13 | 101 | 598 | 2,522 | 7,097 | 9,142 | 4,855 | 547 | 36 | 16 |
+| Prefixes checked | 1 | 13 | 101 | 598 | 2,522 | 7,097 | 9,142 | 4,855 | 547 | 36 | 16 |
 
-其中 20,622 个前缀通过一个辅助向量直接覆盖了整棵子树。运行 `python3 -B scripts/check_prefix_subtrees.py 4` 可独立重算这些计数并验证排程。[最短期限 4 检查程序](../scripts/check_prefix_subtrees.py)
+For 20,622 prefixes a single auxiliary vector covered the whole subtree. Run `python3 -B scripts/check_prefix_subtrees.py 4` to independently recompute these counts and verify the schedules. [Minimum-deadline-4 checker](../scripts/check_prefix_subtrees.py)

@@ -1,27 +1,27 @@
-# 固定例外任务数时，单位密度可有效判定
+# Effective decision for unit density with a fixed number of exceptional tasks
 
-**定理。** 给定整数 $k\ge0$，存在终止算法判定下列命题：任意多项具有同一公共期限 $D$ 的任务，加上至多 $k$ 项期限任意的任务，只要密度至多一，就有 3-Visits 排程。若命题为假，可输出一个反例。这里的参数是例外**任务数**，并不限制期限偏移或期限比。$k\le2$ 已有[直接构造](two_exceptional_tasks.md)；下面为一般 $k$ 给出判定算法。
+**Theorem.** Given an integer $k\ge0$, a terminating algorithm decides the following assertion. Arbitrarily many tasks of common deadline $D$ together with at most $k$ tasks of arbitrary deadlines admit a 3-Visits schedule whenever density is at most one. If the assertion is false the algorithm can return a counterexample. The parameter is the **number of exceptional tasks**, with no bound on deadline offsets or ratios. For $k\le2$ a [direct construction](two_exceptional_tasks.md) is available. The following decision procedure handles general $k$.
 
-## 公共期限只需留下常数个空位
+## Only a constant number of vacant columns are needed for the common deadline
 
-假设有反例，取本族中任务数最少的反例。设 $m\ge1$ 项公共任务，另有 $\ell\le k$ 项期限 $d_1,\dots,d_\ell$ 的任务，$n=m+\ell$。若原来没有公共任务，可以选取其中一项作公共任务。$\ell=0$ 时按固定次序访问三轮即可，所以 $\ell\ge1$。由密度约束，整数 $r=D-m$ 为正，且
+Suppose a counterexample exists and choose one with the fewest tasks in this family. Let it have $m\ge1$ common tasks and $\ell\le k$ other tasks with deadlines $d_1,\dots,d_\ell$, and write $n=m+\ell$. If originally no task was designated common, choose one. For $\ell=0$ three rounds in fixed order suffice, so $\ell\ge1$. By density the integer $r=D-m$ is positive and
 
 $$
 \sum_{i=1}^{\ell}\frac D{d_i}\le r.
 $$
 
-若 $r\ge3\ell$，则仅由例外任务组成的实例属于本族，且任务数更少，故可在前 $3\ell$ 天完成。再给公共任务排三轮，首访至迟在第 $3\ell+m\le D$ 天，回访间隔为 $m$。因此只需对 $1\le\ell\le k$、$1\le r<3\ell$ 逐对判定。另外，最小反例的任何期限都小于 $3n-2$，否则可删去此任务，排好其余任务后将它连续放在末尾三天。接下来固定 $\ell,r$，只考虑满足下列线性限制的参数：
+If $r\ge3\ell$, the exceptions alone form a smaller member of the family and can be finished within the first $3\ell$ days. Follow with three rounds of common tasks, whose first visits are by day $3\ell+m\le D$ and whose return gaps are $m$. It therefore suffices to decide each pair $1\le\ell\le k$ and $1\le r<3\ell$. Moreover, every deadline in a minimal counterexample is below $3n-2$. Otherwise delete that task, schedule the rest and place the deleted task on the last three consecutive days. Fix $\ell,r$ and retain just the following linear restrictions:
 
 $$
  D\ge r+1,\qquad D\le r d_i,\qquad
  1\le d_i\le 3(D-r+\ell).
 $$
 
-## 用有限个日期变量表示所有不可排参数
+## Encoding all unschedulable parameters with finitely many date variables
 
-为每项例外任务引入三个日期变量，要求这 $3\ell$ 天互异，首访和两次相邻间隔满足其期限。对于公共任务，在 $[1,3D]$ 去掉所有已用日期，得到集合 $S$。这个集合的基数等于 $3D$ 减去落在该区间的例外访问数。窗口 $[j+1,j+D]$ 在 $0\le j\le2D$ 时也全部位于该区间，记 $W(j)=D$ 减去落在这个窗口的例外访问数。每个这样的计数都能由有限多个日期比较与加法表达，因为至多要数 $3\ell$ 个日期。
+Introduce three date variables per exceptional task. Require the $3\ell$ dates to be distinct, with first visits and successive gaps meeting each deadline. For the common tasks remove all used dates from $[1,3D]$, leaving $S$. Its cardinality equals $3D$ minus the number of exceptional visits in the interval. The window $[j+1,j+D]$ for $0\le j\le2D$ also lies entirely inside. Define $W(j)=D$ minus the number of exceptional visits in that window. Each such count is expressible using finitely many date comparisons and additions since at most $3\ell$ dates are counted.
 
-由[单期限的精确秩公式](quota_rounding.md)，这些日期可扩展为完整排程，当且仅当 $|S|\ge3(D-r)$ 且下列窗口条件同时成立：
+By the [exact rank formula for one deadline](quota_rounding.md), these dates extend to a complete schedule precisely when $|S|\ge3(D-r)$ and both window conditions below hold:
 
 $$
 \begin{aligned}
@@ -30,20 +30,20 @@ W(0)+W(j)+W(D+i)&\ge3(D-r) &&(0\le i\le j\le D).
 \end{aligned}
 $$
 
-先对例外日期取存在量词，再取否定，即得到不可排性的 Presburger 公式。与上节的线性限制取交，可以有效表示为有限个线性集之并。每个线性集形如 $b+\sum_{j=1}^s\mathbb N u_j$，基点和生成元均是非负整数向量，第一坐标是 $D$，以下分别为 $d_i$。删掉零生成元，其余生成元的第一坐标均为正，否则沿此生成元走动将违反 $d_i\le3(D-r+\ell)$。[Ginsburg 与 Spanier 的等价定理](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf)
+Existentially quantify the exceptional dates and negate to obtain a Presburger formula for unschedulability. Intersect with the preceding linear restrictions to obtain an effective finite union of linear sets. Each has form $b+\sum_{j=1}^s\mathbb N u_j$ with nonnegative integer base and generators, first coordinate $D$ and subsequent coordinates $d_i$. Discard zero generators. Every remaining generator has positive first coordinate, since otherwise moving along it would violate $d_i\le3(D-r+\ell)$. [Ginsburg and Spanier's equivalence theorem](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf)
 
-## 如何在一个线性集中精确检验密度
+## Checking density exactly in a linear set
 
-若无线性生成元，直接检验基点即可。否则对任意第一坐标为正的向量 $v$，记 $v_0$ 为第一坐标，$\bar v=(v_1/v_0,\ldots,v_\ell/v_0)$。设
+If there are no generators, check the base directly. Otherwise for each vector $v$ with positive first coordinate, denote that coordinate by $v_0$ and put $\bar v=(v_1/v_0,\ldots,v_\ell/v_0)$. Let
 
 $$
 P=\operatorname{conv}\{\bar u_1,\ldots,\bar u_s\},\qquad
 F(y)=\sum_{i=1}^\ell\frac1{y_i}.
 $$
 
-所有生成元归一化后，其坐标均在 $[1/r,3]$ 内，这可由上节的线性限制沿生成元取极限得到。$\bar b$ 各坐标也至少为 $1/r$。密度要求恰好是 $F(\bar v)\le r$。$F$ 在正坐标空间严格凸，故在紧多面体 $P$ 上有唯一极小点 $y_*$。极小值 $f=F(y_*)$ 和 $y_*$ 都能以实代数数表示并进行精确比较。具体地，以非负重心坐标表示 $P$，给函数值乘上正分母，再对“属于 $P$ 且没有更小函数值的点”应用实闭域量词消去即可。[Tarski 的实代数判定法](https://www.jstor.org/stable/jj.8501420)
+All normalized generators have coordinates in $[1/r,3]$, by taking limits along generators in the preceding linear constraints. Every coordinate of $\bar b$ is also at least $1/r$. The density requirement is exactly $F(\bar v)\le r$. The function $F$ is strictly convex on the positive orthant and hence has a unique minimizer on the compact polytope $P$, denoted $y_*$. The minimum $f=F(y_*)$ and the point $y_*$ can be represented and compared exactly as real algebraic numbers. Specifically, represent $P$ using nonnegative barycentric coordinates, clear positive denominators in the function value, and apply quantifier elimination over real closed fields to membership in $P$ and absence of any point with a smaller value. [Tarski's decision method for real algebra](https://www.jstor.org/stable/jj.8501420)
 
-写 $y_*=\sum_j\lambda_j\bar u_j$，非负权之和为 1。取 $t_j=\lfloor N\lambda_j/(u_j)_0\rfloor$，则
+Write $y_*=\sum_j\lambda_j\bar u_j$ with nonnegative weights summing to one. Taking $t_j=\lfloor N\lambda_j/(u_j)_0\rfloor$ gives
 
 $$
 v(N)=b+\sum_j t_j u_j,\qquad
@@ -51,16 +51,16 @@ v_0(N)=N+O(1),\qquad
 \bar v(N)=y_*+O(1/N).
 $$
 
-以下逐一处理三种可能。
+Consider the three possibilities in turn.
 
-1. **$f<r$。** 上式给出充分大时的整数反例。
-2. **$f>r$。** 对任何含至少一个生成元的 $v$，其归一化向量是 $\bar b$ 和某个 $z\in P$ 的凸组合，基点的权重恰为 $b_0/v_0$。在各坐标至少为 $1/r$ 的区域上，每个偏导数的绝对值至多为 $r^2$。令 $L=r^2\max_j\|\bar b-\bar u_j\|_1$，则 $F(\bar v)\ge f-Lb_0/v_0$。只需单独检查 $b$，并枚举 $v_0\le Lb_0/(f-r)$ 的参数。每个生成元的第一坐标均为正，故枚举有限。
-3. **$f=r$。** 令 $h(y)=\sum_i(y_i-y_{*,i})/y_{*,i}^2$。极小点的一阶条件给出 $h\le0$ 于 $P$，严格凸性则给出 $F(y)\ge r-h(y)$，且 $y\ne y_*$ 时严格大于。若 $h(\bar b)<0$，则任意 $\bar v$ 都满足 $h(\bar v)<0$，没有反例。若 $h(\bar b)=0$，能满足密度的唯一归一化向量是 $y_*$。只有它的坐标全为有理数时才可能出现；这对实代数数可判定。此时清分母，检验 $v_i=y_{*,i}v_0$ 是否有非负整数系数 $t_j$ 满足，是线性整数可行性问题。
+1. **$f<r$.** The displayed limit gives an integer counterexample for all sufficiently large indices.
+2. **$f>r$.** For any $v$ using at least one generator, its normalized vector is a convex combination of $\bar b$ and some $z\in P$. The weight of the base is exactly $b_0/v_0$. On the region with every coordinate at least $1/r$, each partial derivative has absolute value at most $r^2$. Put $L=r^2\max_j\|\bar b-\bar u_j\|_1$, so $F(\bar v)\ge f-Lb_0/v_0$. Check $b$ separately and enumerate parameters satisfying $v_0\le Lb_0/(f-r)$. Every generator has positive first coordinate, so this enumeration is finite.
+3. **$f=r$.** Put $h(y)=\sum_i(y_i-y_{*,i})/y_{*,i}^2$. The first-order condition gives $h\le0$ on $P$, and strict convexity gives $F(y)\ge r-h(y)$ with strict inequality for $y\ne y_*$. If $h(\bar b)<0$, every $\bar v$ satisfies $h(\bar v)<0$, ruling out a counterexample. If $h(\bar b)=0$, the only normalized vector that can satisfy density is $y_*$. It can occur only if all its coordinates are rational, which is decidable for real algebraic numbers. In that case clear denominators and check whether $v_i=y_{*,i}v_0$ admits nonnegative integer coefficients $t_j$, a linear integer feasibility problem.
 
-最后考虑 $f=r$ 且 $h(\bar b)>0$。由于 $h(y_*)=0$，上述凸组合中所有 $\lambda_j>0$ 的生成元都有 $h(\bar u_j)=0$。因此取整后仍有恰好的等式 $h(\bar v(N))=b_0h(\bar b)/v_0(N)$。在 $y_*$ 附近对 $F$ 展开，前述逼近给出
+Finally consider $f=r$ and $h(\bar b)>0$. Since $h(y_*)=0$, all generators with $\lambda_j>0$ in the convex combination above have $h(\bar u_j)=0$. Rounding therefore preserves the exact equality $h(\bar v(N))=b_0h(\bar b)/v_0(N)$. Expanding about $y_*$ for the function $F$, the preceding approximation gives
 
 $$
 F(\bar v(N))=r-\frac{b_0h(\bar b)}{v_0(N)}+O(N^{-2})<r
 $$
 
-对充分大的 $N$ 成立。因此这个相切情形也存在整数反例。判定存在后可以直接枚举该线性集，直到取得一个满足原有理密度不等式的整数点。以上对有限多个 $\ell,r$ 和线性集的处理均终止。
+for sufficiently large $N$. Thus an integer counterexample also exists in this tangent case. Once existence is decided, enumerate the linear set until an integer point satisfying the original rational density inequality is found. All steps terminate for the finitely many $\ell,r$ and linear sets.

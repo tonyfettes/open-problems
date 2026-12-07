@@ -1,33 +1,33 @@
-# 两组期限接近 2:3，短期限固定
+# Two deadline bands near 2 to 3 with a fixed short deadline
 
-**定理。** 设 $g=p+q$，有 $2p$ 项期限恰为 $2g$ 的短任务和 $3q$ 项期限在 $[3g-w,3g+w]$ 内的长任务。若 $w\ge1$、$p\ge2w+1$ 且 $q\ge Q(w)=O(w^5)$，则单位密度足以保证 3-Visits 排程。长期限在区间内的各个重数可以任意选择。此处两组的重数满足 $3(2p)+2(3q)=6g$。构造实际上只需要长期限的算术平均至少是 $3g$。
+**Theorem.** Let $g=p+q$. There are $2p$ short tasks with exact deadline $2g$ and $3q$ long tasks with deadlines in $[3g-w,3g+w]$. If $w\ge1$, $p\ge2w+1$ and $q\ge Q(w)=O(w^5)$, then density at most one guarantees a 3-Visits schedule. Multiplicities within the long band are arbitrary. The two group counts satisfy $3(2p)+2(3q)=6g$. The construction only needs the arithmetic mean of the long deadlines to be at least $3g$.
 
-写每项长期限为 $3g+v_i$。用 $1/(3g+v_i)\ge1/(3g)-v_i/(3g)^2$，从密度条件和 $2p/(2g)+3q/(3g)=1$ 得 $\sum_i v_i\ge0$。以下只用这个不等式。
+Write each long deadline as $3g+v_i$. From $1/(3g+v_i)\ge1/(3g)-v_i/(3g)^2$, the density condition and $2p/(2g)+3q/(3g)=1$ we get $\sum_i v_i\ge0$. Only this inequality is used below.
 
-## 六行里的三个独立排列问题
+## Three independent permutation problems in six rows
 
-先排六行，每行 $g$ 天，行号从 0 到 5。短任务的一半在偶数行各占一次，另一半在奇数行各占一次，同一任务在所用三行的位置固定。长任务分成三组，每组 $q$ 项，第 $j$ 组在行 $j,j+3$ 各访问一次。六行之后按第二访的时间顺序，把全体长任务再做一次。
+Schedule six rows of $g$ days, numbered 0 through 5. Half the short tasks appear once in each even row, the rest once in each odd row, with each task in the same column across its three rows. Divide the long tasks into three groups of $q$. Group $j$ visits once in each of rows $j,j+3$. After all six rows, visit every long task once more in second-visit order.
 
-选一个整数 $0\le L\le q$。在偶数行放置长任务的列为 $w+2,\ldots,w+1+q$（列从 1 开始）；在奇数行把这些列的前 $L$ 个各向左移动一格。其余列分给该行的短任务。这样一个长任务若两次都在前 $L$ 个位置，其第一次回访的基准间隔在组 0 和 2 为 $3g-1$，在组 1 为 $3g+1$。在后 $q-L$ 个位置，三组的基准间隔均为 $3g$。实际间隔等于基准加上它在相应位置表中的序号变化。
+Choose an integer $0\le L\le q$. In even rows the long tasks occupy columns $w+2,\ldots,w+1+q$, numbered from one. In odd rows shift each of the first $L$ such columns one slot left. Assign the other columns to short tasks. For a long task using the first $L$ positions on both visits, the baseline return gap is $3g-1$ in groups 0 and 2 and $3g+1$ in group 1. In the last $q-L$ positions the baseline is $3g$ in every group. The actual gap is the baseline plus the change in rank within the corresponding position lists.
 
-其他约束都由边界保证。短任务首次不晚于 $2g$，间隔恰为 $2g$。长任务首次至迟在 $2g+w+1+q\le3g-w$。第 $j$ 组（$0\le j\le2$）中第 $k$ 个完成第二访的任务，当天至少是 $(3+j)g+w+k$，其第三访在 $6g+jq+k$，间隔不超过 $3g-w$。
+The boundary conditions handle all other constraints. Short tasks start by $2g$ and recur after exactly $2g$. Long tasks start by $2g+w+1+q\le3g-w$. In group $j$ ($0\le j\le2$), the $k$-th task to finish its second visit does so no earlier than $(3+j)g+w+k$. Its third visit is on $6g+jq+k$, a gap of at most $3g-w$.
 
-## 负偏差很少时，让这些任务共用一组
+## Putting all negative deviations in one group when they are scarce
 
-令 $D=\sum_{v_i<0}(-v_i)$。若 $2D\le q$，取 $L=0$。把负偏差项放入同一组，再挑出足够的正偏差项，将最后一个正偏差按需调低，使所选正偏差之和恰为 $D$。存在以下两个排列：每项从第一种顺序到第二种顺序的位移，恰好是指定偏差，所有未选任务都原地不动。
+Let $D=\sum_{v_i<0}(-v_i)$. If $2D\le q$ take $L=0$. Put the negative deviations in one group and choose enough positive deviations to offset them. Reduce the last positive deviation as needed so the chosen positives sum to exactly $D$. There are two permutations in which each chosen task moves by its assigned deviation and each unchosen task stays put.
 
-具体地，用所选的非零整数为步长，从 0 起走一条闭路。将它分解成顶点互异的若干简单环，遇到重复顶点时取出刚闭合的环即可。对每个环的每条有向边，把其标签的首访放在起点，第二访放在终点。将各环平移至互不相交的整数区间。环占用的区间长度至多是环中正步之和加一，而环数至多为 $D$。所需总长度至多 $2D\le q$，区间中未用的顶点及其他位置可用未选任务填满。其余两个组的偏差全部非负，顺序不变即可。
+To see this, form a closed walk from 0 using the chosen nonzero integers as steps. Extract a simple cycle whenever a vertex repeats to decompose the walk into simple cycles. For each directed edge put its label's first visit at the source and its second at the target. Translate the cycles into disjoint integer intervals. A cycle needs at most one plus the sum of its positive steps in positions, and there are at most $D$ cycles. The total length is at most $2D\le q$. Fill unused vertices and other positions with unchosen tasks. All deviations in the other two groups are nonnegative, so leave their orders unchanged.
 
-## 负偏差很多时，让两个组都提前一天回访
+## Advancing returns in two groups when negative deviations are numerous
 
-取
+Take
 $$
 S=3(w+2)^3,\qquad M=6(S+4w),\qquad Q(w)=6w^2 M.
 $$
-若 $q\ge Q(w)$ 且 $2D>q$，负偏差项数超过 $q/(2w)$，正偏差项数也超过 $q/(2w)$，因为正偏差之和不少于 $D$。故负、正偏差各有一个值，记为 $u<0<v$，在原列表中均至少出现 $3M$ 次。
+If $q\ge Q(w)$ and $2D>q$ there are more than $q/(2w)$ negative deviations. There are also more than $q/(2w)$ positive deviations because their sum is at least $D$. Hence some negative and positive values $u<0<v$ each occur at least $3M$ times.
 
-选择 $L$ 为不小于 $6(S+2w)$ 的最小 $6(v-u)$ 的倍数，所以 $L\le M$。每个组的前 $L$ 个位置只选偏差为 $u,v$ 的任务。组 0 和 2 的平均偏差均取 $-5/6$。若 $v\ge2$，组 1 的平均偏差取 $7/6$；若 $v=1$，组 1 全取偏差为 1 的任务。这些平均值都属于 $[u,v]$，所选整除条件正好保证各重数为整数。
+Choose $L$ as the smallest multiple of $6(v-u)$ that is at least $6(S+2w)$, so $L\le M$. In the first $L$ positions of each group use only tasks with deviations $u,v$. Set the average deviation in groups 0 and 2 to $-5/6$. If $v\ge2$ use average $7/6$ in group 1. If $v=1$ use only tasks with deviation 1 there. These averages lie in $[u,v]$, and divisibility gives integer multiplicities.
 
-在组 0、2 的这段里，每个任务都提早一天，所以允许的序号增量是 $v_i+1$，平均为 $1/6$；组 1 则为 $v_i-1$，平均为 $1/6$ 或者全部为零。同时，这三段消耗的原始偏差之和至多为 $-L/2$，故剩余任务的原始偏差之和至少为 $L/2$。将余项按偏差排序，依次循环分给三个组的后段。每个组分到相同项数，三个偏差和两两相差至多 $2w$（逐轮相减，差的总和不超过整个已排序数列的极差）。每个后段的允许序号增量之和便至少为 $L/6-2w\ge S$。
+In this segment of groups 0 and 2 every task gains one day, so its allowed rank increment is $v_i+1$, averaging $1/6$. In group 1 it is $v_i-1$, averaging $1/6$ or identically zero. Together the three segments consume original deviations totaling at most $-L/2$, leaving a total of at least $L/2$ for the remaining tasks. Sort the remaining deviations and deal the tasks cyclically into the three group tails. The groups receive equal numbers and their deviation sums differ pairwise by at most $2w$. Indeed, summing round-by-round differences gives at most the range of the entire sorted list. Thus each tail has total allowed increment at least $L/6-2w\ge S$.
 
-于是每一段的允许序号增量要么全部为零，要么绝对值至多为 $U=w+1$ 且总和至少为 $S$。后一种情形也能找到两个排列。将正增量按降序排列，将需求按每个实际出现的负增量绝对值 $k$ 分档。取连续 $k$ 个正增量项，接上至多为其中最小正增量那么多的需求项；交换两块，就使这些需求项各左移 $k$。所有批次内的正增量高于其批内最小值造成的浪费至多为 $U^2$，因为各批来自不相交的降序区间。每档最后一批用不满或凑不齐的浪费再计 $kU$。总浪费至多为 $U^2+U\sum_{k=1}^U k<S$，因此总增量足够。这给出各段的第一、第二种顺序，六行及第三访的日历随之确定。[构造与逐任务验证](../scripts/check_two_three_long_band.py)
+In each segment the allowed rank increments are therefore either all zero or bounded in absolute value by $U=w+1$ with sum at least $S$. In the latter case construct two permutations as follows. Sort positive increments in decreasing order and group negative demands by their absolute value $k$. Take $k$ consecutive positive items, followed by as many demand items as the smallest positive increment in the batch allows. Swapping the blocks moves each demand item left by $k$. Across all batches the waste from positives exceeding the batch minimum is at most $U^2$, since the batches come from disjoint descending intervals. For the last incomplete or unavailable batch of each demand size allow another $kU$ of waste. Total waste is at most $U^2+U\sum_{k=1}^U k<S$, so the available increments suffice. These permutations determine the first and second orders of each segment, hence all six rows and the third visits. [Construction and per-task verification](../scripts/check_two_three_long_band.py)

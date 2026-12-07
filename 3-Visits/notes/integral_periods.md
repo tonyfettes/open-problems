@@ -1,19 +1,19 @@
-# 公共日期单位能消去哪些重数
+# Reducing multiplicities with a common unit of time
 
-固定不同的正整数 $p_1,\ldots,p_j$。第 $i$ 类的期限为 $p_i g$，有 $m_i$ 项，公共单位 $g$ 为任意正整数。
+Fix distinct positive integers $p_1,\ldots,p_j$. Class $i$ has deadline $p_i g$ and multiplicity $m_i$, where the common unit $g$ is any positive integer.
 
-**定理。** 对这些比例，单位密度猜想等价于至多 $\prod_i p_i$ 个明确实例可排。枚举 $0\le r_i<p_i$，取
+**Theorem.** For these ratios, the unit-density conjecture is equivalent to schedulability of at most $\prod_i p_i$ explicit instances. Enumerate $0\le r_i<p_i$ and set
 $$
 h=\left\lceil\sum_i r_i/p_i\right\rceil .
 $$
-非空时只检查 $r_i$ 项期限 $p_i h$；空实例直接通过。这个等价性对任意给定的访问次数都成立。
+For a nonempty instance, check only $r_i$ tasks of each deadline $p_i h$. The empty instance passes immediately. The equivalence holds for any fixed number of visits.
 
-**证明。** 将日历每 $g$ 天写为一行。相同期限 $p_i g$ 的 $p_i$ 个任务可以独占一列轮转，各项首访至迟在第 $p_i$ 行，相邻两访间隔恰为 $p_i g$。每类剥去 $\lfloor m_i/p_i\rfloor$ 个这样的整列，剩余重数就是 $r_i=m_i\bmod p_i$。密度条件表示 $g\ge\sum_i m_i/p_i$，所以剥去整列后还剩至少 $h$ 列。
+**Proof.** Write the calendar in rows of $g$ days. A group of $p_i$ tasks with common deadline $p_i g$ can share a dedicated column cyclically. Each first visit occurs by row $p_i$ and consecutive visits are exactly $p_i g$ days apart. Remove $\lfloor m_i/p_i\rfloor$ such full columns from each class, leaving multiplicity $r_i=m_i\bmod p_i$. The density condition gives $g\ge\sum_i m_i/p_i$, so at least $h$ columns remain.
 
-挑出其中任意 $h$ 列，按日期顺序把小实例的一个排程放进去。映射 $F$ 满足 $F(t+p_i h)=F(t)+p_i g$；首个 $p_i h$ 格也都位于前 $p_i g$ 天内。因此原先合法的首访与回访全部合乎原期限。其他整列取各项所需的访问次数，最后压紧日历。反向则因为每个待检实例本身都是 $g=h$ 的合法输入。特别地，哪怕同一期限有几百万项，计算工作也可以只取决于比例的分子。
+Choose any $h$ of those columns and insert a schedule for the smaller instance in chronological order. The embedding $F$ satisfies $F(t+p_i h)=F(t)+p_i g$, and its first $p_i h$ slots fall within the first $p_i g$ days. Thus all first visits and return gaps respect the original deadlines. In each dedicated column keep the required visits to each task, then compact the calendar. The converse follows because each test instance is itself a legal input with $g=h$. Even with millions of tasks of one deadline, the computation can therefore depend only on the integer multipliers.
 
-例如期限为 $2g,3g$ 时，余数只有 $0\le r_2\le1,0\le r_3\le2$。当余数为 $(1,1)$，可在一列上轮转两个任务；当余数为 $(1,2)$，密度保证还有两列，一列排短任务、另一列排长任务。
+For example, with deadlines $2g,3g$ the remainders satisfy $0\le r_2\le1,0\le r_3\le2$. For remainders $(1,1)$, alternate the two tasks in one column. For $(1,2)$, the density bound leaves two columns available, one for the short task and one for the long tasks.
 
-**三访的已验证范围。** 对任意 $g\ge1$ 和任意重数，所有期限都在 $\{g,2g,\ldots,9g\}$ 内且密度至多 1 时，可排三访。取 $p_i=1,\ldots,9$，共 $9!=362,880$ 个余数向量，含空向量。固定 $h$，若还能增加一个任务或缩短一个期限而不超过密度 1，就转到该较难实例。按重数的混合进位编号，这一步严格增大编号，且保持 $h$。从最终的排程删去多出的任务，再放宽期限可得到原排程；按期限递增编号时，直接保留前 $\sum r_i$ 个标号即可。这样只需为 5,529 份非空极大实例单独生成访问词。程序对全部 362,880 份还原出的实际排程逐项核验，另对 89 次加回整列的操作核验了完整日历。[证明的有限检查程序](../scripts/check_integral_periods.py)
+**Verified range for three visits.** For any $g\ge1$ and arbitrary multiplicities, three visits are schedulable if all deadlines lie in $\{g,2g,\ldots,9g\}$ and density is at most 1. Taking $p_i=1,\ldots,9$ gives $9!=362,880$ remainder vectors, including the zero vector. At fixed $h$, whenever a task can be added or a deadline shortened without exceeding density 1, move to that harder instance. This strictly increases the mixed-radix index of the multiplicities and preserves $h$. Recover the original schedule by deleting extra tasks and relaxing deadlines. With labels ordered by increasing deadline, one need only keep the first $\sum r_i$ labels. Only 5,529 nonempty maximal instances require separate visit words. The program checks every task in all 362,880 reconstructed schedules and checks 89 complete calendars after restoring full columns. [Finite checker for the proof](../scripts/check_integral_periods.py)
 
-**一般猜想的最小反例。** 设密度至多 1 的反例任务数最少，设 $D$ 为所有实际期限的最大公约数，$q$ 为不同期限数。则每类都满足 $m_d<d/D$，并且 $D<q$。否则只要有一个整列，就按上面的证明删去整列，把余项缩小到仍满足密度的实例；其任务数更少，故可排，再嵌回来即可。若没有整列但 $D\ge q$，则每种期限各占一列，轮转其至多 $d/D$ 个标签也能完成所有访问。这个限制对只在单位密度边界上才出现的反例同样适用。
+**A minimal counterexample to the general conjecture.** Consider a counterexample of density at most 1 with the fewest tasks. Let $D$ be the greatest common divisor of its deadlines and $q$ the number of distinct deadlines. Every class satisfies $m_d<d/D$, and $D<q$. Indeed, if a full column exists, remove it as above and scale down the remainder while preserving the density bound. It has fewer tasks, so it has a schedule that embeds back into the original instance. If there are no full columns but $D\ge q$, give each deadline a separate column and cycle through its at most $d/D$ labels to complete all visits. These restrictions apply even if counterexamples occur only on the unit-density boundary.

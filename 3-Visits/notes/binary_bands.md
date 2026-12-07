@@ -1,73 +1,73 @@
-# 两个期限组接近一倍和两倍时的排程
+# Scheduling two deadline bands near a base period and its double
 
-**定理。** 设有 $m$ 项短任务，$2r+\epsilon$ 项长任务，$\epsilon\in\{0,1\}$，记 $h=m+r$、$R=2h+\epsilon$。设短期限 $d_i$ 与 $h$ 相差至多 $W$，长期限 $e_i$ 与 $2h$ 相差至多 $W$，其中 $W\ge1$。若
+**Theorem.** Suppose there are $m$ short tasks and $2r+\epsilon$ long tasks, where $\epsilon\in\{0,1\}$. Put $h=m+r$ and $R=2h+\epsilon$. Each short deadline $d_i$ differs from $h$ by at most $W$, and each long deadline $e_i$ differs from $2h$ by at most $W$, where $W\ge1$. If
 $$
  \rho\le1,\qquad \min(m,r)\ge85(W+3)^2,
 $$
-则有 3-Visits 排程。各个具体期限的重数任意，允许只有一个任务偏离其组的中心。
+then a 3-Visits schedule exists. The multiplicity of each deadline is arbitrary, even when only one task differs from its group center.
 
-以任意整数 $g$ 而非 $h$ 为中心时同样有推论。假设各组期限在 $g\pm w,2g\pm w$，$g>w$，且两组任务数都至少为 $g$ 的某个固定正比例。若 $R\le2(g-w)$，可以把期限收紧为 $g-w,2(g-w)$，给短任务分配模 $g-w$ 的互异余数，给长任务分配剩余的模 $2(g-w)$ 的余数。否则，按任务将 $R$ 和 $2g\rho$ 比较，得 $R-2g\rho\le2w\rho$。因而 $|h-g|\le w$，以 $h,2h$ 为中心可以取 $W=3w$。特别地，$w=o(\sqrt g)$ 时，所有充分大的这种实例都可排。
+There is a corresponding result with any integer $g$ as the center in place of $h$. Suppose the deadlines lie in $g\pm w,2g\pm w$, assume $g>w$, and suppose both groups have size at least a fixed positive fraction of $g$. If $R\le2(g-w)$, tighten the deadlines to $g-w,2(g-w)$, assign the short tasks distinct residues modulo $g-w$, and assign long tasks the remaining residues modulo $2(g-w)$. Otherwise, comparing $R$ with $2g\rho$ task by task gives $R-2g\rho\le2w\rho$. Hence $|h-g|\le w$, and with centers $h,2h$ we may take $W=3w$. In particular, if $w=o(\sqrt g)$, all sufficiently large such instances are schedulable.
 
-## 给日期换位的余量
+## Slack for permuting dates
 
-用 $G=W+3$。在三行排列里，一项普通短任务每行一次，称为真实符号。长任务分成两组，$X$ 中每项占第一、三行各一格，称为虚拟符号，$Y$ 中每项占第二行的一个空位。三行内真实符号两次名次增量各不超过 $s_i$，虚拟符号从第一行到第三行的名次增量不超过 $v_i$ 即可。若三行各有同样的符号，且这些位移上界的绝对值至多为 $U$，[按容量递减的三行排列构造](binary_rank_sweep.md)只需
+Put $G=W+3$. Each ordinary short task appears once per row in a three-row permutation and is called a real symbol. Split the long tasks into two groups. Each member of $X$ occupies a cell in both the first and third rows and is called a virtual symbol. Each member of $Y$ takes one vacancy in the second row. It suffices that both successive rank increases of each real symbol are at most $s_i$ and that the first-to-third rank increase of each virtual symbol is at most $v_i$. When all rows have the same symbols and these displacement bounds have absolute value at most $U$, the [three-row construction in decreasing capacity order](binary_rank_sweep.md) requires only
 $$
  2\sum s_i+\sum_{i\in X}v_i\ \ge\ 80U^2. \tag{1}
 $$
-以下在各行首尾先安排少量任务，对剩下的列应用 (1)。记
+Below we place a few tasks at the beginning and end of each row and apply (1) to the remaining columns. Write
 $$
  S=\sum_{\rm short}(2d_i-R),\qquad V=\sum_{\rm long}(e_i-R).
 $$
-倒数函数在 $R/2$ 和 $R$ 处的切线给出 $2S+V\ge0$，因为 $2m+(2r+\epsilon)=R$。
+The tangents to the reciprocal function at $R/2$ and $R$ give $2S+V\ge0$, since $2m+(2r+\epsilon)=R$.
 
-## 让一个短任务晚一天开始
+## Starting one short task a day later
 
-选 $C$ 满足 $d_C\ge h+1$，另选 $A$ 满足 $d_A\ge h$。在余下短任务中预留两个不相交的 $G$ 项列表，开头的期限至少为 $h$，结尾的至少为 $h+\epsilon$。本节假设能选出这些任务。令 $X$ 是期限最长的 $r$ 个长任务，其余组成 $Y$。用三行 $I_1,I_2,I_3$ 排列除 $A,C$ 外的短任务及 $X$，每行 $h-2$ 格。两端均放前述固定列表。给第二行各虚拟位置分派互异的 $Y$ 任务，若 $\epsilon=1$，在末尾的 $G$ 项之前额外插入一项 $Y$。写 $I'_2$ 为这一实际的第二行。三行之后用 $Y,X,Y$ 表示保持第二、三、二行各自出现顺序的三个列表。排程为
+Choose $C$ with $d_C\ge h+1$ and another task $A$ with $d_A\ge h$. Reserve two disjoint lists of $G$ remaining short tasks, with deadlines at least $h$ at the beginning and at least $h+\epsilon$ at the end. Assume for now that such tasks exist. Let $X$ consist of the $r$ longest-deadline long tasks, and let the remainder form $Y$. Use three rows $I_1,I_2,I_3$ to permute the short tasks other than $A,C$ together with $X$, with $h-2$ cells per row. Put the fixed lists at the ends. Assign distinct $Y$ tasks to the virtual positions in row two. If $\epsilon=1$, insert an additional task immediately before the final $G$ entries, taking it from $Y$. Write $I'_2$ for this actual second row. After the three rows, use the lists $Y,X,Y$ in their respective orders from rows two, three and two. The schedule is
 
 ```text
 A A  I₁  |  C A  I'₂  |  C  I₃ C  |  Y X Y
 ```
 
-前三段长 $h,h+\epsilon,h$。$A$ 在第 $1,2,h+2$ 天访问。$C$ 在第 $h+1,R+1,R+h$ 天访问。对普通真实符号取 $s_i=d_i-h$。在第二行插入位置之前，其两次间隔分别是对应名次增量加上 $h,h-1+\epsilon$。插入位置之后只有固定的尾部，其第一次回访间隔为 $h+\epsilon$。首行最后 $G$ 格受保护，所以每项首访及时。对 $X$ 取 $v_i=e_i-(R-1)$，两行之间的实际间隔正是 $R-1$ 加上名次增量。
+The first three segments have lengths $h,h+\epsilon,h$. Task $A$ is visited on days $1,2,h+2$ and task $C$ on days $h+1,R+1,R+h$. For ordinary real symbols take $s_i=d_i-h$. Before the insertion in row two, their two gaps equal the corresponding rank increases plus $h,h-1+\epsilon$ respectively. Only the fixed suffix follows the insertion, and its first return gap is $h+\epsilon$. The final $G$ cells of row one are protected, so every first visit is on time. For $X$ take $v_i=e_i-(R-1)$. The actual inter-row gap is exactly $R-1$ plus the rank increase.
 
-若 $Y$ 中第 $j$ 项在 $I'_2$ 的第 $x$ 格，则其首访是 $h+2+x$，第一次回访间隔为 $R-2+j-x$。因该项之前、之后各有至少 $G$ 个固定真实符号，两者均不超过 $2h-W$。$Y$ 的最后间隔为 $2r+\epsilon$。$X$ 的最后间隔至多为 $h-1+r+\epsilon$。后二者也均不超过 $2h-W$。
+If the $j$th member of $Y$ occurs in $I'_2$ at cell $x$, its first visit is on day $h+2+x$ and its first return gap is $R-2+j-x$. At least $G$ fixed real symbols precede and follow the entry, so both quantities are at most $2h-W$. The final gap for $Y$ is $2r+\epsilon$. The final gap for $X$ is at most $h-1+r+\epsilon$. Both are also at most $2h-W$.
 
-因为 $X$ 取最大的一半，$\sum_X(e_i-R)\ge(V-(W+1))/2$；奇数时把中位项先删去即可。若尚未排除 $A,C$ 和固定端点，则以本节 $s_i,v_i$ 计算的余量至少是
+Since $X$ takes the largest half, $\sum_X(e_i-R)\ge(V-(W+1))/2$. For an odd count, first discard the median. Before removing $A,C$ and the fixed ends, the slack computed with the present $s_i,v_i$ is at least
 $$
  S+\epsilon m+V/2-(W+1)/2+r\ge r-(W+1)/2.
 $$
-排除它们只会使余量至多损失 $2W(2G+2)$。要使 (1) 对 $U\le W+2$ 成立，只需 $r\ge80(W+2)^2+(W+1)/2+2W(2G+2)$。该右侧不超过 $85G^2$。
+Removing them costs at most $2W(2G+2)$ slack. For (1) with $U\le W+2$ it suffices that $r\ge80(W+2)^2+(W+1)/2+2W(2G+2)$. The right-hand side is at most $85G^2$.
 
-## 让一个或两个长任务在第二段以后首访
+## Starting one or two long tasks after the second segment
 
-令 $t=2-\epsilon$，取一个短任务 $A$，将期限最长的 $t$ 项长任务留作列表 $D$，按期限升序排列。待验证的首访日为 $R+2-t,\ldots,R+1$。其余长任务各半分入 $X,Y$，每组 $r'=r-1+\epsilon$ 项。三行各有 $b=h-t$ 个普通符号。排法为
+Put $t=2-\epsilon$, choose a short task $A$, and reserve the $t$ longest-deadline long tasks as a list $D$ sorted by increasing deadline. Their first-visit dates to be checked are $R+2-t,\ldots,R+1$. Divide the remaining long tasks equally between $X,Y$ with $r'=r-1+\epsilon$ tasks per group. Each of the three rows contains $b=h-t$ ordinary symbols. Use the order
 
 ```text
 A A A  I₁ I'₂  |  D  I₃  |  Y D D X Y
 ```
 
-其中 $I'_2$ 只需把虚拟符号换成 $Y$，行长保持 $b$。其余短任务可以用 $s_i=d_i-h$，因为两次真实间隔是名次增量分别加上 $b,h$。$X$ 用 $v_i=e_i-(2h-t)$。$D$ 的首访至第二访间隔为 $t+b+r'=h+r'$，最后间隔为 $t$。$X$ 的最后间隔至多为 $b+r'+2t$，$Y$ 的最后间隔为 $2r'+2t$，均至多 $2h-W$。
+where $I'_2$ simply substitutes tasks from $Y$ for virtual symbols and keeps row length $b$. For the remaining short tasks take $s_i=d_i-h$, since their two actual gaps equal their rank increases plus $b,h$ respectively. For $X$ take $v_i=e_i-(2h-t)$. For $D$ the first return gap is $t+b+r'=h+r'$ and the final gap is $t$. The final gap for $X$ is at most $b+r'+2t$, and that for $Y$ is $2r'+2t$. Both are at most $2h-W$.
 
-选期限最小的短任务作 $A$，在其余短任务中选期限最大的 $G$ 项作开头，记它们的最小期限为 $h-k$；若最小期限超过 $h$，取 $k=0$。于是 $0\le k\le W$。在各行末尾放 $G$ 个固定的正偏差虚拟符号，使所有真实符号的首访至迟在 $3+b-G\le h-W$。以下开头和末尾合计至多使用 $P=(2k+2)G$ 个位置。
+Choose a shortest-deadline short task as $A$ and use the $G$ longest-deadline remaining short tasks at the beginning. Denote their minimum deadline by $h-k$. If the minimum exceeds $h$, take $k=0$. Thus $0\le k\le W$. Put $G$ fixed positive-offset virtual symbols at the end of every row so that all real symbols start by $3+b-G\le h-W$. Together, the beginning and end below use at most $P=(2k+2)G$ positions.
 
-若 $k=0$，开头的 $G$ 项全部固定。否则把可用的正偏差虚拟符号按容量 $v_i=e_i-(2h-t)$ 从小到大排列。每批取 $2k$ 个，分成各有 $k$ 项的 $L,Z$，让它们为至多等于本批最小容量那么多的开头短任务 $F$ 提供位置。三行排为 $LZF,LFZ,FLZ$。每个 $F$ 两次各左移 $k$，每个虚拟符号只右移 $|F|$ 一次。各批至少接收一项，故开头的虚拟符号总数至多 $2kG$。其容量总和至多
+If $k=0$, fix all $G$ initial tasks. Otherwise sort available positive-offset virtual symbols by increasing capacity $v_i=e_i-(2h-t)$. Take batches of $2k$, split into lists of $k$ entries called $L,Z$. Each batch accommodates a list of initial short tasks $F$ of size at most its minimum capacity. Use the row orders $LZF,LFZ,FLZ$. Each member of $F$ moves left by $k$ twice, and each virtual symbol moves right by $|F|$ only once. Each batch takes at least one task, so the initial segment contains at most $2kG$ virtual symbols. Their total capacity is at most
 $$2kG+4k(W+2).$$
-其中 $2kG$ 是实际右移量，最后一批未用满的容量至多为 $2k(W+2)$，各批内超过批内最小值的容量合计也至多为 $2k(W+2)$，因为各批在已排序容量中互不相交。固定尾部另用 $G$ 项。对第 $j$ 个第二行虚拟位置 $x$，其 $Y$ 任务的首访和第一次回访间隔分别为 $3+b+x$ 和 $2h-t+j-x$，均不超过 $R$。若其中一项大于 $2h-W$，该位置必在前述开头或末尾，因此至多需要 $P$ 个期限至少 $R$ 的 $Y$ 任务。
+where $2kG$ is the actual total displacement to the right. Unused capacity in the final batch is at most $2k(W+2)$. Capacity exceeding the within-batch minima also totals at most $2k(W+2)$, since the batches are disjoint intervals in sorted capacity order. The fixed suffix uses another $G$ entries. For the virtual position of rank $j$ in row two, at column $x$, the corresponding $Y$ task starts on day $3+b+x$ and has first return gap $2h-t+j-x$, both at most $R$. If either exceeds $2h-W$, the position lies in the designated beginning or end. Thus at most $P$ tasks with deadlines at least $R$ are needed from $Y$.
 
-删掉 $D$ 后，先把期限较大的一半长任务放入 $X$，另一半放入 $Y$。令 $z_i=e_i-R$，$\Delta=\sum_X z_i-\sum_Y z_i\ge0$。下节将证明原先至少有 $8P+t$ 项 $e_i\ge R$，且 $r'\ge8P$。若 $Y$ 中这类任务还差 $u$ 项才到 $P$，则从 $X$ 中选期限最小的 $u$ 个合格项，同 $Y$ 中最大的 $u$ 个不合格项交换。两侧候选均至少有 $4u$ 项，因为 $u\le P$。取任一分隔原两半的实数 $\tau$，使所有 $z_X\ge\tau\ge z_Y$。被选 $X$ 项的 $z_i-\tau$ 是合格项中最小的 $u$ 个，所以其和不超过 $\sum_X(z_i-\tau)/4$。在 $Y$ 上同理。因此交换使 $X$ 的期限总和至多减少 $\Delta/4$。交换后，$X$ 仍有至少 $P$ 项 $e_i\ge R$：若无需交换，原来取的是最大的一半；若发生交换，两半合计的合格项至少 $8P$，而 $Y$ 现在恰有 $P$ 项。这些项的虚拟容量 $v_i=z_i+2$ 为正，足够填上述首尾。
+After removing $D$, initially assign the larger-deadline half to $X$ and the other half to $Y$. Put $z_i=e_i-R$ and $\Delta=\sum_X z_i-\sum_Y z_i\ge0$. The next section proves that originally at least $8P+t$ tasks satisfy $e_i\ge R$ and that $r'\ge8P$. If $Y$ needs $u$ more such tasks to reach $P$, select from $X$ the $u$ smallest qualifying tasks and swap them with the largest $u$ nonqualifying tasks in $Y$. Both sides have at least $4u$ candidates, since $u\le P$. Choose a real separator $\tau$ between the original halves such that $z_X\ge\tau\ge z_Y$ throughout. For the selected $X$ tasks, the quantities $z_i-\tau$ are the smallest $u$ among qualifying tasks, so their sum is at most $\sum_X(z_i-\tau)/4$. The same argument applies to $Y$. The exchange therefore decreases the sum of deadlines in $X$ by at most $\Delta/4$. After the exchange $X$ still has at least $P$ tasks satisfying $e_i\ge R$. Without an exchange it held the largest half. If an exchange occurred, the two halves together had at least $8P$ qualifying tasks and $Y$ now holds exactly $P$. Their virtual capacities $v_i=z_i+2$ are positive, supplying the required ends.
 
-分出首尾之前，原始两半给出的净容量至少为 $S+\epsilon m+V/2+2r'-2W-t(W+1)/2+\Delta/2$：删除 $A$ 损失至多 $2W$，删除 $D$ 对两半平均的损失至多 $t(W+1)/2$。由 $2S+V\ge0$，交换与分出首尾之后的净容量仍至少为
+Before allocating the ends, the initial halves give net capacity at least $S+\epsilon m+V/2+2r'-2W-t(W+1)/2+\Delta/2$. Removing $A$ costs at most $2W$, and the average loss across halves from removing $D$ is at most $t(W+1)/2$. By $2S+V\ge0$, the net capacity after the exchange and after allocating the ends is still at least
 $$2(r-1)-3W-1-(3W+2)G-2kG-4k(W+2).$$
-其中 $(3W+2)G$ 支付尾部以及开头真实符号的容量。代入 $k\le W$ 及 $r\ge85G^2$，该式大于 $80(W+2)^2$，故可用 (1)。
+where $(3W+2)G$ pays for the suffix and the real symbols at the beginning. Substituting $k\le W$ and $r\ge85G^2$ gives a value above $80(W+2)^2$, so (1) applies.
 
-## 为什么总能选到所需任务
+## Existence of the required tasks
 
-先尝试短任务分支，下文假设它不适用。期限超过 $h$ 的短任务至多 $2G+2$ 项，否则仅靠这些任务就能选出 $A,C$ 和两个固定端点。由于 $P\le(2W+2)G$ 和 $r\ge85G^2$，有 $r'\ge8P$。需证明至少有 $8P+t$ 项长期限达到 $R$，并且至少一项严格超过 $R$ 供 $D$ 的最后一天使用。偶数且全部偏差为零时，直接按基准周期排程。
+Try the short-task case first, and suppose it fails. At most $2G+2$ short tasks have deadlines exceeding $h$. Otherwise those tasks alone supply $A,C$ and both fixed ends. Since $P\le(2W+2)G$ and $r\ge85G^2$, we have $r'\ge8P$. We must find at least $8P+t$ long tasks with deadline at least $R$, including at least one strictly exceeding $R$ for the last day of $D$. In the even case with all offsets zero, the baseline periodic schedule works directly.
 
-若 $k\ge1$，至少 $m-G$ 个短任务的偏差不超过 $-k$。由 $2S+V\ge0$，记 $H_+$ 为期限严格超过 $R$ 的长任务数量，有
+If $k\ge1$, at least $m-G$ short tasks have offset at most $-k$. By $2S+V\ge0$, writing $H_+$ for the number of long tasks with deadline strictly above $R$ gives
 $$ WH_+\ \ge\ 4k(m-G)-4(2G+2)W+2\epsilon m.$$
-因为 $m\ge85G^2$，右侧除以 $W$ 后超过 $8P+t$；例如 $(m-G)/W\ge84G$、$G+1\le2G$ 及 $P\le4kG$ 即已足够。
+Since $m\ge85G^2$, dividing the right-hand side by $W$ yields more than $8P+t$. For example, $(m-G)/W\ge84G$, $G+1\le2G$ and $P\le4kG$ suffice.
 
-若 $k=0$，有 $P=2G$。假设期限达到 $R$ 的长任务不足 $8P+t$，则 $V\le (8P+2)W-(2r-8P-2)$。又有 $2S\le4(2G+2)W-2\epsilon m$；两式相加小于零，与密度矛盾。还需排除虽然有足够多期限恰为 $R$，却没有严格超过 $R$ 的项。奇数时 $V\le0$ 且 $2S\le4(2G+2)W-2m<0$，不可能。偶数时，如果有短任务的期限超过 $h$，但短任务分支不适用，那么期限至少 $h$ 的短任务至多 $2G+2$ 项（否则可从其中选出 $A,C$ 和首尾）。因此 $\sum(d_i-h)\le(2G+2)W-(m-2G-2)<0$，与 $V\le0$ 矛盾。如果也没有短期限超过 $h$，则密度迫使所有期限恰等于各自中心，这已单独处理。
+If $k=0$, then $P=2G$. If fewer long tasks reach deadline $R$ than the required $8P+t$, then $V\le (8P+2)W-(2r-8P-2)$. We also have $2S\le4(2G+2)W-2\epsilon m$. The sum of those two bounds is negative, contradicting density. It remains to exclude the case in which enough deadlines equal $R$ but none exceeds $R$. In the odd case $V\le0$ and $2S\le4(2G+2)W-2m<0$, which is impossible. In the even case, if some short deadline exceeds $h$ but the short-task case fails, at most $2G+2$ short tasks have deadline at least $h$ (otherwise select $A,C$ and the two ends from them). Thus $\sum(d_i-h)\le(2G+2)W-(m-2G-2)<0$, contradicting $V\le0$. If no short deadline exceeds $h$ either, density forces every deadline to equal its center, a case already handled.
 
-[构造及逐日检查](../scripts/check_binary_bands.py)通过正常入口覆盖奇偶两层、两种开头、稀有高期限、全部开头任务都需左移的情形，以及显式重数界本身。
+The [construction and day-by-day check](../scripts/check_binary_bands.py) exercise both parities through the normal entry point, both forms of the initial segment, rare large deadlines, the case where all initial tasks must move left, and the explicit multiplicity bound itself.

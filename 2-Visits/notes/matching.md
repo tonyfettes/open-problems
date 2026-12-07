@@ -1,106 +1,106 @@
-# 三种期限的带配额完全匹配
+# Perfect matchings with quotas for three deadlines
 
-设期限为 $a<b<c$，重数为 $x,y,z$，任务数 $n=x+y+z$。下文考虑预留日均为正的实例，包含所有 $x/a+y/b+z/c\le1$ 的实例。
+Let the deadlines be $a<b<c$, their multiplicities $x,y,z$, and the task count $n=x+y+z$. We consider instances whose reserved days are all positive, including every instance with $x/a+y/b+z/c\le1$.
 
-这份笔记给出线性规划和八环的直接证明。任意长度的交替环已有统一舍入证明。[三期限密度 1 定理](cycle_rounding.md)
+This note gives the linear program and a direct proof for eight-cycles. A general rounding proof handles alternating cycles of arbitrary length. [Three-deadline density-one theorem](cycle_rounding.md)
 
-## 1. 只带一条额外约束的指派问题
+## 1. An assignment problem with one extra constraint
 
-把全部任务的期限排成 $d_1\le\cdots\le d_n$，从 $p_{n+1}=2n+1$ 倒推 $p_i=\min(d_i,p_{i+1}-1)$。取预留日 $A=\{p_1,\ldots,p_n\}$ 和空位 $T=\{1,\ldots,2n\}\setminus A$。预留日引理保证，可排的实例一定有排程给每个任务各用一个 $p\in A$ 和一个 $t\in T$。这对日期能用于期限 $d$ 的条件恰为 $p\le d$ 且 $t\le p+d$。这里允许 $t<p$。[ICALP 2026，引理 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+Sort the task deadlines as $d_1\le\cdots\le d_n$ and compute $p_i=\min(d_i,p_{i+1}-1)$ backward from $p_{n+1}=2n+1$. Take the reserved days $A=\{p_1,\ldots,p_n\}$ and slots $T=\{1,\ldots,2n\}\setminus A$. The reserved-day lemma guarantees that every schedulable instance has a schedule using one $p\in A$ and one $t\in T$ per task. Such a pair can serve deadline $d$ exactly when $p\le d$ and $t\le p+d$. This permits $t<p$. [ICALP 2026, Lemma 10](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-记满足这个条件的边集为 $E_d$。允许的边构成二分图 $G=(A,T,E_c)$。随着 $p$ 增大，它在 $G$ 中的邻居是越来越长的空位前缀，所以 $G$ 是链图（chain graph，也称 Ferrers 二分图）。有 $E_a\subseteq E_b\subseteq E_c$，并且对每个固定的 $p$，三个集合在该行各自都是空位的前缀。
+Denote the edges satisfying these conditions by $E_d$. The allowed edges form a bipartite graph $G=(A,T,E_c)$. As $p$ increases, its neighbors in $G$ form successively longer slot prefixes, so $G$ is a chain graph (also called a Ferrers bipartite graph). We have $E_a\subseteq E_b\subseteq E_c$, and for any fixed $p$ all three sets are slot prefixes in that row.
 
-对完全匹配 $M$，令 $R(M)=|M\cap E_a|$，$S(M)=|M\cap E_b|$。实例可排，当且仅当存在 $R(M)\ge x$ 且 $S(M)\ge x+y$ 的完全匹配。先标记其中 $x$ 条可用短期限的边，剩余边中至少还有 $y$ 条可用中期限。这个嵌套关系允许我们把一个配额写成约束，把另一个写成目标。令 $u(F)=\sum_{e\in F}u_e$，$\delta(v)$ 表示 $G$ 中关联 $v$ 的边。
+For a perfect matching $M$, let $R(M)=|M\cap E_a|$ and $S(M)=|M\cap E_b|$. The instance is schedulable exactly when some perfect matching satisfies $R(M)\ge x$ and $S(M)\ge x+y$. First mark $x$ edges eligible for the short deadline. At least $y$ remaining edges are then eligible for the medium deadline. This nesting allows one quota to be a constraint and the other to be the objective. Let $u(F)=\sum_{e\in F}u_e$, and let $\delta(v)$ denote the edges of $G$ incident to $v$.
 
 $$
 \begin{aligned}
 V_{\mathrm{int}}(x)=\max\ & u(E_b)\\
-\text{满足}\quad & u(\delta(v))=1 \quad(v\in A\cup T),\\
+\text{subject to}\quad & u(\delta(v))=1 \quad(v\in A\cup T),\\
 & u(E_a)\ge x,\qquad u_e\in\{0,1\}\quad(e\in E_c).
 \end{aligned}
 $$
 
-所需判据就是 $V_{\mathrm{int}}(x)\ge x+y$。放宽为 $u_e\ge0$ 后，密度至多为 1 保证 $V_{\mathrm{LP}}(x)\ge x+y$。这是之前放大期限与重数、再把匹配投影回原日期得到的结论。[分数匹配的构造](combinatorics.md#3-从计数得到一个密度-1-的结论)
+The required criterion is $V_{\mathrm{int}}(x)\ge x+y$. After relaxation to $u_e\ge0$, density at most 1 guarantees $V_{\mathrm{LP}}(x)\ge x+y$. This follows from scaling deadlines and multiplicities and projecting the matching back to the original dates. [Construction of a fractional matching](combinatorics.md#3-a-density-one-consequence-of-the-counts)
 
-## 2. 三期限反例必须含有至少十个顶点的交替环
+## 2. A three-deadline counterexample requires an alternating cycle of at least ten vertices
 
-**命题。** 若分数最优值达到 $x+y$，但没有同时满足两个配额的完全匹配，则线性规划有一个最优解，是两个完全匹配的严格凸组合。这两个匹配只在一条交替环上不同，该环至少有十个顶点。
+**Proposition.** If the fractional optimum reaches $x+y$ but no perfect matching meets both quotas, the linear program has an optimal solution that is a strict convex combination of two perfect matchings. These matchings differ on just one alternating cycle, with at least ten vertices.
 
-**取出一条环。** 先去掉 $u(E_a)\ge x$，所得多面体 $P$ 是二分图的完全匹配多面体，顶点都是整数。再用这一个半空间切 $P$，取切后多面体的一个最优顶点。如果它是新顶点，就在 $P$ 的一条边内部，因为一个超平面切过维数至少为二的面的相对内部时，交集至少是一维的。该边两端是相邻完全匹配 $M_-,M_+$。它们的对称差由交替环组成。若有两条或更多，各环可以独立翻转，两个端点就不相邻。所以它们只相差一条环。这是指派多面体的经典邻接性质。[Balinski 与 Russakoff，On the Assignment Polytope](https://doi.org/10.1137/1016083)
+**Extract a cycle.** Removing $u(E_a)\ge x$ leaves the bipartite perfect matching polytope $P$, whose vertices are integral. Cut $P$ by this one half-space and take an optimal vertex of the result. Any new vertex lies in the interior of an edge of $P$, since a hyperplane through the relative interior of a face of dimension at least two has an intersection of dimension at least one. The endpoints of the edge are adjacent perfect matchings $M_-,M_+$. Their symmetric difference consists of alternating cycles. If there were two or more, each could be flipped independently, contradicting adjacency. Thus they differ on one cycle. This is the classical adjacency property of the assignment polytope. [Balinski and Russakoff, On the Assignment Polytope](https://doi.org/10.1137/1016083)
 
-按 $R(M_-)<x<R(M_+)$ 命名两端。如果 $M_+$ 仍未达标，就有 $S(M_+)<x+y$。分数解是严格凸组合且 $S\ge x+y$，所以 $S(M_-)>x+y$。从 $M_-$ 变为 $M_+$，$R$ 至少增加 2，$S$ 至少减少 2。于是属于 $E_b\setminus E_a$ 的边数 $S-R$ 至少减少 4。这些变化全部发生在环上，每个匹配在环上各有至少四条边。
+Name the endpoints according to $R(M_-)<x<R(M_+)$. If $M_+$ still misses its target, then $S(M_+)<x+y$. The fractional solution is a strict convex combination and $S\ge x+y$, so $S(M_-)>x+y$. Going from $M_-$ to $M_+$ increases $R$ by at least 2 and decreases $S$ by at least 2. Thus the number $S-R$ of edges in $E_b\setminus E_a$ decreases by at least 4. All changes occur on the cycle, so each matching has at least four edges there.
 
-**消去八环。** 假设环上每侧恰有四条匹配边。上面的计数强制两种形状。$M_-$ 的四条边全部属于 $E_b\setminus E_a$。$M_+$ 有两条属于 $E_a$，两条属于 $E_c\setminus E_b$。扣除环外两者共有的边，所需配额恰好是至少一条可用 $a$，至少三条可用 $b$。
+**Eliminate the eight-cycle.** Suppose each matching has exactly four edges on the cycle. The counts above force the following shapes. All four edges of $M_-$ belong to $E_b\setminus E_a$. Of the edges of $M_+$, two belong to $E_a$ and two to $E_c\setminus E_b$. Removing the common edges outside the cycle leaves quotas of at least one edge eligible for $a$ and at least three eligible for $b$.
 
-沿环编号，使 $M_-$ 配 $p_i$ 与 $t_i$，$M_+$ 配 $p_i$ 与 $t_{i+1}$，下标模 4。沿 $M_+$ 总能找到一条可用 $a$ 的边，紧接着一条只能用 $c$ 的边。设它们分别出自 $p_i,p_{i+1}$。
+Number the cycle so that $M_-$ matches $p_i$ with $t_i$ and $M_+$ matches $p_i$ with $t_{i+1}$, with indices modulo 4. Along $M_+$ there is always an edge usable for $a$ followed immediately by one usable only for $c$. Suppose their respective rows are $p_i,p_{i+1}$.
 
-- 若 $p_{i+1}$ 可以配 $t_i$，就在 $M_-$ 中交换这两行的空位。$p_i$ 得到可用 $a$ 的 $t_{i+1}$，另两行保留可用 $b$ 的原配对。两个配额都达到。
-- 否则 $t_i>p_{i+1}+c\ge t_{i+2}$，因为 $M_+$ 中 $p_{i+1}$ 可以配 $t_{i+2}$。在 $M_+$ 中交换这两行的空位。$p_i$ 得到 $t_{i+2}<t_i$，可用 $b$，因为它在 $M_-$ 中能以 $b$ 配 $t_i$。$p_{i+1}$ 得到自己在 $M_-$ 中可用 $b$ 的 $t_{i+1}$。另外两行还保留了一条可用 $a$ 的边。两个配额也都达到。
+- If $p_{i+1}$ can match $t_i$, exchange the slots of these two rows in $M_-$. Then $p_i$ gets $t_{i+1}$, usable for $a$, and the other two rows retain their original pairs usable for $b$. Both quotas are met.
+- Otherwise $t_i>p_{i+1}+c\ge t_{i+2}$ because $p_{i+1}$ can match $t_{i+2}$ in $M_+$. Exchange the slots of these two rows in $M_+$. Then $p_i$ gets $t_{i+2}<t_i$, usable for $b$ since in $M_-$ it can match $t_i$ at deadline $b$. Row $p_{i+1}$ gets $t_{i+1}$, usable for $b$ in $M_-$. The other two rows still include an edge usable for $a$. Again both quotas are met.
 
-两种交换都保留环外的配对。由此排除了长度为 4、6、8 的环作为上述舍入障碍。这里得到的是反例的必要条件。对较长的环，即使某一次环内交换失败，也还可能通过别的匹配得到排程。
+Both exchanges preserve all pairs outside the cycle. This rules out cycles of length 4, 6, or 8 as the stated rounding obstruction. The argument gives a necessary condition for a counterexample. For longer cycles, failure of one exchange within a cycle still leaves other matchings that may yield a schedule.
 
-更一般地，若有 $q\ge2$ 种期限，去掉最大期限自动满足的配额，再把一个配额写成目标，剩下 $q-2$ 个半空间。切出的每个顶点所在的 $P$ 的最小面维数至多为 $q-2$。两种期限时直接得到整数最优解，四种期限时能将最优分数解限制在一个至多二维的面上。
+More generally, with $q\ge2$ deadlines, remove the automatically satisfied quota for the largest deadline and take one quota as the objective. This leaves $q-2$ half-spaces. For every resulting vertex, the smallest face of $P$ containing it has dimension at most $q-2$. Two deadlines immediately give an integral optimum. With four deadlines an optimal fractional solution lies on a face of dimension at most two.
 
-## 3. 用 Hall 条件消去全部配对变量
+## 3. Eliminating all pairing variables with Hall's condition
 
-也可以只决定每个 $p$ 领哪种期限 $d(p)$。一旦决定，$p$ 的空位只须选在 $p+d(p)$ 之前或当天。记 $F_X(s)=|\{v\in X:v\le s\}|$。存在一一配对的充要条件是
+It suffices to decide which deadline $d(p)$ each $p$ receives. Once assigned, the slot for $p$ need only be on or before $p+d(p)$. Write $F_X(s)=|\{v\in X:v\le s\}|$. A bijective pairing exists if and only if
 
 $$
 \#\{p\in A:p+d(p)\le s\}\ \le\ F_T(s)
 \qquad(1\le s\le2n).
 $$
 
-必要性来自必须在 $s$ 当天或之前用掉的空位数。充分性可直接构造。按 $p+d(p)$ 从小到大排序，第 $j$ 行配第 $j$ 个空位。如果该空位晚于这行的截止日，在该截止日取 $s$ 就违反不等式。
+Necessity follows by counting slots that must be used on or before $s$. Sufficiency is constructive. Sort by increasing $p+d(p)$ and match the $j$-th row to the $j$-th slot. If that slot were later than the row's due date, taking $s$ at that due date would violate the inequality.
 
-令 $U_p$ 表示 $p$ 领短期限，$W_p$ 表示 $p$ 领短或中期限。取二元变量 $U_p\le W_p$，要求 $\sum_p U_p=x$、$\sum_p W_p=x+y$，并设置 $p>a$ 时 $U_p=0$、$p>b$ 时 $W_p=0$。先按所有行均领 $c$ 计算左侧的到期数 $F_A(s-c)$。把一行的期限从 $c$ 改为 $b$，会在 $p+b\le s<p+c$ 增加 1。再从 $b$ 改为 $a$，会在 $p+a\le s<p+b$ 增加 1。因此全部配对约束可以写成
+Let $U_p$ indicate that $p$ receives the short deadline, and $W_p$ that $p$ receives the short or medium deadline. Use binary variables $U_p\le W_p$, impose $\sum_p U_p=x$ and $\sum_p W_p=x+y$, and set $U_p=0$ when $p>a$ and $W_p=0$ when $p>b$. First compute the left-side due count $F_A(s-c)$ with every row assigned $c$. Changing a row from $c$ to $b$ adds 1 on $p+b\le s<p+c$. Changing from $b$ to $a$ adds 1 on $p+a\le s<p+b$. Thus all pairing constraints become
 
 $$
 \sum_{s-b<p\le s-a} U_p + \sum_{s-c<p\le s-b} W_p
 \ \le\ F_T(s)-F_A(s-c)\qquad(1\le s\le2n).
 $$
 
-这个整数规划只有 $2n$ 个二元变量。每个变量在日期不等式里只影响一段连续的 $s$。两条总数等式会改变矩阵结构。一个实际例子是期限 $(15,18,20)$、重数 $(5,3,10)$，密度等于 1，$A=\{3,\ldots,20\}$。取短任务总数一行、第 22 和第 23 天两行，在三列 $U_5,U_8,W_4$ 上的子矩阵为
+This integer program has only $2n$ binary variables. Each affects one consecutive range of $s$ in the date inequalities. The two count equalities change the structure of the matrix. For example, deadlines $(15,18,20)$ and multiplicities $(5,3,10)$ give density 1 and $A=\{3,\ldots,20\}$. Taking the total short-task row and the rows for days 22 and 23, the submatrix in columns $U_5,U_8,W_4$ is
 
 $$
 \begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}.
 $$
 
-它的行列式为 $-2$，所以这个完整约束矩阵不全幺模。该实例有显式整数排程。这个子式说明要用全幺模性证明可排，需要另一种表述或额外的结构。[该实例的排程](combinatorics.md#4-三种规则都会漏掉的可排无限族)
+Its determinant is $-2$, so the full constraint matrix is not totally unimodular. The instance has an explicit integral schedule. This minor shows that a proof using total unimodularity requires another formulation or additional structure. [Schedule for this instance](combinatorics.md#4-an-infinite-schedulable-family-missed-by-all-three-rules)
 
-## 4. 与现有图论结果的关系
+## 4. Connections to existing graph-theoretic results
 
-- 不限密度的 2-Visits 与 Position Matching 可以双向多项式规约。正向在排序及常规预处理后按期限构造规范预留日，取其余日子为目标集。反向把一般目标集编码进新增任务的期限。该构造可加入期限 1，并保留其他任务，所得实例密度就超过 1。因此这组判定规约没有给出密度至多为 1 的普遍可排性。[ICALP 2026，推论 11](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html) [SODA 2026，定理 8](https://arxiv.org/pdf/2507.11681#page=18)
-- 链图上的 Exact Matching 有确定性多项式算法，可求恰含 $k$ 条红边的完全匹配。其交替环与弦的技术和第 2 节有关。这里要同时控制 $E_a$ 和 $E_b$ 两个计数，单个红边计数的定理不能直接给出所需的舍入。[El Maalouly、Haslebacher 与 Wulf，STACS 2024](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2024.33)
-- 预算匹配可以把两端的匹配拼成一个接近最优的解。这里短期限配额可以写作预算 $u(E_c\setminus E_a)\le n-x$。第 2 节的交换要求保留完全匹配，并精确达到整数门槛 $x+y$。近似算法即使只损失一条可用 $b$ 的边，在门槛处也会影响可排性。[Berger 等，Budgeted Matching and Budgeted Matroid Intersection via the Gasoline Puzzle](https://doi.org/10.1007/s10107-009-0307-4)
-- 对 2-Visits 本身，ICALP 2026 已把固定期限种数的单个输入归约到 Exact Matching，得到随机多项式时间判定算法。我们的密度问题还要证明一整族输入的共同结论，即每个密度至多为 1 的输入都可排。[ICALP 2026，定理 36、推论 37](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+- Unrestricted-density 2-Visits and Position Matching are polynomially reducible to each other. In the forward direction, sort and preprocess as usual, construct the canonical reserved days from the deadlines, and use the remaining days as the target set. The reverse reduction encodes a general target set in the deadlines of additional tasks. It can add a deadline of 1 while retaining other tasks, producing density above 1. Thus these decision reductions do not establish universal schedulability at density at most 1. [ICALP 2026, Corollary 11](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html) · [SODA 2026, Theorem 8](https://arxiv.org/pdf/2507.11681#page=18)
+- Exact Matching on chain graphs has a deterministic polynomial-time algorithm for finding a perfect matching with exactly $k$ red edges. Its alternating cycles and chords are related to Section 2. We need to control both counts $E_a$ and $E_b$, so a theorem for one red-edge count does not directly give the required rounding. [El Maalouly, Haslebacher, and Wulf, STACS 2024](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2024.33)
+- Budgeted matching can splice endpoint matchings into a near-optimal solution. Here the short-deadline quota can be expressed as the budget $u(E_c\setminus E_a)\le n-x$. The exchange in Section 2 must preserve a perfect matching and meet the integer threshold $x+y$ exactly. Even losing one edge usable for $b$ in an approximation can affect schedulability at the threshold. [Berger et al., Budgeted Matching and Budgeted Matroid Intersection via the Gasoline Puzzle](https://doi.org/10.1007/s10107-009-0307-4)
+- For 2-Visits itself, ICALP 2026 reduced each input with a fixed number of deadlines to Exact Matching, giving a randomized polynomial-time decision algorithm. The density problem also requires a statement about the whole family of inputs, namely that every input of density at most 1 is schedulable. [ICALP 2026, Theorem 36 and Corollary 37](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-## 5. 双期限块的区间矩阵和对偶证书
+## 5. Interval matrices and dual certificates for two-deadline blocks
 
-取任意等大的预留日集 $P$ 和空位集 $T$，块中只有期限 $a<b$。给定要放入的短任务数 $m$，其余任务领 $b$。先让全部预留日领 $b$。若有 $p>b$，或下式的某个 $H_s<0$，则全用长期限已经不可行。以下假定这两项检查通过。记 $E=\{p\in P:p\le a\}$，检查日取 $S=\{t-1:t\in T\}$，并令
+Take equally sized sets of reserved days $P$ and slots $T$ with only deadlines $a<b$ in the block. Let $m$ be the required short-task count and assign $b$ to the remaining tasks. Initially give $b$ to every reserved day. If $p>b$ or some $H_s<0$ in the formula below, even the all-long assignment is infeasible. Assume both checks pass. Write $E=\{p\in P:p\le a\}$, take check dates $S=\{t-1:t\in T\}$, and set
 
 $$
 H_s=|\{t\in T:t\le s\}|-|\{p\in P:p+b\le s\}|,\qquad
 I_s=E\cap(s-b,s-a].
 $$
 
-把 $p$ 改领 $a$，恰好在 $p+a\le s<p+b$ 的日期使到期数增加一。故要求的短任务数能排下，当且仅当 $m\le K$，其中
+Changing $p$ to deadline $a$ increases the due count by one exactly on dates $p+a\le s<p+b$. Thus the required number of short tasks fits if and only if $m\le K$, where
 
 $$
 K=\max\left\{\sum_{p\in E}u_p\ \middle|\ 0\le u_p\le 1,\quad
           \sum_{p\in I_s}u_p\le H_s\quad(s\in S)\right\}.
 $$
 
-这里的线性规划有整数最优解。按 $p$ 升序排变量，每行的 1 都连续，添上单点上界仍有这个性质。区间矩阵全幺模，右端又是整数。若整数最优解用了超过 $m$ 个短任务，任选 $m$ 个保留即可。随后按第 3 节的 Hall 条件配空位。[Fulkerson 与 Gross，第 8 节](https://msp.org/pjm/1965/15-3/pjm-v15-n3-p11-p.pdf) [Hoffman 与 Kruskal 的整数性定理](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/kruskalhoffman.pdf)
+This linear program has an integral optimum. Sort the variables by increasing $p$. The ones in each row are consecutive, even after adding singleton upper bounds. An interval matrix is totally unimodular, and the right-hand side is integral. If an integral optimum uses more than $m$ short tasks, retain any $m$. Then match slots by the Hall condition in Section 3. [Fulkerson and Gross, Section 8](https://msp.org/pjm/1965/15-3/pjm-v15-n3-p11-p.pdf) · [Hoffman and Kruskal's integrality theorem](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/kruskalhoffman.pdf)
 
-这个最大值也有纯组合公式。
+This maximum also has a purely combinatorial formula.
 
 $$
 K=\min_{J\subseteq S}\left(\sum_{s\in J} H_s+
        \left|E\setminus\bigcup_{s\in J}I_s\right|\right).
 $$
 
-选一个日期 $s$，可以花 $H_s$ 覆盖 $I_s$，其余位置可逐个花 1 覆盖。任何覆盖的费用都是上界。反过来，对偶 LP 要求每个位置被日期区间和单点合计覆盖至少一次。转置矩阵也全幺模，对偶存在整数最优解。费用非负，每个区间或单点最多取一次就够，得到等式。因此块里放不下 $m$ 个短任务时，一份费用小于 $m$ 的覆盖就能证明原因。
+Choosing date $s$ covers $I_s$ at cost $H_s$. Each remaining position can be covered individually at cost 1. Any cover gives an upper bound. Conversely, the dual LP requires each position to be covered at least once by date intervals and singletons combined. The transpose is also totally unimodular, so an integral dual optimum exists. Costs are nonnegative, and taking each interval or singleton at most once suffices, proving equality. Thus when $m$ short tasks cannot fit in a block, a cover of cost less than $m$ certifies why.
 
-例如 $P=(1,2,5,6)$、$T=(7,9,11,13)$、$(a,b)=(6,8)$。第 8 天给出 $I_8=\{1,2\}$、$H_8=1$，第 12 天给出 $I_{12}=\{5,6\}$、$H_{12}=1$。两天合计证明至多能放两个短任务。让预留日 1 和 5 领短期限，按序将四行配给四个空位，正好达到 2。
+For example, take $P=(1,2,5,6)$, $T=(7,9,11,13)$, and $(a,b)=(6,8)$. Day 8 gives $I_8=\{1,2\}$ and $H_8=1$, and day 12 gives $I_{12}=\{5,6\}$ and $H_{12}=1$. Together they certify that at most two short tasks fit. Assign the short deadline to reserved days 1 and 5 and match the four rows to the four slots in order to attain 2.
 
-四种期限 $d_1<d_2<d_3<d_4$ 的中间分界若恰好多一个预留日，也能沿用这个判据。设前两类共有 $Q$ 个任务，恰有 $Q+1$ 行不晚于 $d_2$。整数解中必须有且仅有一个这样的行 $p$ 领长期限 $e\in\{d_3,d_4\}$。按 $(p,e)$ 分至多 $2(Q+1)$ 种情况即可精确判定单个实例。一旦选定，这行可固定到不晚于 $p+e$ 的最晚空位，如果没有这样的空位就排除该分支。原解若给它较早的空位，与占用最晚空位的行互换，另一行的原标签仍然合格。删去这一对后，前 $Q$ 行全领前两类，后面的行全领后两类。让早行和晚行互换逆序空位，早行得到更早的日期，而晚行的预留日和期限都更大，接得住原早行的空位。于是剩余空位可按顺序切成相应的两块，各检查一次上式。这个析取判据也适用于密度超过 1 的实例。密度至多为 1 时，可以统一证明总有排程。[Balas 的析取规划](https://epubs.siam.org/doi/10.1137/0606047) [密度 1 证明](fractional_start.md#6-四种期限的中间分界多一个预留日)
+The same criterion applies to four deadlines $d_1<d_2<d_3<d_4$ when the middle boundary has exactly one surplus reserved day. Suppose the first two classes have $Q$ tasks and exactly $Q+1$ rows are no later than $d_2$. In an integral solution exactly one such row $p$ must receive a long deadline $e\in\{d_3,d_4\}$. Branching on $(p,e)$ gives an exact decision procedure for a single instance with at most $2(Q+1)$ cases. Once chosen, fix that row to the latest slot no later than $p+e$, discarding the branch if none exists. If the original solution gave it an earlier slot, swap with the row holding the latest slot. The other row remains eligible under its original label. Remove the pair. The first $Q$ rows must receive the first two classes, and all later rows the last two. Swap inversions in the slots assigned to early and late rows. The early row gets an earlier date, and the late row has both a later reserved day and a longer deadline, so it can accept the early row's old slot. The remaining slots split in order into the corresponding two blocks. Check the formula once in each. This disjunctive criterion applies even above density 1. At density at most 1 a uniform proof guarantees a schedule. [Balas on disjunctive programming](https://epubs.siam.org/doi/10.1137/0606047) · [Density-one proof](fractional_start.md#6-one-surplus-reserved-day-at-the-middle-boundary-for-four-deadlines)

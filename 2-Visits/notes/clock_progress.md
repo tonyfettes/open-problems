@@ -1,70 +1,70 @@
-# 一条机器时间轴与最短期限至少为任务数减二的构造
+# A single-machine timeline and a construction for minimum deadline at least the task count minus two
 
-每个任务的整数期限记为 $d_i$，按升序排列，共 $n$ 个，$D=d_n$，且 $\rho=\sum_i1/d_i\le1$。规范预留日 $p_i=\min(d_i,p_{i+1}-1)$ 从 $p_{n+1}=2n+1$ 往前算。其余的 $n$ 个空位依次为 $t_1,\ldots,t_n$。若 $t_i\le p_i+d_i$ 对每个 $i$ 成立，直接把 $p_i,t_i$ 配给任务 $i$ 即得合法排程。
+Let $d_i$ denote the integer deadlines, listed in increasing order. There are $n$ tasks, $D=d_n$, and $\rho=\sum_i1/d_i\le1$. Compute the canonical reserved days $p_i=\min(d_i,p_{i+1}-1)$ backward from $p_{n+1}=2n+1$. The remaining $n$ slots in order are $t_1,\ldots,t_n$. If $t_i\le p_i+d_i$ holds for each $i$, assigning $p_i,t_i$ to task $i$ gives a valid schedule.
 
-## 最大期限为 $n+1$
+## Maximum deadline $n+1$
 
-**定理。** 若 $D=n+1$，密度至多 1 就足以构造完整排程，期限种数任意。
+**Theorem.** If $D=n+1$, density at most 1 suffices to construct a complete schedule for any number of distinct deadlines.
 
-若所有期限都至少为 $n$，把相同的任务排列做两遍即可。以下设有期限小于 $n$。对 $i<n$，若 $d_i\le i$，前 $i$ 个任务已经耗尽密度，因此 $d_i\ge i+1$。末项 $D=n+1$，所以 $p_i=i+1$，空位为 $\{1\}\cup[D+1,2n]$。
+If every deadline is at least $n$, schedule the same permutation of tasks twice. Henceforth suppose some deadline is less than $n$. For $i<n$, if $d_i\le i$, the first $i$ tasks already exhaust the density, hence $d_i\ge i+1$. The last term is $D=n+1$, so $p_i=i+1$, and the slots are $\{1\}\cup[D+1,2n]$.
 
-以全部行都领 $D$ 为基线。在日期 $D+v$，其中 $0\le v\le 2n-D$，已到期行数为 $\max(0,v-1)$，已到达空位数为 $1+v$。至少还有一格余量。把一行 $p$ 从 $D$ 改成 $d_i$ 后，额外占用日期的整数坐标恰为 $v\in[p-g_i,p)$，其中 $g_i=D-d_i$。[日期容量的等价条件](flow_rounding.md#1-在哪一天会少一个空位)
+As a baseline, assign $D$ to every row. On date $D+v$, where $0\le v\le 2n-D$, the number of rows due is $\max(0,v-1)$ and the number of slots available is $1+v$. There is at least one unit of slack. Changing row $p$ from $D$ to $d_i$ adds demand at exactly the integer coordinates $v\in[p-g_i,p)$, where $g_i=D-d_i$. [Equivalent calendar capacity condition](flow_rounding.md#1-when-is-the-calendar-one-slot-short)
 
-把所有 $g_i>0$ 当作一台机器上的作业，长度为 $g_i$，完成期限为 $d_i$。密度给出
+Regard all $g_i>0$ as jobs on one machine, with processing times $g_i$ and completion deadlines $d_i$. Density gives
 
 $$
 \sum_{i:g_i>0}\frac{g_i}{d_i}=D\rho-n\le1 .
 $$
 
-从坐标 0 开始，按 $d_i$ 升序连续排这些作业。第 $j$ 个作业的完成坐标 $e_j=\sum_{i\le j}g_i$ 至多为 $d_j$，因为 $e_j/d_j\le\sum_{i\le j}g_i/d_i\le1$。最先的 $g_i$ 至少为 2，故所有完成坐标都是不同的合法预留日。将行 $e_j$ 赋给期限 $d_j$，剩余行取 $D$。额外占用的区间就是机器连续做的这些作业，均在 $v\ge0$ 且互不重叠，所有日期容量均可满足。按行截止日升序与空位配对即得排程。
+Starting at coordinate 0, schedule these jobs consecutively in increasing order of $d_i$. The completion coordinate $e_j=\sum_{i\le j}g_i$ of job $j$ is at most $d_j$ because $e_j/d_j\le\sum_{i\le j}g_i/d_i\le1$. The first $g_i$ is at least 2, so all completion coordinates are distinct legal reserved days. Assign row $e_j$ to deadline $d_j$ and give all remaining rows $D$. The intervals of additional demand are exactly the consecutive jobs on the machine. They lie in $v\ge0$ and are pairwise disjoint, satisfying the capacity at every date. Matching the rows to slots in increasing order of due date gives a schedule.
 
-## 最短期限至少为 $n-2$
+## Minimum deadline at least $n-2$
 
-**定理。** 若 $d_1\ge n-2$，则 $\rho\le1$ 保证完整排程，期限种数任意。只需尝试有序配对，并在 $D=n+1$ 时采用上一节的构造。
+**Theorem.** If $d_1\ge n-2$, then $\rho\le1$ guarantees a complete schedule for any number of distinct deadlines. It suffices to try ordered pairing and use the preceding construction when $D=n+1$.
 
-若 $d_1\ge n$，仍可直接做两轮。其余情况有 $D\ge n+1$，因为 $D\le n$ 会使密度超过 1。与上一节相同，每个 $d_j\ge j+1$，从而 $p_i\ge i+1$。
+If $d_1\ge n$, two identical rounds still suffice. Otherwise $D\ge n+1$, since $D\le n$ would exceed the density bound. As in the previous section, each $d_j\ge j+1$, hence $p_i\ge i+1$.
 
-设有序配对在任务 $i$ 失败。由于 $t_i\le n+i$，可得
+Suppose ordered pairing fails at task $i$. Since $t_i\le n+i$, we obtain
 
 $$
  n+i\ge t_i>p_i+d_i\ge i+1+n-2=n+i-1 .
 $$
 
-于是 $t_i=n+i$，$p_i=i+1$，$d_i=n-2$。在 $t_i$ 之前已有 $n$ 个预留日，所以 $p_n\le n+i-1<2n$，从而 $p_n=D\le n+i-1$。
+Hence $t_i=n+i$, $p_i=i+1$, and $d_i=n-2$. There are already $n$ reserved days before $t_i$, so $p_n\le n+i-1<2n$ and hence $p_n=D\le n+i-1$.
 
-从 $p_i$ 开始向右取最长的连续预留日段，令 $l$ 为其最后一个下标。若 $l=n$，就有 $D=p_n=n+1$。若 $l<n$，则 $p_{l+1}\ge p_l+2$，由倒推式知 $d_l=p_l=l+1$。记 $m=n-l$。若 $m\ge2$，前 $l$ 项、后 $m$ 项给出
+Starting at $p_i$, take the longest run of consecutive reserved days to the right and let $l$ be its last index. If $l=n$, then $D=p_n=n+1$. If $l<n$, then $p_{l+1}\ge p_l+2$, and the backward recurrence gives $d_l=p_l=l+1$. Write $m=n-l$. If $m\ge2$, the first $l$ and last $m$ terms give
 
 $$
 \rho\ge \frac{l}{l+1}+\frac{m}{n+i-1}>1 .
 $$
 
-最后的严格不等式来自 $i\le l$ 和 $m(l+1)-(n+i-1)\ge(m-2)l+1$。只剩 $m=1$。此时 $d_{n-1}=n$，且前 $i$ 项至多为 $n-2$，得到
+The final strict inequality follows from $i\le l$ and $m(l+1)-(n+i-1)\ge(m-2)l+1$. Only $m=1$ remains. Then $d_{n-1}=n$, and the first $i$ terms are at most $n-2$, giving
 
 $$
 n\rho\ge n-1+\frac{2i}{n-2}+\frac{n}{n+i-1}>n,
 $$
 
-因为 $2i/(n-2)>(i-1)/(n+i-1)$。这里 $d_i=n-2$ 是正数。两种情况均矛盾，因此在 $D\ne n+1$ 时有序配对总能成功。
+since $2i/(n-2)>(i-1)/(n+i-1)$. Here $d_i=n-2$ is positive. Both cases yield contradictions, so ordered pairing always succeeds when $D\ne n+1$.
 
-## 任意长度的单个连续预留日簇
+## A single block of consecutive reserved days of arbitrary length
 
-**定理。** 若 $n<D<2n$ 且全部规范预留日连续，则 $\rho\le1$ 足以在任意期限种数下构造完整排程。
+**Theorem.** If $n<D<2n$ and all canonical reserved days are consecutive, then $\rho\le1$ suffices to construct a complete schedule for any number of distinct deadlines.
 
-写 $h=D-n$。规范预留日为 $[h+1,D]$，空位为 $[1,h]\cup[D+1,2n]$，且第 $i$ 个升序期限 $d_i\ge h+i$。若所有期限均取 $D$，日期 $u=D+v$ 的容量余量在 $h\le u\le2n$ 上为
+Write $h=D-n$. The canonical reserved days are $[h+1,D]$, the slots are $[1,h]\cup[D+1,2n]$, and the $i$-th smallest deadline satisfies $d_i\ge h+i$. If all deadlines equal $D$, the capacity slack at date $u=D+v$ on $h\le u\le2n$ is
 
 $$
 h+\min(h,\max(0,v)).
 $$
 
-日期 $u<h$ 没有任何任务到期。把行 $p$ 改领 $d_i$ 的额外需求在整数区间 $[p-g_i,p)$，其中 $g_i=D-d_i$。所有任务按 $g_i$ 降序。取 $g_i>h$ 的前缀 $1,\ldots,r$，为这些行设
+No task is due on date $u<h$. Giving row $p$ deadline $d_i$ adds demand on the integer interval $[p-g_i,p)$, where $g_i=D-d_i$. Sort all tasks by decreasing $g_i$. Take the prefix $1,\ldots,r$ satisfying $g_i>h$ and set
 
 $$
 S_i=\sum_{j\le i}g_j,\qquad e_i=\lceil S_i/h\rceil,\qquad
 P_i=\max(h+i,e_i).
 $$
 
-由 $\sum g_j/d_j=D\rho-n\le h$，有 $e_i\le d_i$，故 $P_i\le d_i$。因为每个 $g_j>h$，$e_i$ 严格递增且 $e_i\ge i$，所以实际的 $P_i$ 严格递增，且 $0\le P_i-e_i\le h$。这些均是合法预留日。
+By $\sum g_j/d_j=D\rho-n\le h$ we have $e_i\le d_i$, hence $P_i\le d_i$. Since each $g_j>h$, the $e_i$ are strictly increasing and $e_i\ge i$. The actual $P_i$ are therefore strictly increasing, with $0\le P_i-e_i\le h$. These are all legal reserved days.
 
-先看端点为 $e_i$ 的原始区间 $[e_i-g_i,e_i)$。若 $i>h$，最近 $h$ 项之和至少为 $h g_i$，故 $e_i-e_{i-h}\ge g_i$。按下标模 $h$ 把区间分组，则每组两两不交。因此这些原始区间在任一坐标的总叠数至多 $h$。
+First consider the original intervals $[e_i-g_i,e_i)$ with endpoints $e_i$. If $i>h$, the last $h$ terms sum to at least $h g_i$, so $e_i-e_{i-h}\ge g_i$. Grouping the intervals by index modulo $h$ gives pairwise disjoint intervals in each group. Thus at most $h$ original intervals cover any coordinate.
 
-向后移动端点 $e_i$ 至 $P_i$ 时，新增的坐标全部位于 $[P_i-h,P_i)$。把其余任务按期限升序放在剩余行上。此时行号满足各任务期限，因为已经分派的 $r$ 行均不晚于这些任务的期限，而第 $j$ 个任务原有至少 $j$ 个合格行。其余任务满足 $g_j\le h$，每个新增区间也包含在相应的 $[p-h,p)$ 中。所有这些实际行号 $p$ 各不相同且至少为 $h+1$，故坐标 $v$ 处，至多有 $\min(h,\max(0,v))$ 个这样的短区间覆盖它。与原始区间的叠数上界 $h$ 相加，正好受到上述容量余量保证。按最终行截止日升序配空位，构造完成。
+When shifting the endpoint back from $e_i$ to $P_i$, all additional coordinates lie in $[P_i-h,P_i)$. Place the remaining tasks on the remaining rows in increasing deadline order. Every assigned row meets its task's deadline, since the $r$ previously assigned rows are no later than these tasks' deadlines and the $j$-th task originally had at least $j$ eligible rows. The remaining tasks satisfy $g_j\le h$, and each additional interval is contained in its corresponding $[p-h,p)$. All actual row indices $p$ are distinct and at least $h+1$, so at most $\min(h,\max(0,v))$ of these short intervals cover coordinate $v$. Adding the bound $h$ on overlaps of original intervals gives precisely the capacity slack above. Match rows in final due-date order to the slots to complete the construction.

@@ -1,37 +1,37 @@
-# 一个任意期限与一组相近期限
+# One arbitrary deadline and a group of nearby deadlines
 
-**定理。** 共有 $N$ 项任务，其中一项的期限 $e$ 为任意正整数，其余期限的最大值与最小值相差至多 $w$。取 $W=\max(2,w)$。若 $N\ge200(W+2)$ 且密度至多为 1，则存在 3-Visits 排程。普通任务可以有任意多种期限。特别地，两个重数任意的普通期限只要相差 $o(N)$，在 $N$ 充分大时便能加入任意一期限的单项任务。
+**Theorem.** Among $N$ tasks one has arbitrary positive integer deadline $e$. The other deadlines differ by at most $w$. Take $W=\max(2,w)$. If $N\ge200(W+2)$ and density is at most 1, a 3-Visits schedule exists. The ordinary tasks may have arbitrarily many distinct deadlines. In particular, two ordinary deadlines of arbitrary multiplicity differing by $o(N)$ can accommodate a single task of any deadline for sufficiently large $N$ under the same density bound.
 
-若所有普通期限都至少为 $N-1$，直接用[第二小期限定理](second_minimum.md)。否则，最大普通期限至少为 $N$：若只有 $N-1$，这 $N-1$ 个普通任务已用尽全部密度。由跨度可知每个普通期限与 $N$ 相差至多 $W$。先设 $e<3N-2$。
+If all ordinary deadlines are at least $N-1$, apply the [second-smallest deadline theorem](second_minimum.md). Otherwise the largest ordinary deadline is at least $N$, since at only $N-1$ the $N-1$ ordinary tasks would already exhaust the available density. The span implies that each ordinary deadline differs from $N$ by at most $W$. First assume $e<3N-2$.
 
-## 一个很远的期限会损失多少可用位移
+## Displacement lost to an outlying deadline
 
-写 $s_i=d_i-N$，只把例外项的 $s_i$ 截到 $[-W,W]$。对普通期限应用 $1/(N+s)\ge1/N-s/N^2$，连同 $\rho\le1$ 得
-$$\sum_{\rm 普通}s_i\ge -N+N^2/e\ge-2N/3.$$
-计入已截取的例外项，和至少为 $-2N/3-W$。所有期限均至少为 $N$、最大期限至多为 $N+1$、只有一个期限超过 $N$ 这三种情况，分别用直接轮转、[最大期限定理](upper_deadline.md)、[唯一长期限定理](one_fast_one_slow.md)，都按真实期限处理。以下至少有一个期限达到 $N+2$，还有另一个期限超过 $N$。
+Write $s_i=d_i-N$ and clip only the exceptional task's $s_i$ to $[-W,W]$. Apply $1/(N+s)\ge1/N-s/N^2$ to the ordinary deadlines and use $\rho\le1$ to obtain
+$$\sum_{\rm ordinary}s_i\ge -N+N^2/e\ge-2N/3.$$
+Including the clipped exception, the sum is at least $-2N/3-W$. Handle three cases using actual deadlines. If all deadlines are at least $N$ use round robin. If the maximum is at most $N+1$ use the [maximum-deadline theorem](upper_deadline.md). If only one deadline exceeds $N$ use the [single-long-deadline theorem](one_fast_one_slow.md). Otherwise some deadline reaches $N+2$ and another exceeds $N$.
 
-选最大的整数 $k\ge1$，使至少 $3k$ 项有 $s_i\ge2k$。若没有这样的整数，取 $k=1$。令 $u_i=\min(s_i,2k+1)$。因严格超过 $2k+1$ 的项最多为 $3k+2$ 个，
+Choose the largest integer $k\ge1$ for which at least $3k$ tasks have $s_i\ge2k$. If there is none, take $k=1$. Let $u_i=\min(s_i,2k+1)$. Since at most $3k+2$ offsets strictly exceed $2k+1$,
 $$\sum_i u_i\ge-2N/3-6kW.$$
-设 $b$ 项满足 $s_i\ge-k$。上式与 $\sum_i u_i\le(3k+1)b-kN$ 给出 $b\ge N/12-3W/2$。没有合格 $k$ 时，同理有至少 $N/12-3W/2$ 项偏差非负，因为此时所有负偏差都至多为 $-1$，所有截后正偏差都至多为 3。
+Suppose $b$ tasks have $s_i\ge-k$. The last inequality and $\sum_i u_i\le(3k+1)b-kN$ give $b\ge N/12-3W/2$. Without a qualifying $k$, similarly at least $N/12-3W/2$ tasks have nonnegative offsets because all negative offsets are then at most $-1$ and all clipped positive offsets at most 3.
 
-## 提前完成的任务与三行位置
+## Early retirements and positions in three rows
 
-采用[单组期限的提前退场构造](single_cluster_frame.md)。选 $2k$ 项作列表 $C$，$k$ 项作列表 $P$。有合格 $k$ 时，这 $3k$ 项的偏差均取至少 $2k$。否则给 $C$ 两项偏差分别至少为 0 和 1 的任务，给 $P$ 留一项偏差至少为 2 的任务。再留出 $W-k$ 项偏差至少为 $-k$ 的任务，连同 $P$ 组成固定尾部 $F$。上节的计数保证这些选取都能完成。
+Use the [single-group early-retirement construction](single_cluster_frame.md). Choose $2k$ tasks for list $C$ and $k$ for list $P$. If a qualifying $k$ exists, choose all $3k$ with offsets at least $2k$. Otherwise give $C$ two tasks with offsets at least 0 and 1 respectively and reserve one of offset at least 2 for $P$. Reserve another $W-k$ tasks of offset at least $-k$ to form, with $P$, the fixed suffix $F$. The preceding counts guarantee all choices.
 
-另取 $k$ 项在最初 $3k$ 天退场，各连续访问三次。若 $e<N-W$，让例外项成为第一项，直接占第 1、2、3 天。这样例外项的三次访问不依赖截取后的期限。其余被选任务即使在这段末尾登场也早于各自期限。列表 $C$ 的第 $i$ 项放在 $N-k+i,2N-k+i,3N-2k+i$。剩余任务各参加三行，每行长 $N-3k$，末尾固定为 $F$；第一行的最后 $k$ 格在 $C$ 首访之后。这样普通前缀的首访日不超过 $N-W$，而一项列号变化 $j$ 所产生的实际间隔至多为 $N-k+j$。尾部的实际日期和这两个界都可直接由上引构造的日期表读出。
+Choose another $k$ tasks to retire in the first $3k$ days, with three consecutive visits each. If $e<N-W$, let the exceptional task go first on days 1, 2, and 3. Its visits then do not depend on the clipped deadline. All other chosen tasks appear before their deadlines even at the end of this segment. Place task $i$ of $C$ on $N-k+i,2N-k+i,3N-2k+i$. Each remaining task appears in three rows of length $N-3k$ ending with the fixed $F$. The last $k$ slots of row one follow the first visits to $C$. Thus ordinary prefix tasks first appear by $N-W$ and a column displacement of $j$ gives an actual gap at most $N-k+j$. The actual suffix dates and both bounds follow directly from the referenced construction's date table.
 
-前缀中每项可用 $u_i+k$ 作为位移上界。删去的 $W+3k$ 项每项至多损失 $3k+1$，所以余量总和至少为
+Each prefix task may use $u_i+k$ as its displacement bound. Each of the $W+3k$ removed tasks loses at most $3k+1$, so the total slack is at least
 $$kN-2N/3-6kW-(W+3k)(3k+1)\ge kN/3-22kW.$$
-当 $N\ge200W$ 时，这超过 $6W(3k+1)$。为看出这已经足够，使用[三行位移构造](binary_rank_sweep.md)中全是真实符号的情形。若最大左移需求为 $Q$、最大右移能力为 $P_0$，该构造只需未加权净容量 $6P_0Q$。起始组消耗至多 $P_0Q$，正项和负项各自从大到小排列，块内取最值各损失至多 $P_0Q$，最后一组没用完损失至多 $P_0Q$，剩余的不足一组的正项至多再损失 $2P_0Q$。这里 $P_0\le3k+1$、$Q\le W$，故三行排列存在。无需再对列号取同余类。
+For $N\ge200W$ this exceeds $6W(3k+1)$. Apply the [three-row displacement construction](binary_rank_sweep.md) with all symbols real. If the largest leftward requirement is $Q$ and largest rightward allowance $P_0$, the construction needs only unweighted net capacity $6P_0Q$. The initial group consumes at most $P_0Q$. Sorting positive and negative entries separately in descending order and taking within-block extrema loses at most $P_0Q$ on each side. An incomplete final group loses at most $P_0Q$, and positive entries left over below a full group lose at most another $2P_0Q$. Here $P_0\le3k+1$ and $Q\le W$, so the three-row permutations exist. Partitioning columns by residue is unnecessary.
 
-若 $e\ge3N-2$，先排完 $N-1$ 个普通任务，再连续执行例外项三次。普通任务关于 $N-1$ 的偏差至多为 $W+1$，密度至多为 1，所以它们的未截取偏差和非负。同一构造可以完全不指定例外项；删去 $W+3k$ 项之前的估计只会改善。因为 $N-1\ge200(W+1)$，该分支也可排。例外项首访正好在 $3N-2$。[构造和逐日复核](../scripts/check_single_outlier.py)
+If $e\ge3N-2$, first finish all $N-1$ ordinary tasks, then visit the exception three consecutive times. The ordinary deadlines differ from $N-1$ by at most $W+1$ and have density at most 1, so their unclipped offsets have nonnegative sum. Apply the same construction without specifying an exception. The estimate before removing $W+3k$ tasks can only improve. Since $N-1\ge200(W+1)$, this branch is schedulable. The exceptional task appears exactly on day $3N-2$. [Construction and daily verification](../scripts/check_single_outlier.py)
 
-## 任意整数倍的两个普通期限
+## Two ordinary deadlines with an arbitrary integer ratio
 
-**定理。** 对任意正整数 $G,K,e$，有 $m$ 项期限 $G$、$n$ 项期限 $KG$，另加一项期限 $e$。只要密度至多为 1 就有 3-Visits 排程，不需要规模下界。若某个普通组为空或 $K=1$，用两期限时钟。否则置 $r=G-m$、$D=Kr-n$，密度保证 $D\ge1$ 且 $e\ge\lceil KG/D\rceil$。
+**Theorem.** For any positive integers $G,K,e$ suppose $m$ tasks have deadline $G$, $n$ have deadline $KG$, and one task has deadline $e$. Density at most 1 guarantees a 3-Visits schedule at every scale. If an ordinary group is empty or $K=1$, use the two-deadline clocks. Otherwise put $r=G-m$ and $D=Kr-n$. Density gives $D\ge1$ and $e\ge\lceil KG/D\rceil$.
 
-- 若 $D\ge3$，在模 $G$ 的日历中选均匀分布的 $r$ 个余数，其日期可写为 $1+\lfloor jG/r\rfloor$，$j\ge0$。用其中最早三个日期给例外项。相邻间隔至多为 $\lceil G/r\rceil\le e$。普通短任务各取其他一个模 $G$ 余数。上述 $r$ 个余数共提供 $Kr$ 个模 $KG$ 的位置，例外项只占至多三个，所以可以给全部 $n=Kr-D$ 个长任务各分配互异的固定位置。
-- 若 $D=1$，$e\ge KG$，可直接把例外项当作普通长任务。
-- 若 $D=2$，$e\ge\lceil KG/2\rceil$。让例外项在 $1,1+\lfloor KG/2\rfloor,1+KG$ 访问，只占两个模 $KG$ 位置。若 $r\ge2$，这至多用两个模 $G$ 余数；若 $K$ 偶，实际只用一个。其余任务照前述方案分配。
+- If $D\ge3$, choose $r$ evenly distributed residues modulo $G$ with days $1+\lfloor jG/r\rfloor$ for $j\ge0$. Give the first three to the exception, with gaps at most $\lceil G/r\rceil\le e$. Give each ordinary short task a distinct other residue modulo $G$. The $r$ selected residues provide $Kr$ positions modulo $KG$, at most three of which are used by the exception. Assign a distinct fixed position to each of the $n=Kr-D$ long tasks.
+- If $D=1$, then $e\ge KG$. Treat the exception as an ordinary long task.
+- If $D=2$, then $e\ge\lceil KG/2\rceil$. Visit the exception on $1,1+\lfloor KG/2\rfloor,1+KG$, using just two positions modulo $KG$. If $r\ge2$ these use at most two residues modulo $G$. If $K$ is even they use only one. Assign the other tasks as above.
 
-只剩 $D=2,r=1,K$ 为奇数，此时 $m=G-1,n=K-2$。当 $K=3$，任务数是 $G+1$，所有期限均至少为 $G$，可用[第二小期限定理](second_minimum.md)。当 $K\ge5$，例外项的期限足以当作 $G$。先把它和 $G-1$ 个普通短任务轮转三次，再轮转 $K-2$ 个长任务。后一组均在 $3G+K-2\le KG$ 前首次访问；该不等式对 $G\ge2,K\ge5$ 成立，而 $G=1$ 时短普通组为空。所有按固定余数构造的排程，最后只留每项前三访并删除空日即可。[两种定理的复核程序](../scripts/check_single_outlier.py)
+This leaves the case $D=2,r=1,K$ odd, with $m=G-1,n=K-2$. For $K=3$ there are $G+1$ tasks, all of deadline at least $G$, so use the [second-smallest deadline theorem](second_minimum.md). For $K\ge5$ the exception's deadline suffices for it to be treated as $G$. Cycle through it and the $G-1$ ordinary short tasks three times, then through the $K-2$ long tasks. Their last first visit is on time because $3G+K-2\le KG$. This inequality holds for $G\ge2,K\ge5$, and for $G=1$ the ordinary short group is empty. In every fixed-residue construction keep the first three visits per task and remove empty days. [Checker for both theorems](../scripts/check_single_outlier.py)

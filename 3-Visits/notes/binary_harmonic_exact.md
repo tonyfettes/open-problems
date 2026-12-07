@@ -1,31 +1,31 @@
-# 两组期限各允许一天偏差时的恰好重数定理
+# Exact multiplicities with one day of deviation in each of two deadline bands
 
-**定理。** 取整数 $g\ge1$ 和 $0\le m\le g$，令 $r=g-m$。给定 $m$ 项短任务，期限在 $\{g-1,g,g+1\}$ 中，另有恰好 $2r$ 项长任务，期限在 $\{2g-1,2g,2g+1\}$ 中。只使用正期限。只要密度至多为 $1$，所有任务都有合法的 3-Visits 排程。六个期限类别各自允许零重数，尤其可以没有期限恰为 $g$ 的短任务。
+**Theorem.** Fix integers $g\ge1$ and $0\le m\le g$, and put $r=g-m$. Let $m$ short tasks have deadlines in $\{g-1,g,g+1\}$ and exactly $2r$ long tasks have deadlines in $\{2g-1,2g,2g+1\}$. Use only positive deadlines. If density is at most $1$, all tasks admit a legal 3-Visits schedule. Each of the six deadline classes may be empty, including the short class with deadline exactly $g$.
 
-下面给出构造。选择首尾块的覆盖证明使用一次量词自由线性整数算术检查，整数参数 $g$ 和重数没有上界。小规模情形直接验证排程。运行 `python3 -B scripts/check_binary_harmonic_exact.py` 可复核，环境需有 Z3 命令行程序。[完整构造与检查程序](../scripts/check_binary_harmonic_exact.py)
+We give a construction below. Coverage of the choices of end blocks uses a quantifier-free linear integer arithmetic check with unbounded integer parameter $g$ and unbounded multiplicities. Small cases are checked directly. Run `python3 -B scripts/check_binary_harmonic_exact.py` with the Z3 command-line executable installed to reproduce the checks. [Full construction and checker](../scripts/check_binary_harmonic_exact.py)
 
-## 前三块中的位置
+## Positions in the first three blocks
 
-将 $r$ 项期限最长的长任务放入 $A$，其余 $r$ 项放入 $B$。设有 $g$ 个符号。前 $m$ 个代表真实短任务，其余 $r$ 个分别代表一个 $A$ 任务，称为虚拟符号。先构造三行，每行是这 $g$ 个符号的一个排列。第一、三行的虚拟符号用于访问各自的 $A$ 任务；第二行的虚拟位置用于访问 $B$。记短任务偏差为 $s=d-g$，长任务偏差为 $s=d-2g$，均取 $-1,0,1$。对真实符号，要求两次相邻行的列号增量各自至多为 $s$；对虚拟符号，从第一行到第三行的列号总增量至多为 $s$。
+Put the $r$ long tasks with largest deadlines in $A$ and the remaining $r$ in $B$. Use $g$ symbols. The first $m$ denote real short tasks. The other $r$ each denote one $A$ task and are called virtual symbols. Construct three rows, each a permutation of these $g$ symbols. Virtual symbols in rows one and three visit their respective $A$ tasks. Virtual positions in row two visit $B$. Write the short-task offset as $s=d-g$ and the long-task offset as $s=d-2g$, both taking values $-1,0,1$. For real symbols each of the two successive increases in column number must be at most $s$. For virtual symbols the total increase from row one to row three must be at most $s$.
 
-将第二行中的 $B$ 按出现顺序记成列表 $B'$，把第三行中的 $A$ 按出现顺序记成 $A'$。访问三行后，依次追加 $B',A',B'$。这样每项恰好访问三次，每个 $A$ 的第三访间隔至多 $g+r=2g-m$，每个 $B$ 的最后一个间隔为 $2r$。下面只需考虑 $m\ge2,r\ge1$。若 $r=0$ 或 $m\le1$，除至多一项任务外，所有期限均至少为总任务数减一，直接应用已有定理。[第二小期限构造](second_minimum.md)
+Write the $B$ tasks of row two in order as list $B'$, and the $A$ tasks of row three in order as $A'$. After the three rows append $B',A',B'$. Every task now receives exactly three visits. Each $A$ task has final gap at most $g+r=2g-m$, and each $B$ task has final gap $2r$. It suffices to consider $m\ge2,r\ge1$. If $r=0$ or $m\le1$, all but at most one deadline are at least the total number of tasks minus one, so the existing theorem applies. [Second-smallest-deadline construction](second_minimum.md)
 
-这个排程还有两个边界条件。
+This schedule has two further boundary conditions.
 
-1. 第一行最后一项应为虚拟符号，或偏差非负的真实符号。这保证真实短任务的首访。
-2. 第二行开头的连续虚拟位置，以及该行最后一格（若为虚拟位置），分别需要一个期限至少为 $2g$ 的 $B$ 任务。因为第二行第 $j$ 个虚拟位置若在列 $x$，该任务的第二访间隔为 $2g+j-x$，只有 $x=j$ 时才需要 $2g$。首访日为 $g+x$，只有 $x=g$ 时才需要 $2g$。只要这类位置数至多为 $B$ 中符合条件的项数，即可分配。
+1. The last entry of row one must be virtual or a real symbol with nonnegative offset. This ensures timely first visits for the short tasks.
+2. Each leading virtual position in row two and the last cell of that row, if virtual, needs a task with deadline at least $2g$ from $B$. Indeed, if virtual position $j$ in row two lies in column $x$, its first return gap is $2g+j-x$, so only $x=j$ requires a deadline of at least $2g$. The first visit occurs on day $g+x$ and only the case $x=g$ needs deadline $2g$. Assignment is possible if the number of such positions is at most the number of qualifying tasks in $B$.
 
-## 中间段的排列
+## Permuting the middle segment
 
-记三类真实符号按偏差从负到正的数量为 $(q,z,p)$，对应虚拟数量为 $(c,v,t)$。对任意这一形式的计数向量定义
+Count real symbols with negative, zero and positive offsets as $(q,z,p)$ and virtual symbols as $(c,v,t)$. For any count vector of this form, define
 $$
 N=2(p-q)+t-c.
 $$
-在一个左右都有其他块的中间段，只需满足列号增量。若 $N>0$，总能构造三行。若 $N=0$ 且 $p>q$、$p=0$、$q=0$ 三者之一成立，也可以构造。
+In a middle segment bounded by other blocks on both sides, only the column increases matter. If $N>0$, three rows can always be constructed. This also holds when $N=0$ and any of $p>q$, $p=0$ or $q=0$ holds.
 
-用 $S,P$ 分别表示负、正偏差真实符号，用 $Y,X$ 分别表示负、正偏差虚拟符号。每次先消去一对 $X,Y$，三行局部排列为 $XY,XY,YX$。零偏差符号可固定不动。对于一个多出的 $S$，用两个 $X$，三行排成 $X_1X_2S, X_1SX_2, SX_1X_2$。一个多出的 $P$ 可以支付两个 $Y$，三行排成 $P Y_1Y_2, Y_1P Y_2, Y_1Y_2 P$；也可只支付一个或零个。
+Let $S,P$ denote real symbols of negative and positive offset and $Y,X$ virtual symbols of negative and positive offset, respectively. First cancel each available pair $X,Y$ with local row orders $XY,XY,YX$. Zero-offset symbols can stay fixed. For one extra $S$, use two $X$ symbols in the orders $X_1X_2S, X_1SX_2, SX_1X_2$. One extra $P$ can pay for two $Y$ symbols using $P Y_1Y_2, Y_1P Y_2, Y_1Y_2 P$, or for just one or zero.
 
-当 $p,q>0$ 时，先配出 $k=\min(p,q)$ 对 $(P_i,S_i)$，再选一个正偏差符号 $G$。若 $p>q$，用额外的真实 $P$ 作 $G$；否则用一个 $X$。写 $P_0=G$。基本交替排列为
+When $p,q>0$, form $k=\min(p,q)$ pairs $(P_i,S_i)$ and choose a positive-offset symbol $G$. If $p>q$, use an extra real $P$ as $G$. Otherwise use one $X$. Write $P_0=G$. The basic alternating arrangement is
 
 ```text
 G     (P₁ S₁) ... (Pₖ Sₖ)
@@ -33,37 +33,37 @@ G     (S₁ P₁) ... (Sₖ Pₖ)
 (S₁ P₀) (S₂ P₁) ... (Sₖ Pₖ₋₁)  Pₖ
 ```
 
-每个 $S_i$ 两次各左移一格，$G$ 只在第二次右移。如果 $G$ 是真实 $P$，可额外支付一个 $Y$，方法是在第一行把它插在 $G$ 后，在第二、三行把它放在整个排列之前。无论使用哪种 $G$，还可支付一个 $Y$，方法是在第一、二行把它追加在末尾，第三行插在最后的 $P_k$ 之前。
+Each $S_i$ moves one place left twice, and $G$ moves right only on the second step. If $G$ is a real $P$, it can also pay for one $Y$ by inserting that symbol after $G$ in row one and before the entire arrangement in rows two and three. For either choice of $G$ the arrangement can pay for one more $Y$ by appending it in rows one and two and inserting it before the last $P_k$ in row three.
 
-这些排列给出的容量正是上面所需的条件。虚拟正负符号配对之后，若 $p>q>0$，余下的负虚拟符号至多 $2(p-q)$ 个，交替排列可支付两个，另外 $p-q-1$ 个真实正符号各付两个。若 $q\ge p>0$，假设要求 $N>0$，便有足够的 $X$ 先选 $G$，并为其余 $q-p$ 个 $S$ 各配两个 $X$。若一类真实符号为空，只需使用前述单个 $S$ 或 $P$ 的排列，$N\ge0$ 已经足够。
+These arrangements provide exactly the capacities claimed above. After pairing opposite virtual symbols, if $p>q>0$ then at most $2(p-q)$ negative virtual symbols remain. The alternating arrangement can pay for two, and the other $p-q-1$ positive real symbols can pay for two each. If $q\ge p>0$, the hypothesis $N>0$ supplies enough $X$ to select $G$ and to give each of the remaining $q-p$ copies of $S$ two copies of $X$. If either real sign class is empty, only the individual $S$ or $P$ arrangements are needed and $N\ge0$ suffices.
 
-## 首尾块的有限覆盖
+## Finite coverage by end blocks
 
-设 $b$ 是 $B$ 中偏差非负的项数。普通左块和右块各含至多三个符号。程序枚举块内有序类型及第二、三行的排列，按符号逐个检查列号增量。左块至少有一个真实符号，记录第二行最前面的虚拟符号数；右块检查第一行最后一项的首访，并记录第二行最后一项是否为虚拟符号。两数之和就是边界所需的 $B$ 项数。相同类型重数下只须保留用项数最少的一个块。
+Let $b$ count the tasks in $B$ with nonnegative offset. Ordinary left and right blocks each contain at most three symbols. The program enumerates the ordered types and the permutations in rows two and three and checks column increases symbol by symbol. A left block contains at least one real symbol and records the number of leading virtual symbols in row two. A right block checks the first visit at the end of row one and records whether row two ends in a virtual symbol. The sum is the number of qualifying $B$ tasks needed at the boundary. For fixed type counts it suffices to retain a block minimizing this number.
 
-除了左右各取一个普通块，还可以让一端采用上述交替排列。若用作左块，它的第二行以 $0$ 或 $1$ 个虚拟符号开头，这个数按 $G$ 和可选的前置 $Y$ 直接计算。若用作右块，必须设有末尾的 $Y$，它使第一行末格可行，第二行末格用掉一个符合条件的 $B$。这些排列从一对 $(P,S)$ 起可任意加长。先扣除左右块所需的重数（交替排列暂按一对计算）。只要余下 $N\ge0$，将余下可配对的 $P,S$ 全放进该排列即可。这样 $N$ 保持原值，真正的中间段至少有一类真实正负符号为空，上一节的构造即适用。
+As an alternative to two ordinary end blocks, one end may use the alternating arrangement above. As a left block its second row starts with $0$ or $1$ virtual symbols, computed directly from $G$ and the optional leading $Y$. As a right block it must include a trailing $Y$, which makes the final cell of row one feasible and uses one qualifying $B$ at the end of row two. These arrangements can be extended arbitrarily starting from one pair $(P,S)$. First deduct the multiplicities for both end blocks, provisionally counting one pair in an alternating block. Provided the remaining counts satisfy $N\ge0$, put every remaining pair $P,S$ into that block. This preserves $N$ and leaves the actual middle segment with at least one real sign class empty, allowing the preceding construction.
 
-综上，每条覆盖规则只需比较可用的六个重数、$b$ 和扣除首尾块后的 $N$。对于两个普通块还要检查 $N=0$ 时的附加条件。达到同一组所需重数并采用同一种余量判据时，保留 $b$ 要求最小的一条，共得到 570 条规则。程序同时保存了规则对应的排列，可以直接生成排程。
+Thus each coverage rule compares the six available multiplicities, $b$ and the value of $N$ after subtracting the end blocks. For two ordinary blocks also check the additional conditions when $N=0$. Among rules with identical required counts and the same slack condition retain one minimizing the requirement on $b$. This gives 570 rules. The program stores the permutations for each rule and can generate the schedule directly.
 
-设长任务中偏差 $-1,0,1$ 的数目为 $l_-,l_0,l_+$。由选择最长的一半进入 $A$，
+Let the counts of long tasks with offsets $-1,0,1$ be $l_-,l_0,l_+$. Selecting the largest half for $A$ gives
 $$
 c=\max(0,l_- -r),\quad t=\min(r,l_+),\quad v=r-c-t,\quad b=\max(0,r-l_-).
 $$
-为了证明规则足以覆盖单位密度输入，令 $E=4(p-q)+l_+-l_-$。对密度不等式使用恒等式
-$1/(h+s)=1/h-s/h^2+s^2/[h^2(h+s)]$，并用 $m/g+2r/(2g)=1$，得到
+To prove coverage of unit-density inputs, put $E=4(p-q)+l_+-l_-$. Apply to the density inequality the identity
+$1/(h+s)=1/h-s/h^2+s^2/[h^2(h+s)]$ and use $m/g+2r/(2g)=1$ to obtain
 $$
 E\ \ge\ 4\left(\frac q{g-1}+\frac p{g+1}\right)
              +\frac{l_-}{2g-1}+\frac{l_+}{2g+1}.
 $$
-只要出现非零偏差便有整数 $E\ge1$。尤其对每个常数 $e=1,2,3,4$，若 $E=e$，则有线性必要条件
+Whenever any offset is nonzero, the integer satisfies $E\ge1$. In particular, for each constant $e=1,2,3,4$, the case $E=e$ satisfies the necessary linear condition
 $$
  2e(g+1)\ge 8(p+q)+l_-+l_+.
 $$
-检查程序对 $g\ge10$ 的整数重数施加这些约束、$m=q+z+p$、$r=g-m$、$l_-+l_0+l_+=2r$，再要求每条规则都不适用。扣除下段的三个显式情形后，Z3 返回不可满足。因此任何满足密度条件的大实例都有构造。对 $1\le g\le10$ 直接枚举符合密度约束的全部 10,406 个重数组合，并对生成的访问词逐日复核。
+For integer multiplicities with $g\ge10$ the checker imposes these constraints together with $m=q+z+p$, $r=g-m$ and $l_-+l_0+l_+=2r$, and requires every rule to fail. After excluding the three explicit cases below, Z3 reports unsatisfiability. Every sufficiently large instance satisfying density therefore has a construction. For $1\le g\le10$, all 10,406 multiplicity vectors satisfying density are enumerated directly and the generated schedules verified day by day.
 
-以下是在线性检查中单独扣除的情形。只有两种期限时，使用两类虚拟时钟。若真实和长任务偏差都非负，直接按基准期限 $g$ 和 $2g$ 使用同一构造。[两期限虚拟时钟](upper_deadline.md)
+The linear check handles the following cases separately. For just two deadlines, use the two-class virtual clock. When all real and long-task offsets are nonnegative, use the same construction at baseline deadlines $g$ and $2g$. [Two-deadline virtual clock](upper_deadline.md)
 
-最后一族为 $r=1,z=0,p=q+1$，两个长任务的偏差为 $-1,+1$。此时 $q\ge1$，令 $V$ 是偏差 $+1$ 的虚拟符号，真实正符号为 $P_0,\ldots,P_q$。取三行
+The final family has $r=1,z=0,p=q+1$ and the two long-task offsets $-1,+1$. Here $q\ge1$. Let $V$ be the virtual symbol with offset $+1$ and let the positive real symbols be $P_0,\ldots,P_q$. Take three rows
 
 ```text
 P₀ (P₁ S₁) ... (Pq₋₁ Sq₋₁)  V Sq Pq
@@ -71,4 +71,4 @@ P₀ (S₁ P₁) ... (Sq₋₁ Pq₋₁)  Sq V Pq
 (S₁ P₀) (S₂ P₁) ... (Sq Pq₋₁)  V Pq
 ```
 
-其中末列固定为 $P_q$。每个 $S_i$ 两次各左移一格，真实正符号每步至多右移一格。$V$ 第一至第三行合计右移一格，第二行的位置在两个真实符号之间。两条边界条件都满足，证毕。
+with final column fixed at $P_q$. Each $S_i$ moves left one place twice, and each positive real symbol moves right at most one per step. Symbol $V$ moves right one place overall from row one to row three. Its row-two position is between two real symbols. Both boundary conditions hold, completing the proof.

@@ -1,83 +1,83 @@
-# 修复一个超载日最少需要改多少行
+# How many rows must change to repair an overloaded day?
 
-记 $A$ 为规范预留日，$T$ 为空位。每行 $p$ 领取一个期限 $f(p)\ge p$，各类重数固定。对 $1\le u\le2n$，$C(u)$ 是截至第 $u$ 天的空位数，$L_f(u)$ 是满足 $p+f(p)\le u$ 的行数。本文考察从任意合法的期限分派出发，能否降低最早超载日 $s$ 的 $L_f(s)$，同时保住所有 $u<s$ 的日期容量。[模型与日期容量](flow_rounding.md#1-在哪一天会少一个空位)
+Let $A$ denote the canonical reserved dates and $T$ the vacant slots. Assign each row $p$ a deadline $f(p)\ge p$ with fixed multiplicities for all classes. For $1\le u\le2n$, let $C(u)$ be the number of vacant slots through day $u$ and $L_f(u)$ the number of rows satisfying $p+f(p)\le u$. Starting from any legal deadline assignment, can we repair the earliest overloaded day $s$ by reducing $L_f(s)$ while respecting capacity on every earlier day $u<s$? [Model and date capacities](flow_rounding.md#1-when-is-the-calendar-one-slot-short)
 
-若一轮可同时进行任意重标，允许包含多个交换环，这个存在性命题与密度猜想等价。有完整排程时，直接取其期限分派就能修好 $s$。反过来，从按序分派期限起步，每次降低最早超载日的到期数并保住更早日期，经过有限步就可配好全部空位。下面给出对局部性的两个结论。
+If a round may relabel arbitrarily many rows simultaneously, possibly using several exchange cycles, this existence statement is equivalent to the density conjecture. Given a complete schedule, its deadline assignment immediately repairs $s$. Conversely, begin by assigning deadlines in order. Repeatedly decrease the number due on the earliest overloaded day while preserving all earlier capacities. After finitely many steps all vacant slots can be matched. The following two results address how local a repair can be.
 
-## 1. 三种期限、密度恰为 1 时的行数下界
+## 1. A lower bound on changed rows for three deadlines at density exactly one
 
-**定理。** 对每个整数 $k\ge1$，存在一组密度恰为 1 的三个期限和一份合法期限分派。从这份分派降低最早超载日的到期数并保住全部更早日期，最少要改变恰好 $2k+1$ 行的期限。若每次只互换两行，最少需要 $k+1$ 次。可以让前 $k$ 次保持该日到期数不变，最后一次得到完整排程。初始任一日期至多超载一行。
+**Theorem.** For every integer $k\ge1$ there is a density-one instance with three deadlines and a legal deadline assignment for which reducing the number due on the earliest overloaded day while respecting all earlier capacities requires changing exactly $2k+1$ rows in the best case. With pairwise exchanges the minimum is $k+1$ swaps. The first $k$ swaps can leave the number due on that day unchanged, and the last can yield a complete schedule. Initially no day is overloaded by more than one row.
 
-取 $g=8k+2$。任务数为 $n=D-1$，三个期限和重数如下。
+Take $g=8k+2$. There are $n=D-1$ tasks with deadlines and multiplicities as follows.
 
-| 期限 | 重数 |
+| Deadline | Multiplicity |
 |---|---:|
 | $a=8g$ | $4$ |
 | $b=D-2$ | $b/4=18k+4$ |
 | $D=9g$ | $n-4-b/4=54k+9$ |
 
-密度恰为 1。直接将 $D\rho-n$ 写成 $4g/a+2(b/4)/b=1=D-n$ 即可。按升序排列的每个任务期限 $d_i$ 都满足 $d_i\ge i+1$，最后一项为 $D=n+1$。从末项倒推，规范预留日为 $2,\ldots,D$，空位为 $\{1\}\cup[D+1,2n]$。
+The density is exactly one, since $D\rho-n$ equals $4g/a+2(b/4)/b=1=D-n$. In increasing deadline order every task deadline $d_i$ satisfies $d_i\ge i+1$, and the last is $D=n+1$. Working backward, the canonical reserved dates are $2,\ldots,D$ and the vacant slots are $\{1\}\cup[D+1,2n]$.
 
-暂把所有行都标为 $D$。在日期 $D+v$，当 $1\le D+v\le2n$ 时，$v\le0$ 的日期有一个空位余量，$v\ge1$ 的日期有两个。因为在后一段有 $1+v$ 个空位，已到期的行数为 $v-1$。把一行 $p$ 改标为 $a$，它比基线多占一格的整数坐标为 $[p-g,p)$。改标为 $b$ 则只占 $v=p-2,p-1$ 两处。
+Temporarily label every row $D$. On day $D+v$, for $1\le D+v\le2n$, there is one unit of spare capacity when $v\le0$ and two when $v\ge1$. Indeed, in the latter range there are $1+v$ vacant slots and $v-1$ rows due. Changing row $p$ to label $a$ uses one more slot than baseline at integer coordinates $[p-g,p)$. Changing its label to $b$ uses one more slot only at $v=p-2,p-1$.
 
-令行 $2,a-2,a-1,a$ 取 $a$。在 $1\le v<7g$ 的每个 8 的倍数 $v$，让两行 $v+1,v+2$ 取 $b$。这 $7k+1$ 对行互不相交，每一对刚好占满日期 $D+v$ 的两个余量。其余 $4k+2$ 个 $b$ 放在 $8j+3$，$1\le j\le4k+2$。这些 $b$ 行都在 $[9,7g-4]$ 内。其余行取 $D$。
+Give rows $2,a-2,a-1,a$ label $a$. For every multiple of eight $v$ with $1\le v<7g$, give rows $v+1,v+2$ label $b$. These $7k+1$ row pairs are disjoint, and each uses both spare slots on day $D+v$. Place the remaining $4k+2$ labels of type $b$ at rows $8j+3$ for $1\le j\le4k+2$. All these $b$ rows lie in $[9,7g-4]$. Label the other rows $D$.
 
-最早超载日是 $s=D+7g=2a$。左端的 $a$ 行在 $v=2$ 时已经不再多占空位。只看 $b$ 行，每个 $v$ 至多被两行覆盖。右端三行的区间从 $7g-2,7g-1,7g$ 依次开始，此时所有 $b$ 行的区间均已结束。故恰好在 $7g\le v<8g-2$ 超载，每天超出一行。
+The earliest overloaded day is $s=D+7g=2a$. The leftmost $a$ row no longer consumes an extra slot by $v=2$. Considering only $b$ rows, every coordinate $v$ is covered by at most two. The intervals of the three rightmost rows begin at $7g-2,7g-1,7g$ respectively, by which time all $b$ intervals have ended. Thus overload occurs precisely for $7g\le v<8g-2$, by one row each day.
 
-**下界。** 在任何保住 $s$ 及更早日期的分派中，四个 $a$ 有至少两个必须落在 $p\le7g$。因为每一个 $7g<p\le a$ 上的 $a$ 都占用 $s$ 的余量，而当天只有两格。在日期 $D$ 又只有一格，故至多一个 $a$ 能落在 $p\le g$。于是某个 $a$ 必须落在 $g<p\le7g$。
+**Lower bound.** In any assignment respecting capacity on $s$ and all earlier days, at least two of the four $a$ labels must lie at $p\le7g$. Indeed, each row with $7g<p\le a$ carrying $a$ uses one spare slot on $s$, which has only two. Day $D$ has only one, so at most one $a$ label can lie at $p\le g$. Some $a$ label must therefore lie at $g<p\le7g$.
 
-这行新占用的 $g$ 个坐标 $p-g,\ldots,p-1$ 全在 $[1,7g-1]$ 内，其中至少有 $k$ 个 8 的倍数。对每个这样的 $v$，如果原来的两行 $v+1,v+2$ 都保留 $b$，它们加上这个 $a$ 就会使日期 $D+v$ 超载。如果新 $a$ 本身占了这两行之一，该行已经改标。因此每对至少要改一行，各对行互不重叠。至少 $k$ 个原 $b$ 行改领其他标签，为了保持重数，另有同样多的新行必须改领 $b$。
+The $g$ coordinates newly occupied by this row, $p-g,\ldots,p-1$, all lie in $[1,7g-1]$ and include at least $k$ multiples of eight. For each such $v$, if the original rows $v+1,v+2$ both keep label $b$, they and the new $a$ row overload day $D+v$. If the new $a$ label itself occupies one of the two rows, that row has already changed. Thus each of these disjoint pairs must change at least one row. At least $k$ former $b$ rows take a different label, and multiplicity forces equally many new rows to take $b$.
 
-再看 $p$ 原来的标签。若它原来领 $D$，它改领 $a$，是上述至少 $2k$ 行之外的额外一行。若它原来是额外放置的 $8j+3$ 号 $b$ 行，则它与上述各对不交，至少有 $k+1$ 个原 $b$ 行要改。最后，若 $p=8j+1$ 或 $8j+2$，区间 $[p-g,p)$ 包含从 $8(j-k)$ 到 $8j$ 共 $k+1$ 个 8 的倍数，于是至少有 $k+1$ 对受到影响。这三个情形覆盖 $g<p\le7g$ 的全部原标签，均须改动至少 $2k+1$ 行。原来的 $s$ 只超出一行，故任何严格降低 $L_f(s)$ 的分派都已满足当天的容量。
+Now consider the original label of $p$. If it had label $D$, moving it to $a$ adds a changed row beyond the at least $2k$ already counted. If it was an extra row numbered $8j+3$ carrying $b$, it is outside the affected pairs, so at least $k+1$ former $b$ rows must change. Finally, if $p=8j+1$ or $8j+2$, the interval $[p-g,p)$ contains the multiples of eight from $8(j-k)$ through $8j$, totaling $k+1$ of them, and therefore affects at least $k+1$ pairs. These cases exhaust the original labels on $g<p\le7g$ and all require at least $2k+1$ changed rows. The initial overload at $s$ is only one, so any assignment strictly reducing $L_f(s)$ already meets capacity on that day.
 
-**恰好达到下界的排程。** 让原来领 $D$ 的行 $6g$ 最终领 $a$。它的区间是 $[5g,6g)$，其中恰有 $k$ 个 8 的倍数。该段上每次出现两条 $b$ 行同时占用余量，均由一个这样的 $v$ 处的行 $v+1,v+2$ 引起。额外的 $8j+3$ 号行与同组另一行同时占用的最晚坐标为 $8(4k+2)+1<5g$。
+**A schedule attaining the bound.** Row $6g$ starts with label $D$ and will finish with label $a$. Its interval $[5g,6g)$ contains exactly $k$ multiples of eight. Whenever two $b$ rows consume spare capacity simultaneously on that interval, they arise from one such $v$ and its rows $v+1,v+2$. The last coordinate at which an extra row numbered $8j+3$ overlaps another row of its group is $8(4k+2)+1<5g$.
 
-从每一对取出行 $v+1$ 的 $b$ 标签。前 $k-1$ 个与 $[2g,3g]$ 内行号模 8 余 4 的不同 $D$ 行互换，该段至少有 $k$ 个这样的行。最后一个与行 $6g$ 的 $D$ 互换。这 $k$ 次都在原来四条 $a$ 行的区间之外移动 $b$，任何坐标只可能被相邻的两条 $b$ 行覆盖。故每一步都保住更早日期，$L_f(s)$ 始终相同。
+From each pair take the label on row $v+1$, namely $b$. Swap the first $k-1$ of these with distinct rows in $[2g,3g]$ congruent to four modulo eight and carrying label $D$. That interval has at least $k$ such rows. Swap the last with row $6g$'s label $D$. These $k$ swaps move $b$ labels outside the four original $a$ intervals. Any coordinate can be covered by at most two adjacent $b$ rows. Thus each step preserves all earlier capacities and leaves $L_f(s)$ unchanged.
 
-最后互换 $6g$ 和 $a$ 两行的标签。新 $a$ 区间 $[5g,6g)$ 中每一对相邻的 $b$ 行都已拆开，其他 $a$ 区间与它不交。新 $b$ 行 $a$ 只占 $a-2,a-1$ 两个坐标，右端剩余两条 $a$ 行在这两处合计各至多占一格。现在所有日期均可行，按行截止日升序配空位即可。新旧分派的差异恰有 $2k+1$ 行。每次互换最多改变两行，故 $k+1$ 次互换也已最少。
+Finally swap the labels of rows $6g$ and $a$. In the new $a$ interval $[5g,6g)$ every adjacent pair of $b$ rows has been split. The other $a$ intervals are disjoint from it. The new $b$ row numbered $a$ occupies only $a-2,a-1$, and the two remaining rightmost $a$ rows together use at most one slot at each of those coordinates. Now all days are feasible. Assign vacant slots to rows in increasing due-date order. The two assignments differ on exactly $2k+1$ rows. Each swap changes at most two, so $k+1$ swaps are also minimal.
 
-例如 $k=1$ 时，三个期限为 $(80,88,90)$，重数为 $(4,22,63)$，第一处冲突在第 160 天。第 146 天的两格余量已经由行 57、58 的期限 88 用满。先互换预留日 57、60 的标签，把行 57 的截止日从 145 推到 147，在第 146 天腾出一格。现在才把期限 80 从行 80 换到行 60，既能修好第 160 天，也有空间保住第 146 天。$k=3$ 时，三个期限为 $(208,232,234)$，重数为 $(4,58,171)$，第一处冲突在第 416 天，最少改七行。[逐日核验与排程证书](../scripts/check_strict_exchange.py)
+For example, at $k=1$ the deadlines are $(80,88,90)$ with multiplicities $(4,22,63)$, and the first conflict is on day 160. The deadline-88 labels on rows 57 and 58 already fill the two spare slots on day 146. Swap the labels on reserved dates 57 and 60 first, moving row 57's due date from 145 to 147 and freeing one slot on day 146. Now swap deadline 80 from row 80 to row 60, repairing day 160 while keeping enough capacity on day 146. At $k=3$ the deadlines are $(208,232,234)$ with multiplicities $(4,58,171)$, the first conflict is on day 416 and at least seven rows must change. [Day-by-day check and schedule certificate](../scripts/check_strict_exchange.py)
 
-## 2. 两种期限下一次交换总能修好所选日期
+## 2. With two deadlines one swap always improves the selected day
 
-**定理。** 若只有两个期限 $a<b$，且 $\rho\le1$，从任意合法分派出发，任取一个超载日期 $s$，都可以互换一个短标签和一个长标签，使 $L_f(s)$ 降一，同时每个日期的超额 $(L_f(u)-C(u))_+$ 都不增加。至多做短任务数那么多次交换就能得到完整排程。
+**Theorem.** Suppose the instance has only two deadlines $a<b$ and density $\rho\le1$. Starting from any legal assignment, choose any overloaded day $s$. One short label and one long label can be exchanged so that $L_f(s)$ decreases by one while the excess $(L_f(u)-C(u))_+$ on every day is nonincreasing. At most as many swaps as there are short tasks yield a complete schedule.
 
-设短任务有 $x$ 个，总任务数为 $n$。若只有 $x$ 个预留日不晚于 $a$，期限分派唯一。密度保证存在分数排程，其中每个合格行都被强制领短期限，因此这份分派已经满足所有日期。若有超过 $x$ 个合格行，规范预留日一定连续。倒推规范日期时若遇到断档，只能发生在短期限组的最后一行，此时恰有 $x$ 个合格行。若 $b\ge2n$ 且预留日连续，全部空位都早于全部预留日，任意合法分派均可排。下文只须处理 $n<b<2n$ 的连续情形。这里 $b>n$ 源于 $x>0$ 与 $\rho\le1$。[分数可行性](cycle_rounding.md#5-回到-2-visits) [规范预留日](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+Let $x$ be the number of short tasks and $n$ the total. If only $x$ reserved dates are at most $a$, the assignment is unique. Density guarantees a fractional schedule in which every eligible row must take the short deadline. Hence this assignment already meets every date capacity. If more than $x$ rows are eligible, the canonical reserved dates must be consecutive. Computing them backward, a gap can occur only at the last row of the short group, which would give exactly $x$ eligible rows. If $b\ge2n$ and the reserved dates are consecutive, all vacant slots precede all reserved dates and every legal assignment is schedulable. Only the consecutive case with $n<b<2n$ remains. Here $b>n$ follows from $x>0$ and $\rho\le1$. [Fractional feasibility](cycle_rounding.md#5-return-to-2-visits) · [Canonical reserved dates](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-写 $h=b-n$，$g=b-a$。预留日是 $[h+1,b]$，空位是 $[1,h]\cup[b+1,2n]$。用 $S\subseteq[h+1,a]$ 记录短标签所在的行，补入 $h$ 个固定标记 $H=\{1,\ldots,h\}$。日期 $u$ 对应长度为 $g$ 的整数窗口
+Write $h=b-n$ and $g=b-a$. Reserved dates form $[h+1,b]$ and vacant slots form $[1,h]\cup[b+1,2n]$. Let $S\subseteq[h+1,a]$ denote the rows with short labels and add $h$ fixed marks $H=\{1,\ldots,h\}$. Day $u$ corresponds to the length-$g$ integer window
 
 $$
 W_u=[u-b+1,u-a].
 $$
 
-每个 $p\in S\cap W_u$ 比标成 $b$ 时多占当天的一格。只要窗口能遇到允许放短标签的行，全部行标 $b$ 时的余量为 $h+\min(h,(u-b)_+)$，且窗口含 $h-\min(h,(u-b)_+)$ 个固定标记。故**窗口内最多放 $2h$ 个标记**恰好就是当天的容量约束。其余日期对短标签位置没有要求。密度条件恰好是
+Each $p\in S\cap W_u$ uses one more slot on that day than if it carried $b$. For any window meeting a row eligible for a short label, the all-$b$ assignment has slack $h+\min(h,(u-b)_+)$, and the window contains $h-\min(h,(u-b)_+)$ fixed marks. Thus **at most $2h$ marks per window** is exactly the daily capacity constraint. Other dates impose no restriction on the placement of short labels. The density condition is exactly
 
 $$
 xg\le ha .
 $$
 
-**插入引理。** 给定 $R\subseteq[h+1,a]$，只要还有空行且 $g|R|<ha$，便能在一个空行上放新标记，使每个包含新标记的长度 $g$ 窗口在放入后均至多有 $2h$ 个标记。固定标记 $H$ 也计入窗口。已有窗口即使超载，引理仍适用。
+**Insertion lemma.** Given $R\subseteq[h+1,a]$, if some row is empty and $g|R|<ha$, one can mark an empty row so that every window of length $g$ containing the new mark has at most $2h$ marks after insertion. Count the fixed marks $H$ as well. The lemma allows pre-existing overloaded windows.
 
-若 $g\le2h$，取任意空行即可。现在设 $g>2h$。假设每个空行都被某个已有至少 $2h$ 个标记的窗口覆盖，删去多余的窗口，得到覆盖所有空行的一族 $W_1,\ldots,W_m$，按左端点排列。按奇、偶编号分别取出的窗口在可用行 $[h+1,a]$ 上各自不相交。否则 $W_i$ 和 $W_{i+2}$ 相交，中间的等长窗口 $W_{i+1}$ 就可以删去。只有第一个窗口可能碰到 $H$，因为任意两个碰到 $H$ 的窗口在可用行上都是前缀。
+If $g\le2h$, choose any empty row. Now suppose $g>2h$. Assume every empty row is covered by a window already containing at least $2h$ marks. Remove redundant windows to obtain an irredundant cover $W_1,\ldots,W_m$ of all empty rows, ordered by left endpoint. The odd-indexed windows are pairwise disjoint on the eligible rows $[h+1,a]$, as are the even-indexed ones. Otherwise $W_i$ and $W_{i+2}$ would intersect there, allowing the intervening equal-length window $W_{i+1}$ to be removed. Only the first window can meet $H$, since any two windows meeting $H$ cover prefixes of the eligible rows.
 
-若 $m$ 偶，偶数编号的窗口合计含至少 $hm$ 个真实标记。若 $m$ 奇，奇数编号的窗口含至少 $h(m+1)$ 个标记，扣去至多 $h$ 个固定标记，也有 $hm$ 个真实标记。因此 $|R|\ge hm\ge h$。每个所选窗口至多覆盖 $g-2h$ 个空行，得到
+If $m$ is even, the even-indexed windows contain at least $hm$ real marks in total. If $m$ is odd, the odd-indexed windows contain at least $h(m+1)$ marks. Deduct at most $h$ fixed marks to leave at least $hm$ real marks. Thus $|R|\ge hm\ge h$. Each selected window covers at most $g-2h$ empty rows, giving
 
 $$
 a-h-|R|\le m(g-2h)\le (|R|/h)(g-2h).
 $$
 
-整理得 $a\le h+(g/h-1)|R|\le (g/h)|R|$，与 $g|R|<ha$ 矛盾。
+Rearranging yields $a\le h+(g/h-1)|R|\le (g/h)|R|$, contradicting $g|R|<ha$.
 
-现在从超载窗口 $W_s$ 中任选一条带短标签的行，暂时拿走它的短标签。窗口里仍至少有 $2h$ 个标记。其余短标签集合 $R$ 大小为 $x-1$，由密度条件可用插入引理。新位置必在 $W_s$ 以外，于是与新行互换期限就使 $s$ 的到期数降一。凡因插入而增加负载的窗口都仍满足容量约束。新插入点所在的所有窗口今后也不会超载，因为每个日期的超额单调不增。所以每一步均可移动一个尚未移动过的短标签，至多 $x$ 步结束。
+Now choose a short-labeled row in the overloaded window $W_s$ and temporarily remove its short label. At least $2h$ marks remain in the window. The remaining short labels form a set $R$ of size $x-1$, so density allows the insertion lemma. The new position must lie outside $W_s$, and exchanging the deadlines with that row decreases the number due on $s$ by one. All windows whose load increases under insertion still respect capacity. No window containing the newly inserted point can become overloaded later, because daily excess never increases. Thus each step moves a previously unmoved short label and the process finishes in at most $x$ steps.
 
-## 3. 用什么代替对改动行数的限制
+## 3. An alternative to bounding the number of changed rows
 
-三期限的反例中只需挪动一个最短任务，但给它腾出连续空位需要重排很多中期限任务。这提示一种可精确求解的操作。枚举一个最短标签的新旧预留日，固定其余最短标签，释放全部中、长期限，让它们一起重新分派。固定两个可动期限为 $b<D$ 后，把其余行和它们的到期数扣除即可。这个方法同样适用于更多期限中指定的两类。
+In the three-deadline example only one shortest task needs moving, but freeing a consecutive run of slots for it requires rearranging many medium-deadline tasks. This suggests an operation that can be solved exactly. Enumerate the old and new reserved dates for one shortest label, fix the other shortest labels and allow all medium and long labels to be reassigned together. Once the two movable deadlines $b<D$ are fixed, subtract the other rows and their due counts. This also works for two selected classes among more deadlines.
 
-具体地，令 $r_1<\cdots<r_m$ 为可在 $b,D$ 之间重标且 $r_i\le b$ 的行，$F_i$ 为其中前 $i$ 行分给 $b$ 的数目。其余行均已固定，$F_0=0$，$F_m$ 由重数给定，$0\le F_i-F_{i-1}\le1$。记 $I(t)=|\{i:r_i\le t\}|$，$L_0(u)$ 为这些可动行都标 $D$ 时整张图的到期数。重标后的实际到期数为
+Specifically let $r_1<\cdots<r_m$ be the rows eligible for relabeling between $b,D$ with $r_i\le b$, and let $F_i$ count those among the first $i$ assigned to $b$. All other rows are fixed, $F_0=0$, the multiplicities determine $F_m$, and $0\le F_i-F_{i-1}\le1$. Write $I(t)=|\{i:r_i\le t\}|$ and let $L_0(u)$ be the total number due in the entire graph when every movable row has label $D$. After relabeling the actual due count is
 
 $$
 L(u)=L_0(u)+F_{I(u-b)}-F_{I(u-D)} .
 $$
 
-对 $u<s$ 施加 $L(u)\le C(u)$，对 $s$ 施加 $L(s)\le L_f(s)-1$，就得到一组整数权重的差分约束。把每个 $F_j-F_i\le w$ 画成权重 $w$ 的 $i\to j$ 边。有负环即不可行，否则从公共源点求出的最短路距离给出整数解，作相邻差就能读出所需的全部行。这一步直接搜索为指定移动腾出空间的重排。对上面的前三个族成员，核验程序固定原四条 $a$ 行时发现不可行，将 $a$ 任务从 $a$ 移至 $6g$ 后由同一程序找到了完整排程。对于一般的四期限密度猜想，仍需证明总能选中可行的移动或找到一个保证可行的起点。[双期限块的区间规划](matching.md#5-双期限块的区间矩阵和对偶证书) [差分约束核验](../scripts/check_strict_exchange.py)
+For $u<s$ impose $L(u)\le C(u)$, and for $s$ impose $L(s)\le L_f(s)-1$. The result is a system of difference constraints with integer weights. Represent each $F_j-F_i\le w$ by an edge of weight $w$ directed $i\to j$. A negative cycle gives infeasibility. Otherwise shortest-path distances from a common source give an integer solution, and successive differences identify all required rows. This step searches directly for a rearrangement making room for the specified move. For the first three members of the family above, the checker found infeasibility with the four original $a$ rows fixed. After moving an $a$ task from $a$ to $6g$, the same program found a complete schedule. For the general four-deadline density conjecture, it remains to prove that a feasible move can always be chosen or that a guaranteed feasible starting assignment can be found. [Interval program for a two-deadline block](matching.md#5-interval-matrices-and-dual-certificates-for-two-deadline-blocks) · [Difference-constraints checker](../scripts/check_strict_exchange.py)

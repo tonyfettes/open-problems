@@ -1,67 +1,67 @@
-# 反例离两组谐波比例能有多远
+# How far can a counterexample lie from two sets of harmonic ratios?
 
-**定理。** 存在绝对常数 $C,a_0$。考虑任意密度 $\rho=\sum_i1/d_i\le1$ 的不可排 3-Visits 实例，设 $a=\min_i d_i\ge a_0$。存在一个实数 $L>0$，以及
+**Theorem.** There are absolute constants $C,a_0$ with the following property. Consider any unschedulable 3-Visits instance of density $\rho=\sum_i1/d_i\le1$ and let $a=\min_i d_i\ge a_0$. There exist a real $L>0$ and a set
 $$
- S=\{1,2\}\quad\text{或}\quad S=\{1,3/2,3\},
+ S=\{1,2\}\quad\text{or}\quad S=\{1,3/2,3\},
 $$
-使得
+such that
 $$
  \sum_i\frac1{d_i}\min\bigl(1,\operatorname{dist}(d_i/L,S)\bigr)
  \le \frac C{\sqrt a}. \tag{1}
 $$
-同时 $1-\rho=O(a^{-1/2})$。这里允许最长与最短期限的比值任意大。截断距离使得一个期限极长、密度极小的任务只按自己的密度计入误差。对任意固定 $0<v\le1$，距离 $S$ 超过 $v$ 的任务总密度至多为 $C/(v\sqrt a)$。
+and $1-\rho=O(a^{-1/2})$. The ratio of largest to smallest deadline is unrestricted. Truncating the distance ensures that an extremely long task with tiny density contributes at most its own density to the error. For any fixed $0<v\le1$, tasks whose normalized distance from $S$ exceeds $v$ have total density at most $C/(v\sqrt a)$.
 
-## 一对低缺口期限的比值
+## Ratios between two deadlines with small deficits
 
-沿用[六个空位的取整及单期限稳定性引理](multiplicity_growth.md)。令 $h=\lfloor\sqrt a\rfloor$，块期限 $j(d)=\lfloor d/h\rfloor-1$。存在日期块的非负价格 $p_t$，总和为 1。若 $c_j$ 是该类最便宜的合法三元组的价格，$b_j=1-jc_j$ 是其缺口，则
+Use [rounding with six vacancies and the single-deadline stability lemma](multiplicity_growth.md). Put $h=\lfloor\sqrt a\rfloor$ and let the block deadline be $j(d)=\lfloor d/h\rfloor-1$. There exist nonnegative block prices $p_t$ summing to one. If $c_j$ is the price of the cheapest legal triple of its class and $b_j=1-jc_j$ its deficit, then
 $$
  0\le b_j\le1,\qquad \sum_i b_{j(d_i)}/d_i < E:=4h/a+6/h.
 $$
-这些估计也给出 $\rho>(1-2h/a)(1-6/h)$。对任一 $j$，价格模 $j$ 投影包含质量 $1-b_j$ 的均匀分布。另有一个非负序列 $q$，使 $\sum_t q_t=c_j$、$q_1\ge c_j/3$，且
+These estimates also give $\rho>(1-2h/a)(1-6/h)$. For each $j$, projecting the prices modulo $j$ gives a uniform component of mass $1-b_j$. There is also a nonnegative sequence $q$ such that $\sum_t q_t=c_j$ and $q_1\ge c_j/3$, and
 $$
  \bigl\|p-p^*\bigr\|_1\le9b_j,\qquad p_t^*=\sum_{v=0}^{j-1}q_{t-v}.
 $$
-下面使用固定常数 $\delta=10^{-8}$，称 $b_j\le\delta$ 的类为好类。取 $a$ 足够大，使 $\rho\ge1/2$、$2E<\delta$，且所有块期限都至少为 200。至少有一个好类。设 $s$ 为好类中的最小期限。每个好类 $j$ 都在 $[s,4s]$ 中。事实上，前 $3s$ 块的总价至少为 $1-b_s$；当 $j>3s$ 时，同一段按模 $j$ 计数总价至多 $3s/j+b_j$。因此 $j\le3s/(1-2\delta)$。
+Fix $\delta=10^{-8}$, and call a class good when $b_j\le\delta$. Take $a$ large enough that $\rho\ge1/2$ and $2E<\delta$ and all block deadlines are at least 200. There is at least one good class. Write $s$ for the smallest good deadline. Every good class $j$ lies in $[s,4s]$. Indeed, the first $3s$ blocks have total price at least $1-b_s$. When $j>3s$, counting the same interval modulo $j$ bounds its total price by $3s/j+b_j$. Thus $j\le3s/(1-2\delta)$.
 
-对好类 $j,e$，令 $r=j/e\in[1/4,4]$。把对应于 $j$ 的 $q$ 归一化为概率分布 $\gamma=q/c_j$。其第一块质量至少为 $1/3$。记 $\widehat\gamma(x)=\sum_t\gamma_t\exp(-2\pi ixt)$。在这第一块为峰值的核
+For good classes $j,e$ put $r=j/e\in[1/4,4]$. Normalize the sequence for $j$, namely $q$, to a probability distribution $\gamma=q/c_j$. Its first block has mass at least $1/3$. Write $\widehat\gamma(x)=\sum_t\gamma_t\exp(-2\pi ixt)$. The kernel with its peak on this first block,
 $$
  \Phi(t)=\tfrac14\left|\sum_{u=0}^{3}\exp(2\pi iu(t-1)/e)\right|^2
 $$
-非负，且在 $t=1$ 取值 4。因此其 $\gamma$ 平均至少为 $4/3$。展开时常数项为 1，其他系数的绝对值之和为 3。故至少一个 $k\in\{1,2,3\}$ 满足 $|\widehat\gamma(k/e)|\ge1/9$。
+is nonnegative and at $t=1$ equals four. Its average against $\gamma$ is therefore at least $4/3$. In its expansion the constant term is one and the absolute values of the other coefficients sum to three. Thus at least one $k\in\{1,2,3\}$ satisfies $|\widehat\gamma(k/e)|\ge1/9$.
 
-由模 $e$ 的均匀部分及 $e>3$，有 $|\widehat p(k/e)|\le b_e$，故 $|\widehat p^*(k/e)|\le b_e+9b_j$。另一方面由区间卷积公式，
+The uniform component modulo $e$ and $e>3$ give $|\widehat p(k/e)|\le b_e$, hence $|\widehat p^*(k/e)|\le b_e+9b_j$. On the other hand, the interval convolution formula gives
 $$
  |\widehat p^*(k/e)|=(1-b_j)\,|\widehat\gamma(k/e)|
  \frac{|\sin(\pi k r)|}{j|\sin(\pi k/e)|}.
 $$
-利用 $|\sin(\pi x)|\ge2\operatorname{dist}(x,\mathbb Z)$ 和 $j|\sin(\pi k/e)|\le\pi k r$，得到某个正整数 $l$ 满足
+Using $|\sin(\pi x)|\ge2\operatorname{dist}(x,\mathbb Z)$ and $j|\sin(\pi k/e)|\le\pi k r$ yields a positive integer $l$ satisfying
 $$
  |r-l/k|\le600(b_j+b_e). \tag{2}
 $$
-正性来自 $r\ge1/4$ 且误差小于 $1200\delta$。交换 $j,e$，有同样精度的 $1/r\approx l'/k'$，$1\le k'\le3$。两个近似分数的乘积与 1 相差小于 $1/9$，分母至多为 9，所以乘积必为 1。于是 (2) 中的最简分数来自固定集合
+Positivity follows from $r\ge1/4$ and error less than $1200\delta$. Exchange $j,e$ to get the same accuracy for $1/r\approx l'/k'$ with $1\le k'\le3$. The product of the approximating fractions differs from one by less than $1/9$ and has denominator at most nine, so it equals one. Thus the reduced fraction in (2) belongs to the fixed set
 $$
  \mathcal R=\{1/3,1/2,2/3,1,3/2,2,3\}.
 $$
-这个集合不同元素间距至少为 $1/6$，故近似比值唯一。
+Distinct elements of the set are separated by at least $1/6$, so the approximating ratio is unique.
 
-## 所有好类共同使用一组比例
+## One set of ratios for all good classes
 
-用 (2) 将 $j/s$ 对应到标签 $r_j\in\{1,3/2,2,3\}$。标签 $3/2$ 与 2 不可同时出现，否则相应两类的实际比接近 $4/3$，而由 (2) 还必须接近 $\mathcal R$，这两项误差之和小于 $1/6$。
+Use (2) to associate $j/s$ with a label $r_j\in\{1,3/2,2,3\}$. The label $3/2$ cannot occur together with two. Otherwise the ratio of the corresponding classes would be close to $4/3$ and, by (2), close to $\mathcal R$, with combined error less than $1/6$.
 
-还需排除标签 2 与 3 同时出现。设 $j/s$ 接近 3，$e/s$ 接近 2。对所有 $1\le t\le s$，合法弱模式 $(t,t,t)$ 给出 $p_t\ge (1-b_s)/(3s)$。取 $m=\lfloor s/100\rfloor\ge s/200$。由 $m<j$，对 $t\le m$ 有 $p^*_t\le c_j\gamma([1,m])$。将真价格的下界求和并用 $9b_j$ 的误差界，得到
+It remains to exclude coexistence of labels two and three. Suppose $j/s$ is near three and $e/s$ near two. For all $1\le t\le s$ the legal weak pattern $(t,t,t)$ gives $p_t\ge (1-b_s)/(3s)$. Put $m=\lfloor s/100\rfloor\ge s/200$. Since $m<j$, for $t\le m$ we have $p^*_t\le c_j\gamma([1,m])$. Sum the lower bounds for the actual prices and use the $9b_j$ error bound to obtain
 $$
  \gamma([1,m])\ge j\left(\frac{1-b_s}{3s}-\frac{9b_j}{m}\right)>0.99 ,
 $$
-最后一步用 $j/s\ge3-1200\delta$。由于 $m/e\le1/100$，有 $\Re\widehat\gamma(1/e)\ge0.99\cos(2\pi/100)-0.01>0.97$。此时 $1.49<j/e<1.51$，所以卷积公式在 $k=1$ 时给出 $|\widehat p^*(1/e)|>0.17$，与 $|\widehat p^*(1/e)|\le b_e+9b_j\le10\delta$ 矛盾。因而全部标签都属于定理中的同一个 $S$。
+The last step uses $j/s\ge3-1200\delta$. Since $m/e\le1/100$, we have $\Re\widehat\gamma(1/e)\ge0.99\cos(2\pi/100)-0.01>0.97$. Here $1.49<j/e<1.51$, so the convolution formula at $k=1$ yields $|\widehat p^*(1/e)|>0.17$, contradicting $|\widehat p^*(1/e)|\le b_e+9b_j\le10\delta$. Therefore all labels belong to the same $S$ from the theorem.
 
-## 按各期限自己的缺口计算误差
+## Weighting errors by the deficits of individual deadlines
 
-选择所有出现的类中缺口最小的 $j_*$，则 $b_{j_*}\le E/\rho\le2E$。它属于好类，但 $s$ 自身的缺口可能远大于 $E$，因此使用 $L=h j_*/r_{j_*}$ 作尺度。对每个好类 $j$，近似 $j/j_*$ 的唯一分数是 $r_j/r_{j_*}$。这是因为标签共属一个 $S$，该分数属于 $\mathcal R$，且由两者对 $s$ 的近似可知其误差小于 $0.001$。于是 (2) 以及 $0<d/h-j(d)<2$ 给出
+Among all classes present choose one of minimum deficit, $j_*$. Then $b_{j_*}\le E/\rho\le2E$. This class is good, but the deficit of $s$ itself may be much greater than $E$, so use scale $L=h j_*/r_{j_*}$. For every good class $j$ the unique fraction approximating $j/j_*$ is $r_j/r_{j_*}$. Indeed, both labels belong to one $S$, the fraction belongs to $\mathcal R$ and their approximations relative to $s$ give error less than $0.001$. Hence (2) and $0<d/h-j(d)<2$ give
 $$
  |d/L-r_j|\le1800(b_j+b_{j_*})+6/j_*.
 $$
-最后一个误差为 $O(1/\sqrt a)$，因为 $j_*\ge a/h-2$。对好类乘以 $1/d$ 求和，贡献为 $O(E+1/\sqrt a)$。坏类的总贡献至多是它们的密度之和，又至多为 $E/\delta$。得到 (1)。以上常数只用来说明界与输入无关，数值相当保守。
+The last error is $O(1/\sqrt a)$ since $j_*\ge a/h-2$. Multiply by $1/d$ and sum over good classes to obtain a contribution of $O(E+1/\sqrt a)$. The bad classes contribute at most their total density, which is at most $E/\delta$. This proves (1). The conservative numerical constants only make the independence from the input explicit.
 
-## 固定期限种数时的逐日误差
+## Error in days for a fixed number of distinct deadlines
 
-上面的价格分析只用到了加权缺口的上界和一个足够大的最短块期限。[逐日配额舍入](quota_rounding.md)提供另一组直接在实际日期上的价格，误差 $E=O(\sum_{d\text{ 出现}}1/d)\le O(q/a)$，其中 $q$ 为期限种数。此时重复证明，取 $j(d)=d$、$L=j_*/r_{j_*}$，最后没有取整块期限产生的 $6/j_*$ 项。对于固定 $q$，(1) 的右侧因此可以改为 $C'q/a$。若 $d_{\max}\le Ba$ 且每个期限类贡献至少 $\sigma>0$ 的密度，那么每个期限到同一集合 $LS$ 的实际误差都是 $O_{q,B,\sigma}(1)$ 天。
+The price analysis needed only an upper bound for the weighted deficit and a sufficiently large minimum block deadline. [Day-by-day quota rounding](quota_rounding.md) gives another set of prices directly on actual dates with error $E=O(\sum_{d\text{ present}}1/d)\le O(q/a)$, where $q$ counts distinct deadlines. Repeat the proof taking $j(d)=d$ and $L=j_*/r_{j_*}$. The final $6/j_*$ term from rounding the block deadline then disappears. For fixed $q$ the right side of (1) can thus be replaced by $C'q/a$. If $d_{\max}\le Ba$ and every class contributes density at least $\sigma>0$, the distance in days from each deadline to the same set $LS$ is $O_{q,B,\sigma}(1)$.

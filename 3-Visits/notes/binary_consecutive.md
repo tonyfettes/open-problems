@@ -1,26 +1,26 @@
-# 短期限固定，两个长期限相邻
+# A fixed short deadline and two consecutive long deadlines
 
-**定理。** 有 $m$ 项任务的期限为 $g$，其余 $c$ 项的期限在 $\{b,b+1\}$ 中任选，且 $4b\ge7g$。任意非负重数下，总密度至多为 1 就有 3-Visits 排程。特别地，这覆盖了 $2g$ 附近任一对相邻长期限，包括 $2m+c\ne2g$ 的情形。
+**Theorem.** Let $m$ tasks have deadline $g$ and let each of the remaining $c$ tasks have a deadline in $\{b,b+1\}$, where $4b\ge7g$. For arbitrary nonnegative multiplicities, total density at most one guarantees a 3-Visits schedule. This covers any consecutive pair of long deadlines near $2g$, including $2m+c\ne2g$.
 
-令 $r=g-m$。某组为空时用两期限定理即可。否则 $r>0$，且长任务的密度至多为 $r/g$。设
+Put $r=g-m$. If a group is empty, use the two-deadline theorem. Otherwise $r>0$, and long tasks contribute at most $r/g$ to the density. Set
 
 $$E=cg/r,\qquad B=\lfloor E\rfloor,\qquad \theta=E-B.$$
 
-若 $E\le b$，即使把所有长期限都收紧到 $b$，两组的总密度仍至多为 1，直接用[两期限的虚拟时钟](upper_deadline.md)。否则密度给出 $b<E\le b+1$。若 $E=b+1$ 则所有长任务都必须取 $b+1$，也已可排。以下 $B=b$、$0<\theta<1$。记 $p$ 为期限 $B+1$ 的项数，由
+If $E\le b$, tightening every long deadline to $b$ still leaves total density at most one. Apply the [two-deadline virtual clock](upper_deadline.md). Otherwise density gives $b<E\le b+1$. If $E=b+1$, all long tasks must have deadline $b+1$ and a schedule again exists. Henceforth write $B=b$ and $0<\theta<1$. Let $p$ count the tasks with deadline $B+1$. From
 
 $$\frac{c-p}{B}+\frac p{B+1}\le\frac cE$$
 
-得 $p\ge c\theta(B+1)/E>c\theta$。这把密度条件变成了一个整数名额：至少 $\lfloor c\theta\rfloor+1$ 项可以多等一天。
+we get $p\ge c\theta(B+1)/E>c\theta$. Thus density gives an integer quota: at least $\lfloor c\theta\rfloor+1$ tasks can wait an extra day.
 
-## 长任务等间距取整，短任务做满三次就退场
+## Evenly spaced rounding for long tasks and retirement of short tasks after three visits
 
-先给出也能处理非相邻期限的引理。假设
+First we give a lemma that also applies to nonconsecutive deadlines. Suppose
 
 $$c\le3r\le2c,\qquad 2c+3m\le2B.$$
 
-如果全部长期限都至少为 $B$，而当 $\theta>0$ 时其中至少有 $\lfloor c\theta\rfloor+1$ 项达到 $B+1$，则有合法排程。这里允许长期限任意大。
+If all long deadlines are at least $B$ and, whenever $\theta>0$, at least $\lfloor c\theta\rfloor+1$ of them reach $B+1$, then a legal schedule exists. Long deadlines may be arbitrarily large.
 
-取相位 $0\le\phi<1$。第 $i$ 个长任务时隙定在
+Choose a phase $0\le\phi<1$. Place long-task slot $i$ on day
 
 $$
 t_i=\begin{cases}
@@ -29,20 +29,20 @@ t_i=\begin{cases}
 \end{cases}
 $$
 
-前一式每增加 $r$ 个时隙恰好经过 $g$ 天。剩余的 $m$ 个模 $g$ 余数分别分给每项短任务，三轮过后全部退场。从第 $3g+1$ 天起，每天都能访问长任务。在这些时隙中把同一排列重复三遍，第 $i$ 项的三次访问日即 $t_i,t_{i+c},t_{i+2c}$，$1\le i\le c$。
+The first formula advances exactly $r$ slots in $g$ days. Assign the remaining $m$ residues modulo $g$ one per short task. They retire after three rounds. From day $3g+1$ onward, every day is available for long tasks. Repeat one permutation three times in those slots. The task of rank $i$ visits on days $t_i,t_{i+c},t_{i+2c}$ for $1\le i\le c$.
 
-首访至多为 $B+1$，而除 $i=c$ 外均至多为 $B$，因为 $g/r\ge1$。从第二访到第三访，所有第三访都在短任务退场之后。数列 $t_j-j$ 单调不减，所以间隔在 $i=1$ 时最大。如果 $1+c\le3r$，则 $t_{1+c}\ge1+B$，最大间隔不超过 $2c+3m-B\le B$。若 $1+c>3r$，第二访、第三访之间已经每天都可用，间隔等于 $c\le B$。
+Every first visit is by $B+1$, and all except $i=c$ are by $B$ since $g/r\ge1$. All third visits occur after the short tasks retire. The sequence $t_j-j$ is nondecreasing, so the second-to-third gap is largest at $i=1$. If $1+c\le3r$, then $t_{1+c}\ge1+B$ and the largest gap is at most $2c+3m-B\le B$. If $1+c>3r$, every day between the second and third visits is already available and the gap is $c\le B$.
 
-剩下第一次回访。若将第一种时隙公式无限延长，退场后的日期只会变迟。所有首访仍在前 $3r$ 个时隙中，所以无穷日历给出的第一次间隔是上界。这个间隔有如下分布：
+It remains to check the first return. Extending the first slot formula indefinitely only delays dates after retirement. All first visits are in the first $3r$ slots, so the infinite calendar upper-bounds the first return gap. That bound has the following distribution.
 
 $$\lfloor(i-1)g/r+\phi+E\rfloor-\lfloor(i-1)g/r+\phi\rfloor.$$
 
-当 $\phi$ 在 $[0,1)$ 均匀取值时，它以概率 $\theta$ 等于 $B+1$，其余时候等于 $B$。故存在同一个相位，使需要 $B+1$ 的第一次回访至多有 $\lfloor c\theta\rfloor$ 项。连同最后登场的一项，所有访问最多用去 $\lfloor c\theta\rfloor+1$ 个宽松名额。当 $\theta=0$，首访也都至迟在 $B$，无需额外名额。将宽松任务分配到需要它们的位置即得排程。实际选择相位时只须检查 $\phi=k/r$，$0\le k<r$。
+For $\phi$ uniform on $[0,1)$, the gap equals $B+1$ with probability $\theta$ and $B$ otherwise. Hence there is a common phase for which at most $\lfloor c\theta\rfloor$ first returns need the larger gap $B+1$. Including the last task to start, at most $\lfloor c\theta\rfloor+1$ relaxed quotas are needed. When $\theta=0$, every first visit is also by $B$ and no extra quota is needed. Assign the relaxed tasks to the positions requiring them. To choose a phase it suffices to check $\phi=k/r$ for $0\le k<r$.
 
-## 为什么适用于所有重数
+## Applicability to all multiplicities
 
-回到 $b<E<b+1$ 且 $4b\ge7g$ 的情形，此时 $c/r>7/4$。若 $m=1$，则 $b=\lfloor cg/(g-1)\rfloor\ge c$，故至多一个期限小于 $n-1=c$，已有[第二小期限定理](second_minimum.md)。若 $c\ge3r$，先把所有短任务轮转三次，再轮转长任务三次。最后一个长任务首访在 $3m+c\le E$，因而也不超过 $B$。余下 $m\ge2$ 且 $3r/2<c<3r$。由
+Return to $b<E<b+1$ and $4b\ge7g$, which imply $c/r>7/4$. If $m=1$, then $b=\lfloor cg/(g-1)\rfloor\ge c$, so at most one deadline is below $n-1=c$ and the [second-smallest-deadline theorem](second_minimum.md) applies. If $c\ge3r$, cycle through all short tasks three times, followed by three rounds of long tasks. The last long task starts by $3m+c\le E$, hence also by $B$. The remaining case has $m\ge2$ and $3r/2<c<3r$. From
 
 $$2E-(2c+3m)=m(2c/r-3)>1$$
 
-可得整数 $2c+3m-2B=2\theta-m(2c/r-3)<1$，即 $2c+3m\le2B$。引理可用，定理得证。[构造与逐任务复核](../scripts/check_binary_consecutive.py)
+we obtain the integer inequality $2c+3m-2B=2\theta-m(2c/r-3)<1$, hence $2c+3m\le2B$. The lemma applies, proving the theorem. [Construction and task-by-task verification](../scripts/check_binary_consecutive.py)

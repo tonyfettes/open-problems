@@ -1,39 +1,39 @@
-# 期限为 $2g,3g$ 时，最长一组可以怎样偏移
+# Perturbing the longest band when the other deadlines are $2g,3g$
 
-**定理。** 设有 $a$ 项期限恰为 $2g$ 的任务、$b$ 项期限恰为 $3g$ 的任务，其余 $c$ 项的期限在 $6g-1,6g,6g+1$ 中任选。对任何正整数 $g$ 和任意非负重数，只要总密度至多为 1，就有 3-Visits 排程。
+**Theorem.** Suppose $a$ tasks have deadline exactly $2g$, $b$ have deadline exactly $3g$, and the other $c$ have deadlines chosen from $6g-1,6g,6g+1$. For any positive integer $g$ and arbitrary nonnegative multiplicities, density at most one guarantees a 3-Visits schedule.
 
-设 $H=6g$、$R=H-3a-2b$。密度约束给出 $R\ge0$，且长组密度至多为 $R/H$。$c=0$ 直接用两期限排程；若 $a=0$ 或 $b=0$，分别应用[两倍期限构造](harmonic_off_count.md)或[三倍期限构造](ternary_harmonic_perturbations.md)。以下各组均非空，所以 $R<H$，从 $c/(H+1)\le R/H$ 得 $c\le R$。
+Set $H=6g$ and $R=H-3a-2b$. The density condition gives $R\ge0$, and the long group has density at most $R/H$. For $c=0$ use the two-deadline schedule. If $a=0$ or $b=0$ use the [double-period construction](harmonic_off_count.md) or the [triple-period construction](ternary_harmonic_perturbations.md), respectively. Assume all groups are nonempty. Then $R<H$, so $c/(H+1)\le R/H$ gives $c\le R$.
 
-先处理可以把前两组放入不相交子日历的情况，即 $\lceil a/2\rceil+\lceil b/3\rceil\le g$。把所有日期按模 $g$ 分成 $g$ 条子日历。每条给第一组的子日历可用模 2 的两个位置，每条给第二组的子日历可用模 3 的三个位置，将各任务分到这些位置上能保证它们的周期分别为 $2g,3g$。每 $H$ 天恰好还空出 $R$ 天。
+First suppose the first two groups fit in disjoint subcalendars, that is, $\lceil a/2\rceil+\lceil b/3\rceil\le g$. Split the days modulo $g$ into $g$ subcalendars. Each subcalendar given to group one has two phases modulo 2, and each given to group two has three phases modulo 3. Assigning tasks to these phases gives periods $2g,3g$ respectively, leaving exactly $R$ days free in each $H$ days.
 
-若 $c<R$，任何连续 $H-1$ 天都至少含 $R-1\ge c$ 个空位。让长组在空位上轮转，所有任务各留前三访即可。以下设 $c=R$。使第 1 天属于一个期限 $2g$ 的任务，必要时旋转周期。将长任务按期限递增顺序依次安排在首个周期的空位 $x_1<\cdots<x_c$。只有 $x_c=H$ 时末项才需要达到 $H$ 的期限，而若全体长期限都小于 $H$，它们的密度就会超过 $R/H$。因此全部首访及时。
+If $c<R$, any $H-1$ consecutive days contain at least $R-1\ge c$ free slots. Cycle through the long group in these slots, keeping the first three visits of every task. Now suppose $c=R$. Rotate the period if necessary so day 1 belongs to a task of deadline $2g$. Place the long tasks in increasing deadline order in the first period's free slots $x_1<\cdots<x_c$. Only when $x_c=H$ does the last task need deadline at least $H$, and if every long deadline were below $H$ their density would exceed $R/H$. Thus each task starts on time.
 
-第 $H$ 天之后，全部 $2g$ 任务已经第三访，每个 $3g$ 任务只需再用一天。按原相位保留第二组的第三访，将其他日期依次给长组轮转。下一周期第 1 格已经释放；原来的 $c$ 个空位也全都可用，因为 $x_1>1$，第 $j$ 个可用位置必严格早于 $x_j$。故每个长任务的第一次回访间隔至多为 $H-1$。此后每个长度为 $H-1$ 的窗口至少含 $H-1-b\ge c$ 个可用位置，后续间隔也合法。
+After day $H$ all $2g$ tasks have had their third visit and each $3g$ task needs only one more day. Keep the third visits of group two in their original phases and cycle through the long tasks on the remaining dates. Slot 1 of the next period has been released. The original $c$ free slots are still available, and since $x_1>1$ the $j$-th available position is strictly earlier than $x_j$. Thus each long task's first return gap is at most $H-1$. Thereafter every window of $H-1$ days contains at least $H-1-b\ge c$ available positions, so later gaps also meet the deadline.
 
-若两组子日历数之和超过 $g$，写 $a=2u+s$、$b=3v+t$，$0\le s\le1,0\le t\le2$。由 $3a+2b+c\le H$ 可知唯一可能是 $u+v=g-1$、$s=t=1$、$c=1$，于是这个长任务的期限至少为 $H$。给 $u$ 条子日历各分两个第一组任务，给 $v$ 条子日历各分三个第二组任务。剩余一条子日历内的三项期限至少为 $2,3,6$，显式排程为 `A A B A C B B C C`。这完成一天偏移的所有重数情形。
+If the two groups require more than $g$ subcalendars, write $a=2u+s$ and $b=3v+t$, with $0\le s\le1,0\le t\le2$. The inequality $3a+2b+c\le H$ leaves only $u+v=g-1$, $s=t=1$ and $c=1$, so this long task has deadline at least $H$. Give each of $u$ subcalendars two tasks of group one and each of $v$ subcalendars three tasks of group two. The three tasks in the last subcalendar have local deadlines at least $2,3,6$ and admit the explicit schedule `A A B A C B B C C`. This covers all counts for one-day offsets.
 
-## 宽度可随规模增长
+## Width growing with the scale
 
-更一般地，若 $a\ge2w$、$1\le w<g$，允许每个长期限 $e_i$ 在 $[H-w,H+w]$ 中任选，同样有排程。这里 $b,c$ 都可任意大或小。$w=1$ 已由上面的定理覆盖，以下设 $w\ge2$。两组子日历放不下时仍只有 $R\le1$，由 $c\le R(1+w/H)<2$，若 $c=1$ 其期限至少为 $H$，沿用上面的排法。无长任务时直接应用两期限定理。
+More generally, if $a\ge2w$ and $1\le w<g$, each long deadline $e_i$ may lie anywhere in $[H-w,H+w]$ and a schedule still exists. The counts $b,c$ are arbitrary. The theorem above covers $w=1$, so assume $w\ge2$. If the two groups do not fit in disjoint subcalendars we still have $R\le1$. Since $c\le R(1+w/H)<2$, if $c=1$ its deadline is at least $H$ and the previous schedule applies. With no long task apply the two-deadline theorem.
 
-在可以分配子日历且 $c>0$ 时，有 $R>0$。记 $f=\max(0,c-R)$、$u=w+f$、$v=w-f$。由 $c\le R(1+w/H)$ 得 $f\le Rw/H\le w$。我们让每 $H$ 天的开头 $u$ 天都属于第一组，末尾 $v$ 天属于前两组中的任意一组。
+Suppose disjoint subcalendars are available and $c>0$. Then $R>0$. Write $f=\max(0,c-R)$, $u=w+f$ and $v=w-f$. From $c\le R(1+w/H)$ we get $f\le Rw/H\le w$. In each $H$-day period we make the first $u$ days belong to group one and assign each of the last $v$ days to either of the first two groups.
 
-将模 $g$ 的子日历按首个出现日 $1,\ldots,g$ 排序。把末尾 $r=\lceil b/3\rceil$ 条给第二组，其余给第一组。先验证 $g-r\ge u$。当 $f=0$ 时，前两组放得下就给出 $g-r\ge\lceil a/2\rceil\ge w$。当 $f>0$ 时，由 $R\ge Hf/w>6f$ 和 $6r\le2b+4$ 得
+Order the subcalendars modulo $g$ by their first day $1,\ldots,g$. Give the last $r=\lceil b/3\rceil$ to group two and the rest to group one. First verify $g-r\ge u$. For $f=0$ the assumption that the groups fit gives $g-r\ge\lceil a/2\rceil\ge w$. For $f>0$, the bounds $R\ge Hf/w>6f$ and $6r\le2b+4$ give
 $$
 6(g-r)\ge 3a+R-4>6(w+f)-4.
 $$
-因为 $g-r$ 为整数，仍有 $g-r\ge u$。因此开头 $u$ 天都落在第一组的子日历上。
+Since $g-r$ is an integer, we again have $g-r\ge u$. Thus the first $u$ days belong to group-one subcalendars.
 
-在第一组的子日历中，先为开头 $u$ 天和落在本组的末尾日期各分配一项任务，需要的任务数至多 $u+v=2w\le a$。即使开头和结尾落在同一条子日历，它们在六轮中的轮次分别为 0 和 5，使用不同的模 2 位置。再把其余第一组任务分配到未占用的位置，总容量 $2(g-r)\ge a$。在第二组的子日历中，落在末尾 $v$ 天的日期来自不同子日历，至多 $r\le b$ 个。先让任务占住各自的模 3 位置，再填其余位置，总容量 $3r\ge b$。这样既保住了首尾所需的日期，又维持了每个任务的周期。
+In group-one subcalendars first assign a task to each of the first $u$ days and to each final day falling in this group. This takes at most $u+v=2w\le a$ tasks. Even if the beginning and end meet the same subcalendar they occupy rounds 0 and 5 of six and use different phases modulo 2. Assign the remaining group-one tasks to vacant phases. The total capacity of these subcalendars is $2(g-r)\ge a$. In group-two subcalendars the dates among the final $v$ days lie in distinct subcalendars, at most $r\le b$ in number. Occupy their phases modulo 3 first, then fill the remaining phases, with total capacity $3r\ge b$. This secures the required initial and final days and preserves each task's period.
 
-取第一周期中最早 $c_0=\min(c,R)$ 个空位 $x_1<\cdots<x_{c_0}$，依次给按期限递增的长任务。若 $f=0$，因末尾 $w$ 天已占用，全部首访至迟在 $H-w$。若 $f>0$，则 $c_0=R$。对 $0\le s<R$，末尾 $v$ 天已占用给出 $x_{R-s}\le H-w+f-s$。当 $s\ge f$ 时它不超过 $H-w$。当 $s<f$ 时，由排序和长组的密度上界有 $i/e_i\le R/H$，从而
+Take the earliest $c_0=\min(c,R)$ free slots $x_1<\cdots<x_{c_0}$ of the first period and assign them to the long tasks in increasing deadline order. If $f=0$, the final $w$ days are occupied, so these first visits are by $H-w$. If $f>0$ then $c_0=R$. For $0\le s<R$ the final $v$ occupied days give $x_{R-s}\le H-w+f-s$. For $s\ge f$ this is at most $H-w$. For $s<f$, sorting and the long-class density bound give $i/e_i\le R/H$, hence
 $$
 e_{R-s}\ge H-sH/R\ge H-sw/f\ge H-w+f-s.
 $$
-其中最后一步使用 $s\le f\le w$。首个周期的全部长任务都能及时首访。剩余 $f$ 项首访用第 $H+1,\ldots,H+f$ 天，这些位置已由第一组释放。由 $e_{R+j}\ge H(R+j)/R\ge H+j$，这些首访也都及时。
+where the last step uses $s\le f\le w$. Thus all long tasks starting in the first period start on time. Schedule the first visits of the remaining $f$ tasks on days $H+1,\ldots,H+f$, released by group one. Since $e_{R+j}\ge H(R+j)/R\ge H+j$, these starts are timely as well.
 
-继续在可用日期上依原顺序轮转。在第二周期中，位置 $1,\ldots,u$ 和第一周期选用的全部 $x_j$ 都可用。对 $j\le c_0$，位置 $x_j-w$ 以前（含当格）至少有 $j+f$ 个可用位置。若 $x_j-w<u$，这是因为前面全为空位且 $x_j\ge u+j$。若 $x_j-w\ge u$，最初的 $u$ 格都可用，又有至少 $\max(0,j-w)$ 个来自原来 $x$ 列表的可用位置。故在支付后 $f$ 项首访之后，第 $j$ 项在下一周期至迟于 $x_j-w$ 回访，第一次间隔至多为 $H-w$。第 $H$ 天之后任何长 $H-w$ 的窗口中最多含 $b$ 个第二组访问，且
+Continue in cyclic order on available dates. In period two, positions $1,\ldots,u$ and all $x_j$ chosen in period one are available. For $j\le c_0$ there are at least $j+f$ available positions through $x_j-w$ inclusive. If $x_j-w<u$, this follows because the preceding cells are free and $x_j\ge u+j$. If $x_j-w\ge u$, all first $u$ cells are available, together with at least $\max(0,j-w)$ available cells from the original $x$ list. Thus after the $f$ late first visits, task $j$ returns in the next period by $x_j-w$, for a first gap of at most $H-w$. After day $H$ any window of length $H-w$ contains at most $b$ visits from group two, and
 $$
  H-w-b-c\ge3a+b-w-f\ge0.
 $$
-因此这些窗口足以覆盖长组的整轮访问，也包括在第二周期开头才登场的任务。[逐日构造与复核](../scripts/check_three_harmonic_tiers.py)
+Thus each such window can hold a full round of the long group, including tasks that started in period two. [Day-by-day construction and check](../scripts/check_three_harmonic_tiers.py)

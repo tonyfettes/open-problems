@@ -1,6 +1,6 @@
-# 有界期限偏移的三轮构造
+# Three rounds with bounded deadline offsets
 
-设 $n$ 个任务的期限为 $d_i=n+s_i$，且 $|s_i|\le W$，其中 $W\ge1$ 是整数。记
+Let $n$ tasks have deadlines $d_i=n+s_i$ with $|s_i|\le W$, where $W\ge1$ is an integer. Put
 
 $$
 K=\sum_i s_i,\qquad
@@ -8,13 +8,13 @@ R=\frac{W(W+1)}2,\qquad T=(W-1)R,\qquad
 C(W)=W^2+R^2+(2W+1)T+1.
 $$
 
-**定理。** 如果 $K\ge C(W)$，则存在一个 3-Visits 排程。可以使用三个长度为 $n$ 的轮次，每一轮都恰好访问所有任务一次。给定期限后可在 $O(n+W^2)$ 时间内构造。
+**Theorem.** If $K\ge C(W)$, a 3-Visits schedule exists. It can consist of three rounds of length $n$, each visiting every task exactly once. Given the deadlines, the schedule takes $O(n+W^2)$ time to construct.
 
-相邻两轮之间，偏移为 $-q$ 的任务在下一轮的名次至少需要提前 $q$ 格，偏移为 $s>0$ 的任务则最多可以推迟 $s$ 格。
+Between consecutive rounds a task of offset $-q$ must move forward at least $q$ positions, while a task of offset $s>0$ can move back by up to $s$ positions.
 
-## 将相同的交换连续使用
+## Repeating the same exchange in succession
 
-同时考虑 $k$ 个大小为 $q$ 的有序列表 $D_1,\ldots,D_k$ 和 $k$ 个大小为 $s$ 的有序列表 $N_1,\ldots,N_k$。每个 $D_j$ 中的任务偏移为 $+s$，每个 $N_j$ 中的任务偏移为 $-q$。再选 $q$ 个偏移为 $+s$ 的任务，组成列表 $D_0$。在三轮的相同区段排成
+Take $k$ ordered lists of size $q$ called $D_1,\ldots,D_k$ and $k$ ordered lists of size $s$ called $N_1,\ldots,N_k$. Each task in $D_j$ has offset $+s$ and each in $N_j$ has offset $-q$. Select another $q$ tasks with offset $+s$ as list $D_0$. In the same segment of the three rounds use
 
 $$
 \begin{aligned}
@@ -24,29 +24,29 @@ $$
 \end{aligned}
 $$
 
-每个 $N_j$ 两次都提前 $q$ 格。每个 $D_j$ 每次要么保持名次，要么推迟 $s$ 格。无论 $k$ 有多大，只需要一份 $D_0$。三行等长，所以不同区段可以逐段拼接。
+Each $N_j$ moves earlier by $q$ positions twice. Each $D_j$ either stays at its rank or moves later by $s$ per step. Regardless of $k$, only one copy of $D_0$ is required. The rows have equal length, so the segments can be concatenated.
 
-对于剩下的单个偏移为 $-q$ 的任务 $X$，只要选两组各含 $q$ 个**任意正偏移**任务的列表 $P,Q$，就可以用三行 $PQX,PXQ,XPQ$。$X$ 每次提前 $q$ 格，其余任务最多推迟一格。
+For a single remaining task of offset $-q$ called $X$, take two lists each containing $q$ tasks of **any positive offset**, denoted $P,Q$, and use rows $PQX,PXQ,XPQ$. Task $X$ moves earlier by $q$ each step and the others move later by at most one.
 
-## 如何分配各个期限类型
+## Allocating the deadline types
 
-1. 预留 $W$ 个正偏移任务，用作三轮相同的最后 $W$ 项。因为 $K\ge C(W)>W^2$，正偏移的任务数足够。这至多扣除 $W^2$ 单位正偏移。
-2. 对每种正偏移 $s$，在余下该类任务中预留至多 $R$ 个，若不足 $R$ 个则全部预留。这些任务供各区段的 $D_0$ 使用，扣除的正偏移总量至多 $R\sum_{s=1}^W s=R^2$。
-3. 对每对 $q,s$ 在余下的任务中尽量取出若干份“$q$ 个 $+s$ 与 $s$ 个 $-q$”，将同一对的所有份放进一个区段。若确实形成了区段，则第 2 步必已为该 $s$ 预留整整 $R$ 个任务，因为预留后仍有 $+s$ 任务供分配。该 $s$ 的各区段所需 $D_0$ 总长至多 $\sum_{q=1}^W q=R$。若该类起初太小，预留后一个也不剩，它就不会产生区段。
-4. 设完成上一步后，尚未使用且不在预留中的正偏移总量为 $P$，负偏移绝对值总量为 $D$。第 3 步每次花掉的正、负总量相同，故
+1. Reserve $W$ positive-offset tasks for the last $W$ positions of all three rounds. There are enough because $K\ge C(W)>W^2$. This removes at most $W^2$ units of positive offset.
+2. For each positive offset $s$, reserve up to $R$ remaining tasks of that type, taking all if fewer than $R$ remain. These supply the $D_0$ lists for the segments and cost at most $R\sum_{s=1}^W s=R^2$ total positive offset.
+3. For each pair $q,s$ extract as many batches as possible of $q$ tasks with offset $+s$ and $s$ with offset $-q$. Combine all batches for a given pair into one segment. If a segment exists, step 2 reserved for that $s$ the full $R$ tasks since some $+s$ tasks remained for allocation. Across all segments for a given $s$ the total length of $D_0$ is at most $\sum_{q=1}^W q=R$. A type too small to leave any tasks after reservation produces no segment.
+4. After that step let the unused, unreserved total positive offset be $P$ and total absolute negative offset $D$. Each batch in step 3 uses equal totals on the two sides, so
 
    $$
    P-D\ \ge\ K-W^2-R^2\ \ge\ (2W+1)T+1.
    $$
 
-   若还有某种偏移 $-q$ 剩下至少 $W$ 个任务，则不可能有某种 $+s$ 还剩至少 $q$ 个，否则第 3 步还能取出一份。由剩余数只会减少，每对类型只处理一次便保证了这个性质。因此各个正偏移类型都只剩至多 $W-1$ 个，推出 $P\le(W-1)R=T$，矛盾。可见各个负偏移类型均剩至多 $W-1$ 个，故 $D\le T$。
-5. 由于 $P\ge D+(2W+1)T+1\ge 2WD$，尚未使用且不在预留中的正偏移任务至少有 $2D$ 个，足以按上面的 $PQX$ 构造处理每个剩余短任务。其他任务保持名次，最后放入第 1 步的 $W$ 个预留任务。
+   If some offset $-q$ still had at least $W$ tasks, no positive type $+s$ could still have at least $q$ tasks, or step 3 could extract another batch. Remaining counts only decrease, so one pass per pair guarantees this property. Thus every positive type would have at most $W-1$ tasks, giving $P\le(W-1)R=T$, a contradiction. Every negative type therefore has at most $W-1$ tasks left and $D\le T$.
+5. Since $P\ge D+(2W+1)T+1\ge 2WD$, at least $2D$ unreserved positive-offset tasks are still unused, enough to handle every remaining short task by the $PQX$ construction. Fix the ranks of other tasks and put the $W$ tasks reserved in step 1 at the end.
 
-所有负偏移任务在首轮都出现在最后 $W$ 格之前，所以首访日最多为 $n-W\le d_i$。其余任务首访最多为 $n$。相邻回访的间隔由各区段内的名次变化保证。构造只遍历 $W^2$ 对类型，对每个任务做常数次出入列表操作。
+All negative-offset tasks occur before the last $W$ cells of round one, so their first visit is by $n-W\le d_i$. The others start by $n$. Rank changes within the segments bound the successive gaps. The construction traverses $W^2$ type pairs and performs a constant number of list insertions and removals per task.
 
-## 与单位密度的关系
+## Relation to unit density
 
-由恒等式
+The identity
 
 $$
 \rho
@@ -54,6 +54,6 @@ $$
  +\frac1{n^2}\sum_i\frac{s_i^2}{n+s_i}
 $$
 
-可见 $\rho\le 1-C(W)/n^2$ 足以保证 $K\ge C(W)$。因此在固定 $W$ 时，这个结论覆盖与 1 的差距只有 $O_W(n^{-2})$ 的密度。若恰有 $\rho=1$，则 $K=\sum_i s_i^2/(n+s_i)$。在 $W$ 固定且 $n$ 足够大时，这个数至多约为 $W^2$，所以定理仍然留下了单位密度处的小总偏移情形。
+shows that $\rho\le 1-C(W)/n^2$ suffices for $K\ge C(W)$. Thus for fixed $W$ this result covers densities within $O_W(n^{-2})$ of one from below at the stated bound. At $\rho=1$, however, $K=\sum_i s_i^2/(n+s_i)$. For fixed $W$ and sufficiently large $n$, this is at most about $W^2$, so the theorem leaves open the small-total-offset case at unit density.
 
-**复核。** 运行 [check_width_packets.py](../scripts/check_width_packets.py) 可对 $1\le W\le8$ 的固定种子混合重数样本，以及 $W=2$ 的一组枚举样本生成完整排程，逐日复核首访、相邻间隔和三轮的任务重数，共 1,536 个实例。
+**Verification.** Run [check_width_packets.py](../scripts/check_width_packets.py) to generate complete schedules for fixed-seed mixed-multiplicity samples with $1\le W\le8$ and an enumerated sample for $W=2$. Across 1,536 instances it checks first visits, successive gaps and round multiplicities day by day.

@@ -1,19 +1,19 @@
-# 两种标准期限加一种任意期限
+# Two standard deadlines and one arbitrary deadline
 
-设两组普通任务的期限是 $pg,qg$，重数为 $m,n$。另有 $k$ 个任务使用同一例外期限 $e$。下面均假设总密度至多为一。
+Two groups of ordinary tasks have deadlines $pg,qg$ and multiplicities $m,n$. A further $k$ tasks share an exceptional deadline $e$. Assume total density at most one throughout.
 
-## 在慢任务的相位中留下等距空位
+## Reserving evenly spaced slots among slow-task phases
 
-先考虑期限为 $d,f=qd$ 的整倍数情形。取 $J=\lceil fk/e\rceil$，若 $J\le d-m$，则全体任务甚至有无限排程。具体地，在每个长度为 $f$ 的周期中将第 $\lceil jf/J\rceil$ 天留给例外任务，$j=1,\ldots,J$，让 $k$ 个例外标签依次轮转。把公式延续到所有正整数 $j$ 可知，每个标签的首访及回访间隔都至多为 $\lceil kf/J\rceil\le e$。这 $J$ 个相位至多占用 $J$ 个模 $d$ 余数，故可从其余余数中取 $m$ 个各给一个期限 $d$ 的任务。每个这样的余数占用 $q$ 个模 $f$ 相位。密度给出 $J\le f-qm-n$，因右侧是整数。因此剩余相位足够给 $n$ 个期限 $f$ 的任务各选一个。尤其当 $m/d,n/f$ 有正下界、例外类的密度 $k/e$ 趋于零且 $d$ 增大时，条件 $J\le d-m$ 最终自动成立（$q$ 固定）。
+First consider integer-multiple deadlines $d,f=qd$. Let $J=\lceil fk/e\rceil$. If $J\le d-m$, all tasks even admit an infinite schedule. In each period of length $f$ reserve day $\lceil jf/J\rceil$ for the exceptions, for $j=1,\ldots,J$, and cycle through the $k$ exceptional labels. Extending the formula to every positive integer $j$ shows that every first wait and return gap is at most $\lceil kf/J\rceil\le e$. The $J$ phases occupy at most $J$ residues modulo $d$. Choose $m$ other residues, one per task of deadline $d$. Each such residue occupies $q$ phases modulo $f$. The density bound gives $J\le f-qm-n$ because the right side is integral. Enough phases remain for the $n$ tasks of deadline $f$ to receive one each. In particular, if $m/d,n/f$ are bounded below by positive constants, the exceptional density $k/e$ tends to zero and $d$ grows, then $J\le d-m$ eventually holds automatically for fixed $q$.
 
-再考虑一般的 $p,q$。令 $J=\lceil qgk/e\rceil$，以下三个条件保证无限排程：
+For general $p,q$, let $J=\lceil qgk/e\rceil$. The following three conditions guarantee an infinite schedule.
 
 $$
 J<g,\qquad n\ge(q-1)J,\qquad m/p+(n+J)/q\le g. \tag{1}
 $$
 
-仍在模 $qg$ 的相位中给例外类预留 $J$ 个均匀分布的位置。设这些位置实际占用 $t\le J$ 个模 $g$ 余数。在这 $t$ 条子日历的 $qt$ 个相位中，每个未预留相位给一个期限为 $qg$ 的任务。为此需要 $qt-J\le(q-1)J$ 个标签。删除这 $t$ 条子日历后，剩下 $g-t$ 条。对其余两个类别，在压紧的日历上按期限 $p(g-t),q(g-t)$ 排两类虚拟时钟；密度至多为一恰由 (1) 最后一式给出。每 $g-t$ 个虚拟日期嵌入原日历后恰好跨过一个 $g$ 天周期，同一任务首访与间隔在嵌入后都满足其原期限。交换两类可得对称条件。[两类虚拟时钟](upper_deadline.md)
+Again reserve $J$ evenly spaced positions among the phases modulo $qg$ for the exceptional class. Suppose these positions occupy $t\le J$ residues modulo $g$. Among the $qt$ phases of those $t$ subcalendars, give each unreserved phase to a task of deadline $qg$. This needs $qt-J\le(q-1)J$ labels. Removing those $t$ subcalendars leaves $g-t$. Schedule the two remaining classes on the compacted calendar using virtual clocks with deadlines $p(g-t),q(g-t)$. The final condition of (1) gives density at most one. Advancing by $g-t$ virtual days advances the embedded date by one full $g$-day period, so first visits and gaps satisfy the original deadlines. Exchanging the classes gives a symmetric condition. [Two virtual clocks](upper_deadline.md)
 
-例如 $p=2,q=3$ 时，记 $R=6g-3m-2n$。在 $3g$ 类中预留的密度条件是 $2\lceil3gk/e\rceil\le R$，而在 $2g$ 类中预留需要 $3\lceil2gk/e\rceil\le R$。原密度只给出 $6gk/e\le R$，前两式并非自动推论。例如 $R=1$ 时两式都不成立。这些条件是上述无限相位排程的充分条件。
+For example, when $p=2,q=3$, let $R=6g-3m-2n$. Reserving phases in the $3g$ class requires $2\lceil3gk/e\rceil\le R$, whereas reserving in the $2g$ class requires $3\lceil2gk/e\rceil\le R$. The original density condition only gives $6gk/e\le R$ and need not imply either requirement. For example both fail for $R=1$. These are sufficient conditions for the infinite phase schedules above.
 
-[构造与独立逐日核验](../scripts/check_two_three_exchange.py)同时包含两种相位构造及[退休后插入长任务](two_clock_absorption.md)的检查。运行该程序分别逐日复核了 916 个一般相位排程、505 个整倍数相位排程，以及 529 个退休后插入的排程。
+The [construction and independent day-by-day verifier](../scripts/check_two_three_exchange.py) checks both phase constructions and [insertion of long tasks after retirement](two_clock_absorption.md). Running it verified 916 general phase schedules, 505 integer-multiple phase schedules, and 529 schedules using insertion after retirement.

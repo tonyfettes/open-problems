@@ -1,36 +1,36 @@
-# 2-Visits 的密度 1 定理
+# The density-one theorem for 2-Visits
 
-**定理。** 给定任意 $n$ 个正整数期限 $d_1,\ldots,d_n$，若
+**Theorem.** Given any $n$ positive integer deadlines $d_1,\ldots,d_n$, if
 $$
 \rho=\sum_{i=1}^n\frac1{d_i}\le1,
 $$
-则可把 $1,\ldots,2n$ 这 $2n$ 天分给各任务，每项恰得两天 $a_i<b_i$，满足 $a_i\le d_i$ 和 $b_i-a_i\le d_i$。下述证明给出多项式时间构造。常数 1 最优。对任意 $n\ge2$，若 $n$ 项期限均为 $n-1$，首次访问需要在前 $n-1$ 天内完成，密度为 $n/(n-1)\to1$。
+then the $2n$ days $1,\ldots,2n$ can be allocated to the tasks so that each receives exactly two days $a_i<b_i$ satisfying $a_i\le d_i$ and $b_i-a_i\le d_i$. The proof below gives a polynomial-time construction. The constant 1 is optimal. For every $n\ge2$, if $n$ tasks all have deadline $n-1$, all their first visits must fit in the first $n-1$ days, and their density is $n/(n-1)\to1$.
 
-Kanellopoulos 等给出了任意期限种数的 $\sqrt2-1/2$ 保证，并在结尾提出能否达到 1。以下沿用其规范预留日，在每个连续段内重新分配期限，再把所有任务放回同一个日历。[ICALP 2026，第 2.2.1、5.2、8 节](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
+Kanellopoulos et al. established a guarantee of $\sqrt2-1/2$ for any number of distinct deadlines and asked in their conclusion whether 1 is attainable. We use their canonical reserved days, reassign deadlines within each consecutive block, and then place all tasks on a single calendar. [ICALP 2026, Sections 2.2.1, 5.2, and 8](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.122/LIPIcs.ICALP.2026.122.html)
 
-一般可排性与阈值最优性均已在 Agda 中证明。形式化用公共分母的整数权重表示密度，沿用下述分段构造。读者可从 `density-one` 进入证明，或先看 `Schedule` 对日期的要求。[Agda 定理](agda/TwoVisits.agda) · [排程定义](agda/TwoVisits/Model.agda) · [类型检查命令](README.md#复现)
+General schedulability and optimality of the threshold have both been proved in Agda. The formalization represents density by integer weights with a common denominator and follows the block construction below. Start with `density-one` for the proof or `Schedule` for the conditions on the dates. [Agda theorem](agda/TwoVisits.agda) · [Schedule definition](agda/TwoVisits/Model.agda) · [Type-checking command](README.md#reproduction)
 
-## 1. 怎样给第二个日期留足空位
+## 1. Leaving enough room for the second date
 
-将期限递增排列。若 $d_n\ge2n-1$，可把该任务放在 $2n-1,2n$，其余任务递归处理，剩余密度仍至多为 1。重复至无任务，或剩余最大期限至多为 $2n-2$。以下用 $n$ 表示剩余任务数。
+Sort the deadlines in increasing order. If $d_n\ge2n-1$, place that task on $2n-1,2n$ and recurse on the remaining tasks, whose density is still at most 1. Repeat until there are no tasks left or the largest remaining deadline is at most $2n-2$. In what follows, $n$ denotes the remaining number of tasks.
 
-从右往左选预留日 $p_{n+1}=2n+1$、$p_i=\min(d_i,p_{i+1}-1)$。前 $i$ 个期限贡献至少 $i/d_i$ 的密度，故 $d_i\ge i$，倒推得到 $p_i\ge i$。这给出 $n$ 个严格递增的预留日，余下 $n$ 天称为空位。我们要给每个预留日 $p$ 分派一个任务，且其期限 $d(p)\ge p$。该任务的另一次访问可用任何不晚于 $p+d(p)$ 的空位 $t$。即使 $t<p$ 也成立，因为此时两个日期都不晚于 $d(p)$。
+Choose the reserved days from right to left by $p_{n+1}=2n+1$ and $p_i=\min(d_i,p_{i+1}-1)$. The first $i$ deadlines contribute density at least $i/d_i$, so $d_i\ge i$, and backward induction gives $p_i\ge i$. This yields $n$ strictly increasing reserved days. Call the remaining $n$ days slots. Each reserved day $p$ must receive a task whose deadline satisfies $d(p)\ge p$. Its other visit may use any slot $t$ no later than $p+d(p)$. This also works when $t<p$, since both dates are then no later than $d(p)$.
 
-记 $A(u)$ 为不晚于 $u$ 的预留日数，$L(u)$ 为满足 $p+d(p)\le u$ 的任务数。只要对每个整数日期 $0\le u\le2n$ 有
+Let $A(u)$ count the reserved days no later than $u$, and let $L(u)$ count the tasks satisfying $p+d(p)\le u$. If, for every integer date $0\le u\le2n$,
 $$
 A(u)+L(u)\le u, \tag{1}
 $$
-就能把任务按 $p+d(p)$ 从小到大排序，依次发给它们从小到大的空位。若第 $j$ 个截止日为 $u\le2n$，则截至当天的空位数为 $u-A(u)\ge L(u)\ge j$，所以第 $j$ 个空位及时。截止日在 $2n$ 之后的任务可使用剩下的空位。
+then we can sort the tasks by increasing $p+d(p)$ and assign them the slots in increasing order. If the $j$-th due date is $u\le2n$, the number of slots available by then is $u-A(u)\ge L(u)\ge j$, so the $j$-th slot is on time. Tasks due after $2n$ may use the remaining slots.
 
-## 2. 每一段控制自己的份额
+## 2. Bounding each block's share
 
-把预留日分成极大连续段。一段的末日记为 $D$，长度为 $m$，置 $H=D-m$，则该段的预留日为 $H+1,\ldots,D$。将该段原来对应的任务在段内重新编号为 $1,\ldots,m$。其期限满足
+Partition the reserved days into maximal consecutive blocks. For a block ending on $D$ with length $m$, set $H=D-m$. Its reserved days are $H+1,\ldots,D$. Renumber the tasks originally associated with this block as $1,\ldots,m$. Their deadlines satisfy
 $$
 H+i\le d_i\le D,\qquad d_m=D .
 $$
-事实上，若段后有空位，段末的预留日一定由该任务自身期限决定。最后一段也满足 $p_n=d_n$。于是段内密度 $\alpha=\sum_{i=1}^m1/d_i$ 满足 $m/D\le\alpha\le1$。
+Indeed, if a slot follows the block, its last reserved day must be determined by the corresponding task's own deadline. The last block also satisfies $p_n=d_n$. Hence the block density $\alpha=\sum_{i=1}^m1/d_i$ satisfies $m/D\le\alpha\le1$.
 
-用 $A_B,L_B$ 表示这一段对 $A,L$ 的贡献。我们将证明对每个整数 $u\ge0$，
+Write $A_B,L_B$ for this block's contribution to $A,L$. We shall show that for every integer $u\ge0$,
 $$
 A_B(u)+L_B(u)\le
 \begin{cases}
@@ -38,63 +38,63 @@ A_B(u)+L_B(u)\le
 \lceil\alpha u\rceil,&2m>D.
 \end{cases} \tag{2}
 $$
-这是按密度分配日历容量的好处。每个 $2m>D$ 的段都消耗超过 $1/2$ 的密度，所以全实例至多有一个这样的段。其余段的上界都可以向下取整。整数与上取整相加，再用单调性，就有
+This lets us allocate calendar capacity in proportion to density. Every block with $2m>D$ consumes more than $1/2$ of the density, so there is at most one such block. We may round the bounds for all other blocks down. Adding an integer to a ceiling and using monotonicity gives
 $$
 \sum_B(A_B(u)+L_B(u))\le\left\lceil u\sum_B\alpha_B\right\rceil
 =\lceil \rho u\rceil\le u .
 $$
-最后一步使用 $u$ 是整数。若此前删除过尾部任务，此处的 $\rho$ 指剩余密度。以下只需证明 (2)。
+The last step uses the integrality of $u$. If trailing tasks were removed earlier, $\rho$ here denotes the remaining density. It remains to prove (2).
 
-## 3. 长度至多为末日一半的段
+## 3. Blocks of length at most half their final day
 
-将各任务按序分给预留日即可。因为预留日占前 $D$ 天的最后 $m$ 天，对于 $0\le u\le D$ 有
+Assign the tasks to the reserved days in order. The reserved days occupy the last $m$ of the first $D$ days, so for $0\le u\le D$,
 $$
 A_B(u)=\max(0,u-H)\le(m/D)u. \tag{3}
 $$
-每个截止日至少是其预留日的两倍，而第一个预留日 $H+1>D/2$，故在 $D$ 日之前及当天均无任务截止。设第 $i$ 小的截止日为 $c_i$。将逐项下界 $p+d(p)\ge2p$ 排序后，仍有 $c_i\ge2(H+i)$。于是
+Each due date is at least twice its reserved day, and the first reserved day satisfies $H+1>D/2$. Thus no task is due on or before day $D$. Let the $i$-th smallest due date be $c_i$. Sorting the componentwise lower bounds $p+d(p)\ge2p$ preserves $c_i\ge2(H+i)$. Hence
 $$
 \frac mD c_i-(m+i)\ \ge\ \frac{(m-i)(D-2m)}D\ \ge\ 0 .
 $$
-在 $D$ 日之后，每当已有 $i$ 个任务截止，当前日期至少为 $c_i$。此时总数 $m+i$ 也至多是当前日期乘 $m/D$。由 $\alpha\ge m/D$ 和计数的整数性得到 (2) 的第一行。
+After day $D$, whenever $i$ tasks are already due, the current date is at least $c_i$. The total $m+i$ is therefore at most the current date times $m/D$. From $\alpha\ge m/D$ and integrality of the counts we obtain the first line of (2).
 
-## 4. 长度超过末日一半的段
+## 4. Blocks of length greater than half their final day
 
-把该段的期限写成 $d_i=D-g_i$，其中缺口 $g_1\ge\cdots\ge g_m=0$。有
+Write the deadlines in the block as $d_i=D-g_i$, with deficits $g_1\ge\cdots\ge g_m=0$. We have
 $$
 \beta=\alpha D-m=\sum_{j=1}^m\frac{g_j}{d_j}\ge0 .
 $$
-先想象每个任务的期限都是 $D$。第 $p$ 行改领缺口 $g$ 后，在 $u=D+v$ 这天多计入一个已截止任务，恰好发生在整数 $v$ 属于区间 $[p-g,p)$ 时。原先已有 $A_B(v)$ 个任务截止，其中约定 $A_B(v)=0$ 对所有 $v<0$ 成立。目标是控制有几个这样的区间能覆盖同一天。
+First imagine that all tasks have deadline $D$. Assigning deficit $g$ to row $p$ makes one additional task due by day $u=D+v$ exactly when the integer $v$ belongs to $[p-g,p)$. Originally $A_B(v)$ tasks were due, using the convention $A_B(v)=0$ for every $v<0$. We need to bound the number of these intervals covering the same day.
 
-若 $\beta=0$，则所有期限均为 $D$ 且 $\alpha=m/D$。在 $u\le D$ 用 (3)，在 $D\le u\le2D$ 用 $m+A_B(u-D)\le(m/D)u$，在 $u\ge2D$ 用 $2m\le(m/D)u$ 即可。以下设 $\beta>0$。
+If $\beta=0$, all deadlines equal $D$ and $\alpha=m/D$. Use (3) for $u\le D$, $m+A_B(u-D)\le(m/D)u$ for $D\le u\le2D$, and $2m\le(m/D)u$ for $u\ge2D$. Henceforth assume $\beta>0$.
 
-**先分配大缺口。** 把 $g_i>\beta/\alpha$ 的任务依次分派，它们是排序后的一个前缀。令
+**Assign the large deficits first.** Assign the tasks with $g_i>\beta/\alpha$ in order. They form a prefix of the sorted list. Set
 $$
 S_i=\sum_{j=1}^i g_j,\qquad e_i=\left\lceil S_i/\beta\right\rceil,\qquad
 p'_i=\max(H+i,e_i).
 $$
-这总能选到合法预留日。因为 $d_j\le d_i$ 对 $j\le i$ 成立，所以 $S_i/d_i\le\sum_{j\le i}g_j/d_j\le\beta$，即 $e_i\le d_i$。又因各大缺口的 $g_i/\beta>1/\alpha\ge1$，整数 $e_i$ 严格递增且 $e_i\ge i/\alpha$。因此 $p'_i$ 严格递增，落在 $[H+1,d_i]$ 内。剩余任务按期限递增领取剩余的预留日。若前面已分派 $h$ 个大缺口，对任一剩余的 $d_i$，原先至少有 $i$ 行不晚于它，移去已分派的行后至少还有 $i-h$ 行。因此按序分配仍然合法。
+A legal reserved day always exists. Since $d_j\le d_i$ holds for $j\le i$, we have $S_i/d_i\le\sum_{j\le i}g_j/d_j\le\beta$, which implies $e_i\le d_i$. Also, $g_i/\beta>1/\alpha\ge1$ for each large deficit, so the integers $e_i$ are strictly increasing and $e_i\ge i/\alpha$. Hence $p'_i$ are strictly increasing and lie in $[H+1,d_i]$. Assign the remaining reserved days to the remaining tasks in increasing order of deadline. If $h$ large deficits have already been assigned, then for every remaining $d_i$, at least $i$ rows were originally no later than its deadline. At least $i-h$ remain after removing the assigned rows, so the ordered assignment is legal.
 
-**计算覆盖次数。** 令 $k=\lceil\beta\rceil$。先考虑大缺口的区间 $[e_i-g_i,e_i)$。只要第 $i+k$ 个大缺口存在，就有
+**Count the overlaps.** Set $k=\lceil\beta\rceil$. First consider the intervals $[e_i-g_i,e_i)$ for the large deficits. Whenever the $i+k$-th large deficit exists, we have
 $$
 S_{i+k}-S_i\ge k g_{i+k}\ge\beta g_{i+k},
 \qquad e_{i+k}-e_i\ge g_{i+k}.
 $$
-最后一个推论用到 $g_{i+k}$ 是整数。下标模 $k$ 相同的区间互不相交，故任意一天被这些区间覆盖至多 $k$ 次。
+The last implication uses the integrality of $g_{i+k}$. Intervals with indices congruent modulo $k$ are disjoint, so these intervals cover any day at most $k$ times.
 
-大缺口从 $e_i$ 移到实际行 $p'_i$ 后，其实际区间包含于
+After a large deficit moves from $e_i$ to its actual row $p'_i$, its actual interval is contained in
 $$
 [e_i-g_i,e_i)\ \cup\ [e_i,p'_i).
 $$
-第二段非空时，$p'_i=H+i$。若它覆盖了 $v$，则其行号 $r=i$ 满足 $r\le\alpha v$ 且行对应的日期 $H+r>v$。
+When the second interval is nonempty, $p'_i=H+i$. If it covers $v$, then its row index $r=i$ satisfies $r\le\alpha v$ and the date of the row satisfies $H+r>v$.
 
-现在看小缺口 $g\le\beta/\alpha$。无论它分到哪一行 $p=H+r$，因为 $r\le m$、$\alpha\le1$，
+Now consider a small deficit $g\le\beta/\alpha$. Whatever its assigned row $p=H+r$, since $r\le m$ and $\alpha\le1$,
 $$
 p-r/\alpha \ \ge\ H+m-m/\alpha
 =D-m/\alpha=\beta/\alpha\ \ge\ g .
 $$
-若它的区间 $[p-g,p)$ 覆盖 $v$，也必有 $r\le\alpha v$ 且 $H+r>v$。大缺口移位后多出的区间和小缺口的区间均对应不同的行。
+If its interval $[p-g,p)$ covers $v$, we again have $r\le\alpha v$ and $H+r>v$. The additional intervals from shifting the large deficits and the intervals for the small deficits all come from distinct rows.
 
-对于 $0\le v\le D$，满足这两个限制的行至多有 $\lfloor\alpha v\rfloor-A_B(v)$ 个。理由是日期不晚于 $v$ 的行占据最前面的 $A_B(v)$ 个行号，而且 (3) 保证 $A_B(v)\le\lfloor\alpha v\rfloor$。因此在 $u=D+v$，
+For $0\le v\le D$, at most $\lfloor\alpha v\rfloor-A_B(v)$ rows satisfy these two restrictions. Indeed, rows with dates no later than $v$ occupy the first $A_B(v)$ row indices, and (3) guarantees $A_B(v)\le\lfloor\alpha v\rfloor$. Thus for $u=D+v$,
 $$
 \begin{aligned}
 A_B(u)+L_B(u)
@@ -105,34 +105,34 @@ A_B(u)+L_B(u)
 \end{aligned}
 $$
 
-还要检查 $u<D$，此时 $v<0$。行号 $r\ge1$，上面两类要求 $r\le\alpha v$ 的区间都不可能覆盖 $v$。所以 $L_B(u)\le k$。若 $u\le H$，所有行和任务截止日都在 $u$ 之后。若 $H<u<D$，则
+We must also check $u<D$, where $v<0$. The row indices satisfy $r\ge1$, so neither kind of interval requiring $r\le\alpha v$ can cover $v$. Hence $L_B(u)\le k$. If $u\le H$, all rows and task due dates are after $u$. If $H<u<D$, then
 $$
 \alpha u-A_B(u)=H-(1-\alpha)u\ge H-(1-\alpha)D=\beta .
 $$
-取上整即得 $A_B(u)+k\le\lceil\alpha u\rceil$。最后，$u\ge2D$ 时总数至多为 $2m\le\alpha u$。这完成了 (2)，结合 (1) 即得定理。
+Taking ceilings gives $A_B(u)+k\le\lceil\alpha u\rceil$. Finally, for $u\ge2D$ the total count is at most $2m\le\alpha u$. This proves (2), and combining it with (1) proves the theorem.
 
-## 5. 一个需要移动短期限的例子
+## 5. An example that requires moving a short deadline
 
-设 $A,B$ 的期限为 6，$C,\ldots,H$ 的期限为 9。密度恰为 $2/6+6/9=1$，预留日是 $2,\ldots,9$。若按序把两个期限 6 分给第 2、3 天，它们的截止日分别是 8、9。到第 9 天只有一个空位，却有两个任务要用。
+Suppose $A,B$ have deadline 6 and $C,\ldots,H$ have deadline 9. The density is exactly $2/6+6/9=1$, and the reserved days are $2,\ldots,9$. Assigning the two deadline-6 tasks in order to days 2 and 3 gives due dates 8 and 9. By day 9 only one slot is available for the two tasks.
 
-这里 $D=9$、$m=8$、$\alpha=1$、$\beta=1$。两个大缺口均为 3，前缀和为 3、6，构造把它们分给第 3、6 天。领到的两个截止日变为 9、12，各空位可依次分配如下。
+Here $D=9$, $m=8$, $\alpha=1$, and $\beta=1$. Both large deficits equal 3, with prefix sums 3 and 6. The construction assigns them to days 3 and 6, giving due dates 9 and 12. The slots can now be assigned in order as follows.
 
-| 空位日期 | 1 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+| Slot date | 1 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 任务 | A | C | B | D | E | F | G | H |
-| 该任务的预留日 | 3 | 2 | 6 | 4 | 5 | 7 | 8 | 9 |
-| 该任务的截止日 | 9 | 11 | 12 | 13 | 14 | 16 | 17 | 18 |
+| Task | A | C | B | D | E | F | G | H |
+| Reserved day for this task | 3 | 2 | 6 | 4 | 5 | 7 | 8 | 9 |
+| Due date for this task | 9 | 11 | 12 | 13 | 14 | 16 | 17 | 18 |
 
-所得排程依次为 $A,C,A,D,E,B,F,G,H,C,B,D,E,F,G,H$。
+The resulting schedule is $A,C,A,D,E,B,F,G,H,C,B,D,E,F,G,H$.
 
-实现使用整数和精确有理数。排序、分段、缺口前缀和及按截止日配空位总共需要 $O(n\log n)$ 次有理数算术运算与比较。密度的分母至多为输入期限的乘积，其位长至多为各期限位长之和。构造只对这些密度、整数前缀和及日期做固定次数的乘除和取整，故位复杂度也是多项式。[排程实现](scripts/density_schedule.py) · [独立构造与逐日核验](scripts/check_proportional_blocks.py)
+The implementation uses integers and exact rationals. Sorting, partitioning into blocks, computing deficit prefix sums, and assigning slots in due-date order together take $O(n\log n)$ rational arithmetic operations and comparisons. The density denominator is at most the product of the input deadlines, so its bit length is at most the sum of their bit lengths. The construction uses only a fixed number of multiplications, divisions, and rounding operations on these densities, integer prefix sums, and dates per calculation. Its bit complexity is therefore polynomial as well. [Scheduler implementation](scripts/density_schedule.py) · [Independent construction and day-by-day verification](scripts/check_proportional_blocks.py)
 
-## 6. 固定原实例的预留日也有整数解
+## 6. An integral solution with the original reserved days fixed
 
-用本定理得到排程后，即使第一步曾经删除很长期限的任务，也可以把排程转成原实例的三下标整数解。以下给出规范化论证，以便直接联系变量 $x_{ptj}$。[整数规划的定义](notes/proofs.md#8-任意种期限的三下标模型与分数可行性)
+Once the theorem has produced a schedule, we can turn it into a three-index integral solution for the original instance, even if the first step removed tasks with very long deadlines. The following normalization gives the connection to $x_{ptj}$. [Integer programming formulation](notes/proofs.md#8-the-three-index-model-and-fractional-feasibility-for-arbitrary-deadlines)
 
-起初将每项任务较早的访问标记为预留日。按这些日期从晚到早处理任务。对于当前任务，把它的预留日 $p$ 移到尚未固定且不晚于该任务期限 $d$ 的最晚日期 $q$，然后固定 $q$。旧位置 $p$ 仍可选，故 $q\ge p$。其余尚未处理的预留日都比 $p$ 早，所以当 $q>p$ 时，占用 $q$ 的是某项任务的另一次访问。把它移到 $p$ 就完成交换。预留日延后仍满足 $q\le d$，它允许的另一次访问截止日也随之延后。被交换的另一次访问提前，同样满足其截止日。若两次访问属于同一任务，只需对调两天的标记。
+Initially mark the earlier visit to each task as its reserved day. Process the tasks from latest to earliest marked date. For the current task, move its reserved day $p$ to the latest unfixed date $q$ no later than its deadline $d$, then fix $q$. The old position $p$ is still available, so $q\ge p$. All reserved days still awaiting processing are earlier than $p$. Thus if $q>p$, the visit occupying $q$ is some task's other visit. Move that visit to $p$ to complete the exchange. The postponed reserved day still satisfies $q\le d$ and postpones the due date allowed for the other visit. Moving the exchanged visit earlier also respects its due date. If both visits belong to the same task, simply swap their labels.
 
-所得固定日期集合与处理顺序无关。任取连续处理的两个期限 $a\le b$。若可用于 $b$ 的最晚日期晚于 $a$，两项任务各自取得不同的最晚可用日期。否则两者可用的日期集合相同，合起来取走其中最晚的两个。故交换处理次序保持取走的日期集合。按期限从大到小处理就恰好得到第 1 节的倒推公式，此处 $n$ 为原始任务数。
+The set of fixed dates is independent of processing order. Consider any two deadlines $a\le b$ processed consecutively. If the latest date available to $b$ is later than $a$, the two tasks take distinct latest available dates. Otherwise they have identical sets of available dates and together take the two latest. Swapping the processing order therefore preserves the set taken. Processing deadlines from largest to smallest gives precisely the backward recurrence in Section 1, where $n$ now denotes the original number of tasks.
 
-现在每项任务恰有一天 $p$ 在规范预留日中，另一天 $t$ 在补集中。对每个这样的日期对和对应期限类别 $j$ 取 $x_{ptj}=1$，其余取零，即同时满足所有行、列和类别配额。
+Each task now has exactly one date $p$ among the canonical reserved days and its other date $t$ in their complement. For each such pair and its deadline class $j$, set $x_{ptj}=1$ and set all other entries to zero. This meets every row, column, and class quota simultaneously.

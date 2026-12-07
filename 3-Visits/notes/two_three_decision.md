@@ -1,26 +1,26 @@
-# 固定宽度的二比三期限可作有限判定
+# Deciding feasibility for 2-to-3 deadlines of fixed width
 
-令短组的 $a$ 项期限在 $2g\pm w$，长组的 $b$ 项期限在 $3g\pm w$，只考虑正整数期限及密度至多 1 的实例。记 $T=3a+2b$。
+Suppose the $a$ short tasks have deadlines in $2g\pm w$ and the $b$ long tasks have deadlines in $3g\pm w$. Consider positive integer deadlines and instances of density at most 1. Write $T=3a+2b$.
 
-## 第一行需要多少项短任务提前退场
+## How many short tasks must retire in the first row?
 
-设 $T\ge6g-13w$，且实例可排。存在一份排程，使前 $g$ 天内完成三访的短任务数 $E=O((w+1)^2)$。当 $g\ge2000(w+1)^2$ 时，上界可改为 $250(w+1)$。
+Suppose $T\ge6g-13w$ and the instance is feasible. There exists a schedule in which the first $g$ days contain the third visits of only $E=O((w+1)^2)$ short tasks. When $g\ge2000(w+1)^2$, the bound improves to $250(w+1)$.
 
-**证明。** 若 $g<2000(w+1)^2$，每项退场要占三天，故 $E\le g/3$。以下取 $g\ge2000(w+1)^2$，写 $L=5(w+1)$。
+**Proof.** If $g<2000(w+1)^2$, each retirement consumes three days, so $E\le g/3$. Now assume $g\ge2000(w+1)^2$ and write $L=5(w+1)$.
 
-* 若 $a<50L$，总有 $E\le a$。若 $b<10L$，所有短项都必须在第 $2g+w$ 天以前首访，故 $a+2E\le2g+w$。代入 $3a\ge6g-13w-2b$ 得 $E\le(16w+2b)/6$。
-* 其余情形用[六行构造](two_three_frame.md)。若 $T\le6(g-w)-7$，在子日历中前四行包含所有短任务的前两访和所有长任务的首访，短任务的第三访从第五行起。压紧日历后，其第三访仍晚于 $2a+b\ge T/2>g$，故 $E=0$。
-* 若 $T>6(g-w)-7$，两张表均有一个短任务在原第 $1,2,3$ 天访问，其 $L$ 个副本全在第 $3L\le g$ 天以前完成。其余特殊短任务的第三访之前均已有至少五个插入段；普通短任务的第三访发生在第五或第六段中。沿用构造中的 $H=G-5L$、$T=6G+f$、$0\le f\le7$。每段至少 $H$ 天，且 $4H\ge 4((6g-13w-7)/6-5L)>g$。所以这一排程恰有 $E=L$。
+* If $a<50L$ we always have $E\le a$. If $b<10L$, every short task must receive a first visit by day $2g+w$, so $a+2E\le2g+w$. Substituting $3a\ge6g-13w-2b$ gives $E\le(16w+2b)/6$.
+* Otherwise use the [six-row construction](two_three_frame.md). If $T\le6(g-w)-7$, the first four rows of the subcalendar contain the first two visits of each short task and the first visit of each long task. Third short visits start in row five. After compaction they still occur after $2a+b\ge T/2>g$, so $E=0$.
+* If $T>6(g-w)-7$, both tables contain a short task visited on the original days $1,2,3$. All $L$ copies finish by day $3L\le g$. At least five inserted segments precede the third visit of every other special short task. Ordinary short tasks have their third visits in segment five or six. Use $H=G-5L$, $T=6G+f$ and $0\le f\le7$ from the construction. Each segment has at least $H$ days, and $4H\ge 4((6g-13w-7)/6-5L)>g$. Thus this schedule has exactly $E=L$.
 
-这回答了[六行列扫描中的提前退场问题](two_three_prices.md)。结论中的紧计数假设来自列扫描的适用范围。
+This answers the [early-retirement question in the six-row column scan](two_three_prices.md). The tight count hypothesis is the regime where the column scan applies.
 
-## 对每个固定宽度的终止算法
+## A terminating algorithm for each fixed width
 
-**定理。** 给定正整数 $w$，是否存在上述二比三期限的不可排实例，可以判定。这里 $g$ 和各个重数均任意大。
+**Theorem.** Given a positive integer $w$, one can decide whether an infeasible instance of the above 2-to-3 deadlines exists. The scale $g$ and all multiplicities may be arbitrarily large.
 
-有界的 $g$ 可直接枚举，因为 $n=a+b\le 3g+w$。对 $g\ge2000(w+1)^2$，宽松情形 $T\le6(g-w)-7$ 已有周期排程，否则若 $a\ge50L,b\ge10L$，六行构造适用。剩下的情形总有一组任务数由 $w$ 限制。由密度知 $T\le6g+3w$，故 $\delta=T-6g$ 也只取有限多个值。
+Bounded $g$ can be enumerated directly since $n=a+b\le 3g+w$. For $g\ge2000(w+1)^2$, the slack case $T\le6(g-w)-7$ already admits a periodic schedule. Otherwise, if $a\ge50L,b\ge10L$, the six-row construction applies. In the remaining cases one group has size bounded in terms of $w$. The density bound gives $T\le6g+3w$, so $\delta=T-6g$ ranges over finitely many values.
 
-* 若 $a<50L$，枚举 $a$ 个短任务及其整数偏差。因 $T=2n+a$，长组的中心 $3g=n+(a-\delta)/2$，短组的中心 $2g=(2n+a-\delta)/3$。
-* 若 $b<10L$，枚举 $b$ 个长任务及其整数偏差。因 $T=3n-b$，短组的中心 $2g=n-(b+\delta)/3$，长组的中心 $3g=(3n-b-\delta)/2$。
+* If $a<50L$, enumerate the $a$ short tasks and their integer deviations. Since $T=2n+a$, the long center is $3g=n+(a-\delta)/2$ and the short center is $2g=(2n+a-\delta)/3$.
+* If $b<10L$, enumerate the $b$ long tasks and their integer deviations. Since $T=3n-b$, the short center is $2g=n-(b+\delta)/3$ and the long center is $3g=(3n-b-\delta)/2$.
 
-两种情形中，普通任务的期限都是 $n$ 加一个有界整数，而固定个数的例外任务各有一个关于 $n$ 的有理仿射期限。加上 $g$ 为整数、$g\ge2000(w+1)^2$ 的同余与下界条件，然后应用[单组期限加定数个例外的判定算法](binary_band_decision.md)。该算法用有限状态识别排程，再用半线性表示上的一元多项式不等式筛出密度至多 1 的反例。本推论给出算法终止性，尚未执行这个子类的完整判定。
+In either case ordinary deadlines equal $n$ plus a bounded integer. Each of the fixed number of exceptional tasks has a rational affine deadline in $n$. Impose the congruence and lower bound making $g$ integral and enforcing $g\ge2000(w+1)^2$, then apply the [decision algorithm for one band and a fixed number of exceptions](binary_band_decision.md). The algorithm recognizes schedules with finitely many states, then filters counterexamples of density at most 1 by univariate polynomial inequalities on a semilinear representation. This proves termination. The full decision procedure for this subclass has yet to be run.

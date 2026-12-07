@@ -1,103 +1,103 @@
-# 所有期限都接近任务数时的单位密度构造
+# A unit-density construction when all deadlines are near the task count
 
-**定理。** 设 $n$ 项任务的正整数期限满足 $|d_i-n|\le W$，其中 $W\ge1$。记 $C(u)$ 为[有界偏移的三轮构造](fixed_width_packets.md)中的显式阈值，令
+**Theorem.** Suppose $n$ tasks have positive integer deadlines satisfying $|d_i-n|\le W$ with $W\ge1$. Let $C(u)$ be the explicit threshold from the [three-round construction for bounded offsets](fixed_width_packets.md) and set
 $$
 N(W)=C(W+1)+(W+3)(W+1).
 $$
-如果 $n\ge N(W)$ 且密度 $\rho\le1$，则所有任务均可排三访。各个期限的重数任意，允许只有一个或两个任务的期限超过 $n$。因此固定 $W$ 时，只剩 $n<N(W)$ 的有限范围需要另行处理。由于 $C(W)=O(W^4)$，定理也覆盖 $W=o(n^{1/4})$。[构造及逐日核验](../scripts/check_single_cluster_frame.py)
+If $n\ge N(W)$ and density $\rho\le1$, all tasks admit three visits. Multiplicities are arbitrary, and as few as one or two tasks may have deadline above $n$. For fixed $W$ only the finite range $n<N(W)$ needs separate treatment. Since $C(W)=O(W^4)$ the theorem also covers $W=o(n^{1/4})$. [Construction and day-by-day verification](../scripts/check_single_cluster_frame.py)
 
-## 留出一天的访间余量
+## Gaining one day of slack between visits
 
-记 $s_i=d_i-n$。由
+Write $s_i=d_i-n$. From
 $$
 \sum_i s_i\ge\sum_i\frac{s_i^2}{d_i}\ge0
 $$
-可知，若有 $b$ 项偏差非负，则 $n-b\le bW$，所以 $b\ge n/(W+1)\ge W+2$。第一个不等式来自逐项展开 $1/(n+s_i)$ 及 $\rho\le1$。
+we see that if $b$ offsets are nonnegative then $n-b\le bW$, hence $b\ge n/(W+1)\ge W+2$. The first inequality follows by expanding $1/(n+s_i)$ termwise and using $\rho\le1$.
 
-若所有期限都至少为 $n$，直接轮转。若最大期限至多为 $n+1$，使用[最大期限定理](upper_deadline.md)；若只有一个期限超过 $n$，使用[唯一长期限构造](one_fast_one_slow.md#任意多个短任务和唯一一个长期限)。以下可选出 $P$ 的期限至少为 $n+2$，另一项 $C_2$ 的期限至少为 $n+1$。再选期限至少为 $n$ 的 $C_1$，选一个负偏差任务 $A$，令它提前完成。在 $P,C_1,C_2$ 之外另留 $W-1$ 个非负偏差任务，和 $P$ 一起组成长度 $W$ 的有序列表 $F$，令 $P$ 为最后一项。上述对 $b$ 的下界保证能选到。
+If every deadline is at least $n$, use round robin. If the maximum is at most $n+1$ apply the [maximum-deadline theorem](upper_deadline.md). If just one deadline exceeds $n$ use the [single-long-deadline construction](one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline). Otherwise select $P$ with deadline at least $n+2$ and another task $C_2$ with deadline at least $n+1$. Choose $C_1$ of deadline at least $n$ and a negative-offset task $A$ to finish early. Besides $P,C_1,C_2$ reserve $W-1$ nonnegative-offset tasks to form, with $P$, an ordered list $F$ of length $W$ ending in $P$. The lower bound on $b$ ensures these choices exist.
 
-给三个特殊任务固定日期：
+Fix days for the three special tasks as follows.
 $$
 A:(1,2,3),\qquad C_1:(n,2n,3n-1),\qquad C_2:(n+1,2n+1,3n).
 $$
-其首访与两次访间距均满足各自期限。把其余日期按下表分为三行，每行 $n-3$ 格。
+Their first visits and both gaps meet the respective deadlines. Divide the remaining days into three rows, each of $n-3$ slots.
 
-| 行 | 实际日期 |
+| Row | Actual days |
 |---|---|
-| 第一行 | $4,5,\ldots,n-1$，然后是 $n+2$ |
-| 第二行 | $n+3,n+4,\ldots,2n-1$ |
-| 第三行 | $2n+2,2n+3,\ldots,3n-2$ |
+| First | $4,5,\ldots,n-1$, followed by $n+2$ |
+| Second | $n+3,n+4,\ldots,2n-1$ |
+| Third | $2n+2,2n+3,\ldots,3n-2$ |
 
-每行先写除去 $A,C_1,C_2,F$ 的任务，再接相同的 $F$。若某任务下一行比上一行右移 $u$ 列，实际间隔至多为 $n-1+u$。事实上，第一行常规的第 $i$ 格是第 $3+i$ 天，其末格还晚了两天；第二、三行的第 $j$ 格分别是 $n+2+j$、$2n+1+j$ 天。因此任务所能接受的列号增量为 $d_i-(n-1)=s_i+1$，比通常的三行排列多出一天。特别是 $F$ 中的每个任务原位不动都可行。
+In each row list the tasks outside $A,C_1,C_2,F$, then append the same $F$. If a task moves right by $u$ columns between rows, its actual gap is at most $n-1+u$. Ordinary slot $i$ of row one is day $3+i$, with the last slot two days later than that rule. Slot $j$ of rows two and three is respectively day $n+2+j$ or $2n+1+j$. Thus the allowed increase in column index is $d_i-(n-1)=s_i+1$, one more day than in an ordinary three-row permutation. In particular every task in $F$ may stay put.
 
-## 填写三行中的其余位置
+## Filling the remaining positions in the three rows
 
-设 $q=n-3-W$ 为每行除去 $F$ 后的长度。删去的 $W+3$ 项的偏差之和至多为 $W(W+3)$，故其余任务的有效偏差之和满足
+Let $q=n-3-W$ be the row length after removing $F$. The $W+3$ removed tasks have total offset at most $W(W+3)$, so the remaining effective offsets satisfy
 $$
-\sum_{i\ \text{保留}}(s_i+1)
+\sum_{i\ \text{retained}}(s_i+1)
 \ge q-W(W+3)=n-(W+3)(W+1)\ge C(W+1).
 $$
-对这 $q$ 个任务运行有界偏移的三轮构造：输入虚拟期限 $q+s_i+1$。每个有效偏差的绝对值至多为 $W+1$，所以确实得到三个排列，列号向右的增量每次至多 $s_i+1$。把这三个排列放入上述实际日历，即得所需访间距。
+Apply the bounded-offset three-round construction to these $q$ tasks with virtual deadlines $q+s_i+1$. Each effective offset has absolute value at most $W+1$, giving three permutations in which rightward movement in each step is at most $s_i+1$. Place these permutations in the actual calendar for the required visit gaps.
 
-第一行中，在 $F$ 前面的任务首次访问至迟为第 $3+q=n-W$ 天；$F$ 内除 $P$ 外，各项首访至迟为第 $n-1$ 天。最后一项 $P$ 在第 $n+2$ 天首访，正是选择其期限时所留的余地。这样所有首访及回访均及时，三行与特殊任务合计恰用 $3n$ 天。
+Before $F$ in row one, first visits occur by day $3+q=n-W$. Within $F$ all except $P$ first appear by day $n-1$. The last task $P$ first appears on day $n+2$, as its chosen deadline allows. All first visits and returns are on time and the three rows together with the special tasks use exactly $3n$ days.
 
-核验程序使用精确整数运算检查密度，并从生成词中逐日检查各个任务。测试包含 $W=2,\ldots,11$ 的单位密度族：$(n-W)/2$ 个期限 $n-W$ 和 $(n+W)/2$ 个期限 $n+W$。还覆盖只有两个正偏差的样本、每个偏差类型都出现的样本以及退化分支。证明本身不依赖样本穷举。
+The checker uses exact integer arithmetic for density and checks each task in the generated word day by day. Examples include the unit-density family for $W=2,\ldots,11$ with $(n-W)/2$ tasks of deadline $n-W$ and $(n+W)/2$ of deadline $n+W$. They also cover just two positive offsets, an instance with every offset type present, and degenerate branches. The proof is independent of the sample enumeration.
 
-## 宽度可以与任务数成正比
+## Width proportional to the number of tasks
 
-**加强的定理。** 对任意 $W\ge1$，若 $n\ge2\,000\,000W$、$|d_i-n|\le W$ 且 $\rho\le1$，则三访可排，仍不限制任何类型的重数。因此所有偏差均为 $o(n)$ 的单簇实例，只要 $n$ 充分大就有排程。常数来自以下统一估计。前一节的 $N(W)$ 在小宽度时可能更小。[完整构造和核验](../scripts/check_linear_single_cluster.py)
+**Stronger theorem.** For any $W\ge1$, if $n\ge2\,000\,000W$, $|d_i-n|\le W$, and $\rho\le1$, a three-visit schedule exists with no bound on class multiplicities. Thus single-cluster instances whose offsets are all $o(n)$ have schedules for sufficiently large $n$. The constant follows from the uniform bounds below. The earlier $N(W)$ may be smaller for small widths. [Full construction and checker](../scripts/check_linear_single_cluster.py)
 
-### 随期限选取提前退场的任务数
+### Choosing how many tasks retire early
 
-直接轮转、最大期限不超过 $n+1$、唯一长期限三个分支仍沿用前面的构造。其余情形中，选出满足“至少 $3t$ 个任务有 $s_i\ge 2t$”的最大正整数 $t$，令 $k=t$；若没有，则取 $k=1$。有 $1\le k\le W$，且 $s_i>2k+1$ 的任务少于 $3k+3$ 个。把所有偏差截为 $s'_i=\min(s_i,2k+1)$，由 $\sum_i s_i\ge0$ 得
+Use the preceding constructions for round robin, maximum deadline at most $n+1$, and a single long deadline. Otherwise choose the largest positive integer $t$ such that at least $3t$ tasks satisfy $s_i\ge 2t$, and set $k=t$. If none exists take $k=1$. We have $1\le k\le W$ and fewer than $3k+3$ tasks with $s_i>2k+1$. Truncate all offsets to $s'_i=\min(s_i,2k+1)$. By $\sum_i s_i\ge0$,
 $$
 \sum_i s'_i\ge -(3k+3)W\ge-6kW.
 $$
-若有 $b$ 项满足 $s_i\ge-k$，则此和至多为 $(2k+1)b-k(n-b)$，故 $b\ge(n-6W)/4$。
+If $b$ tasks satisfy $s_i\ge-k$, this sum is at most $(2k+1)b-k(n-b)$, hence $b\ge(n-6W)/4$.
 
-选 $2k$ 项组成列表 $C$，另外选 $k$ 项组成列表 $P$。若选尺度时存在合格的 $t$，让这 $3k$ 项都取偏差至少 $2k$ 的任务。否则仍按上一节选择 $C_1,C_2,P$：第一项偏差非负、第二项至少 $1$、最后一项至少 $2$。这里第三个非负偏差任务存在，因为非负偏差项数至少为 $n/(W+1)>3$。
+Choose $2k$ tasks for list $C$ and another $k$ for list $P$. If a qualifying $t$ existed, choose all $3k$ with offset at least $2k$. Otherwise choose $C_1,C_2,P$ as above, with first offset nonnegative, second at least $1$ and last at least $2$. A third nonnegative offset exists because at least $n/(W+1)>3$ offsets are nonnegative.
 
-在 $C,P$ 外选 $W-k$ 个偏差至少 $-k$ 的任务，与 $P$ 一起组成长度 $W$ 的固定尾部 $F$，其中最后 $k$ 项是 $P$。上述对 $b$ 的下界足以选取。再任取 $k$ 个尚未选中的任务，分别在最初的 $3k$ 天里连续访问三次。其首访均早于 $n-W$。把 $C$ 的第 $i$ 项放到
+Outside $C,P$ choose $W-k$ tasks of offset at least $-k$. Together with $P$ they form a fixed suffix $F$ of length $W$ whose last $k$ entries are $P$. The bound on $b$ suffices. Choose any $k$ other tasks and give each three consecutive visits within the first $3k$ days. All appear before $n-W$. Put task $i$ of $C$ on
 $$
 n-k+i,\qquad 2n-k+i,\qquad 3n-2k+i\qquad(1\le i\le2k).
 $$
-这些任务各自均能满足期限，包括 $k=1$ 的特殊选择。
+Each of these tasks meets its deadline, including the special choice for $k=1$.
 
-其余任务写成三行，每行长 $n-3k$，末尾均设为 $F$。第一行前 $n-4k$ 格依次是第 $3k+1,\ldots,n-k$ 天，后 $k$ 格是第 $n+k+1,\ldots,n+2k$ 天。第二、三行占据连续的 $[n+2k+1,2n-k]$ 和 $[2n+k+1,3n-2k]$。因此从一行到下一行，列号增加 $v$ 的访问间隔最多为 $n-k+v$。一项可以接受的列号增量达到 $s_i+k$。普通前缀的首访全部不晚于 $n-W$；固定尾部前 $W-k$ 项的首访不晚于 $n-k$，最后 $k$ 项的首访不晚于 $n+2k$。只剩保证普通前缀的列号增量。
+Put the other tasks in three rows of length $n-3k$, each ending with $F$. The first $n-4k$ positions of row one are days $3k+1,\ldots,n-k$, and its last $k$ are days $n+k+1,\ldots,n+2k$. Rows two and three occupy consecutive days $[n+2k+1,2n-k]$ and $[2n+k+1,3n-2k]$. Thus a column increase of $v$ gives a gap at most $n-k+v$, so a task tolerates an increase of $s_i+k$. All ordinary prefix tasks appear by $n-W$. The first $W-k$ suffix tasks appear by $n-k$ and the last $k$ by $n+2k$. It remains to control column increases in the ordinary prefix.
 
-### 把普通前缀分到等间距的列
+### Partitioning the ordinary prefix into equally spaced columns
 
-普通前缀有 $m=n-W-3k$ 项。记 $b_i=s'_i+k$，$B=\sum_{\rm 普通}b_i$。用删去的 $W+3k$ 项均有 $s'_i\le2k+1$，得到
+The ordinary prefix has $m=n-W-3k$ tasks. Write $b_i=s'_i+k$ and $B=\sum_{\rm ordinary}b_i$. Each of the $W+3k$ removed tasks satisfies $s'_i\le2k+1$, giving
 $$
 B\ge nk-6kW-(W+3k)(3k+1)\ge nk-22kW\ge 3nk/4.
 $$
-取 $L=\max(1,\lfloor k/2\rfloor)$，按列号模 $L$ 把前缀分成 $L$ 组。任务 $i$ 在一组内可接受的局部名次增量为 $u_i=\lfloor b_i/L\rfloor$。实际列增量为局部增量乘 $L$，故这样安排合法。设 $Q=\lceil W/L\rceil$。有
+Take $L=\max(1,\lfloor k/2\rfloor)$ and partition the prefix into $L$ groups by column index modulo $L$. Task $i$ permits local rank increase $u_i=\lfloor b_i/L\rfloor$ in its group. Actual column movement is local movement times $L$, so this is legal. Let $Q=\lceil W/L\rceil$. We have
 $$
 -Q\le u_i\le 10,\qquad Z=\sum_i u_i\ge\frac{B-m(L-1)}L\ge\frac{nk}{4L}.
 $$
-上界使用 $(3k+1)/L\le10$。将 $u_i$ 从大到小排序，把任务循环分给各组，组长恰好对应各列余数可用的格数。各组的和相差至多 $2(10+Q)$。事实上，先在有空缺的最后一轮末尾补入 $-Q$；按行递减的排列使任意两组的逐次差值相加不超过最大值减最小值，这是因为一个组中的某项至少为另一个组中的下一项。删去补项时，每组改变至多 $Q$。故每组的和至少为 $nk/(4L^2)-2(10+Q)>0$。
+The upper bound uses $(3k+1)/L\le10$. Sort $u_i$ in descending order and distribute tasks cyclically among the groups. Group sizes then match the numbers of slots in the residue classes. Group sums differ by at most $2(10+Q)$. To see this, pad the last incomplete round with $-Q$. In the decreasing row order, the sum of termwise differences between any two groups is at most the largest value minus the smallest, since a term of one group is at least the next term of the other. Removing padding changes a group's sum by at most $Q$. Each group sum is therefore at least $nk/(4L^2)-2(10+Q)>0$.
 
-### 合并相近的负偏差
+### Grouping nearby negative offsets
 
-在每组中把负的 $u_i=-q$ 向下取为 $-\widehat q$。若 $2^j\le q<2^{j+1}$，就令 $\widehat q$ 为不小于 $q$ 的最小 $\max(1,2^{j-7})$ 的倍数。因此
+In each group round every negative $u_i=-q$ down to $-\widehat q$. For $2^j\le q<2^{j+1}$ choose $\widehat q$ to be the smallest multiple of $\max(1,2^{j-7})$ at least $q$. Thus
 $$
 0\le\widehat q-q\le q/128,\qquad
-\max\widehat q\le 2Q,\qquad R=\sum_{\text{不同的 }\widehat q}\widehat q\le 520Q.
+\max\widehat q\le 2Q,\qquad R=\sum_{\text{distinct }\widehat q}\widehat q\le 520Q.
 $$
-每个上述二进区间至多产生 129 个不同值，且均不超过 $2^{j+1}$；对区间求和即得 $R$ 的界。此处控制的是不同值的和，同一负偏差出现许多次只算一项。
+Each dyadic interval produces at most 129 distinct values, all at most $2^{j+1}$. Summing over intervals gives the bound on $R$. The sum counts distinct values, so a repeated negative offset contributes only once.
 
-取整前每组的和为正，故该组负偏差的绝对值之和至多为正偏差总和，后者不超过 $10(n/L+1)$。因此几何取整后的组内偏差和 $S$ 满足
+Each group sum is positive before rounding, so its total absolute negative offset is at most its total positive offset, at most $10(n/L+1)$. After geometric rounding its offset sum $S$ therefore satisfies
 $$
 S\ge\frac{nk}{4L^2}-2(10+Q)-\frac{10}{128}(n/L+1)
 \ge\frac n{8L}-21-2Q\ge120\,000Q+1.
 $$
-最后一步用 $Q\le2W/L$ 及 $n\ge2\,000\,000W$。
+The last step uses $Q\le2W/L$ and $n\ge2\,000\,000W$.
 
-逐组使用[有界偏移构造](fixed_width_packets.md#将相同的交换连续使用)里的交换块。这里已经有实日历上的固定尾部，无须在组内再留尾部。下面核对所需的任务数。
+Apply the exchange blocks of the [bounded-offset construction](fixed_width_packets.md#repeating-the-same-exchange-in-succession) group by group. The actual calendar already has a fixed suffix, so no further suffix is needed within a group. We verify the task counts below.
 
-1. 每种正偏差 $p\le10$ 留出 $R$ 项，不足时全部留出，作为各交换块的首组。总共预留的正偏差至多为 $55R$。
-2. 对每种 $(\widehat q,p)$ 尽量消去由 $\widehat q$ 个正任务和 $p$ 个负任务组成的完整批。一次扣掉的正、负总量相等。同一对类型的所有批只需共用一次长度为 $\widehat q$ 的首组，每种 $p$ 需要的首组总长至多 $R$。若该类预留不足 $R$，它也没有余下正任务可以成批。
-3. 设剩余未预留的正偏差总量为 $V$，负偏差绝对值总量为 $D$。则 $V-D\ge S-55R>110Q$。如果任何一种负类型还有至少 10 项，则各正类型均至多剩 $\widehat q-1$ 项，否则仍有完整批可消。于是 $V\le55\cdot2Q$，矛盾。因此每种负类型至多剩 9 项，$D\le9R$。
-4. 又 $S\ge226R+1$，故 $V-D\ge171R\ge19D$。每个正任务偏差至多 $10$，因此剩余未预留的正任务数至少为 $2D$。对每个偏差为 $-\widehat q$ 的任务用两组各 $\widehat q$ 个任意正任务，照原构造逐行提前 $\widehat q$ 格。其余任务保持原位。
+1. For each positive offset $p\le10$, reserve $R$ tasks (or all if fewer exist) for the initial groups of exchange blocks. Their total positive offset is at most $55R$.
+2. For each $(\widehat q,p)$ remove as many full batches of $\widehat q$ positive tasks and $p$ negative tasks as possible. Each removes equal positive and negative totals. All batches of the same pair share an initial group of length $\widehat q$. For each $p$ the combined initial length is at most $R$. If fewer than $R$ were reserved for a type, there are no remaining positive tasks of that type for batching.
+3. Let $V$ be the remaining unreserved positive total and $D$ the absolute negative total. Then $V-D\ge S-55R>110Q$. If any negative type had at least 10 tasks remaining, each positive type could have at most $\widehat q-1$, or another batch could be removed. This would give $V\le55\cdot2Q$, a contradiction. Thus every negative type has at most 9 remaining and $D\le9R$.
+4. Also $S\ge226R+1$, so $V-D\ge171R\ge19D$. Each positive task has offset at most $10$, leaving at least $2D$ unreserved positive tasks. For each task of offset $-\widehat q$ use two groups of $\widehat q$ arbitrary positive tasks each, moving the task $\widehat q$ slots earlier per row as in the original construction. All other tasks stay in place.
 
-这样每组都得到三个合法的局部排列。按列余数交错写回前缀，再接上固定尾部，就得到全部 $3n$ 天的排程。检查脚本验证完整访问词，并单独核验需要几何取整的大负偏差以及组内的三行位移。
+This gives three legal local permutations per group. Interleave the groups by column residue in the prefix and append the fixed suffix to obtain the entire $3n$-day schedule. The checker verifies the full visit word and separately checks large negative offsets requiring geometric rounding and the three-row displacements within groups.
