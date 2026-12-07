@@ -30,6 +30,18 @@ $$
 $$
 Indeed $kd\le re_k$ by density. In particular, when $d\ge6r$ we have $k\le5r-1$, and when $d>6r^2$ we have $k\le3r$.
 
+Deleting a whole suffix gives a sharper count for general $r$. Keep the $m=d-r$ common tasks and the first $i$ exceptions, $0\le i<k$. After any compact schedule for this prefix, visit the remaining $k-i$ exceptions in three identical rounds. The last first visit is on day $3(m+i)+k-i$ and the return gaps are $k-i$. Thus whenever $e_{i+1}\ge3m+k+2i$, the suffix can be deleted and later restored. Repeat until every remaining coordinate satisfies
+$$
+ e_{i+1}\le c_i=3(d-r)+k+2i-1 \qquad (0\le i<k).
+$$
+The reduction preserves every unschedulable instance as an unschedulable prefix. For $k>1$ the bounds $c_i$ are distinct. Strict convexity of the reciprocal therefore gives
+$$
+ r/d\ge\sum_i1/e_i\ge\sum_{i=0}^{k-1}1/c_i
+   >\frac{k}{3(d-r)+2k-2},\qquad
+ (k-3r)(d-2r)<r(3r-2).
+$$
+In particular $d\ge3r^2$ forces $k\le3r$ in this reduced prefix. For four vacant columns the resulting cutoff is $d\ge48$. The earlier bound (1) applies when only the single longest task is removed at each step.
+
 The last count $k=3r$ admits a direct construction at sufficiently large $d$. Put $c=6r-3$. The core bound gives $e_k\le3d+c$, and hence
 $$
  e_1\ge \frac{d(3d+c)}{d+rc}

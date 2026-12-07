@@ -12,10 +12,12 @@ All results below assume $\rho\le1$. Write $N$ for the total number of tasks and
 
 | Condition | Result at density at most one |
 |---|---|
-| $N-m_D\le5$ | Feasible for any number of common-deadline tasks and any exceptional deadlines. The reduction needs only 12 groups of certificates and includes an example where a common-deadline task must move. [Proof and examples for five exceptions](notes/five_exceptional_tasks.md) |
-| $D\ge4$ and $m_D\ge D-3$ | The remaining tasks can have arbitrary deadlines and multiplicities. Designate $D-3$ of the common-deadline tasks and include the rest in the proof along with the other tasks. [Reduction and certificates](notes/deficiency_three_finite.md) |
+| $N-m_D\le6$ | Feasible for any common multiplicity and any exceptional deadlines. Fourteen rows of integer certificates cover the new six-exception case. [Six-exception proof and worked schedule](notes/six_exceptional_tasks.md) · [Five-exception proof and an instance requiring a common task to move](notes/five_exceptional_tasks.md) |
+| $D\ge5$ and $m_D\ge D-4$ | The remaining tasks may have arbitrary deadlines and multiplicities. The proof reduces any counterexample with $D\ge97$ to six unbounded rows. [Four-vacant-column proof and certificates](notes/deficiency_four.md) · [Three-vacant-column theorem](notes/deficiency_three_finite.md) |
 
-Consequently, for each deadline $D$ occurring in a counterexample, we must have $N-m_D\ge6$ and $m_D\le D-4$. Every deadline in a counterexample must also be at least 6.
+Consequently, for each deadline $D$ occurring in a counterexample, we must have $N-m_D\ge7$ and $m_D\le D-5$. Every deadline in a counterexample must also be at least 6. If 6 occurs, it occurs exactly once.
+
+At $D\ge1000r^2$, write $r=D-m_D$. Repeatedly delete an exceptional task whose three visits can be appended at the end. A counterexample must leave a core whose exceptional count $k$ lies strictly between $4r/9$ and $13r/5$. Both endpoint constructions keep every common task in a fixed column. [Few exceptions relative to the vacant columns](notes/first_row_exceptions.md) · [Many exceptions relative to the vacant columns](notes/many_slow_exceptions.md)
 
 ## Progress on the general case
 
@@ -72,13 +74,18 @@ The [research overview](notes/three_visits.md) collects earlier finite enumerati
 
 ## Reproducing the results
 
-Run these commands from `3-Visits/`. The five-exception and three-free-column checks use the Python standard library and the `z3` command-line program on PATH.
+Run these commands from `3-Visits/`. The scale-free word-certificate checks use the Python standard library and the `z3` command-line program on PATH.
 
 ```sh
+python3 -B scripts/check_six_exceptional.py
+python3 -B scripts/audit_five_exceptional.py 6
 python3 -B scripts/check_five_exceptional.py
 python3 -B scripts/audit_five_exceptional.py
 python3 -B scripts/check_deficiency_three_finite.py
 python3 -B scripts/check_deficiency_three_large_k.py
+python3 -B scripts/check_many_slow_exceptions.py
 ```
 
-The first two commands verify the five-exception certificates by negative cycles and by elimination, respectively. The first also reconstructs the actual dates and checks each day of the schedule. The last two cover the finite branches in the three-free-column reduction and the four remaining unbounded parameter families, respectively.
+The [four-vacant-column proof](notes/deficiency_four.md) gives the commands for compiling its candidate-word generator and replaying its finite checks and two large-width encodings.
+
+The six- and five-exception catalogues each have a negative-cycle check and a second check by column elimination. The cycle checkers also reconstruct schedules and replay their dates. The three-free-column checks cover its finite branches and four unbounded families. The final command tests the fixed-column construction through the new $13r/5$ endpoint.

@@ -3,7 +3,7 @@
 from itertools import combinations_with_replacement
 from math import prod
 from subprocess import run
-from string import ascii_uppercase
+from string import ascii_lowercase, ascii_uppercase
 
 from verify_theorems import verify_schedule
 
@@ -102,13 +102,41 @@ def cycle_weights(r, graph):
 
 def linear(coeffs):
     terms = [str(coeffs[-1])]
-    terms.extend(f"(* {c} {v})" for c, v in zip(coeffs[:-1], "Habcdefghijk") if c)
+    names = "H" + ascii_lowercase[:len(coeffs)-2]
+    terms.extend(f"(* {c} {v})" for c, v in zip(coeffs[:-1], names, strict=True) if c)
     return "(+ " + " ".join(terms) + ")"
 
 
-def verify_coverage(k, r, case, integer=None, minimum_d=None):
+def minimal_cycle_weights(weights, minimum_d):
+    """Keep the cycle margins whose negativity can witness word failure.
+
+    Write D = minimum_d + h and the sorted deadlines as t_i = 1 + x_1
+    + ... + x_i. Then h and every x_i are nonnegative. In these variables
+    a margin's slopes on the x_i are suffix sums of its deadline coefficients.
+    Its constant is the value at (minimum_d, 1, ..., 1). Dropping a margin
+    whose coefficients and constant dominate another's preserves the union
+    of negative-margin events. A nonnegative margin never contributes.
+    """
+    kept = []
+    for weight in sorted(weights):
+        slopes = tuple(sum(weight[i:-1]) for i in range(1, len(weight)-1))
+        constant = weight[-1] + minimum_d * weight[0] + slopes[0]
+        coeffs = (weight[0], *slopes, constant)
+        if min(coeffs) >= 0:
+            continue
+        if any(all(x >= y for x, y in zip(coeffs, old)) for _, old in kept):
+            continue
+        kept = [(w, old) for w, old in kept
+                if not all(x >= y for x, y in zip(old, coeffs))]
+        kept.append((weight, coeffs))
+    return [weight for weight, _ in kept]
+
+
+def verify_coverage(k, r, case, integer=None, minimum_d=None, *, prune_cycles=False):
     normals, words = case
-    names = "abcdefghijk"[:k]
+    if not 1 <= k <= len(ascii_lowercase):
+        raise ValueError("A distinct letter is required for every exceptional task")
+    names = ascii_lowercase[:k]
     constraints = [
         f"(>= H {max(r + 1, minimum_d or 0)})", "(>= a 1)", "(<= " + " ".join(names) + ")",
         f"(<= {names[-1]} (+ (* 3 H) {3*(k-r-1)}))",
@@ -126,6 +154,12 @@ def verify_coverage(k, r, case, integer=None, minimum_d=None):
     for word in words:
         holes = r + len(word)//3 - k
         weights = sorted(cycle_weights(holes, edges(holes, word, k)))
+        if prune_cycles:
+            weights = minimal_cycle_weights(weights, max(r + 1, minimum_d or 0))
+        if not weights:
+            # No negative cycle is possible for this word anywhere in the row.
+            constraints.append("false")
+            continue
         impossible = " ".join(f"(<= {linear(w)} -1)" for w in weights)
         constraints.append(f"(or {impossible})")
 
