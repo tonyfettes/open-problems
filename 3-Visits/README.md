@@ -2,7 +2,7 @@
 
 Each task $i$ must be visited on three distinct days, with at most one visit per day. Its first visit must occur by day $d_i$ and the next two gaps must each be at most $d_i$. For arbitrary positive integer deadlines, does density $\rho=\sum_i 1/d_i\le1$ guarantee a schedule? The general case remains open.
 
-Theorem 6.3 of Guo's preprint proves feasibility at density at most $17/20$, with no restriction on the number of tasks or on the number of distinct deadlines. [Preprint and computational certificates](https://doi.org/10.5281/zenodo.24621183) · [Related external results](../k-Visits/notes/finite_threshold_sources.md)
+Every instance of density at most $0.8502$ is feasible. The proof uses a shorter span bound for a minimum-task counterexample, two infinite scheduling results, and the existing finite verification through nine tasks. Theorem 6.3 of Guo's preprint gives the earlier guarantee of $17/20$. [Proof of the $0.8502$ guarantee](notes/three_date_span.md) · [Guo's preprint](https://doi.org/10.5281/zenodo.24621183)
 
 ## A common deadline with exceptions
 
@@ -17,9 +17,17 @@ Consequently, for each deadline $D$ occurring in a counterexample, we must have 
 
 ## Progress on the general case
 
-- If a counterexample exists, one with the fewest tasks satisfies $N<14a$ and has maximum deadline less than $42a$, where $a$ is the minimum deadline. [Bounds on a minimal counterexample](notes/minimal_counterexample.md)
-- If an instance with very large minimum deadline $a$ is infeasible, its density must be close to one. When weighted by density, its deadlines concentrate near values in the proportions $1:2$ or $2:3:6$. [Concentration theorem](notes/harmonic_concentration.md)
+- If a counterexample exists, one with the fewest tasks satisfies $N<6.855a$ and has maximum deadline less than $20.565a$, where $a$ is its minimum deadline. For any prescribed lower bound on the minimum deadline, a minimum-task counterexample among the instances satisfying that bound has $N<1100a$ and has maximum deadline below $3300a$. [Both span bounds](notes/three_date_span.md)
+- In every sufficiently large-minimum counterexample, the density shortfall $1-\rho$ and the sum of truncated log distances to a single harmonic template, weighted by reciprocal deadline, are each $O((1+\log a)/a)$. Some integer deadline occurs at least $c a/(1+\log a)$ times for an absolute $c>0$. [Logarithmic concentration](notes/logarithmic_concentration.md)
 - Removing one task and reinserting its three visits gives a sufficient condition for ruling out a minimal counterexample. It remains open whether one can always choose a suitable task and insertion dates. [Reinsertion criterion](notes/retiring_column_reduction.md)
+
+### The remaining shape of large-minimum counterexamples
+
+Suppose counterexamples exist with arbitrarily large minimum deadline. Then there is a sequence of counterexamples with $a\to\infty$ and scales $h$ comparable to $a$ such that, apart from $O(\sqrt{a(1+\log a)})$ tasks, **every deadline lies within $O(\sqrt{a(1+\log a)})$ days of $h$ or $2h$**. Either band may be empty. The exceptional tasks have total density $O(\sqrt{(1+\log a)/a})$.
+
+To obtain this sequence, keep each prescribed minimum-deadline cutoff when selecting a counterexample with the fewest tasks. The resulting deadline ratio is bounded by 3300. Logarithmic concentration then gives two or three bands with the width and exceptional count above. In the three-band case the centers may be rounded to $2g,3g,6g$. If both outer counts exceed 2000 times $w+q+1$, where $w$ is the width on either side and $q$ the exceptional count, the instance has a schedule. Otherwise one outer band has only $O(w+q+1)$ tasks. If the first band is small, the remaining centers are $3g,6g$. If the last band is small, include it among the exceptions and apply the two-band theorem at $2g,3g$. It forces one of these two bands also to have only $O(w+q+1)$ tasks. This leaves one center, which can serve as $h$. In each application $g$ is comparable to $a$, every exceptional deadline is at least $a$, and $w+q+1=o(a)$. [Three bands with outliers](notes/three_bands_with_outliers.md) · [Two populated bands in ratio two to three](notes/two_three_sublinear_outliers.md)
+
+The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ tasks have deadlines at most $h$, another $b$ have deadlines at most $2h$, and $2m+b=2h$. By day $2h$ each short task must have received exactly two visits and each long task exactly one. The first $h$ days contain distinct labels. A short task visited twice by $h$ would need its third visit by $2h$, and a long task has only one visit by $2h$. For the label first visited on day $x\le h$, the next visit still owed after day $2h$ is due by day $2h+x$. Induction on $x$ forces that visit to occur exactly on day $2h+x$. In particular each short task has dates $x,h+x,2h+x$. Accommodating perturbations to these forced dates requires slack elsewhere in the calendar. Instances with perturbed deadlines and exceptional tasks near a $1:2$ pair remain open.
 
 The [research overview](notes/three_visits.md) collects earlier finite enumerations, more feasible subclasses, and counterexamples for four visits.
 
