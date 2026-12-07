@@ -10,6 +10,8 @@ $$
 
 密度严格小于这个值时总可排。在端点，唯一不可排的期限多重集为 $(3,4,4,b_k)$。因此 $k(\theta_k-5/6)$ 趋于 $1/2$。[扩展到 $k\ge94$ 的证明](notes/k_visits_94.md)用有限排程处理第三个特殊前缀，并保留原有的[四任务障碍证明](notes/k_visits_sharp.md)。
 
+另有公开手稿证明同一精确公式对 $k\ge76$ 成立，覆盖 $76\le k\le93$。三次访问也有更强的密度保证 $17/20$。[外部证明、适用范围与可复现证书](notes/finite_threshold_sources.md)
+
 ## Agda 定理
 
 入口模块中的 `sharp-threshold` 证明，对任意有理数 $q$，给定 $k\ge94$，密度至多 $q$ 的所有正整数期限列表都可排，当且仅当 $q<5/6+1/b_k$。`below-threshold` 返回实际的有限任务序列；`unique-obstruction` 证明端点反例在任务重排下唯一。[顶层定理](agda/KVisits.agda)
