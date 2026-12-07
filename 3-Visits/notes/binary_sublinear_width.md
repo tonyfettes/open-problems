@@ -114,3 +114,5 @@ $$
 \ \ge\ 3q\,G(G-g)/g .
 $$
 Indeed the nominal ordinary density at those centers is $1-3q/(2G)$ and the exceptional density is $3q/(2g)$. If $G<g$, the exceptional tasks can wait longer than the reservation at $2G/3$ would require, while the lower bound on ordinary displacement is negative. If $G>g$, the ordinary displacement has a positive lower bound, while a reservation of period $2G/3$ can miss the actual exceptional deadline. The exact-balance construction does not transfer this signed difference between the two groups.
+
+The [terminal-date construction for growing $q$](resonant_unbalanced_counts.md) and the [early positions for bounded $q$](resonant_bounded_outliers.md) remove the count identity and the parity assumptions, including when the exceptional deadlines are independently perturbed by $o(g)$.

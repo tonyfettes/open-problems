@@ -101,3 +101,5 @@ $$
 where $W$ includes the integer rounding. In particular $W=o(q')$ and $s=o(q')$ suffice for a schedule. Concentration within $o(g)$ days alone allows $W$ to be much larger than $q'$.
 
 Successively reducing the count to $o(q)$ does not ensure that one band enlargement leaves only a bounded number of outliers. For instance, on scales $g=2^{2q}$ consider ratios $1+2^{-j}$ for $1\le j\le q$. Their distances from one have sum less than one. For any width $o(g)$ and any fixed $k$, the first $k$ ratios eventually lie outside the band around one and away from $2/3$. This is an example about the concentration estimates only, with no claim of infeasibility.
+
+The [construction with a growing sparse band and further exceptions](resonant_secondary_outliers.md) now handles the entire $\lambda>0$ branch: the remaining $q'-o(q')$ tasks near $2g/3$ may have width $o(g)$ independently of $q'$, and the other $o(q')$ deadlines are absorbed as well.
