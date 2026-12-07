@@ -2,7 +2,7 @@
 
 Each task $i$ must be visited on three distinct days, with at most one visit per day. Its first visit must occur by day $d_i$ and the next two gaps must each be at most $d_i$. For arbitrary positive integer deadlines, does density $\rho=\sum_i 1/d_i\le1$ guarantee a schedule? The general case remains open.
 
-Every instance of density at most $0.8502$ is feasible. The proof uses a shorter span bound for a minimum-task counterexample, two infinite scheduling results, and the existing finite verification through nine tasks. Theorem 6.3 of Guo's preprint gives the earlier guarantee of $17/20$. [Proof of the $0.8502$ guarantee](notes/three_date_span.md) · [Guo's preprint](https://doi.org/10.5281/zenodo.24621183)
+**Every instance of density at most $13/15\approx0.86667$ is feasible.** At minimum deadline at most 4, the small-minimum results apply up to density 1; at minimum deadline at least 5, Arisan's perpetual theorem applies and the first three visits per task can be compacted into a finite schedule. [Proof of the $13/15$ guarantee](notes/density_13_15.md) · [Independent span argument and $0.8502$ bound](notes/three_date_span.md)
 
 ## A common deadline with exceptions
 
