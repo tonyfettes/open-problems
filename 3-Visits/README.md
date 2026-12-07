@@ -33,6 +33,20 @@ For this sequence the smaller of the two band counts must be $o(a)$. Otherwise a
 
 The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ tasks have deadlines at most $h$, another $b$ have deadlines at most $2h$, and $2m+b=2h$. By day $2h$ each short task must have received exactly two visits and each long task exactly one. The first $h$ days contain distinct labels. A short task visited twice by $h$ would need its third visit by $2h$, and a long task has only one visit by $2h$. For the label first visited on day $x\le h$, the next visit still owed after day $2h$ is due by day $2h+x$. Induction on $x$ forces that visit to occur exactly on day $2h+x$. In particular each short task has dates $x,h+x,2h+x$.
 
+### What a single populated band can absorb
+
+Here $N$ is the total task count, all but $o(N)$ tasks have deadline $N+o(N)$ uniformly, and density is at most one. Each scheduling assertion below applies to all sufficiently large instances.
+
+| Exceptional deadlines | Result |
+|---|---|
+| $q$ deadlines $N/2+o(N)$, with $q\to\infty$ and $q=o(N)$ | All fit, for arbitrary independent sublinear errors in both groups. A fourth row retains the vacant columns after the fast tasks finish. Ordinary tasks occupying the other columns can move earlier on both returns. [Construction and proof](notes/single_sparse_half_period.md) |
+| $q_2$ deadlines $N/2+o(N)$ and $q_3\to\infty$ deadlines in $[cN,(1/3+o(1))N]$, $c>0$ fixed | All fit even with $s=o(q_3)$ further arbitrary deadlines at least $cN$. The construction covers $q_3=o(q_2)$ as well as a positive proportion near or below one third. [Terminal dates and ordinary returns](notes/single_sparse_thirds_and_halves.md) |
+| Faster deadlines $e_i\le N$ approaching the main band from below | Write $b_i=1-e_i/N$. If $\limsup\sum_i b_i<1$, all fit, including infinitely many distinct nonzero limiting deficits. The fastest task finishes on days $1,2,3$. The second and third visits use slots released by preceding tasks. [Chain and an explicit density-one family](notes/single_band_accumulating_fast.md) |
+| Slower deadlines $e_i\ge(1+\eta)N$ for fixed $\eta>0$ | For any $1\le q=o(N)$, a mean reciprocal ratio $q^{-1}\sum_i N/e_i\ge 2/3+\delta$ with fixed $\delta>0$ suffices. All $q=o(N)$ deadlines $e_i\ge(2+\eta)N$ also fit, with no upper bound. [Slow-task schedules](notes/single_band_slow_chains.md) |
+| Boundedly many faster deadlines with limiting ratios in $(1/3,1/2)$ | Every combination fits. Other permitted groups include ratios at most $1/3$, at $1/2$, and above $3$, under the detailed hypotheses. A separate construction handles any $4k$ ratios in $(1/2,2/3)$. [Fast-task dates](notes/single_band_fast_chains.md) |
+
+There is also a restriction on any surviving counterexample sequence with minimum deadline tending to infinity. After reducing to comparable deadlines and passing to a subsequence, if unboundedly many tasks remain a fixed relative distance from $N$, one can choose a main band of width $o(N)$ so that all but $o(q)$ of its $q\to\infty$ outliers approach one pair of ratios: $\{1/3,1/2\}$, $\{2/3,2\}$, or $\{3/2,3\}$. In the first pair almost all must approach $1/2$; the pure half-period case above is feasible. If every fixed relative distance instead leaves only boundedly many tasks outside, the reduced instances have a constant $A$ such that at most $A$ deadlines exceed $N+A$ and $\sum_i(N-d_i)_+=O(N)$. This still allows finitely many limiting ratios different from one, or infinitely many tending to one from below with summable deficits. Arbitrary mixtures satisfying these necessary conditions remain open. [Reduction and precise quantifiers](notes/single_band_sparse_reduction.md)
+
 ### What can be scheduled around a $1:2$ pair
 
 Let $m,b$ be the respective task counts in the ordinary bands $g\pm w,2g\pm w$, with $w=o(g)$, and assume density at most one. A populated band in this paragraph contains at least $\eta g$ tasks for a fixed $\eta>0$.
