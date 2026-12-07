@@ -22,6 +22,8 @@ open import KVisits.Tail public using (bad; bad-cost; threshold)
 open import KVisits.Threshold using (below; classification)
 open import KVisits.Obstruction using (endpoint-obstruction)
 open import KVisits.Order using (transport)
+open import KVisits.IsolationRadius public using
+  (OutsideTwo; isolation-bound; isolation-at-radius; isolation-above-radius)
 open import KVisits.Four public using (four-task-cutoff)
 open import KVisits.AllK public using (lower; below-lower; through-small-lower; at-or-above-upper)
 open import KVisits.Limit public using (scaled; squeeze; half-limit)
@@ -35,24 +37,24 @@ private
             Σ (List ℕ) (λ ds → A.All (1 ≤_) ds × (density ds Q.≤ q) × ¬ Exact k ds) → ⊥
   refutes guarantee (ds , pos , fit , impossible) = impossible (guarantee ds pos fit)
 
-below-threshold : Pinwheel → ∀ k → 308 ≤ k → ∀ ds → A.All (1 ≤_) ds →
+below-threshold : Pinwheel → ∀ k → 94 ≤ k → ∀ ds → A.All (1 ≤_) ds →
                   density ds Q.< threshold k → Exact k ds
 below-threshold pw k big ds pos lt = compact (below pw k big ds pos lt)
 
 -- Both directions characterize the supremum, including its excluded endpoint.
-sharp-threshold : Pinwheel → ∀ k → 308 ≤ k → ∀ q →
+sharp-threshold : Pinwheel → ∀ k → 94 ≤ k → ∀ q →
                   (Guarantee k q → q Q.< threshold k) × (q Q.< threshold k → Guarantee k q)
 sharp-threshold pw k big q = necessary , sufficient
   where
   necessary : Guarantee k q → q Q.< threshold k
   necessary guarantee = P.≰⇒> (λ le → refutes {k} {q} guarantee
-    (at-or-above-upper k (N.≤-trans (N.≤ᵇ⇒≤ 2 308 tt) big) q le))
+    (at-or-above-upper k (N.≤-trans (N.≤ᵇ⇒≤ 2 94 tt) big) q le))
 
   sufficient : q Q.< threshold k → Guarantee k q
   sufficient lt ds pos le = below-threshold pw k big ds pos (P.≤-<-trans le lt)
 
 -- Up to task permutation there is exactly one obstruction at the endpoint.
-unique-obstruction : Pinwheel → ∀ k → 308 ≤ k → ∀ ds → A.All (1 ≤_) ds →
+unique-obstruction : Pinwheel → ∀ k → 94 ≤ k → ∀ ds → A.All (1 ≤_) ds →
                      density ds Q.≤ threshold k →
                      ((¬ Exact k ds) → ds ↭ bad k) × (ds ↭ bad k → ¬ Exact k ds)
 unique-obstruction pw k big ds pos fit = only , excluded
@@ -64,5 +66,5 @@ unique-obstruction pw k big ds pos fit = only , excluded
     select (inj₁ ok) = ⊥-elim (impossible (compact ok))
     select (inj₂ perm) = perm
   excluded : ds ↭ bad k → ¬ Exact k ds
-  excluded p ex = endpoint-obstruction k (N.≤-trans (N.≤ᵇ⇒≤ 2 308 tt) big)
+  excluded p ex = endpoint-obstruction k (N.≤-trans (N.≤ᵇ⇒≤ 2 94 tt) big)
                       (transport p (expand ex))

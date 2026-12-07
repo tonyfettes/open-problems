@@ -16,7 +16,7 @@ import Data.Rational.Unnormalised.Properties as QP
 open import Relation.Binary.PropositionalEquality using (_≡_; refl; sym; cong; subst; subst₂; trans)
 
 limit : ℚᵘ
-limit = frac 5 6 + frac 1 616
+limit = frac 5 6 + frac 1 188
 
 append-density : ∀ ds ts → density (ds ++ ts) ≡ density ds + density ts
 append-density [] ts = sym (QP.+-identityˡ-≡ _)

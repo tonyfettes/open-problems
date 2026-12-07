@@ -12,9 +12,9 @@ $$
 
 ## Agda 定理
 
-$k\ge94$ 的扩展尚未形式化。入口模块中的 `sharp-threshold` 证明，对任意有理数 $q$，给定 $k\ge308$，密度至多 $q$ 的所有正整数期限列表都可排，当且仅当 $q<5/6+1/b_k$。`below-threshold` 返回实际的有限任务序列；`unique-obstruction` 证明端点反例在任务重排下唯一。[顶层定理](agda/KVisits.agda)
+入口模块中的 `sharp-threshold` 证明，对任意有理数 $q$，给定 $k\ge94$，密度至多 $q$ 的所有正整数期限列表都可排，当且仅当 $q<5/6+1/b_k$。`below-threshold` 返回实际的有限任务序列；`unique-obstruction` 证明端点反例在任务重排下唯一。[顶层定理](agda/KVisits.agda)
 
-对每个 $k\ge2$，四任务族 $(3,4,4,M)$ 可排当且仅当 $M>b_k$。这个判据有独立的构造和不可排性证明。对 $2\le k<308$，全部实例在密度 $5/6+1/616$ 处仍可排。对 $k\ge\max(308,n)$ 及正整数 $n$，归一化阈值 $k(\theta_k-5/6)$ 与 $1/2$ 的误差严格小于 $1/n$。[四任务判据](agda/KVisits/Four.agda) · [全范围界](agda/KVisits/AllK.agda) · [极限及误差界](agda/KVisits/Limit.agda)
+对每个 $k\ge2$，四任务族 $(3,4,4,M)$ 可排当且仅当 $M>b_k$。这个判据有独立的构造和不可排性证明。对 $2\le k<94$，密度至多 $5/6+1/188$ 的全部实例可排。对 $k\ge\max(94,n)$ 及正整数 $n$，归一化阈值 $k(\theta_k-5/6)$ 与 $1/2$ 的误差严格小于 $1/n$。[四任务判据](agda/KVisits/Four.agda) · [全范围界](agda/KVisits/AllK.agda) · [极限及误差界](agda/KVisits/Limit.agda)
 
 排程见证 `Exact` 包含任务编号序列、长度恰为 $k n$ 的证明，以及每项访问次数、首访和间隔约束的证明。相同期限可属于不同任务。形式化先在日期流上证明窗口条件，再取各任务的前 $k$ 次访问并压紧日历；`compact` 和 `expand` 证明两种表示可以互相转换。[有限排程与转换](agda/KVisits/Compact.agda) · [日期窗口](agda/KVisits/Model.agda)
 
