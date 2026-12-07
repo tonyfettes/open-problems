@@ -42,6 +42,8 @@ If the number outside some fixed neighborhood of one is unbounded, pass to a sub
 
 For $T=\{2/3,2\}$, the [theorem for two sparse outer bands with arbitrary secondary deadlines](sparse_outer_secondary.md) applies with the $s-o(s)$ labels near these two centers as the growing outer population. Their remaining $o(s)$ companions meet its secondary-count condition. This excludes the pair for every split, even when one outer population is empty.
 
+For $T=\{3/2,3\}$ the [sparse slow-pair construction](sparse_slow_pair.md) absorbs the remaining $o(s)$ arbitrary labels for every split of the two sparse groups. Thus the only surviving growing-group alternative in this reduction has $s-o(s)$ tasks near $g/2$.
+
 ## The locally finite alternative
 
 Now suppose that for each fixed $v>0$ only $O_v(1)$ labels are outside $[(1-v)g,(1+v)g]$. Write $N=m+q$, so $N/g\to1$ on a counterexample sequence. There is a constant $A$ along this sequence with

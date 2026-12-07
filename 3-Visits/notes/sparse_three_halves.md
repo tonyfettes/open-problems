@@ -58,4 +58,4 @@ Positive allowances are $O(j)$ and negative demands are $O(W)$. The [three-row r
 
 For integer $s\ge2$, take $H=6s^3$, $q=6s$, and $m=H-4s$. Among the ordinary tasks give $s-1$ deadline $H(1-1/s)$ and $s+1$ deadline $H(1+1/s)$, with the other $m-2s$ at $H$. Among the slow tasks give $3(s-1)$ deadline $(3H/2)(1-1/s)$ and $3(s+1)$ deadline $(3H/2)(1+1/s)$. The two ordinary subgroups contribute exactly $2s/H$ and the slow group contributes $q/(3H/2)$. Thus both density budgets are attained exactly. The widths are of order $s^2$ and the slow count is of order $s$.
 
-The full density-one question remains when the ordinary harmonic mean is below $H$ and the longer slow deadlines supply the missing density. The block construction uses a slow deadline only through the stated waiting-time bounds and does not convert that additional time into earlier ordinary visits.
+The [sparse slow-pair theorem](sparse_slow_pair.md) covers the full density-one case, including ordinary harmonic means below $H$, and allows a second sparse group near $3n$.
