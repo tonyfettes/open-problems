@@ -1,0 +1,53 @@
+# A count bound from fast and slow helpers at the mixed centers
+
+Let $m_0,A_0,C_0$ count deadlines in the three bands $G,2G/3,2G$, all of radius $w\le10^{-42}G$. There are $s$ additional deadlines, and every label has deadline at least $G/21$. Write $q=A_0+C_0$. Suppose
+$$
+       q+s+2\le10^{-42}G,\qquad A_0\ge2s,\qquad C_0\ge100(s+1).
+$$
+Then reciprocal density at most one guarantees a schedule. When $s=0$, $A_0=0$ is allowed. No proportion between $A_0$ and $C_0$ occurs in these inequalities.
+
+This verifies the [mixed-outer helper calendar](mixed_outer_secondary.md) at finite parameters. In particular, when the template sampling bound gives $s<S=42\cdot10^{102}$ and the slow group contains over $9q/10$, any remaining failure with $q\ge10^{125}$ has $A_0<2s$. Setting the fast group aside leaves fewer than $3S$ arbitrary tasks outside the binary bands $G,2G$.
+
+## The count identity and ordinary guards
+
+Write $\varepsilon=10^{-42}$. If $m_0+3(q+s)\le G-w$, the sparse labels finish within the first $3(q+s)<G/21$ days and ordinary rounds finish the task. Otherwise $G-w-3(q+s)<m_0\le G+w$ by the prefix test and ordinary density, so $(1-4\varepsilon)G<m_0\le(1+\varepsilon)G$. Set
+$$
+ D=\lceil10(w+q+s+10)\rceil,\qquad L=1000D,\qquad P=10^8D.
+$$
+Here $D\le25\varepsilon G$, since $q\ge100$. Apply the [fixed-point assignment](mixed_outer_secondary.md#choosing-the-count-horizon) with buffer $P$ to find the integer $T$ between $2m_0+3A_0+C_0$ and that number plus $3s$. The updated counts $m,A,C$ include transfers with $T\le je\le T+P$ in the group of weight $j$, with ordinary weight two, fast weight three and slow weight one. The remaining weights $j$ sum to $J$. Put $h=\lfloor T/2\rfloor$ and $\pi=T-2h$. We have $|h-G|<D$, $2h+\pi=2m+3A+C+J$ and $m>.99h$. For the retained residual labels, $je\le2h$, and $(j+1)e>T+P$ whenever $j<3$.
+
+The native scalars $u=d-h,v=3e-2h,z=f-2h$ have negative magnitudes at most $5D$ and positive magnitudes at most $W=P+5D<3\cdot10^{-33}h$. Only the at most $s$ transferred labels can exceed $5D$. The reciprocal tangent, including the charge $J$, gives
+$$
+ 2\sum u+\tfrac32\sum v+\tfrac12\sum z
+ \ \ge\ \pi h+h\bigl(2h\sum_{\mathrm{residual}}1/e-J\bigr)
+ \ \ge\ \pi h .
+$$
+Take the largest positive integer $k$ for which at least $200k$ labels in one group have scalar at least $200k$. If none qualifies take $k=1$ and call it the fallback. We have $k\le D$ from the original scalar bounds and transfer count. Clip all positive scalars at $400k$. In each group fewer than $200(k+1)$ can exceed the cap. The loss in the weighted tangent is at most $1600kW$. The positive contribution from the two sparse groups is at most $800k(q+s)$. Consequently
+$$
+        2\sum \hat u\ge \pi h-10^{-24}kh .
+$$
+In a source, at least $h/1000$ ordinary labels have $u\ge1-k$, by bounding the nonqualifiers by $-k$ and the others by $400k$. In fallback at least $h/2000$ have $u\ge\pi$, since the nonqualifiers are at most $-1$ if $\pi=0$ and at most zero if $\pi=1$.
+
+## Physical dates and supplies
+
+Use the three rows and the [four residual packets](mixed_outer_secondary.md#four-packets-for-the-additional-tasks). After retiring $k$ ordinary labels in $3k$ days the rows have reference length $h-k$. The odd slow first visit, when needed, goes into the middle of row two and shifts subsequent days by one. Each virtual column has its first two slots charged. The remaining slow visits go in a tail of at most $2C$ days after day $3h+\pi$. For weights zero, one, two, three respectively the packets use $(1,3),(1,2),(1,5),(0,3)$ helpers, listed as (fast, slow). A packet uses at most five stationary columns. Its total weight is exactly twice its number of columns. The other fast tasks use the quartet positions near $h/12,h/2$, with up to three residues each completing three consecutive early first-row visits and taking three genuine slow partners in row two.
+
+Select the endpoint labels first, then the residual helpers and residues. A high source uses either $3k$ of $200k$ qualifying ordinary labels, $6k$ of $200k$ qualifying slow labels, or $6k$ of $200k$ qualifying fast labels. Thus at least $.97A$ fast and $.97C$ slow labels remain after a high endpoint. A fallback uses at most one fast and five slow labels. When $s>0$, either $.97A\ge s$ or $A-1\ge s$, respectively. When $s=0$ no residual packet needs a fast helper. After setting aside the odd singleton, the endpoint, all $5s$ slow helpers and the at most nine slow partners for residues, there are still genuine slow labels to fill all remaining virtual positions. More precisely there is no unmatched label: after these assignments the principal charge of the unassigned slow tasks equals twice the number of unassigned virtual columns. Both counts are nonnegative by $C\ge100(s+1)$ and by the disjoint endpoint and packet choices.
+
+Here are bounds verifying the cited date table and the endpoints. Start the early columns after the first $L$ ranks, and use consecutive ranks beginning at $\lfloor h/3\rfloor+100D,\lfloor2h/3\rfloor+100D$ for the other two residual blocks. Each rank block has at most $5s+9$ columns. The early dates in row $i$ differ from $(i-1)h+L$ by at most $20D$; the other two blocks have timing error at most $200D$ from their stated third-period phases. Hence the residual waits, for $j=0,1,2$, are bounded above by $2h+L+200D$, $h+L+200D$, and $2h/3+L+400D$, respectively. These are below $(T+P)/(j+1)$. Weight three finishes before $L+20D<G/21$. Slow helpers starting early in row two have tail waits at most $2h-L+20D+2C+\pi\le2h-5D$. In the weight-two packet the slow starting at the one-third column in row one returns at an early third-row cell, with gap at most $5h/3+L+400D$. The slow starting at the two-thirds column in row two has gap to tail at most $4h/3+400D+2C$. Both fit. The fast quartets' largest elapsed time is at most $7h/12+20D$, within $(2h-5D)/3$.
+
+* A high ordinary or slow endpoint uses the final $3k$ stationary columns. Its worst first waits are $h+2k$ or $2h+k+\pi$. True slow $X$ have first return at most $2h-2k+\pi$, and the first date of a high $Y$ is in the final $3k$ middle-row positions, so its wait to the tail is at most $h+2C+3k+3<2h-5D$. A high fast source has $3k$ pairs at ranks near $h/3,2h/3$ and the final $3k$ ranks. Their [explicit date differences](mixed_outer_secondary.md#first-and-last-positions) give waits at most $2h/3+10k+3\le(2h+200k)/3$. The last ordinary guard before these endpoints starts by $h-k$ and its stationary returns take at most $h-k+\pi$.
+* In the fallback use the [one-column ordinary-positive or two-column slow-positive endpoint](single_sparse_double_period.md#the-fallback-at-scale-one) when $u_R\ge1$ or $\pi=0$ and $z_Y\ge1$, respectively. Odd parity always has an ordinary-positive endpoint by the guard count. Use $5D$ for the negative width in its shifts of $3(5D)+5$ or $3(5D)+6$ ranks. The privileged ordinary task receives days $h+1,2h+1+\pi,3h+\pi$; the privileged slow $Y$, in the other pattern, starts by $2h+1$. Shifted $X$ gaps are at most $2h-5D$, and other terminal slow waits to tail are at most $h+20D+2C+5$. The ordinary fallback guards start by $h$ and move right by at most one rank per step.
+* If both tests fail, $\pi=0$ and $u,z\le0$. A positive fast scalar permits the [one-fast, five-slow endpoint](sparse_outer_tiers.md#endpoints-with-no-high-source). With $Z=2h+1$, $E=\lceil Z/3\rceil$, its exact fast dates $Z-2E,Z-E,Z$ meet its deadline. The shift at the lower interior column and the terminal shifts have length at most $15D+6$. Their true slow first dates, first-to-third returns and short terminal waits have the same bounds as above; the lower-column starter moves left $15D+5$, bringing its outer return within $2h-5D$. All affected ordinary guards move right at most one. The interior shift and both exact ranks are disjoint from the residual blocks placed at offsets $+100D$.
+* If every scalar is nonpositive, the tangent forces equality of every scalar, $\pi=0$ and an empty residual list; any residual would satisfy $je<T$ and contribute a strictly positive gap. Use $k=0$ and stationary exact labels with the indicated quartets, residues and interior slow pairs. No endpoint shift or rank sweep is needed.
+
+## Net capacity on the free intervals
+
+In the other cases freeze the neighborhoods of radius $\lfloor10^{-10}h\rfloor$ around the ranks with phases $0,1/12,1/3,1/2,2/3,1$. They contain the early columns, all endpoint shifts and all the indicated interior blocks, including shifts by $100D$. Use the eligible ordinary guards in all other fixed positions, following the stated stable orders in the shifted blocks. The combined number $N_F$ of fixed or retired ordinary labels is at most $2\cdot10^{-9}h$. This fits the available guard count even after choosing the retirees and endpoint labels. All stationary ordinary guards before the terminal packets start by $h-k$ in a high source, and by $h$ in fallback. All free ordinary first visits occur by $h-5D$. In the free central columns every middle-row $Y$ starts between $h+10^{-10}h/2$ and $2h-10^{-10}h/2$, so its first date and tail return fit its deadline. A genuine $X$ has first date at most $h+2k$, and final wait from row three to the tail at most $h+2C+\pi$.
+
+In the residual true slow pool choose the larger capped half for $X$ and the others for $Y$. Omitting a slow scalar from the pool costs at most $400k$ on the positive side. Thus the moving $X$ sum is at least half the total capped slow sum minus $200k(q+s)$. The omitted fast scalars cost at most $600k(q+s)$ after weighting. The moving ordinary labels have per-step allowance $\hat u+k-\pi$, and the $X$ symbols have overall allowance $\hat z+2k-\pi$. The weighted net for the moving symbols is at least
+$$
+ \pi h-1600kW-800k(q+s)-800kN_F+2(k-\pi)(m-N_F)
+ >.95kh .
+$$
+Here $m/h\ge1-3(q+s)/(2h)-1/h$, and the virtual symbols' constant contributions are nonnegative. Each of the five free intervals has more than $h/20$ ranks. Assign exactly the required number of symbols to each using sorted proportional allocation of weighted net (real bounds counted twice, virtual bounds once). The error in any interval is at most five times the range $802k+10D$. Each interval therefore has net greater than $.04kh$. Its largest positive allowance is at most $402k$, and its largest negative magnitude is at most $5D$. The [anisotropic rank sweep](binary_sublinear_width.md#filling-the-central-permutations) requires only $80(402k)(5D)<.04kh$. It supplies the ordinary per-step and virtual overall moves, verifying both ordinary returns and the $X$ first return. Delete idle days after all tasks have received three visits.
