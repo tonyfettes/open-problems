@@ -35,36 +35,57 @@ def carry_columns(horizon, periods, seed):
     return columns, starts, carries, exceptional
 
 
-def check_calendar(horizon, root, ratios, seed, ordinary_offset, *, exact=False):
+def check_calendar(horizon, root, ratios, seed, ordinary_offset, *, exact=False,
+                   slow=None):
     width = horizon - 1
     early_root = root <= Fraction(1, 2)
     periods = [int(horizon * ratio) for ratio in ratios]
     deadlines = dict(enumerate(periods))
     deadlines["root"] = int(horizon * root)
     columns, starts, carries, exceptional = carry_columns(horizon, periods, seed)
+    late_cut = None
+    if slow is not None:
+        assert slow > 1
+        slow_period = int(slow * horizon)
+        if slow_period - 8 < horizon + starts[-1]:
+            # The slow link takes one first-row column, then translated dates.
+            columns, starts, carries, exceptional = carry_columns(
+                horizon, periods + [slow_period], seed)
+            assert carries[-1] == 1
+            deadlines[len(periods)] = slow_period
+        else:
+            # Zero columns. Insert at the same interior rank of the second
+            # and third rows, then after the third row. Keep strict slack
+            # on the real first date even at the one-column threshold.
+            late_cut = min(width - 12, slow_period - horizon - 12)
+            assert starts[-1] < late_cut < width
+            deadlines["slow"] = slow_period
     omit = {(1, starts[-1]), (2, starts[-1]), (2, starts[-2])}
     assert not omit.intersection(exceptional)
 
     ranks = [list(range(width + 1)) for _ in range(3)]
     ordinary = [p for p in range(1, width + 1) if p not in columns]
     if exact:
-        # All true ordinary deadlines are H or H+1. The middle prefix and
-        # the last first-row position receive H+1. The count for equality
-        # is integral by the divisibility conditions in exact_family().
+        # All ordinary deadlines are H or H+1. The middle prefix, any
+        # charged suffix, and the last first-row position receive H+1.
+        # Divisibility in exact_family() makes the required count integral.
         assert not early_root
         gain = sum(Fraction(horizon, period) for period in deadlines.values())
         gain -= sum(carries) + 1
         high_count = gain * (horizon + 1)
         assert high_count.denominator == 1 and 0 < high_count < len(ordinary)
-        priority = sorted(ordinary, key=lambda p: p < starts[-1] or p == width,
-                          reverse=True)
+        def needs_extra_day(p):
+            return p < starts[-1] or p == width or (late_cut is not None and p >= late_cut)
+
+        priority = sorted(ordinary, key=needs_extra_day, reverse=True)
         for i, p in enumerate(priority):
             deadlines["ordinary", p] = horizon + (i < high_count)
     else:
         # Move one deficient label four ranks earlier on both returns.
         # Its donors each move right one day in a region beyond the cuts.
         cut = max(seed, starts[-1], starts[-2])
-        end = next(r for r in range(cut + 11, width - 2)
+        limit = width - 2 if late_cut is None else late_cut
+        end = next(r for r in range(cut + 11, limit)
                    if all(p not in columns for p in range(r - 10, r + 1)))
         for row in (1, 2):
             ranks[row].insert(end - 4 * row, ranks[row].pop(end))
@@ -80,6 +101,8 @@ def check_calendar(horizon, root, ratios, seed, ordinary_offset, *, exact=False)
         if row == 1 and not early_root:
             word.append("root")
         for p in range(1, width + 1):
+            if p == late_cut and row in (1, 2):
+                word.append("slow")
             if p == seed:
                 if row == 0 and not early_root:
                     word.append("root")
@@ -96,9 +119,11 @@ def check_calendar(horizon, root, ratios, seed, ordinary_offset, *, exact=False)
         if row == 1 and not early_root:
             word.append(take(row, "second seed"))
 
+    if late_cut is not None:
+        word.append("slow")
     assert not exceptional
     task_count = len(deadlines)
-    assert horizon == task_count + sum(c - 1 for c in carries)
+    assert horizon == task_count + sum(c - 1 for c in carries) - int(late_cut is not None)
     extra_periods = [deadlines["root"], *periods]
     assert max(extra_periods) < task_count
     assert sum(task_count - period for period in extra_periods) > task_count
@@ -110,17 +135,21 @@ def check_calendar(horizon, root, ratios, seed, ordinary_offset, *, exact=False)
     return set(carries)
 
 
-def exact_family(t):
+def exact_family(t, slow=None):
     # Five deadlines of ratio 2/3 followed by a growing summable tail.
     # Two nonroot labels reserve an extra first-row column. The
     # ordinary fraction requiring H+1 is set by the exact reciprocal gain.
     scale = lcm(3, *(2**j + 1 for j in range(2, t + 1)))
+    modulus = 2**t
+    if slow is not None:
+        scale = lcm(scale, slow.denominator)
+        modulus = lcm(modulus, slow.numerator)
     horizon = next(h for h in range(scale, 300_000, scale)
-                   if h > 3000 and (h + 1) % 2**t == 0)
+                   if h > 3000 and (h + 1) % modulus == 0)
     head = [Fraction(2, 3)] * 4
     tail = [Fraction(2**j, 2**j + 1) for j in range(2, t + 1)]
     check_calendar(horizon, Fraction(2, 3), head + tail, 381 * horizon // 1000,
-                   1, exact=True)
+                   1, exact=True, slow=slow)
 
 
 def main():
@@ -150,8 +179,29 @@ def main():
     for t in range(1, 6):
         exact_family(t)
         tested["exact density one"] += 1
+    for t in range(1, 6):
+        exact_family(t, Fraction(4, 3))
+        tested["one slow column at density one"] += 1
+    exact_family(1, Fraction(8, 3))
+    tested["zero slow columns at density one"] += 1
+
+    for horizon in (4001, 6007):
+        for root, head, seed_ratio, offset in (families[0], families[1], families[3]):
+            seed = seed_ratio * horizon // 1000
+            ratios = [Fraction(v, 1000) for v in head + [929, 932, 938, 943, 946, 956, 962, 967, 972, 980]]
+            periods = [int(ratio * horizon) for ratio in ratios]
+            _, starts, _, _ = carry_columns(horizon, periods, seed)
+            transition = horizon + starts[-1]
+            for slow_period in (transition - 48, transition + 48, 2 * horizon, 3 * horizon):
+                slow = Fraction(slow_period, horizon)
+                check_calendar(horizon, Fraction(root, 1000), ratios, seed,
+                               offset + 1, slow=slow)
+                shape = "early" if root <= 500 else "split"
+                branch = "one column" if slow_period < transition else "zero columns"
+                tested[f"{shape} root, slow task with {branch}"] += 1
+
     print(f"Verified {sum(tested.values())} physical and compacted calendars "
-          f"with total relative deficit above one: {dict(tested)}")
+          f"with faster-task relative deficits summing above one: {dict(tested)}")
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ There are infinitely many positive limiting deficits. Then all sufficiently late
 
 The same statement applies on any convergent subsequence with such a profile. In the [locally finite reduction](single_band_sparse_reduction.md#the-locally-finite-alternative) all ratios are already bounded away from zero. If one starts before that reduction and the minimum deadline diverges, its extreme-deadline step can remove finitely many small ratios, including zero limits, before applying the theorem.
 
-The [earlier single-chain construction](single_band_accumulating_fast.md#retiring-the-fastest-task-first) covers finite as well as infinite profiles of total deficit strictly below one. Here the phases may return to the beginning of a row repeatedly. Each such return reserves additional columns. A reciprocal sum bounds their total charge, and a strict increase of the limiting deadlines supplies the margin needed to fill the ordinary columns. The proof below treats the infinite profile.
+The [earlier single-chain construction](single_band_accumulating_fast.md#retiring-the-fastest-task-first) covers finite as well as infinite profiles of total deficit strictly below one. Here the phases may return to the beginning of a row repeatedly. Each such return reserves additional columns. A reciprocal sum bounds their total charge, and a strict increase of the limiting deadlines supplies the margin needed to fill the ordinary columns. The proof below treats the infinite profile. The [extension to one slower deadline](single_slow_carry.md) allows a further task of any limiting ratio $\beta\in(1,\infty]$ alongside the faster tasks.
 
 ## The phases and their cost
 
