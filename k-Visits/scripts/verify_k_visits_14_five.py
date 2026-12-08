@@ -64,11 +64,11 @@ def check_bounded_prefixes(cycles, seven_task_word):
                         minimum=7 if n == 9 else 5, fix_minimum=False)
 
 
-def truncate(word):
+def truncate(word, quota=QUOTA):
     seen = Counter()
     kept = []
     for letter in word:
-        if seen[letter] < QUOTA:
+        if seen[letter] < quota:
             kept.append(letter)
             seen[letter] += 1
     return "".join(kept)
