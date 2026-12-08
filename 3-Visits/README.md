@@ -25,7 +25,9 @@ At $D\ge1000r^2$, write $r=D-m_D$. Repeatedly delete an exceptional task whose t
 - In every sufficiently large-minimum counterexample, the density shortfall $1-\rho$ and the sum of truncated log distances to a single harmonic template, weighted by reciprocal deadline, are each $O((1+\log a)/a)$. Some integer deadline occurs at least $c a/(1+\log a)$ times for an absolute $c>0$. [Logarithmic concentration](notes/logarithmic_concentration.md)
 - Removing one task and reinserting its three visits gives a sufficient condition for ruling out a minimal counterexample. It remains open whether one can always choose a suitable task and insertion dates. [Reinsertion criterion](notes/retiring_column_reduction.md)
 
-### The remaining shape of large-minimum counterexamples
+### Sufficiently large minimum deadlines
+
+**There is an absolute $a_0$ such that density at most one suffices whenever the minimum deadline is at least $a_0$.** The proof reduces a hypothetical sequence to a single ordinary band with a bounded number of arbitrary exceptional tasks, then constructs a calendar for every such sequence. The argument gives no numerical value for $a_0$. [Bounded-exception theorem](notes/bounded_arbitrary_exceptions.md) · [Reduction to the last case](notes/single_band_sparse_reduction.md#the-locally-finite-alternative)
 
 **If counterexamples exist with arbitrarily large minimum deadline, there is a counterexample sequence on which all but $o(N)$ deadlines are $N+o(N)$**, where $N$ is the number of tasks. The error in the surviving group is uniform. The outliers in this one-band case may still grow in number.
 
@@ -43,6 +45,7 @@ Here $N$ is the total task count, all but $o(N)$ tasks have deadline $N+o(N)$ un
 
 | Exceptional deadlines | Result |
 |---|---|
+| At most a fixed $B$ arbitrary deadlines | All sufficiently late instances fit, including at exact density one. The ordinary deadlines may all differ independently by $o(N)$. [Proof](notes/bounded_arbitrary_exceptions.md) · [Resonant fast groups](notes/finite_resonant_fast.md) · [Integral slow groups](notes/finite_integral_slow.md) |
 | $a$ deadlines $3N/2+o(N)$ and $b$ deadlines $3N+o(N)$, with $q=a+b=o(N)$ | Every split fits, including fixed counts or either group alone. If $q\to\infty$, another $s=o(q)$ arbitrary deadlines fit for every split, including $b=0$. [Proof and density-one example beyond the harmonic-mean bound](notes/sparse_slow_pair.md) |
 | $a$ deadlines $2N/3+o(N)$ and $c$ deadlines $2N+o(N)$, with $q=a+c\to\infty$ and $q=o(N)$ | All fit for every split, together with $s=o(q)$ arbitrary further deadlines, assuming the global minimum diverges. The widths are independently $o(N)$ and may exceed $q$. Either outer count may be zero. [Full theorem and an explicit density-one family](notes/sparse_outer_secondary.md) · [Fast majority](notes/fast_majority_secondary.md) · [Slow majority with a bounded exceptional list](notes/slow_majority_secondary.md) |
 | Only deadlines $2N+o(N)$ outside the ordinary band | All fit for every $q=o(N)$, including fixed counts and the two-label boundary. [Double-period proof](notes/single_sparse_double_period.md) |
@@ -55,7 +58,7 @@ Here $N$ is the total task count, all but $o(N)$ tasks have deadline $N+o(N)$ un
 
 In any reduced counterexample sequence, for each fixed $\delta>0$ only $O_\delta(1)$ deadlines lie outside $[(1-\delta)N,(1+\delta)N]$. An unbounded count there would produce a growing group concentrated near one of the three pairs $\{1/3,1/2\}$, $\{2/3,2\}$ and $\{3/2,3\}$. Each pair can absorb the remaining lower-order list. For the first pair, a positive fraction near $N/3$ invokes the third-period construction, while a vanishing fraction leaves a growing half-period group and $o(q)$ further tasks. [Third-period construction](notes/single_sparse_thirds_and_halves.md) · [Half-period absorption](notes/sparse_half_secondary.md) · [Two-thirds and double periods](notes/sparse_outer_secondary.md) · [Three-halves and triple periods](notes/sparse_slow_pair.md)
 
-Consequently the reduced instances have a constant $A$ such that at most $A$ deadlines exceed $N+A$ and $\sum_i(N-d_i)_+=O(N)$. Only finitely many limiting ratios can exceed one. If infinitely many lie below one, their summable deficits and the fixed list of slower tasks give a schedule. Thus, if counterexamples exist with arbitrarily large minimum deadline, one can select a counterexample sequence and a fixed number $B$ such that after deleting at most $B$ tasks from each instance, all remaining deadlines are uniformly $N+o(N)$. The case of boundedly many arbitrary outliers remains open in general. [Reduction and precise quantifiers](notes/single_band_sparse_reduction.md) · [Fixed slower tasks with infinitely many faster tasks](notes/fixed_slow_carry.md)
+Consequently the reduced instances have a constant $A$ such that at most $A$ deadlines exceed $N+A$ and $\sum_i(N-d_i)_+=O(N)$. Only finitely many limiting ratios can exceed one. If infinitely many lie below one, their summable deficits and the fixed list of slower tasks give a schedule. Thus, if counterexamples exist with arbitrarily large minimum deadline, one can select a counterexample sequence and a fixed number $B$ such that after deleting at most $B$ tasks from each instance, all remaining deadlines are uniformly $N+o(N)$. The [bounded-exception theorem](notes/bounded_arbitrary_exceptions.md) excludes this last possibility, proving the large-minimum assertion above. [Reduction and precise quantifiers](notes/single_band_sparse_reduction.md) · [Fixed slower tasks with infinitely many faster tasks](notes/fixed_slow_carry.md)
 
 ### What can be scheduled around a $1:2$ pair
 
@@ -90,6 +93,8 @@ python3 -B scripts/check_sparse_slow_pair.py
 python3 -B scripts/check_sparse_half_secondary.py
 python3 -B scripts/check_single_band_carries.py
 python3 -B scripts/check_fixed_slow_carry.py
+python3 -B scripts/check_finite_exceptions.py
+python3 -B scripts/check_finite_resonant_fast.py
 ```
 
 The [four-vacant-column proof](notes/deficiency_four.md) gives the commands for compiling its candidate-word generator and replaying its finite checks and two large-width encodings.
