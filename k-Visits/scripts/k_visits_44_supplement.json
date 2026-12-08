@@ -1,0 +1,3496 @@
+{
+  "3,10,10,11": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,10,10,12": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,10,10,13": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,10,11": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,10,12": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,10,13": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,4,10,10,17": {
+    "filters": [
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,4,10,12,13": {
+    "type": "word",
+    "word": "BAEABDACBAEABDABCAH"
+  },
+  "3,4,10,13,14": {
+    "type": "word",
+    "word": "BAEABDACBAEABDABCAH"
+  },
+  "3,4,10,13,15": {
+    "type": "word",
+    "word": "BAEABDACBAEABDABCAH"
+  },
+  "3,4,10,13,16": {
+    "type": "word",
+    "word": "BAEABDACBAEABDABCAH"
+  },
+  "3,4,10,13,17": {
+    "type": "word",
+    "word": "BAEABDACBAEABDABCAH"
+  },
+  "3,4,10,13,18": {
+    "type": "word",
+    "word": "BADABEACBAADBAHABCAEBADABCAH"
+  },
+  "3,4,10,13,19": {
+    "type": "word",
+    "word": "BADABEACBAADBAHABCAEBADABCAH"
+  },
+  "3,4,10,13,20": {
+    "type": "word",
+    "word": "BADABEACBAADBAHABCAEBADABCAH"
+  },
+  "3,4,10,13,21": {
+    "type": "word",
+    "word": "BADABEACBAADBAHABCAEBADABCAH"
+  },
+  "3,4,6,11": {
+    "type": "word",
+    "word": "ABCADBACABH"
+  },
+  "3,4,7,14,22": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,14,23": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,14,24": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,14,25": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,14,26": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,14,27": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,14,28": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,14,29": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,15,20": {
+    "type": "finite",
+    "word": "AABDACBAAEBACB"
+  },
+  "3,4,7,15,21": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,15,22": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,15,23": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,15,24": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,15,25": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,7,15,26": {
+    "type": "word",
+    "word": "ACBADABCAHBACABDACBAEABCADBACABE"
+  },
+  "3,4,9,10": {
+    "type": "word",
+    "word": "ACBAHABD"
+  },
+  "3,4,9,9": {
+    "type": "word",
+    "word": "ACBAHABD"
+  },
+  "3,5,11": {
+    "type": "wordsplit",
+    "word": "HHABACHABHACBA"
+  },
+  "3,5,11,11": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,12": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,13": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,14": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,15": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,16": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,17": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,18": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,19": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,20": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,21": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,22": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,23": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,24": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,25": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,26": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,27": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,28": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,29": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,30": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,31": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,32": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,33": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,34": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,35": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,36": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,37": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,38": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,39": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,40": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,41": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,42": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,43": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,44": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,45": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,46": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,47": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,48": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,49": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,50": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,51": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,52": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,53": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,11,54": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,12": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,13": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,6,7": {
+    "type": "word",
+    "word": "ABDACBADBACH"
+  },
+  "3,5,7,10,15": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,10,17": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,10,18": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,10,19": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,10,20": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,11,13": {
+    "type": "word",
+    "word": "BAEDABCAHBADCABEABACDABHAC"
+  },
+  "3,5,7,11,21,34": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,21,35": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,32": {
+    "type": "word",
+    "word": "HEABCADBACFABDACBA"
+  },
+  "3,5,7,11,22,33": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,34": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,35": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,36": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,37": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,38": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,39": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,40": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,41": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,42": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,43": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,44": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,45": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,46": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,47": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,48": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,49": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,50": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,51": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,52": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,22,53": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,11,23": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,14,14": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,14,15": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,14,16": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,15,15": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,5,7,15,16,26": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,17": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,18": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,19": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20": {
+    "type": "wordsplit",
+    "word": "HBAAACBAEDABCA"
+  },
+  "3,5,7,15,20,20": {
+    "type": "word",
+    "word": "HFABCADABEACBA"
+  },
+  "3,5,7,15,20,21": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,22": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,23": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,24": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,25": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,26": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,27": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,28": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,29": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,30": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,31": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,32": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,33": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,34": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,35": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,36": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,37": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,38": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,39": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,40": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,41": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,42": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,43": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,44": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,45": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,46": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,47": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,48": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,49": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,50": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,51": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,52": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,53": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,54": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,55": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,56": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,57": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,58": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,59": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,60": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,61": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,62": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,63": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,64": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,65": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,66": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,67": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,68": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,69": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,70": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,71": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,72": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,73": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,74": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,75": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,76": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,77": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,78": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,79": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,80": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,81": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,82": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,83": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,84": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,85": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,86": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,87": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,88": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,89": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,90": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,91": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,92": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,93": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,94": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,95": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,96": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,15,20,97": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,16,23": {
+    "type": "word",
+    "word": "HFABCADABEACBA"
+  },
+  "3,5,7,16,18,20": {
+    "type": "word",
+    "word": "HFABCADABEACBA"
+  },
+  "3,5,7,16,19,19": {
+    "type": "word",
+    "word": "HFABCADABEACBA"
+  },
+  "3,5,7,16,19,20": {
+    "type": "word",
+    "word": "HFABCADABEACBA"
+  },
+  "3,5,7,16,20,21": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,22": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,23": {
+    "type": "word",
+    "word": "HFABCADABEACBA"
+  },
+  "3,5,7,16,20,24": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,25": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,26": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,27": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,28": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,29": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,30": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,31": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,16,20,32": {
+    "type": "word",
+    "word": "HFABCADABEACBA"
+  },
+  "3,5,7,17": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,18": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,19": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,7,20": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,5,7,8": {
+    "type": "word",
+    "word": "ABDACBAHDABCAH"
+  },
+  "3,5,8,10": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,8,11": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,8,8": {
+    "type": "word",
+    "word": "ACBAHABD"
+  },
+  "3,5,8,9": {
+    "type": "word",
+    "word": "ABDACBAHDABCAH"
+  },
+  "3,5,9,10": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,5,9,9": {
+    "type": "word",
+    "word": "ABCAHBADBACHABADH"
+  },
+  "3,7,10,10,11,13": {
+    "type": "word",
+    "word": "AEDACABFACEADBAHCAFB"
+  },
+  "3,7,10,10,14,14": {
+    "type": "word",
+    "word": "ABCAFBADEACABHADBAFCAEBADH"
+  },
+  "3,7,10,10,14,15": {
+    "type": "word",
+    "word": "ABCAFBADEACABHADBAFCAEBADH"
+  },
+  "3,7,10,10,14,16": {
+    "type": "word",
+    "word": "ABCAFBADEACABHADBAFCAEBADH"
+  },
+  "3,7,10,10,16,16,23": {
+    "type": "word",
+    "word": "HAADBACFAAEBADAGCABFADEACBAG"
+  },
+  "3,7,10,10,16,19,19": {
+    "type": "word",
+    "word": "HADFACBAGEABDAECAB"
+  },
+  "3,7,10,10,16,19,20": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,21": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,22": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,23": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,24": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,25": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,26": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,27": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,28": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,29": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,30": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,31": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,16,20,32": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,17": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,18": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,10,19": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,7,10,10,20": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,10,13,13,13": {
+    "type": "word",
+    "word": "AHDABFACEABADHABCAFBAEDACB"
+  },
+  "3,7,10,13,13,14": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,12,12": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,7,12,13": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,14": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,15": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,7,16": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,17": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,7,18": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,7,19": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,7,7,8,10": {
+    "type": "word",
+    "word": "HCAEBADACEABDA"
+  },
+  "3,7,7,8,12": {
+    "type": "word",
+    "word": "ABDAECABACDAHBAECADBACDAEBAHCADBAACEABDACH"
+  },
+  "3,7,7,8,13": {
+    "type": "word",
+    "word": "ABDAECABACDAHBAECADBACDAEBAHCADBAACEABDACH"
+  },
+  "3,7,7,8,14": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,7,7,8,15": {
+    "type": "word",
+    "word": "ABDACBAEDABCAH"
+  },
+  "3,7,7,8,16": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,7,7,8,17": {
+    "filters": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "minimum": 1,
+    "type": "split"
+  },
+  "3,7,8,10,10": {
+    "type": "word",
+    "word": "BADCAHBAECADBACHAE"
+  },
+  "3,7,8,9,10": {
+    "type": "word",
+    "word": "ADBACEABDAHCABE"
+  },
+  "3,7,8,9,9": {
+    "type": "word",
+    "word": "ADBACEABDAHCABE"
+  },
+  "3,9,10": {
+    "filters": [
+      [
+        3,
+        1
+      ]
+    ],
+    "minimum": 4,
+    "type": "split"
+  },
+  "3,9,9": {
+    "type": "word",
+    "word": "AHHACHABHAHHACHABHAHHACHABHAHHACHABH"
+  }
+}

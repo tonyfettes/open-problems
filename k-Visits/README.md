@@ -2,15 +2,15 @@
 
 Each task needs $k$ visits, with one visit per day. For task $i$, both the day of its first visit and the gap between consecutive visits are bounded by the positive integer $d_i$. Let $\theta_k$ be the supremum of the densities up to which every instance is feasible, where density is $\sum_i1/d_i$.
 
-For all $k\ge94$, set $b_k=2k-(k\bmod 2)$. Then
+For all $k\ge44$, set $b_k=2k-(k\bmod 2)$. Then
 
 $$
 \theta_k=\frac56+\frac1{b_k}.
 $$
 
-Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. The [extension to $k\ge94$](notes/k_visits_94.md) uses a finite schedule for a third exceptional prefix, together with the original [four-task obstruction](notes/k_visits_sharp.md).
+Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. The [computer-assisted proof for $k\ge44$](notes/k_visits_44.md) rechecks the periodic classification at a larger density and reuses the slots of a completed task to schedule the tail. It uses the original [four-task obstruction](notes/k_visits_sharp.md). The separate [Agda proof for $k\ge94$](notes/k_visits_94.md) is unchanged.
 
-A separate public manuscript proves the same formula for $k\ge76$, covering $76\le k\le93$. For three visits there is also a stronger density guarantee of $17/20$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
+An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
 
 ## Agda theorems
 
@@ -23,6 +23,8 @@ A schedule witness `Exact` contains the task sequence, a proof that its length i
 The sufficiency proof uses two infinite pinwheel theorems from a published paper and a public preprint. The `Pinwheel` record takes them as explicit hypotheses. The first applies to positive integer deadlines and density at most $5/6$. The second applies when the minimum deadline is at least 4 and density is at most $17/20$. Their proofs are external to this repository. The four-task infeasibility proof is independent of both hypotheses. [Types of the hypotheses](agda/KVisits/Density.agda) · [Kawamura's theorem](https://www.kurims.kyoto-u.ac.jp/~kawamura/pinwheel/paper_e.pdf) · [Fujiwara et al.'s theorem](https://arxiv.org/abs/2611.10624)
 
 ## Reproducing the results
+
+For $k\ge44$, follow the [exact certificate replay instructions](notes/k_visits_44.md#reproduction). The commands below check the earlier Agda result and its Python companions.
 
 Run the commands below from this directory with Agda 2.6.4.1 and standard library 2.0 registered as `standard-library`. The Python checkers use only the standard library.
 

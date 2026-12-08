@@ -1,5 +1,7 @@
 # External proofs of density thresholds for finite k-Visits
 
+This page records external results. The repository's own [computer-assisted proof](k_visits_44.md) covers $k\ge44$; its Agda theorem still starts at $k\ge94$.
+
 As of December 7, 2026, a public manuscript gives the exact global threshold for **$k\ge76$**, covering $76\le k\le93$ beyond the range of this repository's Agda theorem. For $3\le k\le75$, the search found lower bounds and results on attainment of the threshold. It did not turn up an exact global value for any such $k$. [External manuscript, main theorem on p. 1](https://github.com/FanShuwi/finite-pinwheel-scheduling/blob/1f9ba6a0352b227e66c3655b76b386a8d651dead/finite-quota-thresholds.pdf) · [Agda theorem](../agda/KVisits.agda)
 
 Each task has a positive integer deadline $d_i$, and deadlines may repeat. Each task receives exactly $k$ visits. Its first visit must occur within the first $d_i$ days, and consecutive visits must be at most $d_i$ days apart. Both manuscripts define $\delta_k$ as the infimum of the densities $\sum_i1/d_i$ of infeasible instances. This equals the guaranteed density threshold $\theta_k$ used here. The table uses $b_k=2k-(k\bmod2)$.
