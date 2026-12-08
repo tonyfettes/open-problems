@@ -1,0 +1,99 @@
+# Finite searches at density one and the missing global cutoff
+
+Let $a$ be the smallest integer deadline and $n$ the number of tasks. At density at most one the [large-minimum theorem](bounded_arbitrary_exceptions.md) proves the existence of an absolute $a_0$. We do not have a certified numerical upper bound for it. The following independent argument does give a finite decision for **each specified value of $a$**.
+
+## A finite decision with minimum exactly a
+
+**Theorem.** If there is a counterexample with minimum exactly $a$, one has
+$$
+                      n<6912(a+1)^2,\qquad d_n\le3n-3 .
+$$
+Thus every prescribed finite list of minima has a terminating exhaustive test. This assertion about an exact minimum uses no cases of the large-minimum theorem.
+
+Suppose a counterexample exists and choose one with the fewest tasks **among those with minimum exactly $a$**. Write $a=d_1\le\cdots\le d_n$. Every nonempty proper prefix is feasible by this choice. In particular $d_n\le3n-3$, since otherwise three consecutive visits to its task could follow a compacted schedule for the other $n-1$ tasks.
+
+Set $\varepsilon=1/(a+1)$, $M=9(a+1)^2$, $R_i=\sum_{j\le i}1/d_j$ and $r_i=R_i-\varepsilon$. Then $0<r_i<1$. Every instance of minimum at least $M$ and density at most $1-\varepsilon$ has a perpetual schedule by [Gąsieniec et al., Corollary 1](https://hal.science/hal-04242338v1/document#page=19). Keep three visits to each task. At a cut $1\le i<n$, write $D=d_{i+1}$. If $D\ge M+3i$ and $D r_i\ge3i(1-\varepsilon)$, the suffix with all deadlines reduced by $3i$ has minimum at least $M$ and density at most
+$$
+             (1-R_i)D/(D-3i)\le1-\varepsilon .
+$$
+Its schedule can follow the prefix. Thus at least one of the two inequalities must fail. Either failure implies $D<(M+3i)/r_i$ and hence
+$$
+ r_{i+1}>r_i\left(1+\frac1{M+3i}\right),\qquad
+ r_i\le\left(\frac{M+3i}{M+3n}\right)^{1/3}.                 \tag{1}
+$$
+For the second bound, cube each factor, use $(1+1/x)^3\ge1+3/x$ and telescope to $r_n<1$.
+
+We can assume $n>4M$. Put $x_t=1/d_t$ and $j=\#\{t:d_t\le4M/3\}$. The first term of $r_i$ is $r_1=1/[a(a+1)]\ge3/(4M)$.
+If $j\ge M/9$, take $i=M/9$. The first $i$ terms of $r_i$ are each at least $3/(4M)$, so $r_i\ge1/12$. By (1), $M+3n\le12^3(4M/3)$, giving $n<768M$.
+
+Otherwise $1\le j<M/9$. After subtracting $3j$ from the suffix deadlines, their minimum exceeds $M$. Its density must then exceed $1-\varepsilon$, so the density increase exceeds $r_j\ge3j/(4M)$. Since $3j/d_t<1/4$ for $t>j$,
+$$
+ \frac{3j}{4M}\ <\ \sum_{t>j}\frac{3j x_t^2}{1-3j x_t}
+             \ \le\ 4j\sum_{t>j}x_t^2 .
+$$
+Take $i=4M$. In $j<t\le i$, every $x_t\le3/(4M)$ and their sum is at most $r_i$. For $t>i$, all $i$ terms of $r_i$ are at least $x_t$, including $r_1$, and $\sum_{t>i}x_t\le1$. These two ranges give
+$$
+          \frac3{16M}<\sum_{t>j}x_t^2
+             \le\frac{3r_i}{4M}+\frac{r_i}{4M}=\frac{r_i}{M}.
+$$
+Equation (1) with $r_i>3/16$ now gives $M+3n<13M(16/3)^3$, whence $n<658M$. Both cases prove $n<768M=6912(a+1)^2$.
+
+## The smaller search for the whole conjecture
+
+If the aim is to decide whether **any** counterexample exists, choose one with the fewest tasks over all minima. The [stronger global span](three_date_span.md) then gives
+$$
+    n\le\left\lfloor\frac{7+3\sqrt5}{2}\,a\right\rfloor,\qquad
+    d_j\le n+2j-3\quad(2\le j\le n).
+$$
+Indeed if $d_j\ge n+2j-2$, finish the prefix of length $j-1$ and give the remaining $n-j+1$ tasks three ordinary rounds. The latest first visit is on day $n+2j-2$. Also $d_2<3a$: otherwise the first task could finish on days 1,2,3 and the shortened suffix would have density at most $(1-1/a)d_2/(d_2-3)\le1$ and fewer tasks. If a numerical upper bound $U$ for $a_0$ is established, these integer boxes for $6\le a<U$ suffice for the conjecture. Sorted vectors of density at most one are decidable inside each box by checking words of length $3n$ with three copies of each label. Eliminating a box using global minimality excludes a *least* counterexample there; the fixed-minimum theorem above also works when other minima are unknown.
+
+For $a=6$ the upper count is 41 and the second deadline $p$ is between 6 and 17. The [second-deadline theorem](second_minimum.md) covers $n\le p+1$. The [box checker](../scripts/check_least_minimum.cpp) closes every remaining box, with $p+2\le n\le41$. It starts with the coordinate bounds above, excludes boxes by density, proves a suffix tightened by $3i$ has density at most one, or checks a three-visit word against the lower endpoints of a box. Subdivision preserves every sorted candidate. The suffix test uses the [reciprocal chord bound](minimum_five.md#certifying-a-whole-box-of-sorted-deadlines), with integer rounding in the direction that increases the bound. The final run visited 303,226 boxes. A separate Python calculation using exact least-common-multiple units also closed all twelve branches. This eliminates 6 as the minimum of a globally least counterexample. To replay the C++ check from the repository root, run
+
+```sh
+c++ -O3 -std=c++17 3-Visits/scripts/check_least_minimum.cpp -o /tmp/check-least
+/tmp/check-least 6
+```
+
+For the minimum-seven search another certificate reserves fixed legal dates for one or both of the first two labels, whose deadlines are $a,p$. Write $h(d)$ for the largest number of reservations in any $d$ consecutive days. On the free days it suffices to give an unreserved label of true deadline $d$ a deadline $d-h(d)$. For any $\lambda\ge0$, the contribution of all labels after the first two to this tightened density is at most
+$$
+ \lambda(1-1/a-1/p)+
+ \sum_{j\ge3}\ \max_{l_j\le d\le u_j}
+          \left(\frac1{d-h(d)}-\frac{\lambda}{d}\right).
+$$
+Add the tightened density of either of the first two tasks that was left unreserved. If the result is at most one, the free-day instance is feasible by global minimality and lifts through the reservations. Each maximum is over a finite interval of integers; the checker uses upward bounds. This test also applies to a smaller box obtained by assuming a proposed lower bound on a coordinate.
+
+For $a=7$ the global span gives $n\le47$. The checker closes all fourteen second-deadline branches $7\le p\le20$, over $p+2\le n\le47$. The combined run visited 7,446,967 boxes. A second deadline of at least 21 allows the one-task prefix split. In the boundary branch $p=15$, for example, $1,8,14$ and $15,30,45$ are disjoint legal triples for the first two tasks and can be used in the window test. Run the same executable as `/tmp/check-least 7`. The all-minima conjecture can therefore be tested on global least counterexamples with $8\le a<U$ once an upper bound $U$ for the large-minimum cutoff is known.
+
+## An explicit saving for separated sparse exceptions
+
+In the [reservation argument](off_resonance_outliers.md#the-shared-price-distribution-restricts-the-compatible-ratios), let the original outlier count be $q$ and let $Q\le3q$ include the transferred anchors ($q$ per populated band). Suppose every ratio $e_i/g$ of these $Q$ reserved tasks, including the transferred anchors, is in $[c,B_0]$, $0<c\le1\le B_0$. For each allowed harmonic candidate, at least $\delta q$ true outliers are at distance at least $\epsilon$ from it, with $0<\delta\le1$. The allowed triples are $\{1,3/2,3\}$, $\{2/3,1,2\}$, $\{1/3,1/2,1\}$ for a single anchor and only $\{2/3,1,2\}$ for anchors at both one and two. Put
+$$
+ \tau=\min(10^{-8},\epsilon/16384),\quad
+ \eta=\min(1/200,\epsilon/32),\quad
+ \kappa=\delta\tau/B_0 .
+$$
+On an auxiliary grid of length $D$ per row, let all effective deadlines $E_i$ be at least 200 with $E_i/D\le B_0$. Suppose each anchor's grid ratio is within $\eta$ of its center and the separated outliers are still at distance at least $\epsilon/2$. The [price-deficit argument](harmonic_concentration.md#one-set-of-ratios-for-all-good-classes) then saves at least $\kappa q$ against the sum of the grid reciprocal weights. In fact choose the least-deficit member from each anchor group and from each group of separated outliers. If all selected deficits are at most $\tau$, their harmonic labels $r_i$ belong to a single copy of $\{1,2\}$ or $\{1,3/2,3\}$. Relative to the selected first anchor $*$, the pairwise bound gives $|E_i/E_*-r_i/r_*|\le1200\tau$. Hence $E_i/D$ is within $3\eta+2400\tau<\epsilon/2$ of $r_i/r_*$. If present, the second anchor must have label ratio exactly two since $4\eta+2400\tau<1/6$ and the possible ratios have separation at least $1/6$. In either case some allowed candidate contains every selected label ratio, contradicting its separated witness. Thus one group, of size at least $\delta q$, has deficits above $\tau$, and $\sum_i(D/E_i)b_{E_i}\ge\kappa q$.
+
+For explicit rounding, let $w$ bound the actual anchor widths in days, let $h=\lceil\lceil g+w\rceil/D\rceil$, and use $E_i=\lfloor(e_i-6Q-1)/h\rfloor$. Choose
+$$
+ T=\min(c/2,\eta/2,\epsilon/2,\kappa c^2/24),\qquad
+ D\ge\max(400/c,2/T).
+$$
+It suffices that
+$$
+ w/g\le\eta/2,\qquad B_0(w+D+1)+6Q+1\le gT/2,\qquad q\ge24D/\kappa .
+$$
+Indeed $0\le e_i/g-E_i/D\le[B_0(w+D+1)+6Q+1]/g+1/D\le T$. Thus $E_i/D\ge c/2$, all effective deadlines are at least 200, the separation hypotheses hold, and rounding the $Q$ reciprocal weights increases their sum by at most $2QT/c^2\le\kappa q/4$. The six extra visits per grid slot from [integral rounding](off_resonance_outliers.md#choosing-and-rounding-the-reservations) increase the window charge by at most $6D\le\kappa q/4$. Write $I$ for the reservations in the first window and $J$ for the largest window count. The resulting bound is $(I+2J)/3\le g\sum_{i=1}^Q1/e_i-\kappa q/2$. The formula takes the separation parameters as inputs; obtaining tolerances for the complementary near-resonant constructions is a separate step.
+
+## How far the quantitative large-minimum reduction goes
+
+The [explicit concentration estimate](quantitative_concentration.md) gives $n<65a$, $d_n<195a$ for a least counterexample preserving any prescribed lower bound on the minimum. At $a\ge10^{40}$ its two or three harmonic bands have half-width $w<1.1\cdot10^{-7}a$ and fewer than $1.1\cdot10^{-7}a$ exceptions. In the three-center case $g\ge(a-w)/6$ because at least one ordinary deadline lies in a band with largest center $6g$. Put $u=w+q+1$ (round the width up if necessary). Then $g\ge2000u$ and every deadline exceeds $100u$. The [three-band construction](three_bands_with_outliers.md) shows that one of the outer populations must be less than $2000u$. Its removal leaves two centers in ratio $1:2$ or $2:3$ and fewer than $0.00045a$ exceptions in total. All these are bounds on necessary structure.
+
+At the one-band end, let $B$ be the number outside one narrow band of $m$ ordinary deadlines and let $N=m+B$. Under [the numerical width hypotheses](finite_exception_cap.md), any failure has $\sum_i(1-d_i/N)_+<63B$. For decreasing deficits $b_i$, a target $\eta>0$ and starting index $L$, one of the dyadic cuts up to $2^{\lceil126B/\eta\rceil}L$ has $\ell b_{\ell+1}<\eta$. This replaces waiting for a convergence rate of the whole sequence by a finite choice. A flat deficit list of height $1/T$ and length $T$ illustrates why a tail bound valid for *every* index beyond a fixed one does not follow from summability with a known norm.
+
+Two effective steps are still needed to turn these bounds into a numerical $a_0$.
+
+* The sparse one- and two-band reductions use the assertion that only $O_\theta(1)$ tasks can remain outside a relative neighborhood of fixed width $\theta$ on a failing sequence. A numerical version must supply both a bound for that count and an entry scale. In the [one-band argument](single_band_sparse_reduction.md#reclassifying-at-a-fixed-positive-distance), an off-resonance price estimate has to be combined with tolerances for three different near-resonant groups, uniformly over the proportions of their subgroups. A bound proportional to $a$, even with a very small coefficient, cannot supply this constant $B$.
+* For an individual limiting fast and slow profile the final construction selects a phase margin, positive cut separations and a width small enough to pay for rounding. The margins on a nonresonant branch can tend to zero as the profile approaches a resonant one. A finite-cover approach needs certificates that work on entire rational neighborhoods, including the appropriate integer endpoint branches, and computable size bounds for each certificate. Coverage of an already supplied finite list of rational boxes is decidable. The present proofs do not supply a certified covering list for all stages.
+
+Enumerating exact minima finds a counterexample if one exists. An unbroken sequence of successful finite searches, without a certified bound on the remaining minima, does not determine when to stop.
