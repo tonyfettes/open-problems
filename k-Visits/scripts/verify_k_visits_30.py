@@ -21,11 +21,11 @@ def density(deadlines):
     return sum((Fraction(1, d) for d in deadlines), Fraction())
 
 
-def check_word(word, deadlines, *, cyclic):
+def check_word(word, deadlines, *, cyclic, quota=QUOTA, allow_free=False):
     """Check initial waits, return gaps and either wraparound or exact quotas."""
     labels = [chr(ord("A") + i) for i in range(len(deadlines))]
     alphabet = set(labels)
-    if cyclic:
+    if cyclic or allow_free:
         alphabet.add("*")
     require(set(word) <= alphabet, "unexpected letter")
     for label, deadline in zip(labels, deadlines):
@@ -34,28 +34,28 @@ def check_word(word, deadlines, *, cyclic):
         if cyclic:
             previous = visits[-1] - len(word)
         else:
-            require(len(visits) == QUOTA, f"incorrect quota for {label}")
+            require(len(visits) == quota, f"incorrect quota for {label}")
             previous = 0
         for day in visits:
             require(day - previous <= deadline, f"deadline missed for {label}")
             previous = day
 
 
-def finite_leaf(core, spare, record):
+def finite_leaf(core, spare, record, quota):
     padding = record["padding"]
-    check_word(record["word"], core + tuple(padding), cyclic=False)
+    check_word(record["word"], core + tuple(padding), cyclic=False, quota=quota)
     if spare == 0:
         require(not padding, "unexpected padding at saturation")
         return
     for rank, deadline in enumerate(padding, 1):
         require(deadline == ceil(rank / spare), "incorrect auxiliary deadline")
     h = len(padding)
-    require(spare * QUOTA <= 1, "later tail blocks grow too fast")
-    require((len(core) + h) * QUOTA + 1 <= ceil((h + 1) / spare),
+    require(spare * quota <= 1, "later tail blocks grow too fast")
+    require((len(core) + h) * quota + 1 <= ceil((h + 1) / spare),
             "first appended tail task starts too late")
 
 
-def word_stream(core, word):
+def word_stream(core, word, bound):
     check_word(word, core, cyclic=True)
     period = len(word)
     gain = word.count("*")
@@ -69,10 +69,10 @@ def word_stream(core, word):
         whole, suffix = divmod(deadline, period)
         return whole * gain + windows[suffix]
 
-    return slots, period, gain, 1, GENERAL
+    return slots, period, gain, 1, bound
 
 
-def filter_stream(core, record):
+def filter_stream(core, record, bounds):
     active = list(core)
     period = gain = 1
     for a, m in record["filters"]:
@@ -92,10 +92,9 @@ def filter_stream(core, record):
         return deadline
 
     minimum = record["minimum"]
-    require(minimum in (1, 4) and all(d >= minimum for d in active),
+    require(minimum in bounds and all(d >= minimum for d in active),
             "invalid backend minimum")
-    bound = CAP if minimum == 4 else GENERAL
-    return slots, period, gain, minimum, bound - density(active)
+    return slots, period, gain, minimum, bounds[minimum] - density(active)
 
 
 def last_failure(lower, spare, stream):
@@ -112,7 +111,25 @@ def last_failure(lower, spare, stream):
     return last
 
 
-def classify(records):
+def finite_stream_cutoff(core, word, quota, lower, spare, bound):
+    """After this word the core has finished and every later day is free."""
+    check_word(word, core, cyclic=False, quota=quota, allow_free=True)
+    require(0 < spare < bound, "invalid finite stream budget")
+    occupied = [0]
+    for letter in word:
+        occupied.append(occupied[-1] + (letter != "*"))
+    # At most occupied[-1] days of any window are used, regardless of its length.
+    upper = ceil(occupied[-1] * bound / (bound - spare)) - 1
+    for d in range(upper, lower - 1, -1):
+        width = min(d, len(word))
+        most = max(occupied[i + width] - occupied[i]
+                   for i in range(len(word) - width + 1))
+        if (d - most) * bound < d * spare:
+            return d
+    return lower - 1
+
+
+def classify(records, *, cap, quota, bounds, quota_caps=None):
     reached = set()
     counts = Counter()
 
@@ -121,23 +138,34 @@ def classify(records):
         reached.add(core)
         kind = record["type"]
         counts[kind] += 1
-        spare = CAP - density(core)
+        spare = cap - density(core)
         require(spare >= 0, "prefix exceeds the cap")
+        if kind == "by_quota":
+            require(quota_caps is not None, "unexpected quota-specific witness")
+            expected = {str(k) for k, target in quota_caps.items() if target >= density(core)}
+            require(set(record["quotas"]) == expected, "missing quota-specific witness")
+            for key, witness in record["quotas"].items():
+                k = int(key)
+                finite_leaf(core, quota_caps[k] - density(core), witness, k)
+            return
         if kind == "finite":
-            finite_leaf(core, spare, record)
+            finite_leaf(core, spare, record, quota)
             return
         require(spare > 0, "saturated prefix requires a finite witness")
-        if kind == "word":
-            stream = word_stream(core, record["word"])
-        else:
-            require(kind == "split", "unknown record type")
-            stream = filter_stream(core, record)
         lower = max(lower, ceil(1 / spare))
-        last = last_failure(lower, spare, stream)
+        if kind == "finite_stream":
+            last = finite_stream_cutoff(core, record["word"], quota, lower, spare, bounds[1])
+        else:
+            if kind == "word":
+                stream = word_stream(core, record["word"], bounds[1])
+            else:
+                require(kind == "split", "unknown record type")
+                stream = filter_stream(core, record, bounds)
+            last = last_failure(lower, spare, stream)
         for d in range(lower, last + 1):
-            # With one 3 and at most one 4, all deadlines after the second are >= 5.
             visit(core + (d,), max(5, d))
 
+    # Exactly one three and at most one four.
     visit((3,), 4)
     require(reached == records.keys(), "unreachable certificate record")
     return counts
@@ -160,5 +188,5 @@ if __name__ == "__main__":
     data = json.loads(CERTIFICATE.read_text())
     records = {tuple(map(int, key.split(","))): value for key, value in data.items()}
     other_minima()
-    counts = classify(records)
+    counts = classify(records, cap=CAP, quota=QUOTA, bounds={1: GENERAL, 4: CAP})
     print(f"Verified k = 30..33 at cap {CAP}, {sum(counts.values())} nodes: {dict(counts)}")
