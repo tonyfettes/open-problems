@@ -10,6 +10,8 @@ $$
 
 Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. At $k=15$ the endpoint is $151/174$ and the exception is $(3,4,4,29)$. This instance admits 14 visits, so every instance of density at most $151/174$ admits 14 visits. The [15-visit proof](notes/k_visits_15.md) builds on the [computer-assisted proof for $k\ge16$](notes/k_visits_below_30.md) and the [four-task criterion](notes/k_visits_sharp.md). The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
 
+For $3\le k\le14$, truncation gives the closed density guarantee $151/174$. The upper bound is $\min(1,5/6+1/b_k)$. At $k=14$ the interval is $[151/174,73/84]$, of width $1/812$. For $k=2$ the exact threshold is 1 and equality guarantees a schedule. [Threshold chart](threshold-bounds.png) · [Interactive chart](threshold-bounds.html) · [Two-visit theorem](../2-Visits/density_one.md)
+
 An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
 
 ## Agda theorems
