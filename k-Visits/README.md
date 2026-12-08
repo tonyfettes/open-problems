@@ -2,13 +2,13 @@
 
 Each task needs $k$ visits, with one visit per day. For task $i$, both the day of its first visit and the gap between consecutive visits are bounded by the positive integer $d_i$. Let $\theta_k$ be the supremum of the densities up to which every instance is feasible, where density is $\sum_i1/d_i$.
 
-For all $k\ge34$, set $b_k=2k-(k\bmod 2)$. Then
+For all $k\ge30$, set $b_k=2k-(k\bmod 2)$. Then
 
 $$
 \theta_k=\frac56+\frac1{b_k}.
 $$
 
-Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. The [computer-assisted proof for $k\ge34$](notes/k_visits_34.md) extends the [earlier $k\ge44$ argument](notes/k_visits_44.md) with a larger classification budget and a shorter schedule before the period-three task releases its slots. It uses the original [four-task obstruction](notes/k_visits_sharp.md). The separate [Agda proof for $k\ge94$](notes/k_visits_94.md) is unchanged.
+Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. The [computer-assisted extension to $k\ge30$](notes/k_visits_30.md) verifies finite schedules for prefixes with arbitrary tails at density $17/20$ and combines them with the [previous $k\ge34$ proof](notes/k_visits_34.md) and the [four-task obstruction](notes/k_visits_sharp.md). Its endpoint at $k=30$ also gives feasibility at density at most $17/20$ for every $k\le29$. The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
 
 An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
 
@@ -24,7 +24,7 @@ The sufficiency proof uses two infinite pinwheel theorems from a published paper
 
 ## Reproducing the results
 
-For the extension to $k\ge34$, follow the [exact certificate replay instructions](notes/k_visits_34.md#reproduction). The commands below check the earlier Agda result and its Python companions.
+From the repository root run `python3 -B k-Visits/scripts/verify_k_visits_30.py` to check the extension to $k\ge30$. The [preceding certificate](notes/k_visits_34.md#reproduction) verifies quotas 34 through 43. The commands below check the earlier Agda result and its Python companions.
 
 Run the commands below from this directory with Agda 2.6.4.1 and standard library 2.0 registered as `standard-library`. The Python checkers use only the standard library.
 

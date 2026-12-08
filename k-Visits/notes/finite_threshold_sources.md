@@ -1,6 +1,6 @@
 # External proofs of density thresholds for finite k-Visits
 
-This page records external results. The repository's own [computer-assisted proof](k_visits_34.md) covers $k\ge34$; its Agda theorem still starts at $k\ge94$.
+This page records external results. The repository's own [computer-assisted proof](k_visits_30.md) covers $k\ge30$. Its Agda theorem starts at $k\ge94$.
 
 As of December 7, 2026, a public manuscript gives the exact global threshold for **$k\ge76$**, covering $76\le k\le93$ beyond the range of this repository's Agda theorem. For $3\le k\le75$, the search found lower bounds and results on attainment of the threshold. It did not turn up an external exact global value for any such $k$. [External manuscript, main theorem on p. 1](https://github.com/FanShuwi/finite-pinwheel-scheduling/blob/1f9ba6a0352b227e66c3655b76b386a8d651dead/finite-quota-thresholds.pdf) · [Agda theorem](../agda/KVisits.agda)
 
