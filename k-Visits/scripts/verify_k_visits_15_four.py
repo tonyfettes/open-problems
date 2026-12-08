@@ -13,43 +13,44 @@ LIMIT = 64
 QUOTA = 15
 
 
-def finite_vector(word, n):
+def finite_vector(word, n, quota=QUOTA, auxiliary=(65, 113)):
     labels = [chr(65 + i) for i in range(n + 2)]
     require(set(word) == set(labels), "incorrect finite alphabet")
     gaps = []
     for label in labels:
         visits = [t for t, c in enumerate(word, 1) if c == label]
-        require(len(visits) == QUOTA, "incorrect finite quota")
+        require(len(visits) == quota, "incorrect finite quota")
         gaps.append(max(v - u for u, v in zip([0] + visits, visits)))
-    require(gaps[n] <= 65 and gaps[n + 1] <= 113, "auxiliary deadline")
+    first, second = auxiliary
+    require(gaps[n] <= first and gaps[n + 1] <= second, "auxiliary deadline")
     return sorted(gaps[:n])
 
 
-def check_small(n, words):
+def check_small(n, words, *, cap=CAP, limit=LIMIT, quota=QUOTA, auxiliary=(65, 113)):
     # Each bit is a word whose sorted gaps pass this coordinate.
-    rows = [[0] * (LIMIT + 1) for _ in range(n)]
+    rows = [[0] * (limit + 1) for _ in range(n)]
     for index, word in enumerate(words):
-        for i, gap in enumerate(finite_vector(word, n)):
-            for d in range(gap, LIMIT + 1):
+        for i, gap in enumerate(finite_vector(word, n, quota, auxiliary)):
+            for d in range(gap, limit + 1):
                 rows[i][d] |= 1 << index
 
     def visit(i, prev, used, candidates):
         left = n - i
-        if used + Fraction(left, LIMIT) > CAP or used + Fraction(left, prev) <= FOUR:
+        if used + Fraction(left, limit) > cap or used + Fraction(left, prev) <= FOUR:
             return
         if not left:
             require(candidates, "uncovered finite instance")
             return
-        bounds = [max(prev, ceil(j / (CAP - used - Fraction(left - j, LIMIT))))
+        bounds = [max(prev, ceil(j / (cap - used - Fraction(left - j, limit))))
                   for j in range(1, left + 1)]
-        if bounds[-1] > LIMIT:
+        if bounds[-1] > limit:
             return
         common = candidates
         for pos, lower in enumerate(bounds, i):
             common &= rows[pos][lower]
         if common:
             return
-        upper = LIMIT if used >= FOUR else min(LIMIT, ceil(left / (FOUR - used)) - 1)
+        upper = limit if used >= FOUR else min(limit, ceil(left / (FOUR - used)) - 1)
         for d in range(bounds[0], upper + 1):
             visit(i + 1, d, used + Fraction(1, d), candidates & rows[i][d])
 
