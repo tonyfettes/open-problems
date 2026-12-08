@@ -14,15 +14,14 @@ QUOTA = 15
 
 
 def finite_vector(word, n, quota=QUOTA, auxiliary=(65, 113)):
-    labels = [chr(65 + i) for i in range(n + 2)]
+    labels = [chr(65 + i) for i in range(n + len(auxiliary))]
     require(set(word) == set(labels), "incorrect finite alphabet")
     gaps = []
     for label in labels:
         visits = [t for t, c in enumerate(word, 1) if c == label]
         require(len(visits) == quota, "incorrect finite quota")
         gaps.append(max(v - u for u, v in zip([0] + visits, visits)))
-    first, second = auxiliary
-    require(gaps[n] <= first and gaps[n + 1] <= second, "auxiliary deadline")
+    require(all(gap <= d for gap, d in zip(gaps[n:], auxiliary)), "auxiliary deadline")
     return sorted(gaps[:n])
 
 
@@ -57,7 +56,7 @@ def check_small(n, words, *, cap=CAP, limit=LIMIT, quota=QUOTA, auxiliary=(65, 1
     visit(1, 4, Fraction(1, 4), rows[0][4])
 
 
-def power_bounds(word):
+def power_bounds(word, limit=LIMIT):
     """A label supports folded period p when 16*p exceeds the returned bound."""
     labels = "ABCDEFGHI"
     require(set(word) == set(labels), "incorrect folded alphabet")
@@ -71,40 +70,41 @@ def power_bounds(word):
                 ((i + h) // count) * len(word) + pos[(i + h) % count] - start
                 for i, start in enumerate(pos)
             )
-            # If h*p <= 64, an original descendant needs its h-step gap <= ceil(h*p).
-            threshold = max(threshold, min(LIMIT, gap - 1) * (16 // h))
+            # If h*p <= limit, an original descendant needs its h-step gap <= ceil(h*p).
+            threshold = max(threshold, min(limit, gap - 1) * (16 // h))
         result.append(threshold)
     return sorted(result)
 
 
-def check_folded(words):
-    grid = sorted({Fraction(a, 2**s) for a in range(4, LIMIT + 1) for s in range(5)
+def check_folded(words, *, density_cap=CAP, limit=LIMIT, exceptions=()):
+    grid = sorted({Fraction(a, 2**s) for a in range(4, limit + 1) for s in range(5)
                    if 4 * 2**s <= a})
-    denominator = lcm(*range(1, LIMIT + 1), CAP.denominator, FOUR.denominator)
+    denominator = lcm(*range(1, limit + 1), density_cap.denominator, FOUR.denominator)
     # Every reciprocal of a grid point, CAP and FOUR is integral in these units.
     mass = [denominator * p.denominator // p.numerator for p in grid]
     lower_potential = int(denominator * FOUR)
-    cap = int(denominator * (CAP - Fraction(1, LIMIT)))
+    cap = int(denominator * (density_cap - Fraction(1, limit)))
     rows = [[0] * len(grid) for _ in range(9)]
     for j, word in enumerate(words):
-        for i, threshold in enumerate(power_bounds(word)):
+        for i, threshold in enumerate(power_bounds(word, limit)):
             for t, p in enumerate(grid):
                 if 16 * p > threshold:
                     rows[i][t] |= 1 << j
 
     # Tighten the ninth period to the eighth, fixing their common grid index.
+    exceptions = {tuple(grid.index(p) for p in vector) for vector in exceptions}
     for last, maximum in enumerate(grid):
         indices = [j for j in range(last + 1)
                    if grid[j].denominator == 1 or 2 * grid[j] >= maximum]
         negative_masses = [-mass[j] for j in indices]
         smallest = mass[last]
 
-        def visit(i, previous, used, candidates):
+        def visit(i, previous, used, candidates, prefix):
             left = 7 - i
             if used + left * smallest > cap or used - left * negative_masses[previous] <= lower_potential:
                 return
             if not left:
-                require(candidates, "uncovered folded vector")
+                require(candidates or prefix + (last, last) in exceptions, "uncovered folded vector")
                 return
             bounds = []
             for j in range(1, left + 1):
@@ -121,9 +121,10 @@ def check_folded(words):
             for z in range(bounds[0], len(indices)):
                 if used - left * negative_masses[z] <= lower_potential:
                     break
-                visit(i + 1, z, used - negative_masses[z], candidates & rows[i][indices[z]])
+                visit(i + 1, z, used - negative_masses[z], candidates & rows[i][indices[z]],
+                      prefix + (indices[z],))
 
-        visit(1, 0, mass[0] + smallest, rows[0][0] & rows[7][last] & rows[8][last])
+        visit(1, 0, mass[0] + smallest, rows[0][0] & rows[7][last] & rows[8][last], (0,))
 
 
 def check_tail_bounds():

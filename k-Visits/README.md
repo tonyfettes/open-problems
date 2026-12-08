@@ -2,15 +2,15 @@
 
 Each task needs $k$ visits, with one visit per day. For task $i$, both the day of its first visit and the gap between consecutive visits are bounded by the positive integer $d_i$. Let $\theta_k$ be the supremum of the densities up to which every instance is feasible, where density is $\sum_i1/d_i$.
 
-For all $k\ge14$, set $b_k=2k-(k\bmod 2)$. Then
+For all $k\ge13$, set $b_k=2k-(k\bmod 2)$. Then
 
 $$
 \theta_k=\frac56+\frac1{b_k}.
 $$
 
-Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. At $k=14$ the endpoint is $73/84$ and the exception is $(3,4,4,28)$. This instance admits 13 visits, so every instance of density at most $73/84$ admits 13 visits. The [14-visit proof](notes/k_visits_14.md) builds on the [15-visit theorem](notes/k_visits_15.md) and the [four-task criterion](notes/k_visits_sharp.md). The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
+Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. At $k=13$ the endpoint is $131/150$ and the exception is $(3,4,4,25)$. This instance admits twelve visits. The [13-visit proof](notes/k_visits_13.md) builds on the [14-visit theorem](notes/k_visits_14.md) and the [four-task criterion](notes/k_visits_sharp.md). It also gives a perpetual schedule at density at most $131/150$ when every deadline is at least thirteen. The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
 
-For $3\le k\le13$, truncation gives the closed density guarantee $73/84$. The upper bound is $\min(1,5/6+1/b_k)$. At $k=13$ the interval is $[73/84,131/150]$, of width $3/700$. For $k=2$ the exact threshold is 1 and equality guarantees a schedule. [Threshold chart](threshold-bounds.png) · [Interactive chart](threshold-bounds.html) · [Two-visit theorem](../2-Visits/density_one.md)
+For $3\le k\le12$, truncation gives the closed density guarantee $131/150$. The upper bound is $\min(1,5/6+1/b_k)$. At $k=12$ the interval is $[131/150,7/8]$, of width $1/600$. For $k=2$ the exact threshold is 1 and equality guarantees a schedule. [Threshold chart](threshold-bounds.png) · [Interactive chart](threshold-bounds.html) · [Two-visit theorem](../2-Visits/density_one.md)
 
 An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
 
@@ -26,13 +26,14 @@ The Agda sufficiency proof uses two infinite pinwheel theorems from a published 
 
 ## Reproducing the results
 
-From the repository root, replay the extensions down to 14 visits in order.
+From the repository root, replay the extensions down to 13 visits in order. The thirteen-visit checker uses a C++17 compiler available as `c++` for its nine-period coverage check.
 
 ```sh
 python3 -B k-Visits/scripts/verify_k_visits_30.py
 python3 -B k-Visits/scripts/verify_k_visits_below_30.py
 python3 -B k-Visits/scripts/verify_k_visits_15.py
 python3 -B k-Visits/scripts/verify_k_visits_14.py
+python3 -B k-Visits/scripts/verify_k_visits_13.py
 ```
 
 The [preceding certificate](notes/k_visits_34.md#reproduction) verifies quotas 34 through 43. The commands below check the earlier Agda result and its Python companions.
