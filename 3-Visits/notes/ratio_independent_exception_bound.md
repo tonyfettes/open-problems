@@ -4,6 +4,8 @@ Let $a$ be the shortest deadline, $G$ the selected main center, and $v$ the numb
 
 **Uniform bound.** At this entry, every infeasible instance of density at most one has $v<B$, with $B$ defined by (3) below. Both the entry width and the integer $B$ are independent of the minimum deadline and all population ratios. The formula uses the stopping depths of three specified finite-dimensional coverage searches. It gives a computable integer whose numerical value has not been evaluated.
 
+A [computable threshold for entering this regime from a general counterexample](general_to_single_band.md) preserves at least $0.99$ of the input minimum.
+
 ## Decimal thresholds for the small group
 
 Write $s<S$ for the number outside the template, and $q=v-s$ for the number at its non-main centers.
