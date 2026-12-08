@@ -358,6 +358,82 @@ def half_row_seeds(h, width, copies, rounding):
         assert x < y < z and max(x, y-x, z-y) <= periods[label], (label, x, y, z)
 
 
+def grouped_half_row_seeds(h, k, deficit, rounding):
+    """Replay the grouped columns in (4) and the guards crossed by each bundle."""
+    group_size = max(1, k//4)
+    shift = 16*(deficit + k + group_size + 2)
+    first = h//100000
+    buffer = h//2000
+    count = 2*group_size + 1  # Includes a partial final group when group_size > 1.
+    stride = h-k
+    dates = {}
+    periods = {}
+    tail = []
+    used = set()
+    total = 3*h - rounding
+
+    def cell(half_row, group, column, member):
+        offset = first + 10*shift*(3*group + column) + member
+        return half_row*h//2 + offset - half_row*shift
+
+    for table in range(count):
+        group, member = divmod(table, group_size)
+        cost = 1 + table % 3
+        width, word = SEEDS[cost]
+        extra_period = (total+buffer)//(cost+1)+1 if cost < 3 else h//4
+        assert width == 3 and min(3, (total+buffer)//extra_period) == cost
+        for index, symbol in enumerate(word):
+            half_row, column = divmod(index, width)
+            label = table, symbol
+            helper_period = (h if symbol.islower() else 3*h//2) - deficit
+            periods[label] = extra_period if symbol == "X" else helper_period
+            visits = dates.setdefault(label, [])
+            if half_row < 6:
+                day = cell(half_row, group, column, member)
+                assert day not in used
+                used.add(day)
+                visits.append(day)
+            else:
+                tail.append(label)
+
+    # Each parity gives one real bundle in each active row. Match the free
+    # ranks in order, then verify their physical gaps and absence of collisions.
+    for start in range(0, count, group_size):
+        group = start//group_size
+        members = min(group_size, count-start)
+        for parity in (0, 1):
+            for column in range(3):
+                starts = [cell(2*r+parity, group, column, 0)-r*stride for r in range(3)]
+                assert starts[0]-starts[1] == starts[1]-starts[2] == 2*shift-k
+                guard_limit = stride + group_size
+                previous = None
+                for row, left in enumerate(starts):
+                    ranks = [i for i in range(starts[-1], starts[0]+members)
+                             if not left <= i < left+members]
+                    days = [i+row*stride for i in ranks]
+                    assert used.isdisjoint(days)
+                    used.update(days)
+                    if previous is None:
+                        assert max(days) <= guard_limit
+                    else:
+                        gaps = [day-old for day, old in zip(days, previous, strict=True)]
+                        assert min(gaps) >= stride and max(gaps) == stride+members <= guard_limit
+                    previous = days
+
+    # A charge-zero label goes entirely to the tail. Other tasks keep their
+    # visit order within the tail even when their seed ends in the seventh row.
+    zero = count, "X"
+    periods[zero] = total+buffer+1
+    dates[zero] = []
+    tail.extend([zero]*3)
+    for day, label in enumerate(tail, 3*h+3*(count+1)+1):
+        assert day not in used
+        used.add(day)
+        dates[label].append(day)
+    for label, (a, b, c) in dates.items():
+        assert a < b < c and max(a, b-a, c-b) <= periods[label], (label, a, b, c)
+
+
 def density_example(t):
     """Both bands vary, the density is one, and the old harmonic test misses by u."""
     u = isqrt(t)
@@ -425,11 +501,19 @@ def main():
             for copies in (1, 3):
                 for rounding in range(3):
                     half_row_seeds(h, width, copies, rounding)
+    grouped = 0
+    for h in (10**11, 10**11+1):
+        for k in (1, 7, 8, 19):
+            for deficit in (1, 37):
+                for rounding in range(3):
+                    grouped_half_row_seeds(h, k, deficit, rounding)
+                    grouped += 1
     for t in range(4, 41):
         density_example(t)
     print("Physical calendars:", dict(tested), "total", sum(tested.values()))
     print("12 further calendars checked on all secondary, helper, and other sparse dates")
     print("36 half-row calendars verified with all four seed words and compact tails")
+    print(f"{grouped} grouped half-row calendars verified with stable guards and tail visits")
     print("1600 residue identities and 37 unit-density examples verified")
 
 
