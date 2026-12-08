@@ -1,6 +1,6 @@
 # A chain of faster deadlines accumulating at the ordinary period
 
-The [final sufficient condition](#retiring-the-fastest-task-first) is that the summed relative deficits of faster exceptions stay strictly below one. The first construction derives the actual shared dates and the subsequent refinements enlarge the range.
+The [single-chain construction](#retiring-the-fastest-task-first) covers finite and infinite profiles whose summed relative deficits are strictly below one. For a profile with infinitely many positive limiting deficits and no limiting ratio above one, the [carry construction](single_band_carries.md) allows any finite sum.
 
 Let there be $N$ tasks of density at most one, of which all but $o(N)$ have deadlines $N+o(N)$ uniformly. Suppose the designated exceptions have deadlines $e_i\le N$ (any additional deadlines $N+o(N)$ can be included in the ordinary group). Write $b_i=1-e_i/N$. If
 $$
