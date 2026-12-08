@@ -129,7 +129,7 @@ def finite_stream_cutoff(core, word, quota, lower, spare, bound):
     return lower - 1
 
 
-def classify(records, *, cap, quota, bounds, quota_caps=None):
+def classify(records, *, cap, quota, bounds, quota_caps=None, root=(3,), lower=4):
     reached = set()
     counts = Counter()
 
@@ -165,8 +165,8 @@ def classify(records, *, cap, quota, bounds, quota_caps=None):
         for d in range(lower, last + 1):
             visit(core + (d,), max(5, d))
 
-    # Exactly one three and at most one four.
-    visit((3,), 4)
+    # At the default root the third and later deadlines must be at least five.
+    visit(root, lower)
     require(reached == records.keys(), "unreachable certificate record")
     return counts
 

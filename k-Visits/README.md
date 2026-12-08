@@ -2,13 +2,13 @@
 
 Each task needs $k$ visits, with one visit per day. For task $i$, both the day of its first visit and the gap between consecutive visits are bounded by the positive integer $d_i$. Let $\theta_k$ be the supremum of the densities up to which every instance is feasible, where density is $\sum_i1/d_i$.
 
-For all $k\ge16$, set $b_k=2k-(k\bmod 2)$. Then
+For all $k\ge15$, set $b_k=2k-(k\bmod 2)$. Then
 
 $$
 \theta_k=\frac56+\frac1{b_k}.
 $$
 
-Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. The [computer-assisted proof for $k\ge16$](notes/k_visits_below_30.md) uses finite prefix certificates and perpetual scheduling theorems. It builds on the [proof for $k\ge30$](notes/k_visits_30.md) and the [four-task obstruction](notes/k_visits_sharp.md). At $k=16$ the endpoint is $83/96$. Every instance at or below that density admits 15 visits. The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
+Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. At $k=15$ the endpoint is $151/174$ and the exception is $(3,4,4,29)$. This instance admits 14 visits, so every instance of density at most $151/174$ admits 14 visits. The [15-visit proof](notes/k_visits_15.md) builds on the [computer-assisted proof for $k\ge16$](notes/k_visits_below_30.md) and the [four-task criterion](notes/k_visits_sharp.md). The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
 
 An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
 
@@ -24,7 +24,15 @@ The Agda sufficiency proof uses two infinite pinwheel theorems from a published 
 
 ## Reproducing the results
 
-From the repository root run `python3 -B k-Visits/scripts/verify_k_visits_30.py` and `python3 -B k-Visits/scripts/verify_k_visits_below_30.py` to check the two extensions down to 16 visits. The [preceding certificate](notes/k_visits_34.md#reproduction) verifies quotas 34 through 43. The commands below check the earlier Agda result and its Python companions.
+From the repository root, replay the extensions down to 15 visits in order.
+
+```sh
+python3 -B k-Visits/scripts/verify_k_visits_30.py
+python3 -B k-Visits/scripts/verify_k_visits_below_30.py
+python3 -B k-Visits/scripts/verify_k_visits_15.py
+```
+
+The [preceding certificate](notes/k_visits_34.md#reproduction) verifies quotas 34 through 43. The commands below check the earlier Agda result and its Python companions.
 
 Run the commands below from this directory with Agda 2.6.4.1 and standard library 2.0 registered as `standard-library`. The Python checkers use only the standard library.
 

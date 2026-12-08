@@ -51,7 +51,7 @@ At $k=16$ the threshold is $83/96$ and the unique exception is $(3,4,4,32)$. Thi
 $$
 \frac{83}{96}\le\theta_{15}\le\frac{151}{174}.
 $$
-The upper bound comes from $(3,4,4,29)$. At 15 visits the target density exceeds the minimum-five perpetual guarantee $13/15$ by $1/870$. Extending the proof to that quota requires covering this additional density range.
+The upper bound comes from $(3,4,4,29)$. At 15 visits the target density exceeds the minimum-five perpetual guarantee $13/15$ by $1/870$. The [15-visit proof](k_visits_15.md) covers this additional density range and establishes equality at the upper bound.
 
 ## Reproduction
 

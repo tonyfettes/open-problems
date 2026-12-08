@@ -49,8 +49,8 @@ def check_reductions(k):
 
 
 def cyclic_gaps(word, size):
-    labels = set("ABCDEFGH"[:size])
-    require(set(word) == labels, "incorrect alphabet for minimum-four cycle")
+    labels = {chr(ord("A") + i) for i in range(size)}
+    require(set(word) == labels, "incorrect alphabet for periodic schedule")
     result = []
     for label in labels:
         visits = [i for i, c in enumerate(word) if c == label]
@@ -59,10 +59,8 @@ def cyclic_gaps(word, size):
     return sorted(result)
 
 
-def check_crossings(k, size, vectors):
-    """Cover all size-task first crossings whose largest deadline is <= 4k."""
-    limit = 4 * k
-    cap = target(k)
+def check_crossings(size, vectors, *, cap, threshold, limit, minimum, fix_minimum):
+    """Cover all first-crossing prefixes of this size and deadline range."""
     # Bit i represents one checked cycle. Rows test a sorted gap vector
     # against the deadline at one position, with a single bit intersection.
     allowed = [[0] * (limit + 1) for _ in range(size)]
@@ -77,9 +75,9 @@ def check_crossings(k, size, vectors):
     def visit(pos, previous, used, candidates):
         left = size - pos
         if not left:
-            require(used <= FOUR or used > cap or candidates, "uncovered first crossing")
+            require(used <= threshold or used > cap or candidates, "uncovered first crossing")
             return
-        if used > FOUR:
+        if used > threshold:
             return
         room = cap - used
         bounds = [max(previous, ceil(j / room)) for j in range(1, left + 1)]
@@ -91,12 +89,15 @@ def check_crossings(k, size, vectors):
         if common:
             return
         upper = limit
-        if used < FOUR:
-            upper = min(limit, ceil(left / (FOUR - used)) - 1)
+        if used < threshold:
+            upper = min(limit, ceil(left / (threshold - used)) - 1)
         for d in range(bounds[0], upper + 1):
             visit(pos + 1, d, used + Fraction(1, d), candidates & allowed[pos][d])
 
-    visit(1, 4, Fraction(1, 4), allowed[0][4])
+    if fix_minimum:
+        visit(1, minimum, Fraction(1, minimum), allowed[0][minimum])
+    else:
+        visit(0, minimum, Fraction(0), (1 << len(vectors)) - 1)
 
 
 if __name__ == "__main__":
@@ -111,6 +112,7 @@ if __name__ == "__main__":
         for k in caps:
             check_reductions(k)
             for size, vectors in gaps.items():
-                check_crossings(k, size, vectors)
+                check_crossings(size, vectors, cap=target(k), threshold=FOUR, limit=4 * k,
+                                minimum=4, fix_minimum=True)
         print(f"Verified k = {low}..{high}: {sum(counts.values())} minimum-three nodes, "
               f"all bounded minimum-four crossings, and the arithmetic reductions.")
