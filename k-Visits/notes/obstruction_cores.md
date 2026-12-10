@@ -162,6 +162,10 @@ $(6,6,6,6,11,11,11)$, with total 57 rather than 56.
 Both examples pass the irreducibility test; their densities are above
 the conjectured minimum.
 
+## Finiteness below density one
+
+The [finite-size theorem and partial $37/42$ bound](local_core_37_42.md) prove that every fixed density ceiling below one admits only finitely many irreducible local insertion obstructions, with size $O((1-c)^{-4})$. At density strictly below $37/42$, a possible obstruction of size at least six must have $45\le m\le3304$ and $10\le d_1\le635$. This is a partial result toward the extremal conjecture and does not establish a complete scheduling obstruction classification.
+
 ## Finite-visit consequences and open questions
 
 The family $C_m$ suggests a candidate generalization of the exact four-task

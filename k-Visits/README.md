@@ -14,6 +14,10 @@ For $3\le k\le11$, truncation gives the closed density guarantee $7/8$. The four
 
 An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
 
+## Local obstruction cores
+
+The [local insertion finiteness theorem](notes/local_core_37_42.md) bounds the size of irreducible cores at every fixed density ceiling $c<1$ by $O((1-c)^{-4})$. Exact native box replays exclude sizes 6 through 44 below density $37/42$; the analytic and integer reductions leave only $45\le m\le3304$ and minimum deadline between 10 and 635 for a possible counterexample to the weak core conjecture. The full extremal conjecture and its connection to global finite-visit infeasibility remain open. This is not an improvement of the global density lower bound.
+
 ## Agda theorems
 
 The entry point `sharp-threshold` proves that for any rational $q$ and any $k\ge94$, all positive integer deadline lists of density at most $q$ are feasible if and only if $q<5/6+1/b_k$. The theorem `below-threshold` returns the actual finite sequence of tasks. The theorem `unique-obstruction` proves that the endpoint counterexample is unique up to permutation. [Top-level theorems](agda/KVisits.agda)
