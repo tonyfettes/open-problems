@@ -6,6 +6,12 @@ Each task $i$ must be visited on three distinct days, with at most one visit per
 
 **Density at most one suffices when the shortest deadline is at most 5.** For minimum 5, the proof handles second deadlines at least 24 analytically and verifies the intermediate values 6 through 23 by exact finite search. Two tasks of deadline 5 are covered by the common-deadline theorem below. [Minimum 5 proof and verifier](notes/minimum_five.md) · [Minima through 4](notes/small_minima.md)
 
+## Restrictions on a possible counterexample
+
+At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](notes/one_deep_short_deadline.md), or if [exactly two deadlines are at least $N$](notes/two_long_deadlines.md). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines at least $N$.
+
+The [construction for deadlines at least $N-1$](notes/unit_short_deadlines.md) allows arbitrary longer deadlines. The [construction for deadlines at most $N+1$](notes/unit_long_deadlines.md) allows arbitrary shorter deadlines. Together they imply feasibility at density at most one whenever all deadlines lie in an interval of four consecutive integers, with arbitrary multiplicities.
+
 ## A common deadline with exceptions
 
 All results below assume $\rho\le1$. Write $N$ for the total number of tasks and $m_D$ for the number whose deadline is exactly $D$.
@@ -32,7 +38,7 @@ At $D\ge1000r^2$, write $r=D-m_D$. Repeatedly delete an exceptional task whose t
 $$
  A=\max\{A_{\rm ent},\lceil 100U(B)/99\rceil\},\qquad a_0\le A.
 $$
-Here $A_{\rm ent}$ is the threshold for reaching one populated band, $B$ bounds the number of tasks outside it, and $U(B)$ comes from a terminating search for a finite cover by scheduling certificates. The reduction preserves at least $99/100$ of the input minimum. The numerical value of $A$ has not been computed. A globally least counterexample must therefore have $8\le a<A$, and each of those minima has a finite box search. The remaining boxes have not been exhausted. [Computable global cutoff](notes/computable_large_minimum.md) · [Finite searches and minima already checked](notes/fixed_minimum_decision.md) · [Qualitative bounded-exception theorem](notes/bounded_arbitrary_exceptions.md)
+Here $A_{\rm ent}$ is the threshold for reaching one populated band, $B$ bounds the number of tasks outside it, and $U(B)$ comes from a terminating search for a finite cover by scheduling certificates. The reduction preserves at least $99/100$ of the input minimum. The numerical value of $A$ has not been computed. Later exact replays have excluded minima 8 through 13 for counterexamples with globally fewest tasks. Any such counterexample must therefore have $14\le a<A$. For $a=14$, 2,322 of 2,349 root profiles have been certified; 27 remain open. [Replay status](notes/fixed_minimum_replay_status.md) [Computable global cutoff](notes/computable_large_minimum.md) · [Finite searches and minima already checked](notes/fixed_minimum_decision.md) · [Qualitative bounded-exception theorem](notes/bounded_arbitrary_exceptions.md)
 
 **If counterexamples exist with arbitrarily large minimum deadline, there is a counterexample sequence on which all but $o(N)$ deadlines are $N+o(N)$**, where $N$ is the number of tasks. The error in the surviving group is uniform. The outliers in this one-band case may still grow in number.
 
