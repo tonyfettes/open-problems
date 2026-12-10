@@ -51,7 +51,7 @@ For $a=6$ the upper count is 41 and the second deadline $p$ is between 6 and 17.
 
 ```sh
 c++ -O3 -std=c++17 3-Visits/scripts/check_least_minimum.cpp -o /tmp/check-least
-/tmp/check-least 6
+CHECK_LEAST_CACHE=0 /tmp/check-least 6
 ```
 
 For the minimum-seven search another certificate reserves fixed legal dates for one or both of the first two labels, whose deadlines are $a,p$. Write $h(d)$ for the largest number of reservations in any $d$ consecutive days. On the free days it suffices to give an unreserved label of true deadline $d$ a deadline $d-h(d)$. For any $\lambda\ge0$, the contribution of all labels after the first two to this tightened density is at most
@@ -62,7 +62,30 @@ $$
 $$
 Add the tightened density of either of the first two tasks that was left unreserved. If the result is at most one, the free-day instance is feasible by global minimality and lifts through the reservations. Each maximum is over a finite interval of integers; the checker uses upward bounds. This test also applies to a smaller box obtained by assuming a proposed lower bound on a coordinate.
 
-For $a=7$ the global span gives $n\le47$. The checker closes all fourteen second-deadline branches $7\le p\le20$, over $p+2\le n\le47$. The combined run visited 7,446,967 boxes. A second deadline of at least 21 allows the one-task prefix split. In the boundary branch $p=15$, for example, $1,8,14$ and $15,30,45$ are disjoint legal triples for the first two tasks and can be used in the window test. Run the same executable as `/tmp/check-least 7`. Later exact replays close $8\le a\le 13$ in the globally fewest-task search. See the [replay status](fixed_minimum_replay_status.md) for coverage and remaining profiles.
+For $a=7$ the global span gives $n\le47$. The checker closes all fourteen second-deadline branches $7\le p\le20$, over $p+2\le n\le47$. The combined run visited 7,446,967 boxes. A second deadline of at least 21 allows the one-task prefix split. In the boundary branch $p=15$, for example, $1,8,14$ and $15,30,45$ are disjoint legal triples for the first two tasks and can be used in the window test. Run the same executable as `/tmp/check-least 7`. With the Pareto cache and prefix bound below, the minimum-seven regression visits 101,193 boxes. Later exact replays close $8\le a\le 13$ in the globally fewest-task search. See the [replay status](fixed_minimum_replay_status.md) for coverage and remaining profiles.
+
+## Closing the minimum-eight search by Pareto word caching
+
+At $a=8$, the global span gives $n\le54$, $d_n\le159$ and the second-deadline reduction leaves the 600 pairs $8\le p\le23$, $p+2\le n\le54$. The reservation and multiplicity certificates used at minimum seven apply here as well. In a globally least counterexample the prefix densities satisfy $R_{i+1}>R_i(1+1/(3i))$. Starting from $R_n\le1$, this gives upper bounds for every prefix; the checker computes these backwards with upward rounding and uses the rounded-down density of the upper corner as a lower bound.
+
+For any legal word $w$ with exactly three visits to every task, put
+
+$r_i(w)=\max\{t_{i,1},t_{i,2}-t_{i,1},t_{i,3}-t_{i,2}\}.$
+
+Sort these requirements and relabel the word accordingly. If $r_i(w)\le l_i$ at every rank of a sorted deadline box, the same word certifies the entire box. Store such canonical words with their requirements, discard a stored requirement vector if another is componentwise no larger, and replay the physical word on every cache hit. The cache is optional: deleting a word never removes a search obligation. A capacity limit of 1024 suffices for the following run, whose largest frontier contains 211 words.
+
+The complete minimum-eight run, without any external word proposals, verifies all sixteen second-deadline branches and all 600 pairs. It visits 678,962 boxes, with 265,984 word certificates (including 253,046 cache hits), 2,170 cuts and 71,415 structural certificates. A full run with undefined-behavior and bounds sanitizers gives identical non-time metrics. The [per-pair ledger](../data/least_minimum_eight.csv) records the run; an independent audit compares the non-time counters and verifies coverage and complete binary-tree accounting. Replay from the repository root:
+
+```sh
+c++ -O3 -std=c++17 3-Visits/scripts/check_least_minimum.cpp -o /tmp/check-least
+unset CHECK_LEAST_WORDS CHECK_LEAST_DUMP_WORDS
+CHECK_LEAST_CACHE=1024 /tmp/check-least 8 > /tmp/check-least-eight.log &&
+python3 3-Visits/scripts/audit_least_minimum_eight.py /tmp/check-least-eight.log
+```
+
+Thus a globally least counterexample to density-one 3-Visits must have minimum at least 9. This independently reproduces the minimum-eight exclusion in the [later replay status](fixed_minimum_replay_status.md); those additional exclusions through 13 remain in force, leaving $14\le a<A$. This conclusion is about global minimum-task counterexamples, not a separate fixed-minimum feasibility theorem. Computing $A$ and completing that remaining search are still outstanding.
+
+To audit the canonical word records as well, rerun with `CHECK_LEAST_DUMP_WORDS` pointing to a new, empty file and pass that filename as the second argument to the Python audit. The audit checks coverage accounting and canonical physical words, not an independent proof of every theorem-based pruning step. A fresh serial run on December 10 reproduced all 600 recorded non-time counters.
 
 ## An explicit saving for separated sparse exceptions
 

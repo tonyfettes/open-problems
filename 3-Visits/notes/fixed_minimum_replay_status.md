@@ -7,7 +7,8 @@ The [finite search reduction](fixed_minimum_decision.md#the-smaller-search-for-t
 | Minimum $a$ | Status in the globally fewest-task search |
 | ---: | --- |
 | 6–7 | Excluded by the [native checker and published branch counts](fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture). |
-| 8–10 | Excluded by later exact certificate replays. |
+| 8 | Excluded by later exact certificate replays and independently reproduced by the [Pareto-cached native checker](fixed_minimum_decision.md#closing-the-minimum-eight-search-by-pareto-word-caching): all 600 pairs, 678,962 boxes. |
+| 9–10 | Excluded by later exact certificate replays. |
 | 11 | All 1,165 surviving root profiles certified. |
 | 12 | All 1,540 surviving root profiles certified. |
 | 13 | All 1,883 surviving root profiles certified. |
@@ -24,6 +25,6 @@ For $a=14$, every unresolved profile has exactly one deadline equal to 14:
 | 42 | 24, 25, 26, 27, 28, 29, 30, 31 | 8 |
 | 43 | 25, 26, 27, 28, 29, 30, 31 | 7 |
 
-For $a=8$ through $15$, this table reports coverage from later recursive replays. This update does not include a standalone bundle for rerunning those searches. The construction verifiers check the associated scheduling constructions, not this coverage ledger.
+For $a=9$ through $15$, this table reports coverage from later recursive replays; a standalone bundle for rerunning those searches is not included. For $a=8$, the native checker, [per-pair ledger](../data/least_minimum_eight.csv), and [replay audit](../scripts/audit_least_minimum_eight.py) now provide an independent reproducible finite verification. The construction verifiers for the later replays check the associated scheduling constructions, not their coverage ledger.
 
 Thus **if a density-at-most-one counterexample exists, any one with globally fewest tasks has minimum deadline at least 14**. This does not rule out counterexamples with more tasks and a smaller minimum. The [global cutoff](computable_large_minimum.md) is computable but its numerical value has not been evaluated, and the conjecture remains open.

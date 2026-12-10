@@ -1,8 +1,13 @@
-// Rule out minima 6 and (for the requested subranges) 7 in a global
+// Rule out requested subranges of minima 6, 7 and 8 in a global
 // minimum-task counterexample to density-one 3-Visits. Run from 3-Visits:
 //   c++ -O3 -std=c++17 scripts/check_least_minimum.cpp -o /tmp/check-least
 //   /tmp/check-least 6
-// Optional second-deadline range: /tmp/check-least 7 7 10
+// Optional second-deadline range: /tmp/check-least 8 8 23
+// Optional task-count range: /tmp/check-least 8 8 23 10 54
+// Optional per-size box budget (0 = unlimited), after the task-count range.
+// CHECK_LEAST_WORDS may name a file of additional word proposals.
+// CHECK_LEAST_CACHE=0 disables the Pareto cache; default 1024 entries per size.
+// CHECK_LEAST_DUMP_WORDS optionally appends canonical certificates to a file.
 //
 // Global minimality supplies a schedule for every smaller density-one
 // instance, including a suffix whose deadlines have been tightened below the
@@ -10,6 +15,10 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstdlib>
+#include <fstream>
+#include <vector>
+#include <chrono>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -18,23 +27,52 @@ using std::int64_t;
 using std::max;
 using std::min;
 
-constexpr int MAX_N = 47;
+constexpr int MAX_N = 54;
 constexpr int MAX_DAY = 3 * MAX_N;
 using Deadlines = array<int, MAX_N>;
 using Word = array<int, MAX_DAY>;
+array<std::vector<Word>, MAX_N + 1> extra_words;
+// Optional external word proposals. Each row is n followed by 3*n labels.
+// Nothing from the file can certify a box without valid() replay.
+void load_words() {
+  const char *path = std::getenv("CHECK_LEAST_WORDS");
+  if (!path) return;
+  std::ifstream in(path);
+  if (!in) throw std::runtime_error("cannot open CHECK_LEAST_WORDS");
+  int size;
+  while (in >> size) {
+    if (size < 1 || size > MAX_N) throw std::runtime_error("bad word size");
+    Word w{};
+    for (int i = 0; i < 3 * size; ++i)
+      if (!(in >> w[i]) || w[i] < 0 || w[i] >= size)
+        throw std::runtime_error("bad word label");
+    extra_words[size].push_back(w);
+  }
+  if (!in.eof()) throw std::runtime_error("bad word file");
+}
 
 int n;
 struct Counts {
   int64_t boxes = 0, words = 0, cuts = 0, empty = 0, structural = 0;
 };
 Counts counts;
+int64_t box_limit = 0;
+struct BoxLimit {};
+struct NoCertificate {};
 
 // All estimates are integers in units of 1/Q. Over the supported range the
 // largest numerator in a chord evaluation is Q * MAX_DAY^2 + MAX_DAY^2.
 // Prefix sums and needed masses are at most MAX_N * Q in magnitude.
 constexpr int64_t Q = int64_t{1} << 44;
 static_assert(Q < INT64_MAX / (MAX_DAY * MAX_DAY + 1));
+static_assert(Q < INT64_MAX / (2 * MAX_N));
+static_assert(Q < INT64_MAX / (MAX_N * MAX_DAY + 1));
+// Event sort keys and all integer day arithmetic fit in signed int.
+static_assert(int64_t{3} * 65536 * MAX_DAY <= INT32_MAX);
+static_assert(int64_t{2} * MAX_DAY * MAX_DAY <= INT32_MAX);
+static_assert(int64_t{2} * MAX_DAY * 1024 + 8 * MAX_N <= INT32_MAX);
 int64_t down[MAX_DAY + 1], up[MAX_DAY + 1];
+int64_t prefix_bound[MAX_N + 1];
 int64_t ceiling(int64_t a, int64_t b) { return (a + b - 1) / b; }
 
 bool valid(const Deadlines &d, const Word &word) {
@@ -48,7 +86,99 @@ bool valid(const Deadlines &d, const Word &word) {
   return true;
 }
 
+// Each cached profile has a canonical word, relabelled by increasing maximum gap.
+struct Certificate {
+  array<uint8_t, MAX_N> req{};
+  Word word{};
+  int sum = 0;
+};
+static_assert(MAX_DAY <= UINT8_MAX);
+int cache_capacity = 1024;
+std::vector<Certificate> frontier;
+std::ofstream dump_words;
+struct CacheCounts {
+  uint64_t hits=0, probes=0, inserts=0, dominated=0, evictions=0, peak=0,
+           edf=0, clock=0, dfs=0;
+};
+CacheCounts cache_counts;
+Certificate canonicalize(const Word &w) {
+  Deadlines count{}, last{}, req{};
+  for (int day=1; day<=3*n; ++day) {
+    int j=w[day-1];
+    if (j<0 || j>=n || ++count[j]>3) throw std::runtime_error("invalid cached word");
+    req[j]=max(req[j],day-last[j]);
+    last[j]=day;
+  }
+  array<std::pair<int,int>, MAX_N> order{};
+  for (int j=0; j<n; ++j) {
+    if (count[j]!=3) throw std::runtime_error("invalid cached multiplicity");
+    order[j]={req[j],j};
+  }
+  std::sort(order.begin(),order.begin()+n);
+  Certificate c;
+  Deadlines rank{},d{};
+  for (int j=0; j<n; ++j) {
+    c.req[j]=d[j]=order[j].first;
+    c.sum+=d[j];
+    rank[order[j].second]=j;
+  }
+  for (int day=0; day<3*n; ++day) c.word[day]=rank[w[day]];
+  if (!valid(d,c.word)) throw std::runtime_error("canonical replay failed");
+  return c;
+}
+// Eviction only loses an optional speedup, never a search obligation.
+bool dominates(const Certificate &a,const Certificate &b) {
+  if (a.sum>b.sum || a.req[n-1]>b.req[n-1] || a.req[0]>b.req[0]) return false;
+  for (int j=0; j<n; ++j) if (a.req[j]>b.req[j]) return false;
+  return true;
+}
+void remember(const Word &w) {
+  if (!cache_capacity) return;
+  Certificate c=canonicalize(w);
+  for (const auto &old:frontier)
+    if (dominates(old,c)) { ++cache_counts.dominated; return; }
+  frontier.erase(std::remove_if(frontier.begin(),frontier.end(),
+    [&](const Certificate &old){return dominates(c,old);}),frontier.end());
+  if (int(frontier.size())>=cache_capacity) {
+    frontier.erase(frontier.begin());
+    ++cache_counts.evictions;
+  }
+  frontier.push_back(c);
+  ++cache_counts.inserts;
+  cache_counts.peak=max(cache_counts.peak,uint64_t(frontier.size()));
+  if (dump_words.is_open()) {
+    dump_words << n;
+    for (int i=0;i<3*n;++i) dump_words << ' ' << c.word[i];
+    dump_words << '\n';
+  }
+}
+bool cached(const Deadlines &d) {
+  if (!cache_capacity || frontier.empty()) return false;
+  ++cache_counts.probes;
+  int sum=0;
+  for(int j=0;j<n;++j) sum+=d[j];
+  // DFS visits nearby corners consecutively; try recent words first.
+  for(auto it=frontier.rbegin();it!=frontier.rend();++it) {
+    const auto &c=*it;
+    if(c.sum>sum || c.req[n-1]>d[n-1] || c.req[0]>d[0]) continue;
+    int j=0;
+    while(j<n && c.req[j]<=d[j]) ++j;
+    if(j==n) {
+      if(!valid(d,c.word)) throw std::runtime_error("cache replay failed");
+      ++cache_counts.hits;
+      return true;
+    }
+  }
+  return false;
+}
+bool certify(const Deadlines &d,const Word &w) {
+  if(!valid(d,w)) return false;
+  remember(w);
+  return true;
+}
+
 bool early_deadlines(const Deadlines &d) {
+  ++cache_counts.edf;
   Word word{};
   for (int head = 0; head <= min(4, n); ++head) {
     if (head && 3 * head - 2 > d[head - 1])
@@ -75,7 +205,7 @@ bool early_deadlines(const Deadlines &d) {
         word[day - 1] = winner;
         last[winner] = day;
         ++cnt[winner];
-        if (day == 3 * n && valid(d, word))
+        if (day == 3 * n && certify(d, word))
           return true;
       }
     }
@@ -84,6 +214,7 @@ bool early_deadlines(const Deadlines &d) {
 }
 
 bool clock_words(const Deadlines &d, int attempts) {
+  ++cache_counts.clock;
   // Deterministic proposals. Only the physical replay can certify a box.
   struct Event {
     int when, job;
@@ -114,18 +245,19 @@ bool clock_words(const Deadlines &d, int attempts) {
               });
     for (int day = 0; day < t; ++day)
       word[day] = events[day].job;
-    if (valid(d, word))
+    if (certify(d, word))
       return true;
   }
   return false;
 }
 
 bool search_word(const Deadlines &d, int limit, int mode) {
+  ++cache_counts.dfs;
   Word word{};
   Deadlines last{}, count{};
   auto go = [&](auto &&self, int day) -> bool {
     if (day == 3 * n + 1)
-      return valid(d, word);
+      return certify(d, word);
     if (--limit < 0)
       return false;
     array<int, MAX_DAY + 1> due_count{};
@@ -245,6 +377,8 @@ Windows window_counts(const Calendar &dates, int count) {
   return h;
 }
 void prepare_dual(int a, int p) {
+  if (a < 7 || p < a || p >= 3 * a)
+    throw std::logic_error("invalid dual domain");
   dual_used = 0;
   for (int mask : {3, 1, 2}) {
     Windows best{};
@@ -322,9 +456,10 @@ bool covered_dual(const Deadlines &l, const Deadlines &u) {
 }
 
 bool structurally_feasible(const Deadlines &l, const Deadlines &u) {
-  // Only run this optional rule for minimum seven. For minimum six the
-  // finite check depends only on minimality, density and physical words.
-  if (l[0] != 7)
+  // The reservation arguments apply for minima 7 and 8. The multiplicity
+  // tests follow notes/six_exceptional_tasks.md and notes/deficiency_four.md
+  // (the latter requires a common deadline >= 5). Keep the a=6 baseline.
+  if (l[0] < 7)
     return false;
   if (covered_dual(l, u))
     return true;
@@ -361,6 +496,10 @@ bool structurally_feasible(const Deadlines &l, const Deadlines &u) {
 }
 
 void check_box(Deadlines l, Deadlines u) {
+  if (box_limit && counts.boxes >= box_limit)
+    throw BoxLimit{};
+  if (counts.boxes == INT64_MAX)
+    throw std::overflow_error("box counter overflow");
   ++counts.boxes;
   int64_t prefix[MAX_N + 1] = {};
   for (int j = 0; j < n; ++j) {
@@ -369,6 +508,21 @@ void check_box(Deadlines l, Deadlines u) {
       return;
     }
     prefix[j + 1] = prefix[j] + down[u[j]];
+  }
+  // In a globally least counterexample R_{i+1} > R_i(1+1/(3i)).
+  // prefix_bound[i] is an upward integer bound on Q*R_i. Lower bounds
+  // on prefix density use rounded-down reciprocals at the upper corner.
+  if (l[0] == 8) {
+    for (int i = 1; i <= n; ++i)
+      if (prefix[i] > prefix_bound[i]) {
+        ++counts.empty;
+        return;
+      }
+    for (int i = 1; i < n; ++i)
+      if (int64_t{l[i]} * prefix[i] >= int64_t{3 * i} * Q) {
+        ++counts.cuts;
+        return;
+      }
   }
   int64_t spare = Q - prefix[n];
   if (spare < 0) {
@@ -384,7 +538,10 @@ void check_box(Deadlines l, Deadlines u) {
       // unit per extra term to lower-bound the required increase.
       int64_t needed =
           (j + 1 - k) * (down[m] - 1) - (prefix[j + 1] - prefix[k]);
-      if (needed > spare)
+      int64_t allowed = spare;
+      if (l[0] == 8)
+        allowed = min(allowed, prefix_bound[j + 1] - prefix[j + 1]);
+      if (needed > allowed)
         a = m + 1;
       else
         b = m;
@@ -400,6 +557,10 @@ void check_box(Deadlines l, Deadlines u) {
     ++counts.structural;
     return;
   }
+  if (cached(l)) {
+    ++counts.words;
+    return;
+  }
   // First try a contiguous triple for each prefix task, then three rounds.
   Word trial;
   for (int head = 0; head < n; ++head) {
@@ -408,7 +569,7 @@ void check_box(Deadlines l, Deadlines u) {
     for (int day = 0; day < 3 * n; ++day)
       trial[day] =
           day < 3 * head ? day / 3 : head + (day - 3 * head) % (n - head);
-    if (valid(l, trial)) {
+    if (certify(l, trial)) {
       ++counts.words;
       return;
     }
@@ -430,6 +591,11 @@ void check_box(Deadlines l, Deadlines u) {
     if (down[l[j]] - down[u[j]] > down[l[idx]] - down[u[idx]])
       idx = j;
   if (l[idx] == u[idx]) {
+    for (const auto &w : extra_words[n])
+      if (certify(l, w)) {
+        ++counts.words;
+        return;
+      }
     if (clock_words(l, 128)) {
       ++counts.words;
       return;
@@ -452,7 +618,7 @@ void check_box(Deadlines l, Deadlines u) {
     for (int j = 0; j < n; ++j)
       std::cerr << " " << l[j];
     std::cerr << "\n";
-    throw std::runtime_error("no certificate");
+    throw NoCertificate{};
   }
   int mid = 2 * l[idx] * u[idx] / (l[idx] + u[idx]);
   Deadlines left = u, right = l;
@@ -465,6 +631,9 @@ void check_box(Deadlines l, Deadlines u) {
 }
 
 void check_size(int minimum, int second) {
+  prefix_bound[n] = Q;
+  for (int i = n - 1; i >= 1; --i)
+    prefix_bound[i] = ceiling(prefix_bound[i + 1] * (3 * i), 3 * i + 1);
   Deadlines low{}, high{};
   low[0] = high[0] = minimum;
   low[1] = high[1] = second;
@@ -484,7 +653,7 @@ void check_size(int minimum, int second) {
     while (a < b) {
       int m = (a + b) / 2;
       bool covered = suffix_fits(low, high, j, m, spare);
-      if (!covered && minimum == 7) {
+      if (!covered && minimum >= 7) {
         Deadlines raised = low;
         for (int t = j; t < n; ++t)
           raised[t] = max(raised[t], m);
@@ -509,35 +678,87 @@ void check_size(int minimum, int second) {
 }
 
 int main(int argc, char **argv) {
-  if (argc != 2 && argc != 4) {
-    std::cerr << "Usage: check-least MINIMUM [FIRST_SECOND LAST_SECOND]\n";
+  if (argc != 2 && argc != 4 && argc != 6 && argc != 7) {
+    std::cerr << "Usage: check-least MINIMUM [FIRST_SECOND LAST_SECOND [FIRST_N LAST_N [BOX_LIMIT]]]\n";
     return 2;
   }
   int minimum = std::stoi(argv[1]);
-  if (minimum != 6 && minimum != 7)
+  if (minimum < 6 || minimum > 8)
     return 2;
-  int first = argc == 4 ? std::stoi(argv[2]) : minimum,
-      last = argc == 4 ? std::stoi(argv[3]) : 3 * minimum - 1;
+  int first = argc >= 4 ? std::stoi(argv[2]) : minimum,
+      last = argc >= 4 ? std::stoi(argv[3]) : 3 * minimum - 1;
   if (first < minimum || first > last || last >= 3 * minimum)
     return 2;
+  const int bound = minimum == 6 ? 41 : minimum == 7 ? 47 : 54;
+  const int first_n = argc >= 6 ? std::stoi(argv[4]) : minimum + 2;
+  const int last_n = argc >= 6 ? std::stoi(argv[5]) : bound;
+  box_limit = argc == 7 ? std::stoll(argv[6]) : 0;
+  if (first_n < minimum + 2 || last_n > bound || first_n > last_n || box_limit < 0)
+    return 2;
+  bool all_verified = true;
+  if (const char *v = std::getenv("CHECK_LEAST_CACHE")) {
+    cache_capacity = std::stoi(v);
+    if (cache_capacity < 0 || cache_capacity > 100000) return 2;
+  }
+  if (const char *path = std::getenv("CHECK_LEAST_DUMP_WORDS")) {
+    dump_words.open(path, std::ios::app);
+    if (!dump_words) throw std::runtime_error("cannot open word dump");
+  }
+  load_words();
   for (int d = 1; d <= MAX_DAY; ++d) {
     down[d] = Q / d;
     up[d] = ceiling(Q, d);
   }
   for (int second = first; second <= last; ++second) {
-    counts = {};
-    if (minimum == 7)
+    if (minimum >= 7)
       prepare_dual(minimum, second);
     // n < (7+3 sqrt(5))/2 * minimum. The second-deadline theorem
     // handles n<=second+1. If second>=3*minimum, the prefix [minimum]
     // followed by a suffix tightened by 3 works from original density.
-    int bound = minimum == 6 ? 41 : 47;
-    for (n = second + 2; n <= bound; ++n)
-      check_size(minimum, second);
+    bool branch_verified = true;
+    int finished = 0;
+    for (n = max(second + 2, first_n); n <= last_n; ++n) {
+      counts = {};
+      cache_counts = {};
+      frontier.clear();
+      auto start = std::chrono::steady_clock::now();
+      if (cache_capacity)
+        for (const auto &w : extra_words[n]) remember(w);
+      const char *status = "verified";
+      try {
+        check_size(minimum, second);
+        ++finished;
+      } catch (const BoxLimit &) {
+        status = "box_limit";
+        branch_verified = false;
+      } catch (const NoCertificate &) {
+        status = "no_certificate";
+        branch_verified = false;
+      }
+      std::cout << "a=" << minimum << " second=" << second << " n=" << n
+                << " boxes=" << counts.boxes << " words=" << counts.words
+                << " splits=" << counts.cuts << " empty=" << counts.empty
+                << " structural=" << counts.structural
+                << " cache_hits=" << cache_counts.hits
+                << " cache_probes=" << cache_counts.probes
+                << " cache_inserts=" << cache_counts.inserts
+                << " cache_dominated=" << cache_counts.dominated
+                << " cache_evictions=" << cache_counts.evictions
+                << " cache_peak=" << cache_counts.peak
+                << " edf=" << cache_counts.edf
+                << " clock=" << cache_counts.clock
+                << " dfs=" << cache_counts.dfs
+                << " ms=" << std::chrono::duration_cast<std::chrono::milliseconds>(
+                     std::chrono::steady_clock::now()-start).count()
+                << " " << status << "\n"
+                << std::flush;
+    }
+    const bool full_branch = branch_verified && first_n <= second + 2 && last_n == bound;
     std::cout << "a=" << minimum << " second=" << second
-              << " boxes=" << counts.boxes << " words=" << counts.words
-              << " splits=" << counts.cuts << " empty=" << counts.empty
-              << " structural=" << counts.structural << " verified\n"
-              << std::flush;
+              << " sizes_verified=" << finished << " "
+              << (full_branch ? "branch_verified" : branch_verified ? "range_verified" : "incomplete")
+              << "\n" << std::flush;
+    all_verified &= branch_verified;
   }
+  return all_verified ? 0 : 1;
 }
