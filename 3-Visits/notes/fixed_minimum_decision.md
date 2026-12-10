@@ -77,15 +77,36 @@ Sort these requirements and relabel the word accordingly. If $r_i(w)\le l_i$ at 
 The complete minimum-eight run, without any external word proposals, verifies all sixteen second-deadline branches and all 600 pairs. It visits 678,962 boxes, with 265,984 word certificates (including 253,046 cache hits), 2,170 cuts and 71,415 structural certificates. A full run with undefined-behavior and bounds sanitizers gives identical non-time metrics. The [per-pair ledger](../data/least_minimum_eight.csv) records the run; an independent audit compares the non-time counters and verifies coverage and complete binary-tree accounting. Replay from the repository root:
 
 ```sh
-c++ -O3 -std=c++17 3-Visits/scripts/check_least_minimum.cpp -o /tmp/check-least
+c++ -O3 -pthread -std=c++17 3-Visits/scripts/check_least_minimum.cpp -o /tmp/check-least
 unset CHECK_LEAST_WORDS CHECK_LEAST_DUMP_WORDS
 CHECK_LEAST_CACHE=1024 /tmp/check-least 8 > /tmp/check-least-eight.log &&
 python3 3-Visits/scripts/audit_least_minimum_eight.py /tmp/check-least-eight.log
 ```
 
-Thus a globally least counterexample to density-one 3-Visits must have minimum at least 9. This independently reproduces the minimum-eight exclusion in the [later replay status](fixed_minimum_replay_status.md); those additional exclusions through 13 remain in force, leaving $14\le a<A$. This conclusion is about global minimum-task counterexamples, not a separate fixed-minimum feasibility theorem. Computing $A$ and completing that remaining search are still outstanding.
+Thus a globally least counterexample to density-one 3-Visits must have minimum at least 9.
 
 To audit the canonical word records as well, rerun with `CHECK_LEAST_DUMP_WORDS` pointing to a new, empty file and pass that filename as the second argument to the Python audit. The audit checks coverage accounting and canonical physical words, not an independent proof of every theorem-based pruning step. A fresh serial run on December 10 reproduced all 600 recorded non-time counters.
+
+### Extending the native checker through minimum eleven and closing minimum fourteen
+
+For $a\ge9$ the [same native checker](../scripts/check_least_minimum.cpp) adds theorem-based box propagation and internal-box word repair while keeping the exact historical execution paths for $6\le a\le8$:
+
+- Boundary and multiplicity propagation enforces $d_{n-3}\ge n$ ([two long deadlines](two_long_deadlines.md)), $d_{n-2}\ge n+1$ ([one long deadline](one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline)), $d_{n-1}\ge\max(n+2,a+5)$ ([upper deadline](upper_deadline.md) and [span four](width_four.md)), $d_2\le n-2$ ([one deep short deadline](one_deep_short_deadline.md)), and $m_D\le\min(D-5,n-7)$ ([six exceptions](six_exceptional_tasks.md) and [four vacant columns](deficiency_four.md)).
+- Upper endpoints $u_i$ are tightened dynamically inside each box by the prefix-cut bound $d_i\,\text{prefix}[i]<3iQ$, alongside the [retiring-column reinsertion criterion](retiring_column_reduction.md) on fixed ranks and three-task reservation tables indexed by $l_3$.
+- At internal boxes whose lower corner passes the $O(n)$ prefix-demand test across days $1,\dots,3n$ and has density near one (or lies close to a cached Pareto requirement vector), deterministic day-swap local repair and slack polishing search directly for a physical word certifying the entire box. At singletons, backtracking uses exact FIFO dominance within each `(deadline, visit_count)` class.
+
+Setting `CHECK_LEAST_JOBS=8` distributes `(second, n)` pairs across worker threads with isolated per-pair caches and identical deterministic counters. Complete standalone runs close $a=9$ (all 765 pairs, 249,684 boxes, 19,204 canonical words), $a=10$ (all 950 pairs, 851,858 boxes, 47,491 canonical words), and $a=11$ (all 1,155 pairs, 2,716,422 boxes, 105,804 canonical words), and also close all 27 previously unresolved root profiles of $a=14$ (5,900,629 boxes, 81,677 canonical words; zero cache evictions at capacity 8192). Replay and audit from the repository root:
+
+```sh
+CHECK_LEAST_JOBS=8 /tmp/check-least 9 > /tmp/check-least-nine.log &&
+python3 3-Visits/scripts/audit_least_minimum.py --minimum 9 --ledger 3-Visits/data/least_minimum_nine.csv /tmp/check-least-nine.log
+CHECK_LEAST_JOBS=8 /tmp/check-least 10 > /tmp/check-least-ten.log &&
+python3 3-Visits/scripts/audit_least_minimum.py --minimum 10 --ledger 3-Visits/data/least_minimum_ten.csv /tmp/check-least-ten.log
+CHECK_LEAST_JOBS=8 /tmp/check-least 11 > /tmp/check-least-eleven.log &&
+python3 3-Visits/scripts/audit_least_minimum.py --minimum 11 --ledger 3-Visits/data/least_minimum_eleven.csv /tmp/check-least-eleven.log
+```
+
+Together with the [later replay exclusions](fixed_minimum_replay_status.md) for $a=12,13$ and the earlier 2,322 profiles of $a=14$, every root profile through $a=14$ is now certified, leaving $15\le a<A$ for any globally fewest-task counterexample (and $12\le a<A$ from the standalone native ledgers alone). Computing $A$ and completing that remaining search are still outstanding.
 
 ## An explicit saving for separated sparse exceptions
 
@@ -118,4 +139,4 @@ For globally least counterexamples the [sampling argument](sampling_template_bou
 
 The [effective reduction to the single-band entry](general_to_single_band.md) applies to arbitrary infeasible inputs above $10^{400000}(T+2)^{180}$, for a computable finite-coverage stopping depth $T$ that has not been evaluated. Restricted minimization and concentration restore the span below twenty. Sampling around both binary centers and scheduling the surviving third group bound the absolute deviations required by the populated-binary calendar. The resulting single-band counterexample has minimum at least $0.99$ times the original minimum.
 
-The final single-band search uses $B$ and the deficit bound $63B$. Each finite or infinite admissible profile has a certificate that covers an open neighborhood and lifts to integer dates at a computable scale. A finite subcover proves termination and determines the uniform threshold $U(B)$. For $a\ge A$, the entry reduction would preserve a minimum of at least $0.99a\ge U(B)$, where the single-band construction supplies a schedule. This gives a stopping rule for the finite box searches. With the later replay exclusions, the residual range for globally fewest-task counterexamples is $14\le a<A$. Computing $A$ and exhausting those remaining boxes are both outstanding. [Single-band certificates and global bound](computable_large_minimum.md)
+The final single-band search uses $B$ and the deficit bound $63B$. Each finite or infinite admissible profile has a certificate that covers an open neighborhood and lifts to integer dates at a computable scale. A finite subcover proves termination and determines the uniform threshold $U(B)$. For $a\ge A$, the entry reduction would preserve a minimum of at least $0.99a\ge U(B)$, where the single-band construction supplies a schedule. This gives a stopping rule for the finite box searches. With the later replay exclusions and the closing of the 27 remaining minimum-fourteen profiles, the residual range for globally fewest-task counterexamples is $15\le a<A$. Computing $A$ and exhausting those remaining boxes are both outstanding. [Single-band certificates and global bound](computable_large_minimum.md)
