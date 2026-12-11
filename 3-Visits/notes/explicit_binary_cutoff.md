@@ -170,6 +170,10 @@ For any admissible prefix of length T_bd+1, either an early radius test passes a
 
 The sparse stopping depths can first be bounded for their parameters, then used in the existing definitions of the sparse cutoffs and A_*. One may use the accepted depth directly, or search only within its proven bound for the original first successful depth. Next apply the populated bound with d_*=1/(10A_*) in the exception-count proof, and separately with the fixed population fraction and cap in [general_to_single_band.md](general_to_single_band.md). Thus the same reduction addresses all three binary coverage tests, including the separate populated instance used in the entry bound. Combined with the [single-band research proof](explicit_single_band_cutoff.md), this would remove all increasing-depth searches from the current global cutoff proof, conditional on the existing finite-profile and physical lifting theorems; see the linked interface audit. The numerical values and the comparative sizes of these bounds are unknown.
 
+## Adaptive refinement
+
+The [anchored-spacing and adaptive sparse-depth research extension](adaptive_binary_cutoff.md) gives a sharper separated-witness construction. It leaves the finite slow mesh phases fixed, moving the mesh-chain slack out of the exponential tail-depth factor for all three tests. For the sparse half/double tests it also amortizes actual gain across dyadic heads, replacing the inverse-gain factor in that exponent by a logarithm. The original proof below its stated hypotheses remains an alternative; the numerical global cutoff is still unevaluated.
+
 ## Reproduction and limitations
 
 Run the following exact rational regression of the allocation and gain inequalities:
