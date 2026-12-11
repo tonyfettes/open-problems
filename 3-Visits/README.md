@@ -40,6 +40,8 @@ An [adaptive binary coverage research note](notes/adaptive_binary_cutoff.md) rem
 
 A [source-credit populated binary refinement](notes/source_credit_binary.md) reuses the existing integer word construction to absorb a small negative exceptional net surplus when an ordinary endpoint source is available. Its alternative populated coverage branch places the inverse phase margin linearly, rather than inside the thirtieth power, in the size bound. The new dyadic bound retains the old branch; exact-rational budget and phase-word regressions accompany it. This is a conditional refinement, not an evaluated numerical cutoff.
 
+An [adaptive single-band refinement](notes/adaptive_single_cutoff.md) allocates the surplus in each charge group in proportion to its length, replacing the inverse-square budget margin in the strict-word filler by a linear one. It also gives a direct, radius-free amortized cutoff for all-fast clipped profiles of total deficit at most $1-\kappa$ for fixed $\kappa>0$. Both refinements have exact-rational allocation and compressed fixed-slot regressions. The numerical global cutoff remains unevaluated.
+
 A [bounded-depth single-band note](notes/explicit_single_band_cutoff.md) gives an alternative finite-dimensional QE route to the last coverage cutoff. The interface audit includes exact fixed-slot and compressed integer-date checks. Together the two reductions conditionally remove all increasing-depth coverage searches, without evaluating QE or replacing the reference lifting theorems.
 
 **Density at most one suffices whenever the minimum deadline reaches the computable bound**
