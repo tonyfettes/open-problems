@@ -29,6 +29,8 @@ The density-one theorem is not claimed as a first discovery. The original publis
 
 The companion [MoonBit implementation](https://github.com/tonyfettes/two-visits) verifies the executable proportional-block scheduler, including exact arithmetic and its arithmetic-operation bound. It is a further formalization of this repository's construction, not a separate mathematical discovery.
 
+The [three-visit fixed-count note](../3-Visits/notes/fixed_count_threshold.md) compares Fetik's auxiliary calendar with our earlier deficit-packing and local insertion proofs. It proves a different all-size obstruction family for three visits, with density $1+2/(n^3-n)$ for $n\ge3$, and a matching lower bound in two restricted regimes. In particular, Fetik's two-visit fixed-count formula does not extend unchanged to three visits.
+
 ### Partial results and other approaches
 
 - [FanShuwi, *Finite pinwheel scheduling*](https://github.com/FanShuwi/finite-pinwheel-scheduling): the archive currently reports a general lower bound of 0.93, a density-one result for at most five distinct deadlines with arbitrary multiplicities, and a fixed-support large-multiplicity result. The archive explicitly leaves unrestricted density one open within its own notes. These are relevant partial results, not another general proof of threshold 1.
