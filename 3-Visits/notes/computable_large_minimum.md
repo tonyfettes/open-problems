@@ -10,7 +10,7 @@ All three integers in (1) are specified by terminating algorithms. The stopping 
 
 ## Alternative bounded-depth research route
 
-The [bounded-depth single-band cutoff note](explicit_single_band_cutoff.md) develops a finite-dimensional QE and explicit head-depth alternative to the infinite-profile compactness argument below. It is a research proof awaiting independent audit; it neither evaluates the cutoff nor replaces the reference result in this note. The binary coverage searches in the entry and exception-count bounds remain unchanged.
+The [bounded-depth single-band cutoff note](explicit_single_band_cutoff.md) develops a finite-dimensional QE and explicit head-depth alternative to the infinite-profile compactness argument below. The [interface audit](explicit_cutoff_audit.md) checks this route and its binary companion, conditional on the existing finite-profile and quantitative lifting theorems, and gives their composed bound. Neither QE outputs nor the numerical cutoff have been evaluated. The reference stopping-depth proof below remains unchanged.
 
 ## Data supplied by the single-band entry
 
