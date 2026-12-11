@@ -34,6 +34,8 @@ At $D\ge1000r^2$, write $r=D-m_D$. Repeatedly delete an exceptional task whose t
 
 ### Sufficiently large minimum deadlines
 
+A [bounded-depth binary research note](notes/explicit_binary_cutoff.md) develops a common explicit head-depth bound for the sparse-half, sparse-double and populated-binary coverage tests, pending independent audit. Together with the single-band note it gives a possible replacement for all increasing-depth coverage searches. The scalar allocation regression is reproducible; the numerical global cutoff remains unevaluated.
+
 A [bounded-depth single-band research note](notes/explicit_single_band_cutoff.md) gives an alternative finite-dimensional QE route to the last coverage cutoff, pending independent audit. It does not yet evaluate the bound or replace the binary coverage steps.
 
 **Density at most one suffices whenever the minimum deadline reaches the computable bound**

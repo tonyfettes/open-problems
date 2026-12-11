@@ -143,4 +143,6 @@ Combining with the existing entry and exception-count theorems gives the alterna
 
     a_0 <= max(A_ent, ceil(100 V(5000(B+1))/99)).
 
+The [binary companion](explicit_binary_cutoff.md) develops a common bounded-depth replacement for the remaining binary coverage searches, also pending audit.
+
 The bounds A_ent and B are unchanged and still depend on their other coverage searches. Nor is V evaluated numerically. This is a replacement for the last infinite-dimensional compactness step, using finite-dimensional QE and explicit arithmetic; the finite-dimensional existence step in section 1 still uses ordinary compactness. A further optimization would obtain a uniform coefficient-height estimate for a fixed QE algorithm, and optimize the very conservative separation and filling constants. Independent review should especially check the finite discrete-size inventory for the endpoint certificates and the integer lifting against the current repository's exact word conventions.

@@ -34,6 +34,8 @@ For the ratio bounds use $g_0/G=1/2+O(\xi)$ or $1+O(\xi)$, directly from $m$ and
 
 Each coverage test sorts the actual deviations from their count centers. It retains the most deviant $n$ labels for explicit visits and tests the width of the rest using the $(n+1)$st entry. Bounded positive offsets are discarded only for forming this ordered profile. The actual deadlines and the integer density calculation are retained when lifting the calendar. Do not choose a new band width and recursively reapply the template count $S(\xi)$: that would change the size of the exceptional list after choosing the phase margin.
 
+The [bounded-depth binary research note](explicit_binary_cutoff.md) gives an alternative explicit bound on all three coverage depths, pending independent audit. The original stopping-depth definitions remain the reference result.
+
 ## A uniform bound at the original entry
 
 Use the same $A_*,C,c_*,R_*$ and set

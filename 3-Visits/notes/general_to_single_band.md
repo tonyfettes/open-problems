@@ -68,6 +68,8 @@ Indeed $(1+2\cdot100/(1/50))(2+100)L_0<C$. Every assigned type still has at leas
 
 ## The stopping depth and the scale in (1)
 
+The [bounded-depth binary research route](explicit_binary_cutoff.md) also applies to this populated-binary coverage test, with its fixed cap and population fraction. It is not yet an independently audited replacement for the proof below.
+
 Use exactly the universal [populated-binary coverage test](ratio_independent_exception_bound.md#a-uniform-bound-at-the-original-entry) with $c_*=1/50$, $R_*=100$, $d=10^{-54}$ and $C=10^{1930}$. Thus $D_0=100(C+1)$ and $K=100(D_0+C+1)$. In increasing order of depth $t\ge100$, test all admissible ordered lists of $t+1$ normalized deviations by quantifier elimination over the reals. For a chosen head of at most $t$ labels, the first alternative requires gain above the entire length of the delayed intervals, and width proportional to the reciprocal of the head length. The stationary alternative checks the empty or all-early placement or a second placement saving one placeholder. The exact inequalities, retagging choices and integer charge-change test are the ones in the linked construction. Define $T$ as the first successful depth. This is a single invocation of the populated-binary test with new parameters. For each fixed $C,d$, finite profiles have strict certificates, and infinite summable profiles have a head with width small enough to fit the separated visit dates. Compactness gives a finite cover, with no choice depending on the input counterexample. In particular (1) can be specified without first evaluating the earlier $B$.
 
 Here is the quantitative lifting check for the new parameters. Let
