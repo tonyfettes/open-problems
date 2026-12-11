@@ -8,6 +8,10 @@ $$
 $$
 All three integers in (1) are specified by terminating algorithms. The stopping depths and the resulting numerical value have not been evaluated.
 
+## Alternative bounded-depth research route
+
+The [bounded-depth single-band cutoff note](explicit_single_band_cutoff.md) develops a finite-dimensional QE and explicit head-depth alternative to the infinite-profile compactness argument below. It is a research proof awaiting independent audit; it neither evaluates the cutoff nor replaces the reference result in this note. The binary coverage searches in the entry and exception-count bounds remain unchanged.
+
 ## Data supplied by the single-band entry
 
 Write $N$ for the total task count of an infeasible output at this entry, $v<B$ for its true exceptional count and $m=N-v$. If $v=0$ the [pure-band schedule](single_cluster_frame.md#width-proportional-to-the-number-of-tasks) applies. Otherwise the [entry estimates](sampling_template_bound.md#feeding-the-count-into-the-ordinary-offset-bound) give $(1-4\xi)G<m\le(1+\xi)G$, $v+2\le\xi G$ and $G/21\le d_i\le42G$, with $\xi=10^{-42}$. Thus $c=1/50\le d_i/N\le100=R$. The same estimates verify the width and minimum required by the [numerical cap lemma](finite_exception_cap.md#a-bound-on-the-total-faster-task-deficit), which gives

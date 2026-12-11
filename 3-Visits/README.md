@@ -34,6 +34,8 @@ At $D\ge1000r^2$, write $r=D-m_D$. Repeatedly delete an exceptional task whose t
 
 ### Sufficiently large minimum deadlines
 
+A [bounded-depth single-band research note](notes/explicit_single_band_cutoff.md) gives an alternative finite-dimensional QE route to the last coverage cutoff, pending independent audit. It does not yet evaluate the bound or replace the binary coverage steps.
+
 **Density at most one suffices whenever the minimum deadline reaches the computable bound**
 $$
  A=\max\{A_{\rm ent},\lceil 100U(B)/99\rceil\},\qquad a_0\le A.
