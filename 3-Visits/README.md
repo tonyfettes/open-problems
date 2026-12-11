@@ -36,6 +36,8 @@ At $D\ge1000r^2$, write $r=D-m_D$. Repeatedly delete an exceptional task whose t
 
 A [bounded-depth binary note](notes/explicit_binary_cutoff.md) develops a common explicit head-depth bound for the sparse-half, sparse-double and populated-binary coverage tests. The [interface audit and composed bound](notes/explicit_cutoff_audit.md) check the reduction conditional on the existing finite-profile and quantitative lifting theorems. Both the scalar allocation and typed phase-word regressions are reproducible; the numerical global cutoff remains unevaluated.
 
+An [adaptive binary coverage research note](notes/adaptive_binary_cutoff.md) removes the finite slow-chain slack from the exponential depth factor by keeping slow phases fixed as anchors. The sparse tests also admit an amortized bound using the actual reciprocal gain across dyadic heads. Exact-rational phase-word regressions accompany the refinement; the original cutoff and lifting theorems remain the reference results.
+
 A [bounded-depth single-band note](notes/explicit_single_band_cutoff.md) gives an alternative finite-dimensional QE route to the last coverage cutoff. The interface audit includes exact fixed-slot and compressed integer-date checks. Together the two reductions conditionally remove all increasing-depth coverage searches, without evaluating QE or replacing the reference lifting theorems.
 
 **Density at most one suffices whenever the minimum deadline reaches the computable bound**
