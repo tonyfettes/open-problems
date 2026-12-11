@@ -42,6 +42,8 @@ A [source-credit populated binary refinement](notes/source_credit_binary.md) reu
 
 An [adaptive single-band refinement](notes/adaptive_single_cutoff.md) allocates the surplus in each charge group in proportion to its length, replacing the inverse-square budget margin in the strict-word filler by a linear one. It also gives a direct, radius-free amortized cutoff for all-fast clipped profiles of total deficit at most $1-\kappa$ for fixed $\kappa>0$. Both refinements have exact-rational allocation and compressed fixed-slot regressions. The numerical global cutoff remains unevaluated.
 
+A [shorter scale-witness recursion](notes/short_witness_recursion.md) reduces the number of nested radius QE calls for each binary test from 6C+20 to C+2: two near-unit fast witnesses suffice because the large rooted weights cannot consume them. At the single-band entry it reduces 101C+303 calls to 2C+4+ceil(log_4(16(C+2))) by counting carries only between near-unit witnesses. The original slot inventories, lifting hypotheses and physical scale tests remain unchanged. Exact-rational regressions accompany both estimates. The composed global cutoff is still conditional on the reference theorems and numerically unevaluated.
+
 A [bounded-depth single-band note](notes/explicit_single_band_cutoff.md) gives an alternative finite-dimensional QE route to the last coverage cutoff. The interface audit includes exact fixed-slot and compressed integer-date checks. Together the two reductions conditionally remove all increasing-depth coverage searches, without evaluating QE or replacing the reference lifting theorems.
 
 **Density at most one suffices whenever the minimum deadline reaches the computable bound**
