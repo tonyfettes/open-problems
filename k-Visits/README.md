@@ -2,15 +2,15 @@
 
 Each task needs $k$ visits, with one visit per day. For task $i$, both the day of its first visit and the gap between consecutive visits are bounded by the positive integer $d_i$. Let $\theta_k$ be the supremum of the densities up to which every instance is feasible, where density is $\sum_i1/d_i$.
 
-For all $k\ge12$, set $b_k=2k-(k\bmod 2)$. Then
+For all $k\ge11$, set $b_k=2k-(k\bmod 2)$. Then
 
 $$
 \theta_k=\frac56+\frac1{b_k}.
 $$
 
-Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. At $k=12$ the endpoint is $7/8$ and the exception is $(3,4,4,24)$. It admits eleven visits. The [12-visit proof](notes/k_visits_12.md) gives periodic schedules for every instance with deadlines between 11 and 132 and density at most $7/8$. The [13-visit certificate](notes/k_visits_13.md) also gives a periodic schedule for minimum deadline at least thirteen whenever the density after omitting one largest deadline is at most $131/150$. The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
+Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. At $k=11$ the endpoint is $37/42$ and the exception is $(3,4,4,21)$. It admits ten visits. The [11-visit proof](notes/k_visits_11.md) extends the [12-visit theorem](notes/k_visits_12.md) with periodic schedules for bounded cores in $[7,83]$, $[9,99]$, $[11,119]$, $[13,278]$, and $[33,650]$, together with unbounded nine-period thresholds above minimum deadlines 66 and 118. The [13-visit certificate](notes/k_visits_13.md) also gives a periodic schedule for minimum deadline at least thirteen whenever the density after omitting one largest deadline is at most $131/150$. The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
 
-For $3\le k\le11$, truncation gives the closed density guarantee $7/8$. The four-task family gives the upper bound $\min(1,5/6+1/b_k)$, sharpened to $19/20$ for $k=4$ and $207/220$ for $k=5$ by the [larger local obstruction cores](notes/obstruction_cores.md#finite-visit-consequences-and-open-questions). The same note gives a second obstruction at density $11/12$ for $k=6$ and an extremal conjecture for irreducible local insertion obstructions, verified through core size eight. At $k=11$ the interval is $[7/8,37/42]$, of width $1/168$. For $k=2$ the exact threshold is 1 and equality guarantees a schedule. The existing charts retain the four-task upper bounds: [Threshold chart](threshold-bounds.png) · [Interactive chart](threshold-bounds.html) · [Two-visit theorem](../2-Visits/density_one.md)
+For $3\le k\le10$, truncation gives the closed density guarantee $37/42$. The four-task family gives the upper bound $\min(1,5/6+1/b_k)$, sharpened to $19/20$ for $k=4$ and $207/220$ for $k=5$ by the [larger local obstruction cores](notes/obstruction_cores.md#finite-visit-consequences-and-open-questions). The same note gives a second obstruction at density $11/12$ for $k=6$ and an extremal conjecture for irreducible local insertion obstructions, verified through core size eight. At $k=10$ the interval is $[37/42,53/60]$, of width $1/420$. For $k=2$ the exact threshold is 1 and equality guarantees a schedule. The existing charts retain the four-task upper bounds: [Threshold chart](threshold-bounds.png) · [Interactive chart](threshold-bounds.html) · [Two-visit theorem](../2-Visits/density_one.md)
 
 An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
 
@@ -30,7 +30,7 @@ The Agda sufficiency proof uses two infinite pinwheel theorems from a published 
 
 ## Reproducing the results
 
-From the repository root, replay the extensions down to 12 visits in order. The twelve- and thirteen-visit checkers use a C++17 compiler available as `c++` for their nine-period coverage checks.
+From the repository root, replay the extensions down to 11 visits in order. The eleven-, twelve-, and thirteen-visit checkers use a C++17 compiler available as `c++` for their nine-period coverage checks.
 
 ```sh
 python3 -B k-Visits/scripts/verify_k_visits_30.py
@@ -39,6 +39,7 @@ python3 -B k-Visits/scripts/verify_k_visits_15.py
 python3 -B k-Visits/scripts/verify_k_visits_14.py
 python3 -B k-Visits/scripts/verify_k_visits_13.py
 python3 -B k-Visits/scripts/verify_k_visits_12.py
+python3 -B k-Visits/scripts/verify_k_visits_11.py
 ```
 
 The [preceding certificate](notes/k_visits_34.md#reproduction) verifies quotas 34 through 43. The commands below check the earlier Agda result and its Python companions.

@@ -16,7 +16,7 @@
   <svg role="img" aria-labelledby="kv-desc"></svg>
   <noscript>
     <style>#k-visit-bounds > svg, #k-visit-bounds .kv-controls { display: none; }</style>
-    <img src="threshold-bounds.png" width="100%" alt="k=2 的阈值是 1。k=3 至 11 的已证下界为 7/8。自 k=12 起上下界重合，趋于 5/6。">
+    <img src="threshold-bounds.png" width="100%" alt="k=2 的阈值是 1。k=3 至 10 的已证下界为 37/42。自 k=11 起上下界重合，趋于 5/6。">
   </noscript>
   <div class="viz-controls kv-controls">
     <label class="form-label">范围
@@ -27,11 +27,11 @@
       </select>
     </label>
     <label class="form-label">查看 k
-      <input class="form-control" type="number" min="2" max="1200" step="1" value="12" aria-label="查看整数 k">
+      <input class="form-control" type="number" min="2" max="1200" step="1" value="11" aria-label="查看整数 k">
     </label>
   </div>
   <output class="tabular-nums" aria-live="polite"></output>
-  <p class="kv-note">每个点对应整数次访问。3 ≤ k ≤ 11 时，密度不超过 7/8 均可排。自 k = 12 起，θₖ = 5/6 + 1/(2k − (k mod 2))，端点唯一反例为 (3, 4, 4, 2k − (k mod 2))。</p>
+  <p class="kv-note">每个点对应整数次访问。3 ≤ k ≤ 10 时，密度不超过 37/42 均可排。自 k = 11 起，θₖ = 5/6 + 1/(2k − (k mod 2))，端点唯一反例为 (3, 4, 4, 2k − (k mod 2))。</p>
 </section>
 <style>
   body { margin: clamp(12px, 4vw, 48px); }
@@ -68,12 +68,12 @@
   const input = root.querySelector('input');
   const output = root.querySelector('output');
   const base = 5 / 6;
-  const join = 12;
+  const join = 11;
   const guaranteed = base + 1 / (2 * join - join % 2);
   const views = {
-    small: { lo: 2, hi: 24, ymin: 0.828, ymax: 1.008, ticks: [2, 4, 6, 8, 10, 12, 16, 18, 21, 24], compactTicks: [2, 6, 9, 12, 18, 24] },
-    near: { lo: 10, hi: 20, ymin: 0.856, ymax: 0.886, ticks: [10, 11, 12, 13, 14, 16, 18, 20], compactTicks: [10, 12, 15, 18, 20] },
-    all: { lo: 2, hi: 1200, ymin: 0.828, ymax: 1.008, ticks: [2, 4, 8, 12, 32, 64, 128, 300, 600, 1200], compactTicks: [2, 4, 8, 12, 64, 300, 1200] }
+    small: { lo: 2, hi: 24, ymin: 0.828, ymax: 1.008, ticks: [2, 4, 6, 8, 11, 14, 16, 18, 21, 24], compactTicks: [2, 6, 11, 16, 20, 24] },
+    near: { lo: 10, hi: 20, ymin: 0.856, ymax: 0.886, ticks: [10, 11, 12, 13, 14, 16, 18, 20], compactTicks: [10, 11, 14, 18, 20] },
+    all: { lo: 2, hi: 1200, ymin: 0.828, ymax: 1.008, ticks: [2, 4, 8, 11, 32, 64, 128, 300, 600, 1200], compactTicks: [2, 4, 8, 11, 64, 300, 1200] }
   };
   let selected = join;
   let kAtPixel;
@@ -130,7 +130,7 @@
       mark('polyline', { points: pts.join(' '), fill: 'none', stroke: color,
         'stroke-width': strokeWidth, 'stroke-linejoin': 'round', 'stroke-dasharray': dash || 'none' });
     }
-    mark('title', { id: 'kv-desc' }, 'k = 2 时阈值为 1。k = 3 至 11 时上下界之间仍有空隙。自 k = 12 起阈值已知并趋向 5/6。');
+    mark('title', { id: 'kv-desc' }, 'k = 2 时阈值为 1。k = 3 至 10 时上下界之间仍有空隙。自 k = 11 起阈值已知并趋向 5/6。');
     const yTicks = range.value === 'near' ? [.86, .865, .87, .875, .88, .885] : [base, .85, .90, .95, 1];
     for (const tick of yTicks) {
       line(left, y(tick), right, y(tick), { stroke: tick === base ? 'var(--quiet)' : 'var(--grid)',
