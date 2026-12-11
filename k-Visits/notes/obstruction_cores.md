@@ -181,9 +181,15 @@ All core labels meet their initial waits and return gaps; $X$ first
 appears on day $b_{m,k}+1$ and has return gaps at most $m$.
 Each label occurs exactly $k$ times.
 
-The converse for all $m,k\ge2$ is a separate **conjecture** here. The
+The converse for general $m,k\ge2$ is a separate **conjecture** here. The
 local obstruction alone does not rule out early visits to $X$ before the
 core has started, nor does it control which core label finishes first.
+For **$k=3$ and every $m\ge2$**, the converse is now proved by counting
+first and second visits before days $m+1$ and $2(m+1)$; the local obstruction
+then forbids the second outside visit. This gives an all-size fixed-count
+upper bound of $1+2/(n^3-n)$ for $n=m+1$, with a matching lower bound
+in two structural regimes and exact checks through nine tasks.
+[Proof and fixed-count conjecture](../../3-Visits/notes/fixed_count_threshold.md).
 For $m=2,3$ the converse is already covered by the
 [three-task criterion](k_visits_theta.md#1-upper-bound-and-exact-threshold-for-23m)
 and the [four-task criterion](k_visits_sharp.md#an-exact-feasibility-criterion-for-four-tasks).
