@@ -10,6 +10,26 @@ The general theorem and optimality of the threshold are formalized in Agda. The 
 
 Ordered canonical matching also has a sharp multiplicity bound. If each deadline occurs at most three times, pairing in order gives a schedule at density at most 1. At multiplicity four, some instances require reassigning reserved days. [Multiplicity theorem and counterexample](notes/multiplicity_three.md)
 
+## Related work and other proofs
+
+The density-one theorem is not claimed as a first discovery. The original published lower bound was $\sqrt{2}-1/2$ (Kanellopoulos, Mitropoulos, Pergaminelis and Tolias, [ICALP 2026, Sections 5.2 and 8](https://doi.org/10.4230/LIPIcs.ICALP.2026.122)); their conclusion explicitly raised the possibility that the exact threshold is 1.
+
+### Full density-one results
+
+- **Gabriel Alan Mack, _The 2-Visits density threshold is exactly 1 (Lean-verified)_.** The repository's citation metadata dates the release to 2026-10-12. [Zenodo DOI](https://doi.org/10.5281/zenodo.23309435) · [Pinned proof outline](https://github.com/GabeeeM/two-visits-density-threshold/blob/4b35c3a47d053bc5a6f405c2316c2c2bc5b106c3/PROOF.md) · [Lean proof](https://github.com/GabeeeM/two-visits-density-threshold/blob/4b35c3a47d053bc5a6f405c2316c2c2bc5b106c3/Solution.lean) · [Julia constructor](https://github.com/GabeeeM/two-visits-density-threshold/blob/4b35c3a47d053bc5a6f405c2316c2c2bc5b106c3/reproduce.jl). The theorem `TwoVisits.two_visits_density_threshold` covers arbitrary positive integer deadlines with multiplicities, includes equality at density 1, and proves sharpness. Its proof generalizes the problem to calendars starting at offset $c$, under $\sum_i1/d_i+c/(2d_1)\le1$ and $d_i\ge c+i$ for sorted deadlines. Strong induction splits the instance or reduces it to a core; a two-row chunked-rotation construction then uses reciprocal convexity inequalities and threshold matching (Hall's theorem). This is a different proof from our canonical-reservation and proportional-block construction. The repository discloses Claude assistance. Its README reports a Lean 4/Mathlib check using only the standard axioms; the proof outline and source were inspected for this note, but the Lean build was not independently replayed.
+- **Fetik, preprint.** [Zenodo DOI 10.5281/zenodo.23089289](https://doi.org/10.5281/zenodo.23089289) is already identified as an external density-one proof in our [finite-threshold literature survey](../k-Visits/notes/finite_threshold_sources.md). The DOI could not be retrieved in the present review, so its exact statement, method, date, and verification status remain to be checked directly. This is a bibliographic lead, not a newly audited proof.
+
+Another previously identified [Zenodo record 23320181](https://zenodo.org/records/23320181) is retained as an unresolved lead. Its contents and relationship to the above records could not be established; do not count it as a separate proof until the metadata and text are available.
+
+The companion [MoonBit implementation](https://github.com/tonyfettes/two-visits) verifies the executable proportional-block scheduler, including exact arithmetic and its arithmetic-operation bound. It is a further formalization of this repository's construction, not a separate mathematical discovery.
+
+### Partial results and other approaches
+
+- [FanShuwi, *Finite pinwheel scheduling*](https://github.com/FanShuwi/finite-pinwheel-scheduling): the archive currently reports a general lower bound of 0.93, a density-one result for at most five distinct deadlines with arbitrary multiplicities, and a fixed-support large-multiplicity result. The archive explicitly leaves unrestricted density one open within its own notes. These are relevant partial results, not another general proof of threshold 1.
+- [AMD-Aljohani, *Finite pinwheel scheduling with bounded cut surplus*](https://github.com/AMD-Aljohani/finite-pinwheel-cut-surplus): the public artifact describes an exact decision algorithm and tests, not a general density-one theorem; the manuscript is not included in that archive.
+
+Search updated 2026-12-12: GitHub repository and code searches (including `two-visits-density`, `two visits pinwheel`, `two_visits_density`, and `2-Visits density`), public literature search, and attempts to resolve the Zenodo and DataCite records. This list is provisional: separate proof sources are distinguished from partial results and unresolved records; neither chronological priority nor completeness of the literature search is asserted.
+
 ## Reproduction
 
 The Agda proof uses Agda 2.6.4.1 and standard library 2.0. Register the standard library as `standard-library` and run the following command from `2-Visits/` to check both theorems and their dependencies.
