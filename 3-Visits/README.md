@@ -6,6 +6,10 @@ Each task $i$ must be visited on three distinct days, with at most one visit per
 
 **Density at most one suffices when the shortest deadline is at most 5.** For minimum 5, the proof handles second deadlines at least 24 analytically and verifies the intermediate values 6 through 23 by exact finite search. Two tasks of deadline 5 are covered by the common-deadline theorem below. [Minimum 5 proof and verifier](notes/minimum_five.md) · [Minima through 4](notes/small_minima.md)
 
+## Fixed number of tasks
+
+**A new fixed-count obstruction and partial matching lower bound.** For every $n\ge3$, $(n-1,n,\ldots,n,n+1)$ (with $n-2$ copies of $n$) is infeasible and has density $\beta_n=1+2/(n^3-n)$. Every proper relaxation is feasible. For $n=2$, the corresponding exact obstruction is $(1,3)$ at $4/3$. We conjecture that every other instance of density at most $\beta_n$ is feasible. Exact boundary enumeration verifies this stronger conjecture for $2\le n\le9$ (60,622 minimal profiles). For arbitrary $n\ge3$ it is proved when $\min d_i\ge n-1$ or $\max d_i\le n+1$, extending the earlier unit-density constructions. The unrestricted claim remains open. [Proofs, Fetik comparison, and reproduction](notes/fixed_count_threshold.md)
+
 ## Restrictions on a possible counterexample
 
 At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](notes/one_deep_short_deadline.md), or if [at most two deadlines strictly exceed $N$](notes/two_deadlines_above_n.md) (generalizing the case of [exactly two deadlines at least $N$](notes/two_long_deadlines.md)). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines strictly greater than $N$.
