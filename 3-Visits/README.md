@@ -8,7 +8,7 @@ Each task $i$ must be visited on three distinct days, with at most one visit per
 
 ## Restrictions on a possible counterexample
 
-At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](notes/one_deep_short_deadline.md), or if [exactly two deadlines are at least $N$](notes/two_long_deadlines.md). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines at least $N$.
+At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](notes/one_deep_short_deadline.md), or if [at most two deadlines strictly exceed $N$](notes/two_deadlines_above_n.md) (generalizing the case of [exactly two deadlines at least $N$](notes/two_long_deadlines.md)). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines strictly greater than $N$.
 
 The [construction for deadlines at least $N-1$](notes/unit_short_deadlines.md) allows arbitrary longer deadlines. The [construction for deadlines at most $N+1$](notes/unit_long_deadlines.md) allows arbitrary shorter deadlines. Together they imply feasibility at density at most one whenever all deadlines lie in an interval of four consecutive integers, with arbitrary multiplicities.
 
@@ -108,6 +108,7 @@ python3 -B scripts/check_single_band_carries.py
 python3 -B scripts/check_fixed_slow_carry.py
 python3 -B scripts/check_finite_exceptions.py
 python3 -B scripts/check_finite_resonant_fast.py
+python3 -B scripts/check_two_deadlines_above_n.py
 ```
 
 The [four-vacant-column proof](notes/deficiency_four.md) gives the commands for compiling its candidate-word generator and replaying its finite checks and two large-width encodings.
