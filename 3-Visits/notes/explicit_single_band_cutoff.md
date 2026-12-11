@@ -2,6 +2,8 @@
 
 Conditional bounded-depth reduction; see the [independent interface audit](explicit_cutoff_audit.md). The original cutoff theorem and its existing proof remain the reference result. This note is intended to replace the infinite-profile coverage argument of `3-Visits/notes/computable_large_minimum.md`, conditional on its existing finite-profile and filling theorems. It gives a uniform cutoff via a fixed number of finite-dimensional real quantifier eliminations and explicit arithmetic. It does not evaluate those eliminations, replace the two-band cutoffs, or claim a numerical improvement over the old first successful enumeration stage.
 
+The [adaptive single-band refinement](adaptive_single_cutoff.md) proves an alternative linear-margin filler and hence a smaller symbolic bound with the same finite-radius recursion. It also derives a direct amortized bound for a restricted all-fast class. The reference constants and arguments below are retained unchanged.
+
 ## 1. Domain and finite-profile radius
 
 Use the notation of `computable_large_minimum.md`: `N` is the number of tasks, `c=1/50`, `R=100`, `C=5000(B+1)`. The clipped normalized ratios `alpha_i` lie in `[c,R]`, sorted by nonincreasing deviations `b_i=|alpha_i-1|`, satisfy `sum b_i <= C`, and have at most `C` coordinates above one. Pad by ones for profile arguments. Actual normalized deadlines differ from clipped ratios by at most `C/N`, only upward. At most `C` actual offsets exceed `C` days. The actual density is at most one.
