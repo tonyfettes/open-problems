@@ -48,6 +48,33 @@ class Word:
             assert order.index(a) < order.index(b)
         for j,i in enumerate(order, 1): self.phases[i] += s*j/u
 
+def anchored_spread(w, anchors, d, s, u):
+    """Keep fixed phases; expand movable gaps by d, skipping anchor collars."""
+    fixed=sorted(w.phases[i] for i in anchors)
+    assert all(b-a>=d for a,b in zip([F(0)]+fixed,fixed+[F(1)]))
+    remaining=set(range(len(w.phases)))-anchors; order=[]
+    while remaining:
+        z=min(w.phases[i] for i in remaining)
+        group={i for i in remaining if w.phases[i]==z}
+        while group:
+            eligible=[i for i in group if not any(b==i and a in group for a,b in w.ties)]
+            assert eligible
+            i=min(eligible); order.append(i); group.remove(i); remaining.remove(i)
+    shift=F(0); old=w.phases[:]
+    for j,i in enumerate(order,1):
+        z=old[i]+j*d+shift
+        for a in fixed:
+            if a-d<z<a+d:
+                shift+=a+d-z; z=a+d
+        w.phases[i]=z
+    assert len(order)+len(anchors)<=u
+    assert all(w.phases[i]==old[i] for i in anchors)
+    assert all(0<=w.phases[i]-old[i]<=2*s for i in order)
+    assert all(w.phases[b]-w.phases[a]>=old[b]-old[a]+d for a,b in zip(order,order[1:]))
+    z=[F(0)]+sorted(w.phases)+[F(1)]
+    assert all(b-a>=d for a,b in zip(z,z[1:]))
+    assert all(w.phases[a]<w.phases[b] for a,b in w.ties)
+
 TAIL = (3,None)
 
 def wait_slacks(w, ratios):
@@ -173,7 +200,7 @@ def slow_word(a, ids, zeta0):
     raise AssertionError('could not construct strict slow fixture')
 
 
-def build(tagged,C,delta,rich,c=F(1,4),R=F(4)):
+def build(tagged,C,delta,rich,c=F(1,4),R=F(4),anchored=False,stats=None):
     tagged=sorted(tagged,key=lambda ta:abs(ta[1]-ta[0]),reverse=True)
     n=len(tagged); assert n>0
     true=[q for _,q in tagged]; tau=delta**2/100
@@ -211,6 +238,10 @@ def build(tagged,C,delta,rich,c=F(1,4),R=F(4)):
     w,term,G=slow_word(a,B,zeta0)
     t=F(1) if term is None else w.phases[term]
     y0=min(zeta0/100,c/100,tau/(100*(4*C+5))); s=y0/10
+    anchors=set(); rho=zeta0/(100*m0)
+    if anchored:
+        anchors=set(range(len(w.phases)))
+        y0=min(c/100,tau/(100*(4*C+5))); s=y0/10
     root_count=0; L0=0; spare=False; disjoint=False
     if rich=='M':
         if not A: mode='M-empty'
@@ -224,7 +255,15 @@ def build(tagged,C,delta,rich,c=F(1,4),R=F(4)):
     for i in early:
         xs=[w.point('X',y0) for _ in range(3)]
         w.ties.extend(zip(xs,xs[1:])); w.dates(i,*[(0,x) for x in xs])
-    for i in M: w.dates(i,(1,w.point('Y',F(1,2))),TAIL,TAIL)
+    for i in M:
+        z=F(1,2)
+        if anchored and i in rounded:
+            # At most m0 fixed points. This grid has more than 100*m0
+            # choices within the allowed middle neighborhood.
+            z=next(z for z in (F(1,2)-zeta0+j*rho for j in range(200*m0+1))
+                   if all(abs(z-w.phases[a])>=rho for a in anchors))
+        p=w.point('Y',z); w.dates(i,(1,p),TAIL,TAIL)
+        if anchored and i in rounded: anchors.add(p)
     for i in late: w.dates(i,TAIL,TAIL,TAIL)
     if disjoint:
         y=y0; prev=None
@@ -250,7 +289,14 @@ def build(tagged,C,delta,rich,c=F(1,4),R=F(4)):
                 y=w.phases[prev]; x=y+ell[i]; right=w.point('X',x); mid=w.point('Y',(x+y)/2)
                 w.dates(i,(0,right),(1,mid),(2,prev)); prev=right
         if spare:
-            assert term is not None and w.kinds[term]=='I' and y0<t
+            assert term is not None and w.kinds[term]=='I'
+            if anchored:
+                p=starts[L0]; w.phases[p]=zeta0/10; anchors.add(p)
+                assert w.phases[p]<t
+                w.ties=[(x,y) for x,y in w.ties if p not in (x,y)]
+                for i in A[:root_count]:
+                    w.visits[i].sort(key=w.date)
+            else: assert y0<t
             for vs in w.visits.values():
                 for j,v in enumerate(vs):
                     if v==(2,term): vs[j]=(2,starts[L0])
@@ -263,31 +309,51 @@ def build(tagged,C,delta,rich,c=F(1,4),R=F(4)):
             w.visits={i:[(r,None if p is None else mapping[p]) for r,p in vs] for i,vs in w.visits.items()}
             w.ties=[(mapping[x],mapping[y]) for x,y in w.ties if x in mapping and y in mapping]
             w.cancels={mapping[i] for i in w.cancels}
+            anchors={mapping[i] for i in anchors if i in mapping}
     u=10*(n+1)
     assert len(w.phases)<=6*n
     # Exact inequalities before and after perturbation. The pre-word permits
     # coincident boundaries, so compute delay as the intended union lengths.
     preL=(b if disjoint else 0)+(0 if spare else 1-t)
     assert sum(2/q for q in a)-w.J()-preL>=tau
-    w.spread(s,u)
-    lam=s/4; eta=tau/8
+    if anchored:
+        # Use the conservative rho from the proof for every fixed wait, even
+        # when there are no actual anchor columns (e.g. a slow tail visit).
+        d=min(s/u,rho/2)
+        anchored_spread(w,anchors,d,s,u)
+        lam=u*d/4
+    else:
+        w.spread(s,u); lam=s/4
+    eta=tau/8
     K=100*(100*(C+1)+C+1); dstar=F(1,10) if n%2==0 else lam**2
     P=max(100,K,1/dstar,1/eta,1/lam)
-    eps=min(eta*s/(200*10**12*(K+1)**2),F(1,4000*P**30))
+    eps=min(eta*(4*lam)/(200*10**12*(K+1)**2),F(1,4000*P**30))
     # Exercise a positive tail width when the cap permits it.
     remaining=C-sum(abs(q-tg) for tg,q in tagged)
     tail=min(eps/(2*n),remaining/2,abs(tagged[-1][1]-tagged[-1][0])/2) if remaining>0 else F(0)
     actualL=verify_word(w,tagged,lam,eta,C,c,R,tail,dstar)
-    assert actualL<=preL+s
+    assert actualL<=preL+(2*s if anchored else s)
     assert sum(2/q for q in true)-w.J()-actualL>tau/2
+    if anchored:
+        # Independently recheck with the actual combined (not worst-case) slack.
+        z=[F(0)]+sorted(w.phases)+[F(1)]
+        margin=min([*wait_slacks(w,true),*(b-a for a,b in zip(z,z[1:]))])
+        L=delay_length(w); gain=sum(2/q for q in true)-w.J()
+        adaptive_lam=min(F(1,100),u*margin/4)
+        adaptive_eta=min(F(1,100),(gain-L)/4)
+        assert adaptive_lam>=lam and adaptive_eta>=eta
+        verify_word(w,tagged,adaptive_lam,adaptive_eta,C,c,R,tail,dstar)
+    if stats is not None:
+        stats.update(roots=root_count, rounded=len(rounded), gain=sum(2/q for q in true)-w.J(),
+                     S=S, preL=preL, mode=mode, spacing=lam/u, rho=rho)
     return mode,w,tagged,lam,eta,C,c,R,tail,dstar
 
 
-def main():
+def main(anchored=False):
     rng=Random(20261211); counts=Counter(); fixture=None
     def run(xs,C,delta=F(1,10000),rich='M'):
         nonlocal fixture
-        args=build(xs,C,delta,rich); counts[args[0]]+=1
+        args=build(xs,C,delta,rich,anchored=anchored); counts[args[0]]+=1
         if args[0]=='M-disjoint': fixture=args
     m=(2,F(19,10))
     # All seven construction modes; slow closed and open; mesh boundaries.
@@ -331,6 +397,7 @@ def main():
         run(xs,C)
     assert len(counts)==7, counts
     print('Exact rational full-word certificates:',sum(counts.values()),dict(sorted(counts.items())))
+    if anchored: return
     # Deliberate invalid words, checked by the independent predicate.
     assert fixture is not None
     _,w,*rest=fixture
