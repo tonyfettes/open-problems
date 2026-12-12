@@ -317,6 +317,8 @@ python3 -B 3-Visits/scripts/check_fixed_count_threshold.py 9
 
 ## 6. Research direction and limitations
 
+A [middle-anchor repair note](adaptive_middle_repair.md) now gives an exact interval-Hall characterization after fixing second visits. It tests active rematching and single-anchor changes against the standard deletion induction on 9,230 minimal profiles through eight tasks. All nine misses fall in independently solved classes. This is finite evidence for a possible repair invariant, not a general proof.
+
 The direct finite construction route is promising because the
 reciprocal budget and rank exchanges already prove a matching
 fixed-count bound in the two near-count regimes above. There is a
