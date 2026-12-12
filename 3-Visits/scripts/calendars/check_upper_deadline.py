@@ -4,6 +4,8 @@ from fractions import Fraction
 from math import ceil
 from random import Random
 
+from verify_theorems import verify_schedule
+
 
 def two_period_word(deadlines):
     events = []
@@ -55,16 +57,7 @@ def construct(deadlines):
 
 
 def check(deadlines):
-    word = construct(deadlines)
-    assert len(word) == 3 * len(deadlines)
-    last = [0] * len(deadlines)
-    count = [0] * len(deadlines)
-    for day, job in enumerate(word, 1):
-        assert 0 <= job < len(deadlines)
-        assert day - last[job] <= deadlines[job], (deadlines, job, day)
-        last[job] = day
-        count[job] += 1
-    assert all(visits == 3 for visits in count)
+    verify_schedule(3, deadlines, construct(deadlines))
 
 
 def bounded_instances(n):

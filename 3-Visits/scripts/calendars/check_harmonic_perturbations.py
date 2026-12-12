@@ -2,6 +2,7 @@
 import argparse
 
 from check_upper_deadline import construct as upper_deadline_word
+from verify_theorems import verify_schedule
 
 
 def construct(g, m, long_deadlines):
@@ -45,15 +46,7 @@ def construct(g, m, long_deadlines):
 
 
 def verify(deadlines, word):
-    assert len(word) == 3 * len(deadlines)
-    last = [0] * len(deadlines)
-    count = [0] * len(deadlines)
-    for t, job in enumerate(word, 1):
-        assert 0 <= job < len(deadlines)
-        assert t - last[job] <= deadlines[job], (deadlines, word, job, t)
-        last[job] = t
-        count[job] += 1
-    assert all(visits == 3 for visits in count)
+    verify_schedule(3, deadlines, word)
 
 
 def check_examples():

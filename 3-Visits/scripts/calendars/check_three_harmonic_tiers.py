@@ -6,6 +6,7 @@ from random import Random
 from check_harmonic_off_count import construct as binary_word
 from check_ternary_harmonic import construct as ternary_word
 from check_upper_deadline import two_period_word
+from verify_theorems import verify_schedule
 
 
 def mixed_lane(g, a, b):
@@ -130,15 +131,7 @@ def construct(g, a, b, long_deadlines, width=1):
 
 def verify(g, a, b, long_deadlines, width=1):
     ds = [2 * g] * a + [3 * g] * b + long_deadlines
-    dates = [[] for _ in ds]
-    word = construct(g, a, b, long_deadlines, width)
-    assert len(word) == 3 * len(ds)
-    for day, task in enumerate(word, 1):
-        assert 0 <= task < len(ds)
-        dates[task].append(day)
-    for d, t in zip(ds, dates):
-        assert len(t) == 3
-        assert t[0] <= d and t[1] - t[0] <= d and t[2] - t[1] <= d, (d, t)
+    verify_schedule(3, ds, construct(g, a, b, long_deadlines, width))
 
 
 def check_examples():

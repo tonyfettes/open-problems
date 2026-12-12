@@ -5,6 +5,7 @@ from random import Random
 
 from check_upper_deadline import two_period_word
 from second_minimum import construct_second_minimum
+from verify_theorems import verify_schedule
 
 
 def phase_word(g, m, ds):
@@ -62,14 +63,7 @@ def construct(g, m, long_deadlines):
 
 
 def verify(g, m, ds):
-    hits = [[] for _ in range(m + len(ds))]
-    word = construct(g, m, ds)
-    for day, t in enumerate(word, 1):
-        hits[t].append(day)
-    for d, visits in zip([g] * m + ds, hits):
-        assert len(visits) == 3
-        i, j, k = visits
-        assert max(i, j - i, k - j) <= d
+    verify_schedule(3, [g] * m + ds, construct(g, m, ds))
 
 
 def check():

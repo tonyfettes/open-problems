@@ -4,6 +4,8 @@ from fractions import Fraction
 from functools import cache
 from math import ceil
 
+from verify_theorems import verify_schedule
+
 
 def one_long_word(deadlines):
     n = len(deadlines)
@@ -34,16 +36,7 @@ def one_long_word(deadlines):
 
 
 def check_word(deadlines, word):
-    n = len(deadlines)
-    assert len(word) == 3 * n
-    dates = [[] for _ in deadlines]
-    for day, task in enumerate(word, 1):
-        assert 0 <= task < n
-        dates[task].append(day)
-    for d, visits in zip(deadlines, dates):
-        assert len(visits) == 3
-        assert visits[0] <= d
-        assert visits[1] - visits[0] <= d and visits[2] - visits[1] <= d
+    verify_schedule(3, deadlines, word)
 
 
 def check_one_long(max_n):
