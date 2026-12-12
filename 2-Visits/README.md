@@ -1,5 +1,7 @@
 # Finite scheduling with two visits
 
+[Proof dependencies](../PROOFS.md#two-visits) · [Reproduction guide](../REPRODUCING.md) · `make check-2` from the repository root
+
 Each task $i$ must be performed exactly twice. Its first visit and the interval between its visits must both be within its integer deadline $d_i$. Every such instance has a schedule when its density satisfies $\rho=\sum_i 1/d_i\le1$. The sum runs over individual tasks, and a deadline may occur any number of times.
 
 ## Results

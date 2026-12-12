@@ -1,0 +1,151 @@
+# Proof dependencies
+
+[Two visits](#two-visits) · [Three visits](#three-visits) · [General visit counts](#general-visit-counts) · [Reproduction guide](REPRODUCING.md)
+
+An arrow points from an input to a result that uses it. The diagrams group case splits and omit routine lemmas. Dashed arrows mark work that remains open. The links below each diagram lead to the arguments, including the hypotheses behind each reduction.
+
+## Two visits
+
+The [density-one proof](2-Visits/density_one.md) has two independent parts. A schedule at density at most one gives the lower bound. A family of infeasible instances with densities decreasing to one gives the upper bound.
+
+```mermaid
+flowchart TD
+    Core["Remove trailing tasks and reserve first visits"] --> Blocks["Partition consecutive reserved days"]
+    Blocks --> Thin["Thin blocks: round down"]
+    Blocks --> Heavy["Heavy block: round up"]
+    Thin --> Sum["At most one ceiling in the sum"]
+    Heavy --> Sum
+    Sum --> Slots["Enough free slots by every due date"]
+    Slots --> Sched["Construct two visits at density at most 1"]
+    Sched --> Exact["Threshold 1, equality feasible"]
+    Bad["n tasks with deadline n − 1"] --> Exact
+```
+
+For a block of $m$ reserved dates ending at $D$, the split is $2m\le D$ versus $2m>D$. Each heavy block consumes more than half the density. Summing the [block bounds](2-Visits/density_one.md#2-bounding-each-blocks-share) therefore gives $A(u)+L(u)\le u$, the [calendar condition](2-Visits/density_one.md#1-leaving-enough-room-for-the-second-date).
+
+The formal proof combines [thin blocks](2-Visits/agda/TwoVisits/Thin.agda) and [heavy blocks](2-Visits/agda/TwoVisits/HeavyBlock.agda) in [Assembly](2-Visits/agda/TwoVisits/Assembly.agda). The [entry point](2-Visits/agda/TwoVisits.agda) exports the construction and [sharpness](2-Visits/agda/TwoVisits/Sharpness.agda). The [exchange arguments](2-Visits/notes/rounding/README.md) explore other ways of choosing dates.
+
+## Three visits
+
+Throughout this section $a=d_1$ is the shortest deadline, $n$ counts tasks and $\rho\le1$. Start with the [remaining search](#remaining-search) for the open question, or follow the two inputs below.
+
+### Small minima and common deadlines
+
+```mermaid
+flowchart TD
+    Three["Three vacant columns"] --> Equal["a = 5 and second deadline 5"]
+    Equal --> Five["All instances with a = 5"]
+    Periodic["External 13/15 theorem and early-start lemma"] --> Boxes["Exact boxes for second deadlines 6–23"]
+    Periodic --> Long
+    Boxes --> Five
+    Long["Construction for second deadline at least 24"] --> Five
+    Five --> Small["All instances with a at most 5"]
+    Four["All instances with a at most 4"] --> Small
+    Earlier["Up to five exceptions and reductions"] --> Three
+    Three --> Six["At most six exceptions"]
+    Earlier --> Six
+    Small --> Vacant["Four vacant columns"]
+    Six --> Vacant
+    Rows["Finite checks and six unbounded rows"] --> Vacant
+```
+
+- The [minimum-five proof](3-Visits/notes/small_minima/minimum_five.md) uses [three vacant columns](3-Visits/notes/common_deadline/deficiency_three_finite.md) when two tasks have deadline five. For larger second deadlines the proof uses [Arisan’s perpetual theorem](3-Visits/notes/density_bounds/density_13_15.md) with the [early-start lemma](3-Visits/notes/small_minima/small_minima.md#starting-all-tasks-one-day-earlier-in-a-periodic-schedule) on tightened suffixes. Together with the [smaller minima](3-Visits/notes/small_minima/small_minima.md) this handles $a\le5$.
+- For $m_D$ copies of deadline $D$, the [six-exception theorem](3-Visits/notes/common_deadline/six_exceptional_tasks.md) bounds $n-m_D$. It uses the [five-exception result](3-Visits/notes/common_deadline/five_exceptional_tasks.md) and reductions including [the second-minimum theorem](3-Visits/notes/fixed_count/second_minimum.md).
+- The [four-vacancy theorem](3-Visits/notes/common_deadline/deficiency_four.md) bounds $D-m_D$ for $D\ge5$. It can invoke the minimum-five proof without a cycle. The latter needs only three vacancies. The [two constructions for the second minimum](3-Visits/notes/fixed_count/second_minimum.md) prove the same statement.
+
+### Large minima
+
+The effective proof follows a hypothetical counterexample through a sequence of reductions. The last step yields a computable integer $A$ such that $a\ge A$ guarantees feasibility.
+
+```mermaid
+flowchart TD
+    Concentration["Quantitative concentration"] --> Entry["One band or two populated bands"]
+    Entry --> Reduce["Effective reduction to one band"]
+    Two["Populated binary coverage"] --> Reduce
+    Sample["Sampling and template bounds"] --> Reduce
+    Sample --> Uniform["Uniform exception bound B"]
+    Sparse["Sparse fast, mixed and slow cases"] --> Uniform
+    Reduce --> Cover["Finite coverage search for U(B)"]
+    Uniform --> Cover
+    Tests["Finite profiles and summable tails"] --> Cover
+    Reduce --> A["Computable cutoff A"]
+    Cover --> A
+    A -.-> Value["Open: evaluate a numerical cutoff"]
+```
+
+| Step | Where the input is used |
+|---|---|
+| Locate the bands | [Quantitative concentration](3-Visits/notes/quantitative/quantitative_concentration.md) and the [band split](3-Visits/notes/quantitative/quantitative_band_entry.md) restrict the possible populations. |
+| Reach a single band | The [effective reduction](3-Visits/notes/large_minimum/general_to_single_band.md) uses [sampling](3-Visits/notes/large_minimum/sampling_template_bound.md) and [populated-band estimates](3-Visits/notes/quantitative/quantitative_populated_sources.md). It supplies $A_{\rm ent}$ and retains at least $99/100$ of the input minimum. |
+| Bound the exceptions | The [uniform bound](3-Visits/notes/large_minimum/ratio_independent_exception_bound.md) works independently of the population ratio. Its hypotheses describe the output of the preceding reduction. |
+| Cover the profiles | [Finite profiles](3-Visits/notes/quantitative/quantitative_single_finite.md) and [summable tails](3-Visits/notes/quantitative/quantitative_single_tail.md) enter the [termination proof](3-Visits/notes/large_minimum/computable_large_minimum.md#why-the-search-stops). |
+
+The [cutoff theorem](3-Visits/notes/large_minimum/computable_large_minimum.md) gives
+$$
+A=\max\{A_{\rm ent},\lceil100U(B)/99\rceil\}.
+$$
+The coverage self-test in `make check-3` exercises individual finite inputs. Computing $U(B)$ still requires the terminating search. The [qualitative bounded-exception proof](3-Visits/notes/single_band/bounded_arbitrary_exceptions.md) and the [alternative bounded-depth audit](3-Visits/notes/large_minimum/explicit_cutoff_audit.md) have different roles.
+
+### Remaining search
+
+```mermaid
+flowchart TD
+    Fixed["Fewest tasks at a prescribed minimum a"] --> One["Finite decision for that a"]
+    One --> Finite["Finitely many fixed-minimum decisions"]
+    Cutoff["Large-minimum theorem"] --> Finite
+    Least["Fewest tasks over all minima"] --> Span["Stronger global span and prefix bounds"]
+    Span --> Replay["Native checks through 11"]
+    Replay --> Lower["Minimum at least 15"]
+    More["Recursive replays through 14"] --> Lower
+    Small["All minima through 5"] --> Lower
+    Lower --> Window["Remaining global search: 15 ≤ a < A"]
+    Cutoff --> Window
+    Window -.-> Open["Open: settle the remaining cases"]
+```
+
+The [fixed-minimum argument](3-Visits/notes/small_minima/fixed_minimum_decision.md#a-finite-decision-with-minimum-exactly-a) gives $n<6912(a+1)^2$ and $d_n\le3n-3$ independently of $A$. The [global span argument](3-Visits/notes/density_bounds/three_date_span.md) gives the smaller bounds
+$$
+n\le\left\lfloor\frac{7+3\sqrt5}{2}a\right\rfloor,\qquad d_j\le n+2j-3\quad(2\le j\le n)
+$$
+for a globally smallest counterexample. This distinction matters when reading the [replay ledger](3-Visits/notes/small_minima/fixed_minimum_replay_status.md). The native results alone give $a\ge12$. The full recorded evidence gives $a\ge15$ only for the global search. The [box reduction](3-Visits/notes/small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture) leaves the density-one conjecture open.
+
+## General visit counts
+
+Write $b_k=2k-(k\bmod 2)$ and $C_k=5/6+1/b_k$. For every $k\ge2$, the [four-task criterion](k-Visits/notes/sharp_threshold/k_visits_sharp.md#an-exact-feasibility-criterion-for-four-tasks) says that $(3,4,4,M)$ admits $k$ visits exactly when $M>b_k$. This gives the obstruction at $C_k$. Showing that no other instance fails at or below $C_k$ requires a classification.
+
+### Two proofs with overlapping ranges
+
+```mermaid
+flowchart TD
+    P["External perpetual bounds: 5/6 and 17/20"] --> Formal["Agda classification for k ≥ 94"]
+    F["Four-task criterion and tail argument"] --> Formal
+    P --> High["Classification for k ≥ 44"]
+    F --> High
+    Zip["Upstream records and local supplements"] --> High
+    Zip --> Mid["Additional cases 34–43"]
+    High --> Range["All k ≥ 34"]
+    Mid --> Range
+    Range --> Next["Extend to k ≥ 30"]
+    Next --> Below["Extend to k ≥ 16"]
+    Below --> Low["Successive cases 15, 14, 13, 12, 11"]
+    Low --> Exact["Sharp threshold and unique exception for k ≥ 11"]
+```
+
+- **Formal route.** The [94-visit argument](k-Visits/notes/sharp_threshold/k_visits_94.md) extends the earlier proof by handling the prefix $(3,4,7,9)$. [KVisits.agda](k-Visits/agda/KVisits.agda) takes [perpetual bounds](k-Visits/agda/KVisits/Density.agda) as hypotheses for sufficiency. The [four-task criterion](k-Visits/agda/KVisits/Four.agda) is independent of them.
+- **Certificate route.** The [44-visit proof](k-Visits/notes/sharp_threshold/k_visits_44.md) and [34–43 extension](k-Visits/notes/sharp_threshold/k_visits_34.md) use the same upstream records. The [30–33 checker](k-Visits/notes/sharp_threshold/k_visits_30.md#exhausting-the-prefixes) verifies its own bundled records. The [16–29 proof](k-Visits/notes/sharp_threshold/k_visits_below_30.md) uses this prefix classification. An arrow combining ranges indicates which earlier theorem covers the larger quotas. Each replay command can run independently.
+- **Last five cases.** The preceding quota gives a closed starting bound by truncation. New certificates fill the gap up to the next endpoint. Follow [15](k-Visits/notes/sharp_threshold/k_visits_15.md), [14](k-Visits/notes/sharp_threshold/k_visits_14.md), [13](k-Visits/notes/sharp_threshold/k_visits_13.md), [12](k-Visits/notes/sharp_threshold/k_visits_12.md) and [11](k-Visits/notes/sharp_threshold/k_visits_11.md). The last proof also uses the [two-prefix construction](k-Visits/notes/sharp_threshold/k_visits_14.md#two-exceptional-prefixes-for-every-quota-from-four-onwards). See the [source inventory](k-Visits/notes/sharp_threshold/finite_threshold_sources.md) for additional external results used in the smaller quotas.
+
+### What follows for three through ten visits?
+
+```mermaid
+flowchart TD
+    Eleven["Eleven visits except for (3,4,4,21) at 37/42"] --> Truncate["Keep the first k visits and compact"]
+    F["Four-task criterion: 21 exceeds b₁₀"] --> Exception["The exception admits ten visits"]
+    Truncate --> Bound["Inclusive 37/42 for k = 3 through 10"]
+    Exception --> Bound
+    Bound --> Gap["37/42 ≤ θ₁₀ ≤ 53/60"]
+    Upper["(3,4,4,20) fails for ten visits"] --> Gap
+    Gap -.-> Open["Open: close the gap of 1/420"]
+```
+
+The [endpoint argument](k-Visits/notes/sharp_threshold/k_visits_11.md#endpoint-and-reproduction) explains why the lower bound includes equality. For three visits, the [independent $13/15$ proof](3-Visits/notes/density_bounds/density_13_15.md) combines the small-minimum result through four with a perpetual theorem for minima at least five. For four and five visits, [larger obstruction cores](k-Visits/notes/obstruction_cores/obstruction_cores.md#finite-visit-consequences-and-open-questions) sharpen the upper bounds. The [ten-visit certificates](k-Visits/notes/ten_visits/k_visits_10.md) settle specific branches at $53/60$ while leaving the global interval open.

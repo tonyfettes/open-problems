@@ -1,5 +1,7 @@
 # Finite scheduling with k visits
 
+[Proof dependencies](../PROOFS.md#general-visit-counts) · [Reproduction guide](../REPRODUCING.md) · `make check-k` from the repository root
+
 Each task needs $k$ visits, with one visit per day. For task $i$, both the day of its first visit and the gap between consecutive visits are bounded by the positive integer $d_i$. Let $\theta_k$ be the supremum of the densities up to which every instance is feasible, where density is $\sum_i1/d_i$.
 
 For all $k\ge11$, set $b_k=2k-(k\bmod 2)$. Then

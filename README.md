@@ -1,6 +1,6 @@
 # Open problems
 
-[Reproduction guide](REPRODUCING.md) · `make check` for quick checks · `make doctor` for dependencies
+[Proof dependencies](PROOFS.md) · [Reproduction guide](REPRODUCING.md) · `make check` for quick checks · `make doctor` for dependencies
 
 ## Finite pinwheel scheduling
 

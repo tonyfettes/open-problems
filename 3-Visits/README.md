@@ -1,5 +1,7 @@
 # Finite scheduling with three visits
 
+[Proof dependencies](../PROOFS.md#three-visits) · [Reproduction guide](../REPRODUCING.md) · `make check-3` from the repository root
+
 Each task $i$ must be visited on three distinct days, with at most one visit per day. Its first visit must occur by day $d_i$ and the next two gaps must each be at most $d_i$. For arbitrary positive integer deadlines, does density $\rho=\sum_i 1/d_i\le1$ guarantee a schedule? The general case remains open.
 
 **The inclusive guarantee is $37/42$.** Truncate the [eleven-visit schedules](../k-Visits/notes/sharp_threshold/k_visits_11.md) to three visits and close the gaps. The endpoint exception $(3,4,4,21)$ admits ten visits. The [independent $13/15$ argument](notes/density_bounds/density_13_15.md) uses a perpetual scheduling theorem.
