@@ -173,3 +173,10 @@ Not every left-stable state admits this particular right rotation;
 no general escape theorem has been established. The density-one
 3-Visits conjecture would still need a way to reach D<=1 or deal with
 larger D.
+
+## 7. Follow-up: core rotations and fractional initialization
+
+[Core rotations](hall_core_rotations.md) restrict the third jobs in
+left-stable cores and give direct repair certificates. [Compact fractional
+phase calendars](hall_compressed_phases.md) give a density-derived fractional
+Hall witness and a conjectural D<=1 initialization target.
