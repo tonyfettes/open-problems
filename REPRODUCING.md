@@ -1,0 +1,51 @@
+# Reproducing the scheduling results
+
+Run GNU Make at the repository root. Start with `make check` for an offline regression run in a Git checkout with Python 3.10 or later. Use `make help` to list the targets and `make -n TARGET` to inspect the commands.
+
+## Quick checks
+
+| Target | What it checks |
+|---|---|
+| `check-2` | Example schedule, proportional blocks, exhaustive small inputs and larger examples against the [solver](2-Visits/scripts/density_schedule.py) |
+| `check-3` | [Single-band coverage self-test](3-Visits/scripts/large_minimum/check_single_band_cover.py) and [second-minimum construction](3-Visits/notes/fixed_count/second_minimum.md) |
+| `check-k` | Rational template checks, the four-task boundary and the [94-visit extension](k-Visits/notes/sharp_threshold/k_visits_94.md) |
+| `check-links` | Inline local Markdown links, heading fragments and reachability of tracked Markdown files from [README.md](README.md). Stage new files before checking. External URLs are skipped. |
+
+## Prerequisites
+
+Each target checks its own tools. `make doctor` probes the entire set and exits unsuccessfully if anything is missing, including the optional archive. A missing optional dependency leaves the quick checks available. No target installs software or downloads data.
+
+| Tool or input | Used by | Setup |
+|---|---|---|
+| Python 3.10+ | Checkers and dependency probes | Set `PYTHON` to a Python executable. Keep assertions enabled. |
+| Git | Navigation check | Run in a checkout with the index available. |
+| SymPy | `check-2-full` | Use a Python environment containing SymPy, e.g. `make PYTHON=/path/to/venv/bin/python check-2-full`. |
+| Node.js 18+ | `check-3-full`, `check-10`, `check-upstream` | Put `node` on PATH. |
+| C++17 | `check-columns`, `check-extensions`, `check-cores` | Put `c++` on PATH. These checks compile temporary executables. |
+| Boost.Multiprecision | `check-cores` | Install the development headers (`boost` on Arch). For a private copy, set `CPLUS_INCLUDE_PATH` to the directory containing `boost/`. |
+| Z3 | `check-columns`, `check-3-full` | The checkers invoke the `z3` executable. |
+| Agda and its standard library | `check-agda` | Tested with Agda 2.6.4.1 and standard library 2.0 registered as `standard-library`. The probe imports `Data.Nat.Base`. |
+| Upstream ZIP | `check-upstream` | Follow the [pinned download instructions](k-Visits/notes/sharp_threshold/k_visits_44.md#reproduction). Set `UPSTREAM` to the ZIP path. The probe checks for the member and the replays verify its SHA-256. |
+
+## Extended checks
+
+```sh
+make UPSTREAM=/tmp/k-visits-upstream.zip doctor
+make UPSTREAM=/tmp/k-visits-upstream.zip check-full
+```
+
+`check-full` runs the quick checks, the three project suites and both Agda entry points. Allow time for large enumerations. Choose a smaller target to isolate a certificate or avoid unrelated dependencies.
+
+| Target | Scope beyond the quick checks |
+|---|---|
+| `check-2-full` | [Six cubic certificates for ordered matching](2-Visits/notes/special_cases/multiplicity_three.md) |
+| `check-3-full` | Both second-minimum constructions, the upper-tail construction, fixed counts through nine, minimum five, the common-deadline replays including `check-columns`, and selected [single-band](3-Visits/notes/single_band/README.md) and [sparse-band](3-Visits/notes/sparse_bands/README.md) checks |
+| `check-columns` | [Four vacant columns](3-Visits/notes/common_deadline/deficiency_four.md), including the native word generator and both large-width encodings |
+| `check-k-full` | All four general-visit targets immediately below |
+| `check-upstream` | [44 and above](k-Visits/notes/sharp_threshold/k_visits_44.md) and [34–43](k-Visits/notes/sharp_threshold/k_visits_34.md) using the same archive |
+| `check-extensions` | [Bundled certificates](k-Visits/notes/sharp_threshold/README.md) from 30–33 down to 11 |
+| `check-10` | [Ten-visit arithmetic and all JavaScript batches](k-Visits/notes/ten_visits/k_visits_10.md#reproduce) |
+| `check-cores` | [Local insertion bounds and four native replay ranges](k-Visits/notes/obstruction_cores/local_core_37_42.md#reproduction) for sizes 6–44 |
+| `check-agda` | [TwoVisits](2-Visits/agda/TwoVisits.agda) and [KVisits](k-Visits/agda/KVisits.agda) with `--safe --without-K`. The latter takes [two external hypotheses](k-Visits/README.md#agda-theorems). |
+
+The suite covers the listed proofs and regression cases. Exploration scripts, unpublished inputs and the remaining [fixed-minimum search](3-Visits/notes/small_minima/fixed_minimum_replay_status.md) are outside its scope. A successful run leaves the open conjectures unchanged.

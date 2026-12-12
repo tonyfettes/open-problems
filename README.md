@@ -1,5 +1,7 @@
 # Open problems
 
+[Reproduction guide](REPRODUCING.md) · `make check` for quick checks · `make doctor` for dependencies
+
 ## Finite pinwheel scheduling
 
 Task $i$ needs exactly $k$ visits. Its first visit must occur by day $d_i$, and consecutive visits to it must be at most $d_i$ days apart. Each day holds at most one visit. Deadlines are positive integers and may repeat.
