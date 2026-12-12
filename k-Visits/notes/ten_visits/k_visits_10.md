@@ -29,7 +29,9 @@ See the [strict reductions](k_visits_10_strict.md) and the [multiplicity trees](
 
 ## Reproduce
 
-The certificate generator/checkers require Node.js; the exact endpoint regression uses Python 3. From the repository root:
+The JavaScript entry points select the cases to replay and retain their own expected totals where available. The [multiplicity checker](../../scripts/ten_visits/verify-rows.cjs) handles the three-copy batches, the four-copy batches and the five-copy batch for minima 67–150. The [minimum-four checker](../../scripts/ten_visits/verify-min4.cjs) replays the two strict batches with different root sets. Keep the shared modules beside the entry points.
+
+Run the certificate checks with Node.js and the endpoint regression with Python 3 from the repository root.
 
 ```sh
 python3 -B k-Visits/scripts/ten_visits/partial.py
