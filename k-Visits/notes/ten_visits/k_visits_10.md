@@ -29,7 +29,7 @@ See the [strict reductions](k_visits_10_strict.md) and the [multiplicity trees](
 
 ## Reproduce
 
-The JavaScript entry points select the cases to replay and retain their own expected totals where available. The [multiplicity checker](../../scripts/ten_visits/verify-rows.cjs) handles the three-copy batches, the four-copy batches and the five-copy batch for minima 67–150. The [minimum-four checker](../../scripts/ten_visits/verify-min4.cjs) replays the two strict batches with different root sets. Keep the shared modules beside the entry points.
+The JavaScript entry points select the cases to replay and retain their own expected totals where available. The [multiplicity checker](../../scripts/ten_visits/verify-rows.cjs) handles the three- through six-copy batches. The six-copy search and five-copy minima 6–50 check individual dates and multiplicities. For five copies, minima 51–61 group tail multiplicities and minima 62–66 also group the third and fourth deadlines. The remaining batches use stronger paired cutoffs. These distinctions preserve the counts in the [multiplicity proof](k_visits_10_multiplicity.md). The [minimum-four checker](../../scripts/ten_visits/verify-min4.cjs) replays the two strict batches with different root sets. Keep the shared modules beside the entry points.
 
 Run the certificate checks with Node.js and the endpoint regression with Python 3 from the repository root.
 

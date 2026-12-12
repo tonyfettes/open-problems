@@ -1,8 +1,18 @@
 // Strict density 53/60, assuming a counterexample with globally fewest tasks.
 // Each batch owns its cache and its cutoffs. The later three-copy batches use
 // finite head replays and additional pivots. Minimum 17 also pairs staged plans.
-module.exports = function verifyRows(
-    rows, copies, {finiteHeads = false, stagedPairs = false} = {}) {
+module.exports = function verifyRows(rows, copies, options) {
+  return createSearch(copies, 'paired', options).verifyPaired(rows);
+};
+
+// Earlier certificates count different searches. Preserve the original
+// traversal, including the node budget and which multiplicities are grouped.
+// daily: scan each date and multiplicity; tails: group only after four dates;
+// grouped: also group at the third and fourth dates; paired: tighten cutoffs.
+function createSearch(copies, mode, {finiteHeads = false, stagedPairs = false} = {}) {
+  const daily = mode === 'daily';
+  const paired = mode === 'paired';
+  const nodeLimit = daily ? 2_000_000 : mode === 'tails' ? 12_000_000 : 8_000_000;
   const secondFactor = copies === 3n ? 3n : 2n;
   const headCache = new Map();
   function finiteHead(ds, mult) {
@@ -114,6 +124,7 @@ module.exports = function verifyRows(
   // Jump between changes in the two integer deletions. In between, each
   // later original day adds one free day and the density inequality improves.
   function jump(d, p, A, B, F, end) {
+    if (daily) return d + 1n;
     const m = p - A, k = B - F, x = d * A / p;
     let next = end;
     if (m) {
@@ -129,6 +140,11 @@ module.exports = function verifyRows(
   }
   function lastFailure(start, safe, a, A, Ld, Rd) {
     let D = start;
+    if (daily) {
+      for (let d = start; d < safe; d++)
+        if (Ld * (d * A / a) < Rd * d) D = d + 1n;
+      return D;
+    }
     const slope = Ld - Rd;
     if (slope <= 0n) throw Error('nonpositive local slope');
     for (let d = start; d < safe;) {
@@ -199,8 +215,9 @@ module.exports = function verifyRows(
   }
   function direct(a, ds, mult, R, den, D) {
     const total = mult.reduce((x, y) => x + y, 0n);
-    if (total < a && covers(a, a - total, 1n, 1n, R, den, D, C, Q)) return true;
-    for (let m = copies; m < total && m < a; m++) {
+    if (!daily && total < a && covers(a, a - total, 1n, 1n, R, den, D, C, Q)) return true;
+    const stop = daily ? total + 1n : total;
+    for (let m = copies; m < stop && m < a; m++) {
       const A = a - m, vs = ds.map(d => d * A / a), left = selects(mult, m),
             [L, ld] = mass(vs, left);
       if (covers(a, A, 1n, 1n, R, den, D, L, ld)) return true;
@@ -239,6 +256,7 @@ module.exports = function verifyRows(
   }
 
   function groupedSkips(a, ds, mult, d, R, den, top) {
+    if (daily || mode === 'tails') return [];
     const intervals = [];
     function check(lo, hi) {
       if (lo >= hi) return;
@@ -401,7 +419,7 @@ module.exports = function verifyRows(
     return {missed, counts};
   }
 
-  function threeDeadlines(data, extra) {
+  function threeDeadlines(data, extra, patched) {
     function cutoff(a, b, t, R, den) {
       const A = a - copies, B = b * A / a, L = C * B - Q * t, ld = Q * B;
       const gain = L * den * A - R * ld * a;
@@ -453,7 +471,8 @@ module.exports = function verifyRows(
         if (copies + t > a) throw Error('two-group head cannot round robin');
       }
       const den0 = Q * a * b, R0 = C * a * b - Q * copies * b - Q * t * a;
-      const upper = BigInt(patched.get([aa, bb, tt].join(','))),
+      const upper =
+                patched ? BigInt(patched.get([aa, bb, tt].join(','))) : cutoff(a, b, t, R0, den0),
             start = max(b + 1n, den0 / R0 + 1n);
       if (start === upper) counts.zeroThird++;
       for (let c = start; c < upper; c++) {
@@ -505,6 +524,12 @@ module.exports = function verifyRows(
     }
     return {failed, counts};
   }
+  function nextCutoff(a, ds, mult, R, den) {
+    const limit = cutoff(a, ds.slice(1), mult.slice(1), R, den);
+    if (!paired) return limit;
+    return pairUpper(ds, mult, R, den, sharpenedUpper(a, ds, mult, R, den, limit));
+  }
+
   function fourDeadlines(data) {
     const failed = [], counts = {input: data.length, noFourth: 0, cases: 0, direct: 0, staged: 0};
     for (const [aa, bb, tt, cc, ss] of data) {
@@ -516,11 +541,8 @@ module.exports = function verifyRows(
         if (copies + t + s > a) throw Error('three-group head cannot round robin');
       }
       const den0 = Q * a * b * c, R0 = C * a * b * c - Q * (copies * b * c + t * a * c + s * a * b);
-      const upper = pairUpper(
-                [a, b, c], [copies, t, s], R0, den0,
-                sharpenedUpper(
-                    a, [a, b, c], [copies, t, s], R0, den0, cutoff(a, [b, c], [t, s], R0, den0))),
-            start = max(c + 1n, den0 / R0 + 1n);
+      const upper = nextCutoff(a, [a, b, c], [copies, t, s], R0, den0);
+      const start = max(c + 1n, den0 / R0 + 1n);
       if (start === upper) counts.noFourth++;
       for (let d = start; d < upper; d++) {
         const intervals =
@@ -553,19 +575,13 @@ module.exports = function verifyRows(
 
   // Continue recursively when the fourth deadline does not close the branch.
   function remainingTails(data) {
-    const leftovers = [], stats = {
-      nodes: 0,
-      prunedDirect: 0,
-      prunedStaged: 0,
-      deepest: 0,
-      largestNext: 0,
-      intervals: 0,
-      skipped: 0
-    };
+    const leftovers = [],
+          stats = {nodes: 0, prunedDirect: 0, prunedStaged: 0, deepest: 0, largestNext: 0};
+    if (!daily) Object.assign(stats, {intervals: 0, skipped: 0});
     function walk(a, ds, mult, R, den) {
       stats.nodes++;
       stats.deepest = Math.max(stats.deepest, ds.length);
-      if (ds.length > 14 || stats.nodes > 8_000_000) {
+      if (ds.length > 14 || stats.nodes > nodeLimit) {
         leftovers.push(ds.map(Number));
         return;
       }
@@ -589,12 +605,15 @@ module.exports = function verifyRows(
           return;
         }
       }
-      const upper = pairUpper(
-          ds, mult, R, den,
-          sharpenedUpper(a, ds, mult, R, den, cutoff(a, ds.slice(1), mult.slice(1), R, den)));
+      const upper = nextCutoff(a, ds, mult, R, den);
       stats.largestNext = Math.max(stats.largestNext, Number(upper - 1n));
       for (let d = start; d < upper; d++) {
         const top = (R * d - 1n) / den;
+        if (daily) {
+          for (let n = 1n; n <= top; n++)
+            walk(a, [...ds, d], [...mult, n], R * d - n * den, den * d);
+          continue;
+        }
         function group(lo, hi) {
           if (hi < lo) return;
           if (lo === hi) {
@@ -625,7 +644,6 @@ module.exports = function verifyRows(
   }
 
 
-  let patched;
   function upper(a, b, t) {
     const R = C * a * b - Q * (copies * b + t * a), den = Q * a * b, D0 = max(b + 1n, den / R + 1n);
     let D = 100000n, best = null;
@@ -921,42 +939,104 @@ module.exports = function verifyRows(
   }
 
 
-  const total = {
-    rows: 0,
-    two: 0,
-    initial: 0,
-    three: 0,
-    afterThree: 0,
-    four: 0,
-    afterFour: 0,
-    deep: 0,
-    left: 0
+  function verifyPaired(rows) {
+    const total = {
+      rows: 0,
+      two: 0,
+      initial: 0,
+      three: 0,
+      afterThree: 0,
+      four: 0,
+      afterFour: 0,
+      deep: 0,
+      left: 0
+    };
+    for (const a of rows) {
+      const f = flexibleTwoDeadlines(twoDeadlines(a, a).missed);
+      const patched = new Map(f.missed.map(([aa, bb, tt]) => {
+        const x = BigInt(aa), b = BigInt(bb), t = BigInt(tt), [start, D] = upper(x, b, t),
+              R = C * x * b - Q * (copies * b + t * x), den = Q * x * b;
+        const cut = Number(pairUpper([x, b], [copies, t], R, den, BigInt(D)));
+        total.initial += cut - start;
+        return [[aa, bb, tt].join(','), cut];
+      }));
+      const g = threeDeadlines(f.missed, true, patched), h = fourDeadlines(g.failed),
+            l = remainingTails(h.failed);
+      const row = {
+        a,
+        two: f.missed.length,
+        three: g.counts.cases,
+        afterThree: g.failed.length,
+        four: h.counts.cases,
+        afterFour: h.failed.length,
+        deep: l.stats.nodes,
+        left: l.leftovers.length
+      };
+      total.rows++;
+      for (const k of Object.keys(row))
+        if (k !== 'a') total[k] += row[k];
+      if (row.left) throw Error('unclosed row ' + JSON.stringify(row));
+    }
+    return total;
+  }
+
+  function highMinimum(lo) {
+    const {missed} = flexibleTwoDeadlines(twoDeadlines(lo, 150).missed);
+    const out = [];
+    for (const [aa, bb, tt] of missed) {
+      const a = BigInt(aa), b = BigInt(bb), t = BigInt(tt),
+            R = C * a * b - Q * (copies * b + t * a), den = Q * a * b, A = a - copies,
+            B = b * A / a, L = C * B - Q * t, ld = Q * B;
+      if (copies + t > a || R <= 0n || L <= 0n) throw Error('invalid head');
+      const gap = L * den * A - R * ld * a;
+      if (gap <= 0n) throw Error('no linear upper bound');
+      const q = L * den * (a - gcd(a, A)), safe = (q + gap - 1n) / gap,
+            D0 = max(b + 1n, den / R + 1n);
+      const D = lastFailure(D0, safe, a, A, L * den, R * ld);
+      if (D > D0) out.push([aa, bb, tt, Number(D0), Number(D - 1n)]);
+    }
+    return {
+      input: missed.length,
+      remaining: out.length,
+      maxThird: Math.max(...out.map(r => r.at(-1))),
+      maxRelative: Math.max(...out.map(r => r.at(-1) - r[0])),
+      maxGap: Math.max(...out.map(r => r[1] - r[0])),
+      maxT: Math.max(...out.map(r => r[2]))
+    };
+  }
+  return {
+    twoDeadlines,
+    flexibleTwoDeadlines,
+    threeDeadlines,
+    fourDeadlines,
+    remainingTails,
+    highMinimum,
+    verifyPaired
   };
-  for (const a of rows) {
-    const f = flexibleTwoDeadlines(twoDeadlines(a, a).missed);
-    patched = new Map(f.missed.map(([aa, bb, tt]) => {
-      const x = BigInt(aa), b = BigInt(bb), t = BigInt(tt), [start, D] = upper(x, b, t),
-            R = C * x * b - Q * (copies * b + t * x), den = Q * x * b;
-      const cut = Number(pairUpper([x, b], [copies, t], R, den, BigInt(D)));
-      total.initial += cut - start;
-      return [[aa, bb, tt].join(','), cut];
-    }));
-    const g = threeDeadlines(f.missed, true), h = fourDeadlines(g.failed),
-          l = remainingTails(h.failed);
-    const row = {
+}
+
+module.exports.dailySearch = copies => createSearch(copies, 'daily');
+
+module.exports.fiveCopyBatch = function(first, last, {groupPrefixes}) {
+  const search = createSearch(5n, groupPrefixes ? 'grouped' : 'tails');
+  const rows = [];
+  for (let a = first; a <= last; a++) {
+    const pairs = search.twoDeadlines(a, a);
+    const f = search.flexibleTwoDeadlines(pairs.missed);
+    const g = search.threeDeadlines(f.missed, true);
+    const h = search.fourDeadlines(g.failed);
+    const l = search.remainingTails(h.failed);
+    if (l.leftovers.length) throw Error('unclosed row ' + a);
+    rows.push({
       a,
       two: f.missed.length,
-      three: g.counts.cases,
-      afterThree: g.failed.length,
-      four: h.counts.cases,
-      afterFour: h.failed.length,
-      deep: l.stats.nodes,
+      threeCases: g.counts.cases,
+      three: g.failed.length,
+      fourCases: h.counts.cases,
+      four: h.failed.length,
+      deeperNodes: l.stats.nodes,
       left: l.leftovers.length
-    };
-    total.rows++;
-    for (const k of Object.keys(row))
-      if (k !== 'a') total[k] += row[k];
-    if (row.left) throw Error('unclosed row ' + JSON.stringify(row));
+    });
   }
-  return total;
+  return {rows, high: search.highMinimum(last + 1)};
 };
