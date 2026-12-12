@@ -3,6 +3,7 @@ from collections import Counter
 from fractions import Fraction
 from math import ceil
 
+from verify_k_visits_15 import prefixes
 from verify_k_visits_30 import classify, density, require
 
 CAP = Fraction(7, 8)
@@ -10,17 +11,17 @@ PREVIOUS = Fraction(131, 150)
 QUOTA = 12
 
 
-def inherited(core, record):
+def inherited(core, record, *, cap=CAP, quota=QUOTA):
     kind = record["type"]
     if kind in ("split", "word"):
         return record
     if kind == "finite":
-        spare = CAP - density(core)
+        spare = cap - density(core)
         # Extra labels receive deadlines ceil(j/spare). Retain as many
         # as needed before consecutive blocks can serve all later labels.
-        require(spare * QUOTA < 1, "inherited core needs an explicit witness")
+        require(spare * quota < 1, "inherited core needs an explicit witness")
         padding = []
-        while spare and (len(core) + len(padding)) * QUOTA + 1 > ceil((len(padding) + 1) / spare):
+        while spare and (len(core) + len(padding)) * quota + 1 > ceil((len(padding) + 1) / spare):
             padding.append(ceil((len(padding) + 1) / spare))
         n = len(core) + len(padding)
     else:
@@ -29,7 +30,7 @@ def inherited(core, record):
     counts = Counter()
     retained = []
     for ch in record["word"]:
-        if ch != "*" and ord(ch) - ord("A") < n and counts[ch] < QUOTA:
+        if ch != "*" and ord(ch) - ord("A") < n and counts[ch] < quota:
             retained.append(ch)
             counts[ch] += 1
         elif kind == "finite_stream":
@@ -40,16 +41,25 @@ def inherited(core, record):
     return {"type": kind, "word": word}
 
 
-def check_single_three(base, corrections):
-    def decode(data):
-        return {tuple(map(int, key.split(","))): record for key, record in data.items()}
+def corrected_records(previous, corrections, *, cap, quota):
+    """Keep explicit corrections visible to the reachability audit.
 
+    Only materialize inherited records reached by the current traversal.
+    Each layer truncates its predecessor at its own quota and density cap.
+    """
     class Records(dict):
         def __missing__(self, core):
-            record = inherited(core, previous[core])
+            record = inherited(core, previous[core], cap=cap, quota=quota)
             self[core] = record
             return record
 
-    previous = decode(base)
-    records = Records(decode(corrections))
+    return Records(prefixes(corrections))
+
+
+def twelve_records(base, corrections):
+    return corrected_records(prefixes(base), corrections, cap=CAP, quota=QUOTA)
+
+
+def check_single_three(base, corrections):
+    records = twelve_records(base, corrections)
     return classify(records, cap=CAP, quota=QUOTA, bounds={1: PREVIOUS, 4: CAP, 5: CAP})

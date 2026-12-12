@@ -6,6 +6,8 @@ Read from 11 upward to trace the dependencies. For verification, start with the 
 
 ## Reproducing the extensions
 
+For quotas 11–13 the [minimum-five checker](../../scripts/sharp_threshold/minimum_five_prefixes.py) shares the periodic crossing tests and absorption trees. The quota-specific scripts supply finite witnesses or the extra eight-task check. For a single task of deadline three, the [twelve-visit checker](../../scripts/sharp_threshold/verify_k_visits_12_three.py) applies its corrections to the thirteen-visit records. The [eleven-visit checker](../../scripts/sharp_threshold/verify_k_visits_11_three.py) inherits that corrected layer before applying its own corrections.
+
 First follow the [44-visit replay](k_visits_44.md#reproduction) and the [34-visit replay](k_visits_34.md#reproduction). Then run the following commands from the repository root. The eleven-, twelve-, and thirteen-visit checkers use a C++17 compiler available as `c++` for their nine-period coverage checks.
 
 ```sh
