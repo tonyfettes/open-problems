@@ -5,102 +5,16 @@
 #include <numeric>
 #include <vector>
 
+#include "visits_search.hpp"
+
 using namespace std;
 
-struct KVisitsSolver {
-    int k, n, L;
-    vector<int> d, visits, last_day, sched;
-    long long nodes = 0, node_limit = 500000;
-    bool timed_out = false;
+using visits_search::KVisitsSolver;
+using visits_search::density;
+using visits_search::print_vec;
+using visits_search::min_last_deadline;
 
-    bool check_hall(int day) {
-        int rem_days = L - day + 1;
-        int cnt[256];
-        for (int i = 0; i < rem_days; ++i) cnt[i] = 0;
-        for (int i = 0; i < n; ++i) {
-            int rem = k - visits[i];
-            if (rem == 0) continue;
-            int due = (visits[i] == 0) ? d[i] : (last_day[i] + d[i]);
-            if (due < day) return false;
-            for (int s = 0; s < rem; ++s) {
-                int idx = due + s * d[i] - day;
-                if (idx < rem_days) cnt[idx]++;
-            }
-        }
-        int acc = 0;
-        for (int idx = 0; idx < rem_days; ++idx) {
-            acc += cnt[idx];
-            if (acc > idx + 1) return false;
-        }
-        return true;
-    }
-
-    bool dfs(int day) {
-        if (day > L) return true;
-        if (++nodes > node_limit) { timed_out = true; return false; }
-        if (!check_hall(day)) return false;
-
-        int forced = -1;
-        for (int i = 0; i < n; ++i) {
-            if (visits[i] == k) continue;
-            int due = (visits[i] == 0) ? d[i] : (last_day[i] + d[i]);
-            if (due == day) {
-                if (forced != -1) return false;
-                forced = i;
-            }
-        }
-        if (forced != -1) {
-            int prev_last = last_day[forced];
-            visits[forced]++;
-            last_day[forced] = day;
-            sched[day - 1] = forced;
-            if (dfs(day + 1)) return true;
-            visits[forced]--;
-            last_day[forced] = prev_last;
-            return false;
-        }
-
-        struct Cand { int due, di, vis, last, idx; };
-        Cand cands[64];
-        int nc = 0;
-        for (int i = 0; i < n; ++i) {
-            if (visits[i] == k) continue;
-            int due = (visits[i] == 0) ? d[i] : (last_day[i] + d[i]);
-            cands[nc++] = {due, d[i], visits[i], last_day[i], i};
-        }
-        sort(cands, cands + nc, [](const Cand& a, const Cand& b) {
-            if (a.due != b.due) return a.due < b.due;
-            if (a.di != b.di) return a.di < b.di;
-            if (a.vis != b.vis) return a.vis > b.vis;
-            return a.last < b.last;
-        });
-        for (int c = 0; c < nc; ++c) {
-            if (c > 0 && cands[c].di == cands[c - 1].di &&
-                cands[c].vis == cands[c - 1].vis &&
-                cands[c].last == cands[c - 1].last) continue;
-            int i = cands[c].idx;
-            int prev_last = last_day[i];
-            visits[i]++;
-            last_day[i] = day;
-            sched[day - 1] = i;
-            if (dfs(day + 1)) return true;
-            visits[i]--;
-            last_day[i] = prev_last;
-            if (timed_out) return false;
-        }
-        return false;
-    }
-
-    int solve(int k_in, const vector<int>& deadlines, long long limit = 500000) {
-        k = k_in; d = deadlines; sort(d.begin(), d.end());
-        n = (int)d.size(); L = k * n;
-        visits.assign(n, 0); last_day.assign(n, 0); sched.assign(L, -1);
-        nodes = 0; node_limit = limit; timed_out = false;
-        bool ok = dfs(1);
-        return ok ? 1 : (timed_out ? -1 : 0);
-    }
-};
-
+// The nine-task sweep uses fixed-size scratch arrays in both heuristics.
 bool edf_heuristic(int k, const vector<int>& d) {
     int n = (int)d.size(), L = k * n;
     int vis[16] = {0}, lst[16] = {0};
@@ -148,23 +62,6 @@ bool clock_heuristic(int k, const vector<int>& deadlines) {
         last[job] = day;
     }
     return true;
-}
-
-double density(const vector<int>& d) {
-    double s = 0; for (int x : d) s += 1.0 / x; return s;
-}
-
-void print_vec(const vector<int>& v) {
-    cout << "[";
-    for (size_t i = 0; i < v.size(); ++i) { if (i) cout << ", "; cout << v[i]; }
-    cout << "]";
-}
-
-long long min_last_deadline(__int128 num, __int128 den, int prev) {
-    if (num >= den) return -1;
-    __int128 rem = den - num;
-    __int128 need = (den + rem - 1) / rem;
-    return max<long long>(prev, (long long)need);
 }
 
 int main() {
