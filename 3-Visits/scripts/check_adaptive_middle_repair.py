@@ -229,6 +229,6 @@ if __name__=='__main__':
         counts,missed=run(n)
         if n in expected:
             assert counts==expected[n],(n,counts)
-        for ds in missed:
-            assert (min(ds)>=n-1 or max(ds)<=n+1 or
-                    len(set(ds))<=2 and sum(Fraction(1,d) for d in ds)<=1),ds
+            for ds in missed:
+                assert (min(ds)>=n-1 or max(ds)<=n+1 or
+                        len(set(ds))<=2 and sum(Fraction(1,d) for d in ds)<=1),ds
