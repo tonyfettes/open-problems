@@ -167,3 +167,10 @@ distinct supported anchors with deficiency at most one always exist.
 That claim, together with the separate deficiency-one exchange
 conjecture, would give the density-one result. None of the order
 obstructions is a counterexample to unrestricted 3-Visits.
+
+## 7. Unordered phase-stratum rounding
+
+[Phase-stratum rounding](hall_stratified_initialization.md) gives a
+constructive D<=2q bound for q distinct deadline classes, a sufficient
+slack test, and the exact single-pivot characterization of D<=1. It
+uses arbitrary interleavings and leaves the D<=1 conjecture open.
