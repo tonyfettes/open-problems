@@ -868,7 +868,7 @@ struct Solver {
     // Keep exact historical baselines for minima 6, 7 and 8.
     if (l[0] < 7) return false;
     if (l[0] >= 9) {
-      // notes/fixed_count/one_deep_short_deadline.md, two_long_deadlines.md,
+      // notes/fixed_count/second_minimum.md#second-construction, two_long_deadlines.md,
       // one_fast_one_slow.md, upper_deadline.md, width_four.md.
       if (l[1] >= n - 1 || (n >= 3 && u[n - 3] <= n - 1) ||
           (n >= 2 && u[n - 2] <= n) || u[n - 1] <= n + 1 ||

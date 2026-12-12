@@ -4,7 +4,7 @@
 
 Let $N\ge2$ and let $d_1\le\dots\le d_N$ be positive integer deadlines with reciprocal density $\rho=\sum_{i=1}^N 1/d_i\le1$. If at most two deadlines are strictly greater than $N$ (equivalently $d_{N-2}\le N$ for $N\ge3$, and vacuous for $N=2$), then $(d_1,\dots,d_N)$ admits a 3-Visits schedule on $\{1,\dots,3N\}$.
 
-This strictly generalizes both the [single-long-deadline theorem](https://github.com/tonyfettes/open-problems/blob/a5d54532786d54af72559de3204faa37822411ac/3-Visits/notes/one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline) (at most one deadline $>N$) and the [two-long-deadlines theorem](two_long_deadlines.md) (at most two deadlines $\ge N$, i.e. no neutral tasks of deadline $N$ when two deadlines exceed $N$). Together with the [one-deep-short-deadline theorem](one_deep_short_deadline.md), it yields the strengthened counterexample restriction:
+This strictly generalizes both the [single-long-deadline theorem](https://github.com/tonyfettes/open-problems/blob/a5d54532786d54af72559de3204faa37822411ac/3-Visits/notes/one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline) (at most one deadline $>N$) and the [two-long-deadlines theorem](two_long_deadlines.md) (at most two deadlines $\ge N$, i.e. no neutral tasks of deadline $N$ when two deadlines exceed $N$). Together with the [one-deep-short-deadline theorem](second_minimum.md#second-construction), it yields the strengthened counterexample restriction:
 
 > **Corollary.** Every density-at-most-one counterexample to the 3-Visits conjecture must have at least two deadlines at most $N-2$ and **at least three deadlines strictly greater than $N$** ($d_{N-2}\ge N+1$).
 
@@ -26,7 +26,7 @@ The following cases are already resolved:
 1. **$r=0$**: every deadline is at least $N$; repeat $1,2,\dots,N$ three times.
 2. **$\ell\le1$**: $\ell=0$ is impossible for $r\ge1$, and $\ell=1$ gives $U<1$ and is solved by the [one-long construction](https://github.com/tonyfettes/open-problems/blob/a5d54532786d54af72559de3204faa37822411ac/3-Visits/notes/one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline) keeping the $z$ neutral tasks in fixed columns.
 3. **$\ell=2, z=0$**: every remaining deadline is at most $N-1$; this is the [two-long-deadlines theorem](two_long_deadlines.md) (and [unit-short theorem](unit_short_deadlines.md) when every short deadline equals $N-1$).
-4. **$\ell=2, z\ge1$, and at most one deadline $\le N-2$**: covered by the [unit-short theorem](unit_short_deadlines.md) (when $h_1=1$) and the [one-deep-short-deadline theorem](one_deep_short_deadline.md) (when $h_1\ge2, h_2=1$, using the first $r+2\le N-1$ columns since $M_Y\ge N+2$).
+4. **$\ell=2, z\ge1$, and at most one deadline $\le N-2$**: covered by the [unit-short theorem](unit_short_deadlines.md) (when $h_1=1$) and the [one-deep-short-deadline theorem](second_minimum.md#second-construction) (when $h_1\ge2, h_2=1$, using the first $r+2\le N-1$ columns since $M_Y\ge N+2$).
 
 Henceforth we assume **$\ell=2$, $z\ge1$, $r\ge2$, and $h_1\ge h_2\ge2$**, so $N=r+z+2\ge5$. Label the two long tasks $X,Y$ with deadlines $N<M_X=N+c_X\le M_Y=N+c_Y$ ($1\le c_X\le c_Y$). Density becomes
 $$
@@ -317,7 +317,7 @@ This completes the proof of the theorem for every $N\ge2$. $\blacksquare$
 
 ## Worked exact-density-one calendars
 
-All three instances below have exact reciprocal density $\rho=1$, at least one neutral task ($z\ge1$), and at least two deadlines $\le N-2$ ($h_2\ge2$), placing them strictly outside both [two_long_deadlines.md](two_long_deadlines.md) and [one_deep_short_deadline.md](one_deep_short_deadline.md).
+All three instances below have exact reciprocal density $\rho=1$, at least one neutral task ($z\ge1$), and at least two deadlines $\le N-2$ ($h_2\ge2$), placing them strictly outside both [two_long_deadlines.md](two_long_deadlines.md) and [the second-minimum construction](second_minimum.md#second-construction).
 
 1. **Regime 2 (`2chain_k2`, frame $N=8$).** Deadlines $(5,6,6,8,8,8,12,120)$ labeled $A$–$H$ ($z=3, U=19/15$):
    ```
@@ -358,4 +358,4 @@ The standalone verifier [check_two_deadlines_above_n.py](../../scripts/fixed_cou
 | Seeded & adversarial large-$N$ suite ($N=20..10000$, full $3N$-day calendars) | 4,558 | 948 |
 | **Total** | **23,993** | **5,927** |
 
-[Executable verifier](../../scripts/fixed_count/check_two_deadlines_above_n.py) · [Two deadlines at least $N$](two_long_deadlines.md) · [At most one deadline below $N-1$](one_deep_short_deadline.md) · [Unit-short deadlines](unit_short_deadlines.md) · [Unit-long deadlines](unit_long_deadlines.md)
+[Executable verifier](../../scripts/fixed_count/check_two_deadlines_above_n.py) · [Two deadlines at least $N$](two_long_deadlines.md) · [At most one deadline below $N-1$](second_minimum.md#second-construction) · [Unit-short deadlines](unit_short_deadlines.md) · [Unit-long deadlines](unit_long_deadlines.md)

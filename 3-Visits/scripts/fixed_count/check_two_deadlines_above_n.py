@@ -179,7 +179,7 @@ def build_one_deep_short_zge1(
     y_id: int,
     neutral_ids: list[int],
 ) -> list[int]:
-    """notes/fixed_count/one_deep_short_deadline.md block for s=1, z>=1, M_Y >= N+2."""
+    """notes/fixed_count/second_minimum.md#second-construction block for s=1, z>=1, M_Y >= N+2."""
     r = len(short_ids)
     a1 = short_ids[0]
     units = short_ids[1:]  # length u = r - 1

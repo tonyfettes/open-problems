@@ -1,4 +1,6 @@
-# Density exactly one with deadline span at most four
+# Density shares at equality with deadline span at most four
+
+The [general span-four theorem](width_four.md) covers all densities up to one. At equality, the argument below also classifies the possible density shares when both extreme offsets occur and constructs schedules directly from them.
 
 **Theorem.** For any $n$ tasks satisfying $\sum_i1/d_i=1$ and $\max_i d_i-\min_i d_i\le4$, a 3-Visits schedule exists.
 

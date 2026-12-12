@@ -10,7 +10,7 @@ The fixed-count note separates a conjectured exact threshold from proved subclas
 
 ## Restrictions on a possible counterexample
 
-At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](one_deep_short_deadline.md), or if [at most two deadlines strictly exceed $N$](two_deadlines_above_n.md) (generalizing the case of [exactly two deadlines at least $N$](two_long_deadlines.md)). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines strictly greater than $N$.
+At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](second_minimum.md), or if [at most two deadlines strictly exceed $N$](two_deadlines_above_n.md) (generalizing the case of [exactly two deadlines at least $N$](two_long_deadlines.md)). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines strictly greater than $N$.
 
 The [construction for deadlines at least $N-1$](unit_short_deadlines.md) allows arbitrary longer deadlines. The [construction for deadlines at most $N+1$](unit_long_deadlines.md) allows arbitrary shorter deadlines. Together they imply feasibility at density at most one whenever all deadlines lie in an interval of four consecutive integers, with arbitrary multiplicities.
 
@@ -25,7 +25,7 @@ python3 -B scripts/fixed_count/check_two_deadlines_above_n.py
 ## Reading order
 
 - [Fixed-task-count thresholds for three visits](fixed_count_threshold.md) · [`check_fixed_count_threshold.py`](../../scripts/fixed_count/check_fixed_count_threshold.py)
-- [Density-one 3-Visits with at most one deadline below N−1](one_deep_short_deadline.md) · [`check_one_deep_short_deadline.mjs`](../../scripts/fixed_count/check_one_deep_short_deadline.mjs)
+- [At most one deadline below $n-1$](second_minimum.md) · [First construction](../../scripts/calendars/second_minimum.py) · [Second construction](../../scripts/fixed_count/check_one_deep_short_deadline.mjs)
 - [Three visits with at most two deadlines strictly greater than the task count](two_deadlines_above_n.md) · [`check_two_deadlines_above_n.py`](../../scripts/fixed_count/check_two_deadlines_above_n.py)
 - [Two long deadlines when every other deadline is below the task count](two_long_deadlines.md) · [`check_two_long_deadlines.mjs`](../../scripts/fixed_count/check_two_long_deadlines.mjs)
 
@@ -33,9 +33,8 @@ python3 -B scripts/fixed_count/check_two_deadlines_above_n.py
 
 - [Finite decision for a fixed deadline band around the task count](fixed_width.md)
 - [Three rounds with bounded deadline offsets](fixed_width_packets.md) · [`check_width_packets.py`](../../scripts/calendars/check_width_packets.py)
-- [3-Visits is schedulable at unit density when the second-smallest deadline is at least n−1](second_minimum.md) · [`second_minimum.py`](../../scripts/calendars/second_minimum.py)
 - [Density-one 3-Visits when longer deadlines are N+1](unit_long_deadlines.md) · [`check_unit_long_deadlines.mjs`](../../scripts/fixed_count/check_unit_long_deadlines.mjs)
 - [Density-one 3-Visits when each short deadline is N−1](unit_short_deadlines.md) · [`check_unit_short_deadlines.mjs`](../../scripts/fixed_count/check_unit_short_deadlines.mjs)
 - [Maximum deadline at most one more than the number of tasks](upper_deadline.md) · [`check_upper_deadline.py`](../../scripts/calendars/check_upper_deadline.py)
 - [Density at most one and deadline span at most four for 3-Visits](width_four.md) · [`check_width_four_all.py`](../../scripts/calendars/check_width_four_all.py)
-- [Density exactly one with deadline span at most four](width_four_density_one.md) · [`check_width_four.py`](../../scripts/calendars/check_width_four.py)
+- [Independent classification of density shares at equality for span at most four](width_four_density_one.md) · [`check_width_four.py`](../../scripts/calendars/check_width_four.py)

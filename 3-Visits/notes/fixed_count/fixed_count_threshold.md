@@ -35,7 +35,7 @@ There are several closely related earlier constructions in this repository:
   consequence of Fetik's theorem: a general two-visit word need not be a pair
   of rounds, and reciprocal densities change upon shifting deadlines.
 - For three visits, [unit short deadlines](unit_short_deadlines.md),
-  [unit long deadlines](unit_long_deadlines.md), [one deep short deadline](one_deep_short_deadline.md)
+  [unit long deadlines](unit_long_deadlines.md), [one deep short deadline](second_minimum.md#second-construction)
   and [bounded-width packets](fixed_width_packets.md) already use successive
   exchanges of ranks, with long tasks paying for short-task displacement.
   A third round needs compatible exchanges on both boundaries. Even at unit
