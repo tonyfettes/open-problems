@@ -1,0 +1,14 @@
+first miss unit moves d=2,3,7,13,13, m=(2,6,5,8,11)
+first miss K labels d=2,3,7,13,13, m=(3,6,4,8,12)
+first miss K or strict H shrink d=2,3,7,13,13, m=(3,6,4,8,13)
+first miss K or strict P shrink d=3,3,5,8,13, m=(5,6,10,13,4)
+first miss K or H shrink or P shrink d=3,3,5,8,13, m=(5,6,10,13,4)
+n=5 profiles=61 states=624364 D1=190924 singleton P=2284
+all moves: misses=0 maxdist=5
+unit moves: misses=15711 maxdist=14
+K labels: misses=415 maxdist=6
+P labels: misses=0 maxdist=5
+H labels: misses=0 maxdist=5
+K or strict H shrink: misses=257 maxdist=8
+K or strict P shrink: misses=20 maxdist=8
+K or H shrink or P shrink: misses=20 maxdist=8

@@ -215,3 +215,11 @@ inductive family of middle-anchor configurations with an interval
 capacity invariant strong enough to survive deletion and restoration.
 The exact matching reduction is unconditional; the existence of
 a suitable configuration and a universal repair guarantee remain open.
+
+## 6. Hall exchange follow-up
+
+See [Hall exchange progress](hall_exchange_progress.md) and
+[deficiency-one Hall spans](hall_deficiency_one.md) for exact deficiency,
+uncrossing and rank lemmas, counterexamples to strict local descent, and
+finite diagnostics of nonincreasing-deficiency and span-local repair.
+The general exchange conjectures remain open.

@@ -1,0 +1,35 @@
+n=2 profiles=6 states=45 D1=20 singleton P=0
+all moves: misses=0 maxdist=1
+unit moves: misses=0 maxdist=2
+K labels: misses=0 maxdist=1
+P labels: misses=0 maxdist=1
+H labels: misses=0 maxdist=1
+K or strict H shrink: misses=0 maxdist=1
+K or strict P shrink: misses=0 maxdist=1
+K or H shrink or P shrink: misses=0 maxdist=1
+first miss unit moves d=2,3,6, m=(2,6,5)
+first miss K labels d=2,3,6, m=(3,6,4)
+first miss K or strict H shrink d=2,3,6, m=(3,6,4)
+n=3 profiles=47 states=4490 D1=2012 singleton P=45
+all moves: misses=0 maxdist=2
+unit moves: misses=59 maxdist=4
+K labels: misses=2 maxdist=2
+P labels: misses=0 maxdist=2
+H labels: misses=0 maxdist=2
+K or strict H shrink: misses=2 maxdist=2
+K or strict P shrink: misses=0 maxdist=2
+K or H shrink or P shrink: misses=0 maxdist=2
+first miss unit moves d=2,3,7,10, m=(2,6,5,8)
+first miss K labels d=2,3,7,10, m=(3,6,4,8)
+first miss K or strict H shrink d=2,3,7,10, m=(3,6,4,8)
+first miss K or strict P shrink d=3,4,4,6, m=(6,7,8,2)
+first miss K or H shrink or P shrink d=3,4,4,6, m=(6,7,8,2)
+n=4 profiles=373 states=578487 D1=234386 singleton P=5434
+all moves: misses=0 maxdist=4
+unit moves: misses=4507 maxdist=8
+K labels: misses=127 maxdist=4
+P labels: misses=0 maxdist=4
+H labels: misses=0 maxdist=4
+K or strict H shrink: misses=115 maxdist=7
+K or strict P shrink: misses=2 maxdist=7
+K or H shrink or P shrink: misses=2 maxdist=7
