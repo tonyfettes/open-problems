@@ -8,7 +8,7 @@ Let $d_i$ denote the integer deadlines, listed in increasing order. There are $n
 
 If every deadline is at least $n$, schedule the same permutation of tasks twice. Henceforth suppose some deadline is less than $n$. For $i<n$, if $d_i\le i$, the first $i$ tasks already exhaust the density, hence $d_i\ge i+1$. The last term is $D=n+1$, so $p_i=i+1$, and the slots are $\{1\}\cup[D+1,2n]$.
 
-As a baseline, assign $D$ to every row. On date $D+v$, where $0\le v\le 2n-D$, the number of rows due is $\max(0,v-1)$ and the number of slots available is $1+v$. There is at least one unit of slack. Changing row $p$ from $D$ to $d_i$ adds demand at exactly the integer coordinates $v\in[p-g_i,p)$, where $g_i=D-d_i$. [Equivalent calendar capacity condition](flow_rounding.md#1-when-is-the-calendar-one-slot-short)
+As a baseline, assign $D$ to every row. On date $D+v$, where $0\le v\le 2n-D$, the number of rows due is $\max(0,v-1)$ and the number of slots available is $1+v$. There is at least one unit of slack. Changing row $p$ from $D$ to $d_i$ adds demand at exactly the integer coordinates $v\in[p-g_i,p)$, where $g_i=D-d_i$. [Equivalent calendar capacity condition](../rounding/flow_rounding.md#1-when-is-the-calendar-one-slot-short)
 
 Regard all $g_i>0$ as jobs on one machine, with processing times $g_i$ and completion deadlines $d_i$. Density gives
 

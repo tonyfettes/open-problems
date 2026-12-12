@@ -4,13 +4,13 @@ Throughout, the deadlines are sorted positive integers, there are $n$ tasks, and
 
 **Theorem.** Every 3-Visits instance with shortest deadline 5 and density at most one has a schedule. The number of tasks and the number of distinct deadlines are unrestricted. Together with the [theorems for smaller minima](small_minima.md), this covers every minimum through 5.
 
-A singleton is immediate. If the second deadline is 5, designate two tasks of deadline 5. The others have density at most $3/5$, so the [three-free-column theorem](deficiency_three_finite.md) applies. The next proposition covers all second deadlines from 24 upwards. The finite verification below covers the intervening integers 6 through 23.
+A singleton is immediate. If the second deadline is 5, designate two tasks of deadline 5. The others have density at most $3/5$, so the [three-free-column theorem](../common_deadline/deficiency_three_finite.md) applies. The next proposition covers all second deadlines from 24 upwards. The finite verification below covers the intervening integers 6 through 23.
 
 ## Second deadline at least 24
 
 **Proposition.** Every instance with $d_1=5$ and $d_2\ge24$ has a schedule.
 
-Suppose otherwise and choose a counterexample of minimum task count **within this family**. Put $t=n-1$. The [second-deadline theorem](second_minimum.md) handles $d_2\ge t$, so $t\ge25$. Deleting the longest task preserves the family. If its deadline $L=d_n$ were at least $3t+1$, we could append its three visits consecutively to the schedule for the other $t$ tasks. Thus $24\le L\le3t$.
+Suppose otherwise and choose a counterexample of minimum task count **within this family**. Put $t=n-1$. The [second-deadline theorem](../fixed_count/second_minimum.md) handles $d_2\ge t$, so $t\ge25$. Deleting the longest task preserves the family. If its deadline $L=d_n$ were at least $3t+1$, we could append its three visits consecutively to the schedule for the other $t$ tasks. Thus $24\le L\le3t$.
 
 For each of the $t$ remaining deadlines $d$ after removing the shortest, write $x=1/d$. Convexity of $x/(1-2x)$ on $[1/L,1/24]$ gives the chord bound
 $$
@@ -25,7 +25,7 @@ $$
 $$
 The middle bound substitutes $L=3t$: the preceding expression is increasing in $L$ for $t\ge25$. The last inequality is equivalent to $120t\ge2860$.
 
-Give the shortest task days 1, 2 and 3. All tightened deadlines $d_j-2$ are at least 22. [Arisan's perpetual scheduling theorem](density_13_15.md) supplies a periodic schedule at density at most $13/15$. By the [early-start lemma](small_minima.md#starting-all-tasks-one-day-earlier-in-a-periodic-schedule), one cut makes every first visit occur by day $(d_j-2)-1$ of the suffix. After the three-day prefix this is day $d_j$ or earlier. Keeping three visits per task and compacting preserves all the bounds.
+Give the shortest task days 1, 2 and 3. All tightened deadlines $d_j-2$ are at least 22. [Arisan's perpetual scheduling theorem](../density_bounds/density_13_15.md) supplies a periodic schedule at density at most $13/15$. By the [early-start lemma](small_minima.md#starting-all-tasks-one-day-earlier-in-a-periodic-schedule), one cut makes every first visit occur by day $(d_j-2)-1$ of the suffix. After the three-day prefix this is day $d_j$ or earlier. Keeping three visits per task and compacting preserves all the bounds.
 
 ## Bounding a least counterexample with fixed second deadline
 
@@ -53,6 +53,6 @@ For each coordinate $i$, any vector with $d_i\le v$ spends at least
 $$
 \sum_{j\le i}\frac1{\min(v,u_j)}+\sum_{j>i}\frac1{u_j}.
 $$
-This gives a lower bound on $d_i$ by binary search. If the resulting lower vector has a schedule, the same word works throughout the box. The [word checker](../scripts/check_prefix_subtrees.py) checks the three visits and their gaps day by day. If neither a periodic split nor a word covers the box, bisect one nonconstant coordinate into $d_i\le v$ and $d_i\ge v+1$ and propagate the two bounds using sortedness. The children cover every sorted vector and the selected interval shrinks in each child. At a singleton the checker requires a valid word and uses backtracking if its initial search fails.
+This gives a lower bound on $d_i$ by binary search. If the resulting lower vector has a schedule, the same word works throughout the box. The [word checker](../../scripts/calendars/check_prefix_subtrees.py) checks the three visits and their gaps day by day. If neither a periodic split nor a word covers the box, bisect one nonconstant coordinate into $d_i\le v$ and $d_i\ge v+1$ and propagate the two bounds using sortedness. The children cover every sorted vector and the selected interval shrinks in each child. At a singleton the checker requires a valid word and uses backtracking if its initial search fails.
 
-Run `python3 -B scripts/check_minimum_five.py` from `3-Visits/` to verify all 18 second deadlines, or pass a second deadline to replay one branch. The largest task-count cutoff is 291, for $D=23$. Each branch closes, excluding a least counterexample for every fixed $D$. [Exact verifier](../scripts/check_minimum_five.py)
+Run `python3 -B scripts/calendars/check_minimum_five.py` from `3-Visits/` to verify all 18 second deadlines, or pass a second deadline to replay one branch. The largest task-count cutoff is 291, for $D=23$. Each branch closes, excluding a least counterexample for every fixed $D$. [Exact verifier](../../scripts/calendars/check_minimum_five.py)

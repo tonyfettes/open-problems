@@ -26,11 +26,11 @@ Each class now has total mass $3m_j+2$. Write $W(u)$ for the fractional mass of 
 * $W(u)=m_j+1$ for $0\le u\le d_j$ because the first two periods have identical profiles;
 * $W(d_j+v)\ge m_j$ for $0\le v\le d_j$ by nonnegative additional mass.
 
-Apply the simultaneous prefix rounding matching from [quota_rounding.md](quota_rounding.md#simultaneous-prefix-rounding-by-bipartite-matching). That matching only needs integer row totals, not the assumption that each row total is $3m_j+4$. It changes each prefix by strictly less than one and preserves the row total, assigning disjoint sets of dates $S_j$. The rounded first window is exactly $m_j+1$ since its original mass is integral. A noninitial window changes by strictly less than two, so its integer count is at least $m_j$ in the first family and at least $m_j-1$ in the second. Consequently the rounded counts satisfy
+Apply the simultaneous prefix rounding matching from [quota_rounding.md](../anchors/quota_rounding.md#simultaneous-prefix-rounding-by-bipartite-matching). That matching only needs integer row totals, not the assumption that each row total is $3m_j+4$. It changes each prefix by strictly less than one and preserves the row total, assigning disjoint sets of dates $S_j$. The rounded first window is exactly $m_j+1$ since its original mass is integral. A noninitial window changes by strictly less than two, so its integer count is at least $m_j$ in the first family and at least $m_j-1$ in the second. Consequently the rounded counts satisfy
 
 $$W(0)+2W(u)\ge3m_j+1,\qquad W(0)+W(u)+W(d_j+v)\ge3m_j.$$
 
-The second inequality is valid in particular for $0\le v\le u\le d_j$. Also $|S_j|=3m_j+2\ge3m_j$. The capacity theorem in [quota_rounding.md](quota_rounding.md#capacity-of-a-deadline-class-with-extra-days-available) now extracts $m_j$ legal triples from $S_j$. Combine the classes and compact empty days. This proves (1).
+The second inequality is valid in particular for $0\le v\le u\le d_j$. Also $|S_j|=3m_j+2\ge3m_j$. The capacity theorem in [quota_rounding.md](../anchors/quota_rounding.md#capacity-of-a-deadline-class-with-extra-days-available) now extracts $m_j$ legal triples from $S_j$. Combine the classes and compact empty days. This proves (1).
 
 For comparison, a uniform augmentation of one task per class suffices when $\sigma+\sum_j1/d_j\le1$. In that construction each class has constant mass $(m_j+1)/d_j$ on its first three periods, its initial window is integral, and every other rounded window contains at least $m_j$ dates. Neither sufficient condition implies the other in every configuration. The new condition can be strictly stronger for fixed classes (see the regression below).
 
@@ -64,7 +64,7 @@ $$\mathbb E(1/X-1/\lceil X\rceil)\ge\frac{1}{h d^3}\int_{d e^{-h}}^d(\lceil x\rc
 
 For the last inequality, the interval ending at the integer $d$ contains at least $d(1-e^{-h})-1$ complete unit intervals, each contributing $1/2$. For $d\ge149$ and $h=1/10$ the coefficient of $1/d^2$ is greater than $\eta=11/25$; see the exact constants check.
 
-For one designated shortest task, use instead the exact rounding cost $1/a$, gaining $(L-1)/a$ against the initial expected upper bound. For every other task apply the integer-endpoint gain. The [minimum-task prefix bound](minimal_counterexample.md#splitting-off-a-prefix) supplies $\sum_i d_i^{-2}>1/(3a)$ for a globally minimum-task counterexample at any fixed density cap $c\le1$. Therefore such a counterexample at $c=9/10$ with $a\ge149$ would satisfy
+For one designated shortest task, use instead the exact rounding cost $1/a$, gaining $(L-1)/a$ against the initial expected upper bound. For every other task apply the integer-endpoint gain. The [minimum-task prefix bound](../counterexamples/minimal_counterexample.md#splitting-off-a-prefix) supplies $\sum_i d_i^{-2}>1/(3a)$ for a globally minimum-task counterexample at any fixed density cap $c\le1$. Therefore such a counterexample at $c=9/10$ with $a\ge149$ would satisfy
 
 $$\begin{aligned}
 \mathbb E(\sigma+B)&\le cL+\frac{B_0-(L-1)-\eta/3}{a}+\frac{\eta}{a^2}\\
@@ -75,7 +75,7 @@ The coefficient of $1/a$ is positive. The last numerical inequality is certified
 
 ## 4. Keeping the density cap in the span bound
 
-Set $c=9/10$, $p=1/(3c)=10/27$, $r=n/a$. A minimum-task counterexample has $n>a$ and $R_{i+1}>R_i(1+p/i)$ by [prefix splitting](minimal_counterexample.md#splitting-off-a-prefix), where $R_i=\sum_{j\le i}1/d_j$. Bernoulli's inequality $(1+p/i)^{1/p}\ge1+1/i$ gives $R_i\le c(i/n)^p$. Use the majorization argument of [three_date_span.md](three_date_span.md#bounding-the-sum-by-the-prefix-densities) with
+Set $c=9/10$, $p=1/(3c)=10/27$, $r=n/a$. A minimum-task counterexample has $n>a$ and $R_{i+1}>R_i(1+p/i)$ by [prefix splitting](../counterexamples/minimal_counterexample.md#splitting-off-a-prefix), where $R_i=\sum_{j\le i}1/d_j$. Bernoulli's inequality $(1+p/i)^{1/p}\ge1+1/i$ gives $R_i\le c(i/n)^p$. Use the majorization argument of [three_date_span.md](three_date_span.md#bounding-the-sum-by-the-prefix-densities) with
 
 $$F(t)=\min(t/a,c(t/n)^p),\qquad\Phi(y)=\begin{cases}3y^2&y\le1/3,\\(5y-1)/2&1/3\le y\le1.\end{cases}$$
 
@@ -89,7 +89,7 @@ Here $z^p=z/(3p)$ and $z^{2p-1}=z/(9p^2)$ were used to simplify the first coeffi
 
 $$1<\frac{85}{28}r^{-10/17}-\frac9{7r}.$$
 
-The right side is strictly decreasing for $r\ge1$ (differentiate and use $85/28\cdot10/17>9/7$). Its value at $21/5$ is less than one, as checked by raising the equivalent positive rational inequality to the 17th power. Thus $n<21a/5$. Also $n\ge a+2$ by the [minimum-deadline theorem](unit_short_deadlines.md). If $d_j\ge n+2j-2$ for some $j\ge2$, finish the first $j-1$ tasks and then perform three fixed-order rounds of the remainder. The prefix is feasible by minimum-task selection, and the rounds meet their first waits and return gaps. This gives the coordinate bounds above. The [minimum-five theorem](minimum_five.md) handles $a\le5$.
+The right side is strictly decreasing for $r\ge1$ (differentiate and use $85/28\cdot10/17>9/7$). Its value at $21/5$ is less than one, as checked by raising the equivalent positive rational inequality to the 17th power. Thus $n<21a/5$. Also $n\ge a+2$ by the [minimum-deadline theorem](../fixed_count/unit_short_deadlines.md). If $d_j\ge n+2j-2$ for some $j\ge2$, finish the first $j-1$ tasks and then perform three fixed-order rounds of the remainder. The prefix is feasible by minimum-task selection, and the rounds meet their first waits and return gaps. This gives the coordinate bounds above. The [minimum-five theorem](../small_minima/minimum_five.md) handles $a\le5$.
 
 ## 5. Grouping DP and exact box search
 
@@ -105,12 +105,12 @@ $$P_g(i)=\min_{j<i:\ s l_{j+1}\ge2g-1}\left(P_{g-1}(j)+\frac{i-j}{l_{j+1}}\right
 
 with $P_0(0)=0$ and all other base states infinite. The same hull method works in $O(ng_{\max})$ operations for each tested $s$. The checker tries a small list of exact fixed-point capacities and checks $P_g(n)+s\le1$; failing this sufficient test is not evidence of infeasibility. One can instead exhaust all candidate capacities $(2g-1)/l_j$ to decide this particular grouping certificate exactly.
 
-The standalone [box checker](../scripts/check_density_09.cpp) uses all of the following safe rules at density cap $c=9/10$:
+The standalone [box checker](../../scripts/density_bounds/check_density_09.cpp) uses all of the following safe rules at density cap $c=9/10$:
 
 1. Sorted coordinate bounds, lower bounds on density, the backward prefix product $R_i<c\prod_{j=i}^{n-1}(27j/(27j+10))$, and the known theorem for at most one deadline below $n-1$.
-2. Prefix splitting with shift $3i$ and a chord bound on the tightened suffix reciprocals; upper chord slopes are decreasing for ordered coordinate intervals. See [minimum_five.md](minimum_five.md#certifying-a-whole-box-of-sorted-deadlines). Reciprocal lower and upper bounds use respectively floor and ceiling in units $Q$; 128-bit products avoid overflow in the tested range.
+2. Prefix splitting with shift $3i$ and a chord bound on the tightened suffix reciprocals; upper chord slopes are decreasing for ordered coordinate intervals. See [minimum_five.md](../small_minima/minimum_five.md#certifying-a-whole-box-of-sorted-deadlines). Reciprocal lower and upper bounds use respectively floor and ceiling in units $Q$; 128-bit products avoid overflow in the tested range.
 3. Balanced periodic reservation of the first $m<a$ tasks, all assigned to the first three periods of length $a$. The binary mechanical word $\lfloor tm/a\rfloor-\lfloor(t-1)m/a\rfloor$ has $m$ slots in each period and at most $\lceil em/a\rceil$ in every $e$-day window. After truncation it also has at most $3m$ slots in any window. Every removed task has true deadline at least $a$. The remaining virtual deadlines $e-h(e)$, $h(e)=\min(3m,\lceil em/a\rceil)$, suffice. Bound their density by $\lambda(c-R_m)+\sum\max(1/(e-h(e))-\lambda/e)$ over suffix coordinate intervals. For fixed $h$, the objective is convex in $1/e$, so check endpoints and both sides of jumps. The removed tasks' actual density is bounded below using their upper coordinate bounds. If the virtual density bound is at most $c$, the smaller instance is feasible by minimality and lifts through the reservations.
-4. [Retiring-column reinsertion](retiring_column_reduction.md), choosing $p\in\{1,2,3\}$ for each suffix task. The box-wide forbidden-phase bound is $\min(3-p,\lfloor3(n-1)/(l_j-p)\rfloor)\max(0,u_j-pa)$ for $p<3$, requiring $u_j-pa\le a-1$, and zero for $p=3$. A small knapsack minimizes the density upper bound subject to total risk at most $a-2$. At a successful bound the smaller virtual instance is schedulable by minimality; at least one reinsertion phase remains. See the linked lemma for physical lifting. Again use a rational multiplier $\lambda$ and endpoint maxima of the convex function of $1/e$ for fixed $p$.
+4. [Retiring-column reinsertion](../counterexamples/retiring_column_reduction.md), choosing $p\in\{1,2,3\}$ for each suffix task. The box-wide forbidden-phase bound is $\min(3-p,\lfloor3(n-1)/(l_j-p)\rfloor)\max(0,u_j-pa)$ for $p<3$, requiring $u_j-pa\le a-1$, and zero for $p=3$. A small knapsack minimizes the density upper bound subject to total risk at most $a-2$. At a successful bound the smaller virtual instance is schedulable by minimality; at least one reinsertion phase remains. See the linked lemma for physical lifting. Again use a rational multiplier $\lambda$ and endpoint maxima of the convex function of $1/e$ for fixed $p$.
 5. Monotone grouping certificates and day-by-day word replay. Heuristics or bounded DFS only *propose* a word; all accepted words are checked, and their sorted requirement vectors may certify later boxes. Failure to find a word leaves the box open or causes subdivision. Splitting at an integer midpoint with sortedness propagation covers the original region.
 
 The implementation is not a general infeasibility oracle. Its correctness is relative to minimum-task selection at cap $9/10$ and the existing lemmas explicitly cited here. The code has not been Agda-formalized.
@@ -120,9 +120,9 @@ The implementation is not a general infeasibility oracle. Its correctness is rel
 From `3-Visits/`:
 
 ```sh
-python3 -B scripts/check_density_09_constants.py
-python3 -B scripts/check_paired_rounding.py
-c++ -O3 -std=c++17 -Wall -Wextra scripts/check_density_09.cpp -o /tmp/check-density-09
+python3 -B scripts/density_bounds/check_density_09_constants.py
+python3 -B scripts/anchors/check_paired_rounding.py
+c++ -O3 -std=c++17 -Wall -Wextra scripts/density_bounds/check_density_09.cpp -o /tmp/check-density-09
 /tmp/check-density-09 --self-test
 /tmp/check-density-09 6 0 500000 1
 ```

@@ -13,7 +13,7 @@ $$
 $$
 The further tasks may have different deadlines, with no upper bound. The scale, widths and counts in (1) are inputs. In particular no bound on $sW_0/g$ is required.
 
-We use the three ordinary rows and endpoint packets of the [sparse slow-pair construction](sparse_slow_pair.md#rows-and-exceptional-columns). The estimates below specify their sizes. When $A\ge C$, tables sharing the same local column move together. The width they need depends on the deficits of the helpers actually used. The [calendar checker](../scripts/check_sparse_slow_pair.py) replays the grouped columns in (4), the displaced guards and the tail dates at both parities of the row length.
+We use the three ordinary rows and endpoint packets of the [sparse slow-pair construction](../sparse_bands/sparse_slow_pair.md#rows-and-exceptional-columns). The estimates below specify their sizes. When $A\ge C$, tables sharing the same local column move together. The width they need depends on the deficits of the helpers actually used. The [calendar checker](../../scripts/calendars/check_sparse_slow_pair.py) replays the grouped columns in (4), the displaced guards and the tail dates at both parities of the row length.
 
 ## Fixed charge and the available ordinary displacements
 
@@ -68,7 +68,7 @@ For each remaining further task with $j>0$ use the table below. Each lowercase s
 | 2 | 4, 2 | $\mathtt{aaabcdXABbcdXbAcBdXAB}$ | 3, 5, 7 |
 | 3 | 3, 3 | $\mathtt{XXXabcABCabcAaBbCcABC}$ | 1, 1, 1 |
 
-Indeed $3\,(\text{ordinary count})+2\,(\text{middle count})+j=18$. Across the first six half-rows a helper of type $p=2,3$, respectively, first appears by half-row $p$. Its returns span at most $p$ half-rows, and at equal span its local column does not increase. These statements can also be checked directly in the [original table words](sparse_exact_two_three.md#four-column-blocks-with-different-slack-costs).
+Indeed $3\,(\text{ordinary count})+2\,(\text{middle count})+j=18$. Across the first six half-rows a helper of type $p=2,3$, respectively, first appears by half-row $p$. Its returns span at most $p$ half-rows, and at equal span its local column does not increase. These statements can also be checked directly in the [original table words](../two_three/sparse_exact_two_three.md#four-column-blocks-with-different-slack-costs).
 
 Partition the tables into consecutive groups of at most $u$. Number the groups $v$ from zero, the three local columns $i=0,1,2$, and the tables within a group $z=0,\ldots,u_v-1$. For each of the first six half-rows $r=1,\ldots,6$ put that cell at the physical date
 $$
@@ -108,7 +108,7 @@ $$
 $$
 The table helpers are counted separately even if their physical date already lies in a fixed block. Both their requirements and all guard requirements can be met: after reserving endpoint labels and taking the helpers and retirements, fewer than $2L<h/200$ eligible ordinary labels in total are needed or can have been consumed by these choices. The prefix retirement visits end by $3(t+k)<h-V$.
 
-Each removed allowance is at most $41k$; thus the free ordinary labels retain net at least $kh/4-82kL>kh/5$. The complement has three intervals, all of length at least $h/8$, and their total length is at most $h$. Distribute the remaining labels in the exact prescribed sizes by systematic sampling of their sorted allowances: selecting ranks at the jumps of $\lfloor it/v\rfloor$ selects $t$ of $v$ labels and misses its proportional sum by at most the allowance range $41k+V$, by summation by parts. Repeating for the second interval changes any interval's share by at most $2(41k+V)$. Each interval therefore gets at least $kh/40-2(41k+V)>kh/50$. This exceeds $6(41k)V$ by (1). The [three-permutation displacement lemma](single_outlier.md#early-retirements-and-positions-in-three-rows) yields three orders in each interval with both rank increases bounded by each label's $\hat x+k$. Its gaps are at most $h-k+\hat x+k\le h+x$. All first dates in the free intervals are by $h-E<h-V$. This completes the schedule. Deleting idle dates can only shorten waits.
+Each removed allowance is at most $41k$; thus the free ordinary labels retain net at least $kh/4-82kL>kh/5$. The complement has three intervals, all of length at least $h/8$, and their total length is at most $h$. Distribute the remaining labels in the exact prescribed sizes by systematic sampling of their sorted allowances: selecting ranks at the jumps of $\lfloor it/v\rfloor$ selects $t$ of $v$ labels and misses its proportional sum by at most the allowance range $41k+V$, by summation by parts. Repeating for the second interval changes any interval's share by at most $2(41k+V)$. Each interval therefore gets at least $kh/40-2(41k+V)>kh/50$. This exceeds $6(41k)V$ by (1). The [three-permutation displacement lemma](../single_band/single_outlier.md#early-retirements-and-positions-in-three-rows) yields three orders in each interval with both rank increases bounded by each label's $\hat x+k$. Its gaps are at most $h-k+\hat x+k\le h+x$. All first dates in the free intervals are by $h-E<h-V$. This completes the schedule. Deleting idle dates can only shorten waits.
 
 ## Passing from a supplied center to the count scale
 

@@ -6,11 +6,11 @@ $$
 \frac mD+\frac1a+\frac1b\le1,
 $$
 
-then the tasks admit a 3-Visits schedule. The deadline ratios and the common multiplicity $m$ are arbitrary. With zero or one exception there are at most two distinct deadlines, so apply the [two-class virtual clocks](upper_deadline.md).
+then the tasks admit a 3-Visits schedule. The deadline ratios and the common multiplicity $m$ are arbitrary. With zero or one exception there are at most two distinct deadlines, so apply the [two-class virtual clocks](../fixed_count/upper_deadline.md).
 
 Let $n=m+2$ and $r=D-m$. The density condition is equivalent to $1/a+1/b\le r/D$, hence $r\ge1$, $D\ge n-1$ and $rb\ge2D$. The two-class construction covers $a=b$. Assume $a<b$ below.
 
-If $b\ge n-1$, at most one task has deadline less than $n-1$, so apply the [second-smallest deadline theorem](second_minimum.md). In particular, when $r=1,2$ we have $b\ge 2D/r\ge D$. If $r\ge6$, start with $ABABAB$, then visit the $m$ common tasks in fixed order for three rounds. Both exceptional deadlines are at least 2. The common tasks receive their first visit by day $6+m\le D$ and then have gaps exactly $m$.
+If $b\ge n-1$, at most one task has deadline less than $n-1$, so apply the [second-smallest deadline theorem](../fixed_count/second_minimum.md). In particular, when $r=1,2$ we have $b\ge 2D/r\ge D$. If $r\ge6$, start with $ABABAB$, then visit the $m$ common tasks in fixed order for three rounds. Both exceptional deadlines are at least 2. The common tasks receive their first visit by day $6+m\le D$ and then have gaps exactly $m$.
 
 It remains to consider $r=3,4,5$ with $b<n-1$. Then $b\le D-r$. Reserve the same $r$ residues in each of the first three consecutive blocks of $D$ days, numbering positions $1,\ldots,D$. Visit the common tasks in fixed order in the other $D-r=m$ slots of each block. Their first visits are by $D$ and both return gaps equal $D$. The days for the exceptional tasks are given below. Delete unused days at the end. Each of the three gaps, including the wait from day zero, can only decrease.
 
@@ -42,4 +42,4 @@ We have $u\le b$ and $u<v\le u+b$. Also $u+1\le b+1\le D$ and $D+1-b\le D$ give 
 
 For example, with $D=30,m=27,a=18,b=24$ we have $r=3$ and use residues $1,13,19$. The visit days for $A$ are $1,13,31$, and for $B$ they are $19,43,49$. Each of the other 27 tasks occupies an arithmetic progression with step 30.
 
-Run the [construction and day-by-day checker](../scripts/check_two_exceptional_tasks.py) with `python3 -B scripts/check_two_exceptional_tasks.py` to verify all 89,946 schedules it produces.
+Run the [construction and day-by-day checker](../../scripts/calendars/check_two_exceptional_tasks.py) with `python3 -B scripts/calendars/check_two_exceptional_tasks.py` to verify all 89,946 schedules it produces.

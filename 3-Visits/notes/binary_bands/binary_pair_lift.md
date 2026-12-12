@@ -1,6 +1,6 @@
 # A three-row schedule with common long deadline $2g$
 
-**Theorem.** Suppose $m$ short tasks have arbitrary positive integer deadlines $d_i\ge g-1$. Add $2r$ tasks of deadline exactly $2g$, where $r=g-m\ge0$. Let $g-1$ have short-task multiplicity $h$. If density is at most one and either $h=0$ or $r\ge h+2$, a 3-Visits schedule exists. Positive offsets $d_i-g$ may have any number of distinct values of arbitrary size. [Construction and day-by-day verification](../scripts/check_binary_pair_lift.py)
+**Theorem.** Suppose $m$ short tasks have arbitrary positive integer deadlines $d_i\ge g-1$. Add $2r$ tasks of deadline exactly $2g$, where $r=g-m\ge0$. Let $g-1$ have short-task multiplicity $h$. If density is at most one and either $h=0$ or $r\ge h+2$, a 3-Visits schedule exists. Positive offsets $d_i-g$ may have any number of distinct values of arbitrary size. [Construction and day-by-day verification](../../scripts/calendars/check_binary_pair_lift.py)
 
 ## Reducing the long-deadline conditions to positions in the outer rows
 
@@ -35,7 +35,7 @@ Keep the same balanced multiplicities and common long deadline. For each $d_i<g$
 $$
 \sum p_i\ge D+1,\qquad r\ge 2D+q_{\max}+3 .
 $$
-In particular, if all nonzero offsets are odd, unit density guarantees the first condition because the identity above gives $\sum_i(d_i-g)\ge1$. Both sides may then have arbitrarily many distinct deadlines. The second condition here uses total negative offset, while the preceding section uses the number of negative tasks. [Construction in the same program](../scripts/check_binary_pair_lift.py)
+In particular, if all nonzero offsets are odd, unit density guarantees the first condition because the identity above gives $\sum_i(d_i-g)\ge1$. Both sides may then have arbitrarily many distinct deadlines. The second condition here uses total negative offset, while the preceding section uses the number of negative tasks. [Construction in the same program](../../scripts/calendars/check_binary_pair_lift.py)
 
 Retain some positive offsets, reducing the last retained odd value to a positive odd value if needed, to achieve total $D+1$ or $D+2$. When the shortfall is $b>0$, take the smaller of the current upper bound and the least odd integer at least $b$. Write $H$ for the resulting total minus one. If $H=D+1$, add a dummy negative task of size $q=1$. Put all positive tasks in the preceding odd block. Their internal endpoints are odd and middle columns even. Now insert negative tasks with varying spans in succession instead of placing one every two columns. If the sum of negative offsets already placed, in absolute value, is $v$, use columns
 $$

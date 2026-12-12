@@ -14,7 +14,7 @@ Their first visits occur by $L+2b$ and their return gaps equal $L+b$, all $(1+o(
 
 ## No remainder
 
-Here $q=b$ and $H-b=t$. It suffices to prove $\sum_{\rm retained}1/(d_i-b)\le1$. All virtual deadlines then differ from $t$ by $o(t)$, so the [single-band theorem](single_cluster_frame.md#width-proportional-to-the-number-of-tasks) gives the schedule.
+Here $q=b$ and $H-b=t$. It suffices to prove $\sum_{\rm retained}1/(d_i-b)\le1$. All virtual deadlines then differ from $t$ by $o(t)$, so the [single-band theorem](../single_band/single_cluster_frame.md#width-proportional-to-the-number-of-tasks) gives the schedule.
 
 Put $x_i=1/d_i-1/H$, so $\sum_i x_i\le0$. We removed the $k$ largest $x_i$. If none of the retained values is positive, the claim follows directly. Otherwise the removed values are positive. Write $R$ for their sum and $P$ for the sum of all positive $x_i$. Then $P\le mR/k$ and the retained signed sum is at most $-R$. Exactly,
 
@@ -42,9 +42,9 @@ $$
 
 Under the harmonic mean hypothesis one can take $\delta=0$. For the strengthened assertion assume its limsup is less than $1/6$ for $r=1$ or $1/3$ for $r=2$. Write $c=r/3+\delta$. Thus $c$ stays strictly below one, and below $1/2$ for $r=1$. The remaining slow deadlines are $(3/2+o(1))N$.
 
-If just one virtual deadline exceeds $N$, then $r=1$. The ordinary deficits $h_i=(N-(d_i-b))_+$ sum to at most $ct$, and their maximum is $o(N)$. In the [single-long-task chain](one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline) all its first-row columns are at most $1+\sum h_i$, below every ordinary deadline. The slow task starts by $N+1+\sum h_i\le (1+c)N+1$, with a fixed relative margin below $3N/2$, and its subsequent gaps are at most $N$. If all deficits vanish use three rounds.
+If just one virtual deadline exceeds $N$, then $r=1$. The ordinary deficits $h_i=(N-(d_i-b))_+$ sum to at most $ct$, and their maximum is $o(N)$. In the [single-long-task chain](../single_band/one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline) all its first-row columns are at most $1+\sum h_i$, below every ordinary deadline. The slow task starts by $N+1+\sum h_i\le (1+c)N+1$, with a fixed relative margin below $3N/2$, and its subsequent gaps are at most $N$. If all deficits vanish use three rounds.
 
-Otherwise at least two tasks exceed $N$, one of them by at least two. Here are the details applying the [early-retirement frame and rank sweep](single_outlier.md#early-retirements-and-positions-in-three-rows) without requiring virtual density at most one. Choose an integer $W=o(N)$ bounding the ordinary absolute offsets and at least three. Clip the slow offsets above at $W$. The resulting offsets $s_i$ have sum at least $-cN$. Choose the largest $j\ge1$ for which $3j$ tasks have $s_i\ge 2j$, taking $j=1$ as fallback. With $u_i=\min(s_i,2j+1)$ at most $3j+2$ offsets lose anything and $\sum u_i\ge-cN-O(jW)$. The number of labels with $u_i\ge-j$ is $\Omega(N)$, since if there are $v$ such labels then $\sum u_i\le(3j+1)v-jN$. In fallback there are also $\Omega(N)$ nonnegative labels by integrality and the upper cap three.
+Otherwise at least two tasks exceed $N$, one of them by at least two. Here are the details applying the [early-retirement frame and rank sweep](../single_band/single_outlier.md#early-retirements-and-positions-in-three-rows) without requiring virtual density at most one. Choose an integer $W=o(N)$ bounding the ordinary absolute offsets and at least three. Clip the slow offsets above at $W$. The resulting offsets $s_i$ have sum at least $-cN$. Choose the largest $j\ge1$ for which $3j$ tasks have $s_i\ge 2j$, taking $j=1$ as fallback. With $u_i=\min(s_i,2j+1)$ at most $3j+2$ offsets lose anything and $\sum u_i\ge-cN-O(jW)$. The number of labels with $u_i\ge-j$ is $\Omega(N)$, since if there are $v$ such labels then $\sum u_i\le(3j+1)v-jN$. In fallback there are also $\Omega(N)$ nonnegative labels by integrality and the upper cap three.
 
 Use $2j$ high labels between the rows and $j$ at the end as in the frame. In fallback, choose three distinct labels with offsets at least $0,1,2$ respectively, available by the preceding counts and the two long labels. Retire $j$ other labels early and complete a fixed suffix of length $W$ with labels of offset at least $-j$. These are the frame's first-visit and special-return conditions. Both moving rank increments are bounded above by $u_i+j$. After fixing the at most $W+3j$ labels the net allowance on moving labels is at least
 
@@ -52,7 +52,7 @@ $$
 (j-c)N-O(jW)=\Omega(jN).
 $$
 
-Positive allowances are $O(j)$ and negative demands are $O(W)$. The [three-row rank sweep](binary_rank_sweep.md) needs only $O(jW)=o(jN)$ net. This supplies the virtual schedule and finishes the proof for both remainders.
+Positive allowances are $O(j)$ and negative demands are $O(W)$. The [three-row rank sweep](../binary_bands/binary_rank_sweep.md) needs only $O(jW)=o(jN)$ net. This supplies the virtual schedule and finishes the proof for both remainders.
 
 ## A density-one family with both widths larger than the slow count
 

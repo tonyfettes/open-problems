@@ -14,7 +14,7 @@ Compact the virtual schedule to length $T=3(n-1)$. For $1\le c\le h$ insert one 
 - If $p<3$ and $0<s\le h$, the increase is at most $p+1$. A violation therefore requires a gap of **exactly** $e'$ containing at least $p+1$ insertion points. Fix such a gap and remove its first $ph$ days. Its last $s$ days must contain an insertion point whose column specifies $c$. Each gap rules out at most $s$ phases.
 - A task has at most $\lfloor T/e'\rfloor$ full-length gaps, as its three gaps are disjoint. For $p=1$, a gap containing two insertion points must contain virtual day $h$ or $2h$, so at most two gaps can rule out phases. For $p=2$ a gap with three insertion points must contain day $h$, so there is at most one. For $p=0$ retain the upper bound of three gaps.
 
-The union bound gives the criterion. Reinsert using a permitted phase and delete empty days. Relative to periodically inserting an entire column, this releases dates immediately after the third visit, so even an arbitrarily large original deadline loses at most three days. [Periodic column insertion](sparse_harmonic_pumping.md)
+The union bound gives the criterion. Reinsert using a permitted phase and delete empty days. Relative to periodically inserting an entire column, this releases dates immediately after the third visit, so even an arbitrarily large original deadline loses at most three days. [Periodic column insertion](../sparse_bands/sparse_harmonic_pumping.md)
 
 **Density.** Write $\rho'$ for the virtual density. Subtracting term by term gives
 $$
@@ -30,4 +30,4 @@ d-1\le
 $$
 This requires no bound on the number of tasks or distinct deadlines in $[3d,\infty)$. If all deadlines lie in $\{d,2d\}\cup[3d,\infty)$, the instance cannot be a globally minimal counterexample in task count. The deadlines after deletion may leave this subclass, so the conclusion is a necessary condition on minimal counterexamples.
 
-The [exhaustive small-gap checker](../scripts/check_retiring_column.py) independently computes the dates inserted for every phase and verifies the bounds on forbidden phases.
+The [exhaustive small-gap checker](../../scripts/counterexamples/check_retiring_column.py) independently computes the dates inserted for every phase and verifies the bounds on forbidden phases.

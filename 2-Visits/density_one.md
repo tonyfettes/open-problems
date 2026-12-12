@@ -129,7 +129,7 @@ The implementation uses integers and exact rationals. Sorting, partitioning into
 
 ## 6. An integral solution with the original reserved days fixed
 
-Once the theorem has produced a schedule, we can turn it into a three-index integral solution for the original instance, even if the first step removed tasks with very long deadlines. The following normalization gives the connection to $x_{ptj}$. [Integer programming formulation](notes/proofs.md#8-the-three-index-model-and-fractional-feasibility-for-arbitrary-deadlines)
+Once the theorem has produced a schedule, we can turn it into a three-index integral solution for the original instance, even if the first step removed tasks with very long deadlines. The following normalization gives the connection to $x_{ptj}$. [Integer programming formulation](notes/constructions/proofs.md#8-the-three-index-model-and-fractional-feasibility-for-arbitrary-deadlines)
 
 Initially mark the earlier visit to each task as its reserved day. Process the tasks from latest to earliest marked date. For the current task, move its reserved day $p$ to the latest unfixed date $q$ no later than its deadline $d$, then fix $q$. The old position $p$ is still available, so $q\ge p$. All reserved days still awaiting processing are earlier than $p$. Thus if $q>p$, the visit occupying $q$ is some task's other visit. Move that visit to $p$ to complete the exchange. The postponed reserved day still satisfies $q\le d$ and postpones the due date allowed for the other visit. Moving the exchanged visit earlier also respects its due date. If both visits belong to the same task, simply swap their labels.
 

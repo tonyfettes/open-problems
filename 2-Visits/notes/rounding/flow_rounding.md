@@ -10,7 +10,7 @@ $$
  X_j(u)=\sum_{p\le u}y_{pj},\qquad C(s)=|\{t\in T:t\le s\}|.
 $$
 
-The mass of tasks requiring a slot by day $s$ is $L(s)=\sum_j X_j(s-d_j)$. Thus $y$ admits a fractional slot matching exactly when $L(s)\le C(s)$ for all $s$. The slots available to each unit of $(p,j)$ mass form a prefix, so assigning slots by increasing latest eligible date $p+d_j$ proves sufficiency. The same holds for integral assignments. Only $s=t-1$ ($t\in T$) need checking, since between slots $C$ is constant and $L$ is nondecreasing. At density at most 1 the known fractional matching gives such an assignment $y$. The linear constraints above can also be solved for it directly. [Fractional feasibility](cycle_rounding.md#5-return-to-2-visits) · [Prefix Hall condition](matching.md#3-eliminating-all-pairing-variables-with-halls-condition)
+The mass of tasks requiring a slot by day $s$ is $L(s)=\sum_j X_j(s-d_j)$. Thus $y$ admits a fractional slot matching exactly when $L(s)\le C(s)$ for all $s$. The slots available to each unit of $(p,j)$ mass form a prefix, so assigning slots by increasing latest eligible date $p+d_j$ proves sufficiency. The same holds for integral assignments. Only $s=t-1$ ($t\in T$) need checking, since between slots $C$ is constant and $L$ is nondecreasing. At density at most 1 the known fractional matching gives such an assignment $y$. The linear constraints above can also be solved for it directly. [Fractional feasibility](../special_cases/cycle_rounding.md#5-return-to-2-visits) · [Prefix Hall condition](../special_cases/matching.md#3-eliminating-all-pairing-variables-with-halls-condition)
 
 ## 2. Rounding all class prefixes with one unit-capacity flow
 
@@ -38,7 +38,7 @@ Fix a day $s$. If $r_s$ terms $X_j(s-d_j)$ are nonintegral and $r_s>0$, their to
 
 **A single potentially overloaded cut.** If just one $s_0=t-1$ has a sum of ceilings exceeding $C(s_0)$, assign cost 1 to edges in the first graph satisfying $p+d_j\le s_0$ and cost 0 to the rest. Find a minimum-cost full flow. The original fractional flow costs $L(s_0)\le C(s_0)$, so an optimal integral flow costs at most $C(s_0)$. The ceiling bound handles all other dates and all tasks are schedulable. This criterion applies to any number of deadlines.
 
-For example, in the ten-task check with deadlines $(8,10,11)$ and multiplicities $(2,1,7)$ only day 15 can overload. The three fractional class prefixes are $(1.5,1,2.5)$, and five slots are available. The sum of ceilings is six, but a minimum-cost full flow makes at most five rows due by that day and all ten tasks can be matched. [Fractional data and executable check](../scripts/check_flow_rounding.py)
+For example, in the ten-task check with deadlines $(8,10,11)$ and multiplicities $(2,1,7)$ only day 15 can overload. The three fractional class prefixes are $(1.5,1,2.5)$, and five slots are available. The sum of ceilings is six, but a minimum-cost full flow makes at most five rows due by that day and all ten tasks can be matched. [Fractional data and executable check](../../scripts/check_flow_rounding.py)
 
 ## 3. Different outcomes for the two original 16-cycles
 
@@ -89,7 +89,7 @@ $$
 G_s=\{(p,d):d\ge\max(p,s+1-p)\}.
 $$
 
-Within every row, each of $G_v\subseteq G_u\subseteq E=\{(p,d):d\ge p\}$ is a column prefix. Use them as three levels, with the two integer quotas $n-C(v)$ and $n-C(u)$ respectively. Three-level rounding gives the required integral perfect matching. If some rows have fixed deadlines, first remove these rows and their corresponding deadline copies, and subtract the number of fixed rows due by each date from its capacity. The remaining graph still has the same column order. Any negative remaining quota can be set to zero. [Three-level rounding theorem](cycle_rounding.md#1-what-is-being-rounded)
+Within every row, each of $G_v\subseteq G_u\subseteq E=\{(p,d):d\ge p\}$ is a column prefix. Use them as three levels, with the two integer quotas $n-C(v)$ and $n-C(u)$ respectively. Three-level rounding gives the required integral perfect matching. If some rows have fixed deadlines, first remove these rows and their corresponding deadline copies, and subtract the number of fixed rows due by each date from its capacity. The remaining graph still has the same column order. Any negative remaining quota can be set to zero. [Three-level rounding theorem](../special_cases/cycle_rounding.md#1-what-is-being-rounded)
 
 Consequently, if at most two dates can overload on the full graph and a fractional witness exists, all tasks can be scheduled. Potential overload can be checked separately for each date by assigning weight 1 to eligible edges satisfying $p+d\le s$ and 0 to the rest, then finding a maximum-weight perfect matching. If its value is at most $C(s)$, every legal deadline assignment respects that date. The ceiling bound in Section 2 controls only the corresponding unit-segment graph. Dates must be rechecked once the unit-segment restriction is removed.
 
@@ -118,4 +118,4 @@ Every date is necessary. In reserved-day order $(34,35,38,41,44,43,40,37)$, each
 | 112 | 69, 72, 68, 69, 68, 72, 71, 71 |
 | 114 | 69, 72, 72, 68, 69, 71, 71, 68 |
 
-Thus any set of dates sufficient for a contradiction must contain all of $S$. This obstruction arises from fixing external row deadlines. Releasing them gives a complete schedule for the original instance. [Day-by-day enumeration and two-date rounding check](../scripts/check_flow_rounding.py) · [Schedule on the whole graph](exterior_exchange.md#3-changing-two-external-edges-suffices)
+Thus any set of dates sufficient for a contradiction must contain all of $S$. This obstruction arises from fixing external row deadlines. Releasing them gives a complete schedule for the original instance. [Day-by-day enumeration and two-date rounding check](../../scripts/check_flow_rounding.py) · [Schedule on the whole graph](exterior_exchange.md#3-changing-two-external-edges-suffices)

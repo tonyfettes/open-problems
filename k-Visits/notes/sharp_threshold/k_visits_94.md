@@ -3,7 +3,7 @@
 **Theorem.** Let $b_k=2k-(k\bmod 2)$. For every $k\ge94$,
 $\theta_k=5/6+1/b_k$, and the unique endpoint counterexample up to reordering is
 $(3,4,4,b_k)$. We use the finite scheduling model of the [original proof](k_visits_sharp.md) and
-[pinwheel theorems (P1) and (P2)](k_visits_theta.md). The [top-level Agda theorem](../agda/KVisits.agda) gives both threshold inequalities and uniqueness at the endpoint.
+[pinwheel theorems (P1) and (P2)](k_visits_theta.md). The [top-level Agda theorem](../../agda/KVisits.agda) gives both threshold inequalities and uniqueness at the endpoint.
 
 ## The third prefix
 
@@ -25,7 +25,7 @@ $$
 Schedule the tightened tail using (P1), then truncate and compact it. Appending it to the core delays the first visits by
 $4k$ days and preserves the return gaps. If the tail is empty, the core alone suffices.
 
-The [Agda proof](../agda/KVisits/Exceptional94.agda) uses the same construction and reuses the deadline-tightening lemma. Since $r\le4/2961<1/600$, every tail deadline is at least 600. With a nonempty tail the core occupies at most 504 days, so $d/(d-4k)\le16$ and the tightened density is at most $16/600<5/6$.
+The [Agda proof](../../agda/KVisits/Exceptional94.agda) uses the same construction and reuses the deadline-tightening lemma. Since $r\le4/2961<1/600$, every tail deadline is at least 600. With a nonempty tail the core occupies at most 504 days, so $d/(d-4k)\le16$ and the tightened density is at most $16/600<5/6$.
 
 Thus for $k\ge94$ (equivalently, $b_k\ge188$) this prefix contributes no new counterexample.
 Every density below the endpoint is feasible, and the original four-task obstruction is infeasible at the endpoint. This proves the theorem.
@@ -36,8 +36,8 @@ We use [Sections 3 and 4 of the original classification](k_visits_theta.md), the
 Subtract the density of tasks placed in a template from the budget. A task scheduled on the free slots instead contributes
 $1/w(d)$ to the effective density. For a positive remaining budget $R$, all remaining deadlines are at least
 $\lceil1/R\rceil$. In each residue class modulo the period, the multiplier attains its maximum at the first allowed deadline.
-The [Agda classification table](../agda/KVisits/IsolationTable.agda) branches on the next sorted deadline and checks the periodic template, multipliers and density budget at each leaf. The following table summarizes the bounds using the case numbers of the original proof. The
-[verification script](../scripts/verify_k_visits_94.py) recomputes the deadline lower bounds, multipliers and rational inequalities.
+The [Agda classification table](../../agda/KVisits/IsolationTable.agda) branches on the next sorted deadline and checks the periodic template, multipliers and density budget at each leaf. The following table summarizes the bounds using the case numbers of the original proof. The
+[verification script](../../scripts/sharp_threshold/verify_k_visits_94.py) recomputes the deadline lower bounds, multipliers and rational inequalities.
 
 | Case | Argument | Upper bound on effective density |
 |---|---|---:|
@@ -88,4 +88,4 @@ The verification script enumerates reachable states and verifies that the target
 reachable cycle contains an idle day. In a finite state graph no infinite path can use infinitely many idle days, so the five-task instance has no
 infinite schedule. The largest isolation radius for the original two-prefix statement is therefore exactly $1/252$.
 
-Agda gives a local proof of the same upper bound. Consider any 11 consecutive days, treating visits outside the four tasks as idle days. Enumeration of the fragments satisfying the deadline windows shows that day 6 must visit one of the four tasks. Thus a fifth task can never appear from day 6 onward. At radius $1/252$ the four tasks alone admit a cyclic schedule, and the classification table covers all other instances. Agda expresses infinite feasibility by requiring each task to occur in every window of its deadline length. [Window certificate](../agda/KVisits/IdleWindow.agda) · [Exact isolation radius](../agda/KVisits/IsolationRadius.agda)
+Agda gives a local proof of the same upper bound. Consider any 11 consecutive days, treating visits outside the four tasks as idle days. Enumeration of the fragments satisfying the deadline windows shows that day 6 must visit one of the four tasks. Thus a fifth task can never appear from day 6 onward. At radius $1/252$ the four tasks alone admit a cyclic schedule, and the classification table covers all other instances. Agda expresses infinite feasibility by requiring each task to occur in every window of its deadline length. [Window certificate](../../agda/KVisits/IdleWindow.agda) · [Exact isolation radius](../../agda/KVisits/IsolationRadius.agda)

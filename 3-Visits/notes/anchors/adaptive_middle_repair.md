@@ -2,9 +2,9 @@
 
 Research route motivated by Fetik's auxiliary calendar; not a proof of the
 unrestricted fixed-count or density-one conjecture.
-See the [fixed-count note](fixed_count_threshold.md), the
-[external proof comparison](../../2-Visits/README.md#full-density-one-results)
-and [retiring-column reinsertion](retiring_column_reduction.md).
+See the [fixed-count note](../fixed_count/fixed_count_threshold.md), the
+[external proof comparison](../../../2-Visits/README.md#full-density-one-results)
+and [retiring-column reinsertion](../counterexamples/retiring_column_reduction.md).
 
 ## 1. Exact completion after fixing middle visits
 
@@ -56,7 +56,7 @@ one component violates (H). This also detects windows containing no
 free date.
 
 This is the analogue of the prefix-capacity condition in the
-two-visit [proportional-block proof](../../2-Visits/density_one.md).
+two-visit [proportional-block proof](../../../2-Visits/density_one.md).
 Unlike that proof it has both left and right endpoints and genuinely
 requires interval rather than just prefix capacities.
 
@@ -70,7 +70,7 @@ $$
 When the tightened density is strictly below the smaller task-count
 ceiling $\beta_{n-1}$, the fixed-count induction hypothesis would supply
 a virtual schedule. In particular for $n\ge4$, the density identity in
-the [reinsertion note](retiring_column_reduction.md) implies this strict
+the [reinsertion note](../counterexamples/retiring_column_reduction.md) implies this strict
 bound whenever $\rho\le\beta_n$ and $3D>n+1$. This follows from
 $$
  \rho'-1\le\frac D{D-1}(\rho-1),\qquad
@@ -129,12 +129,12 @@ without having to enumerate another virtual word.
 
 ## 4. Exact small-boundary diagnostic
 
-Use [check_adaptive_middle_repair.py](../scripts/check_adaptive_middle_repair.py).
+Use [check_adaptive_middle_repair.py](../../scripts/anchors/check_adaptive_middle_repair.py).
 The reference Python experiment enumerated the componentwise minimal
 sorted profiles in the box $1\le d_i\le3n-3$ at density at most
 $\beta_n$, with $d_1<n$ and excluding the known endpoint $E_n$.
 The enumeration is the same integer-weight minimal-boundary method as
-[the fixed-count checker](../scripts/check_fixed_count_threshold.py).
+[the fixed-count checker](../../scripts/fixed_count/check_fixed_count_threshold.py).
 For each profile, try every distinct $D\ge2$ for which the tightened
 density is strictly below $\beta_{n-1}$. The first stage is the
 existing sufficient phase union bound. For the rest, generate one
@@ -182,7 +182,7 @@ anchor adjustment would succeed.
 
 Reproduce:
 ~~~
-python3 -B 3-Visits/scripts/check_adaptive_middle_repair.py 8
+python3 -B 3-Visits/scripts/anchors/check_adaptive_middle_repair.py 8
 ~~~
 The table is from the reference experiment on 2026-12-12. The committed
 script consolidates its boundary generator, matching and single-anchor

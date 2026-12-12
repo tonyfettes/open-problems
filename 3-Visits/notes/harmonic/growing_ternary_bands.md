@@ -38,7 +38,7 @@ The third visits of reserved tasks occupy the last $K$ consecutive days $3D-K+1,
 $$
  \ell+3K=T-3(m-K)\le T-15w\le 3g-w\le e_1 .
 $$
-All three visits are therefore legal. Compress any remaining idle days at the end. [Day-by-day construction and verification](../scripts/check_growing_ternary.py)
+All three visits are therefore legal. Compress any remaining idle days at the end. [Day-by-day construction and verification](../../scripts/calendars/check_growing_ternary.py)
 
 ## Counting deadlines across all visits
 
@@ -70,7 +70,7 @@ The necessary number of reservations $K$ is thus at most $S$. The selected short
 $$
 \ell+3K=e+k-3m+3K\le e+4k-3m\le e.
 $$
-The same reserved dates as in the preceding section guarantee long first visits. The program's `construct_by_expanded_deadlines` entry point checks these conditions and calls the same scheduler. [Construction and day-by-day verification](../scripts/check_growing_ternary.py)
+The same reserved dates as in the preceding section guarantee long first visits. The program's `construct_by_expanded_deadlines` entry point checks these conditions and calls the same scheduler. [Construction and day-by-day verification](../../scripts/calendars/check_growing_ternary.py)
 
 ## Linear multiplicities in the perturbation width suffice for both groups
 

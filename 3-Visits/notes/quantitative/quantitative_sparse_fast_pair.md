@@ -12,7 +12,7 @@ Suppose that for some $w\le\eta g/4$ the ordinary deadlines satisfy $|d-g|\le w$
 $$ g/5\le e,\qquad 3e\le g+w.$$
 Then the whole instance has a three-visit schedule. In particular $\delta=1/10$ gives an absolute cutoff $q\ge10^{22}$ in this branch. The allowed band widths are proportional to $g$ and can exceed $q$.
 
-This makes the construction for a [positive proportion of faster tasks](single_sparse_thirds_and_halves.md) quantitative. It leaves other proportions, sparse half-period groups with arbitrary smaller groups, and the unrestricted large-minimum threshold open **as numerical estimates**.
+This makes the construction for a [positive proportion of faster tasks](../single_band/single_sparse_thirds_and_halves.md) quantitative. It leaves other proportions, sparse half-period groups with arbitrary smaller groups, and the unrestricted large-minimum threshold open **as numerical estimates**.
 
 ## Removing small secondary deadlines and choosing the horizon
 
@@ -36,11 +36,11 @@ $$
 \tag{3}
 $$
 
-For the [sparse reservation rounding](sparse_calendar_reservations.md#rounding-triples-while-controlling-every-prefix) take
+For the [sparse reservation rounding](../sparse_bands/sparse_calendar_reservations.md#rounding-triples-while-controlling-every-prefix) take
 $$ A=2+12\lceil\log_{4/3}(4t+2)\rceil,\quad K_0=2A+2,\quad B=4A+4,\quad L=B+1.$$
 For instance $L\le 300(1+\log(q+2))\le\delta q/10^4$ under (1), using $t\le q+s$. Shorten the exceptional spacing by $K_0$ in the fractional triples and put $p'=\sum1/(e-K_0)$. We have $K_0<H/12$, $p'\le12t/H<1$ and $p'-p\le72tK_0/H^2$. The rounding and queue argument bounds reservations in any interval of length $d\le3H$ by $p'(d+K_0)+2A\le pd+B$, since $2A+228(t/H)K_0\le B$. In particular a schedule for ordinary deadlines $\lfloor x_i-B\rfloor$ would lift.
 
-Let $W'=\max(1,\max_i|\lfloor x_i-B\rfloor-m|)$. From (2), $pH\le6t$ and $0\le H-m\le3(q+s)$, we get $W'\le W+12(q+s)+L\le m/200$. Put $a_i=\lfloor x_i-B\rfloor-m$. The reciprocal tangent at $m$ gives $\sum y_i\ge0$, hence $\sum a_i\ge-Lm$. If at least $12L$ of the $y_i$ reach $10L$, at least $12L$ of the $a_i$ reach $8L$. We recall the [single-band source argument](finite_exception_cap.md#proof-of-the-scheduling-alternative) in its required form. Take the largest $k$ with at least $3k$ offsets $a_i\ge2k$. Now $k\ge4L$, $2k\le W'$. Truncating at $2k+1$ costs at most $5kW'$ in total. At least $m/6$ truncated offsets reach $-k$, by comparing their sum $\ge-Lm-5kW'$ with $(3k+1)u-km$ when $u$ of them reach $-k$. The early-retirement calendar can therefore choose its $3k$ high labels and its $W'-k$ remaining suffix labels. Its moving prefix has net allowance at least $mk-Lm-15kW'>6(3k+1)W'$. The all-real rank sweep yields the required ordinary schedule. On a failing instance fewer than $12L$ of the $y_i$ can consequently reach $10L$.
+Let $W'=\max(1,\max_i|\lfloor x_i-B\rfloor-m|)$. From (2), $pH\le6t$ and $0\le H-m\le3(q+s)$, we get $W'\le W+12(q+s)+L\le m/200$. Put $a_i=\lfloor x_i-B\rfloor-m$. The reciprocal tangent at $m$ gives $\sum y_i\ge0$, hence $\sum a_i\ge-Lm$. If at least $12L$ of the $y_i$ reach $10L$, at least $12L$ of the $a_i$ reach $8L$. We recall the [single-band source argument](../large_minimum/finite_exception_cap.md#proof-of-the-scheduling-alternative) in its required form. Take the largest $k$ with at least $3k$ offsets $a_i\ge2k$. Now $k\ge4L$, $2k\le W'$. Truncating at $2k+1$ costs at most $5kW'$ in total. At least $m/6$ truncated offsets reach $-k$, by comparing their sum $\ge-Lm-5kW'$ with $(3k+1)u-km$ when $u$ of them reach $-k$. The early-retirement calendar can therefore choose its $3k$ high labels and its $W'-k$ remaining suffix labels. Its moving prefix has net allowance at least $mk-Lm-15kW'>6(3k+1)W'$. The all-real rank sweep yields the required ordinary schedule. On a failing instance fewer than $12L$ of the $y_i$ can consequently reach $10L$.
 
 Since $\max(y_i)_+\le W+3(q+s)$ and $\sum y_i\ge0$, we obtain $\sum(y_i)_-\le\sum(y_i)_+\le10mL+12L(W+3(q+s))\le11mL$. Here $u_-=\max(0,-u)$. All halves and faster tasks together contribute at least $(2b+3f)/(1+W/H)$ to $pH$. Using $d_i-H=y_i+pH-(H-m)+p(d_i-H)$ gives $d_i-H\ge y_i-25\eta q$ by (1) and (2). This proves (3).
 
@@ -68,6 +68,6 @@ reserved visits, by (1) and (3). By day $H$ there are exactly $2b+3f+J=H-m$ rese
 
 Run three permutations of the $m$ ordinary labels on free dates. Both return gaps meet the deadline if each rank increase is at most $d_i-D-m$, since any next $d_i$ days contain at least $d_i-D$ free dates. We have
 $$d_i-D-m\ge d_i-H+2f.$$
-It therefore suffices to use capacities $\min(2f,\,2f+d_i-H)$, of total at least $2fm-A_0$. Keep the largest $W+1$ ordinary deadlines fixed in sorted order as a suffix in all three rows. Each has shortfall at most $A_0/(m-W)\le2T$, so their capacities are nonnegative. The moving prefix has net allowance at least $2f(m-W-1)-A_0>12fW$ by (2) and (3), while its positive and negative bounds are $2f$ and $W$. The [all-real rank sweep](single_outlier.md#early-retirements-and-positions-in-three-rows) requires only $6(2f)W$.
+It therefore suffices to use capacities $\min(2f,\,2f+d_i-H)$, of total at least $2fm-A_0$. Keep the largest $W+1$ ordinary deadlines fixed in sorted order as a suffix in all three rows. Each has shortfall at most $A_0/(m-W)\le2T$, so their capacities are nonnegative. The moving prefix has net allowance at least $2f(m-W-1)-A_0>12fW$ by (2) and (3), while its positive and negative bounds are $2f$ and $W$. The [all-real rank sweep](../single_band/single_outlier.md#early-retirements-and-positions-in-three-rows) requires only $6(2f)W$.
 
 Every moving first date is by $H-W$. A suffix task at sorted rank $i$ gets the $i$th free date. If $d_i<H$, at least $\min(K,H-d_i)$ of the $H-m$ reservations through $H$ occur after $d_i$, by the terminal segment. At least $d_i-(H-m)+\min(K,H-d_i)\ge i$ dates are free through $d_i$. The case $d_i\ge H$ follows from the first row ending by $H$. This completes a schedule on the tightened calendar. Restoring the small secondary prefix yields the original deadlines.

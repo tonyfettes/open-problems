@@ -1,6 +1,6 @@
 # 10-Visits: partial results at density 53/60
 
-The global density threshold is still in **[37/42, 53/60]**. The lower bound is closed: truncate the [11-visit theorem](k_visits_11.md) and schedule its equality exception (3,4,4,21) for ten visits. The known obstruction (3,4,4,20) has density exactly 53/60 and cannot make ten visits. The work below does not yet prove sufficiency for all strictly smaller densities.
+The global density threshold is still in **[37/42, 53/60]**. The lower bound is closed: truncate the [11-visit theorem](../sharp_threshold/k_visits_11.md) and schedule its equality exception (3,4,4,21) for ten visits. The known obstruction (3,4,4,20) has density exactly 53/60 and cannot make ten visits. The work below does not yet prove sufficiency for all strictly smaller densities.
 
 ## Pointwise results at the target density
 
@@ -15,7 +15,7 @@ The [base constructions](k_visits_10_base.md) prove the minimum-2 and large-mini
 
 ## Pointwise multiplicity filter
 
-If the minimum `a` occurs `t` times, reserve those labels on a balanced set of residues modulo `a`. The free-window lower bound is `v(d)=floor((a-t)d/a)`. The tail, of density at most `53/60-t/a`, fits the known 37/42 backend whenever `(53/60-t/a)d <= (37/42)v(d)` for every `d>=a+1`. Check the first `a` residue representatives and the increments after adding `a`. The [integer grid](../scripts/ten_visits/balanced_pointwise.js) checks all 9,923 feasible pairs for `5<=a<=150`: 8,855 pass, including every pair with `t>=10`. This is a pointwise test, unlike the following restrictions.
+If the minimum `a` occurs `t` times, reserve those labels on a balanced set of residues modulo `a`. The free-window lower bound is `v(d)=floor((a-t)d/a)`. The tail, of density at most `53/60-t/a`, fits the known 37/42 backend whenever `(53/60-t/a)d <= (37/42)v(d)` for every `d>=a+1`. Check the first `a` residue representatives and the increments after adding `a`. The [integer grid](../../scripts/ten_visits/balanced_pointwise.js) checks all 9,923 feasible pairs for `5<=a<=150`: 8,855 pass, including every pair with `t>=10`. This is a pointwise test, unlike the following restrictions.
 
 ## Restrictions on a globally fewest-task strict counterexample
 

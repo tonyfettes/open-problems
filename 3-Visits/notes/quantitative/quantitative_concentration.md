@@ -13,11 +13,11 @@ Moreover, fix any minimum-deadline cutoff $A$. A counterexample with the fewest 
 
 ## Constants in the logarithmic estimate
 
-Use the [price and grouping argument](logarithmic_concentration.md). For an unschedulable rounded instance $J$ of density $\sigma$, let $H$ count the reciprocal of each distinct deadline once. The [daily quota inequality](quota_rounding.md#price-error-with-few-deadline-classes) supplies deficits $b_d\ge0$ with
+Use the [price and grouping argument](../large_minimum/logarithmic_concentration.md). For an unschedulable rounded instance $J$ of density $\sigma$, let $H$ count the reciprocal of each distinct deadline once. The [daily quota inequality](../anchors/quota_rounding.md#price-error-with-few-deadline-classes) supplies deficits $b_d\ge0$ with
 $$
  E=\sum_d (m_d/d)b_d<\sigma-1+4H/3 .
 $$
-Suppose $1/2\le\sigma\le2$, the minimum is at least 200, and $E<5\cdot10^{-9}$. Use the [harmonic ratio estimate and the common labels](harmonic_concentration.md#ratios-between-two-deadlines-with-small-deficits) on the good classes $b_d\le10^{-8}$. The least deficit $b_*$ satisfies $\sigma b_*\le E$, so this class is good. The ratio error bound 600 and the labels $r_d\in[1,3]$ give a common $L=d_*/r_*$ with $|d/L-r_d|\le1800(b_d+b_*)$ on good classes. These prices are on actual dates. The relative error is at most $3.6\cdot10^{-5}$, so $|\log(d/(Lr_d))|\le1801(b_d+b_*)$ by the mean-value theorem. Bad classes have total density at most $10^8 E$. Thus
+Suppose $1/2\le\sigma\le2$, the minimum is at least 200, and $E<5\cdot10^{-9}$. Use the [harmonic ratio estimate and the common labels](../large_minimum/harmonic_concentration.md#ratios-between-two-deadlines-with-small-deficits) on the good classes $b_d\le10^{-8}$. The least deficit $b_*$ satisfies $\sigma b_*\le E$, so this class is good. The ratio error bound 600 and the labels $r_d\in[1,3]$ give a common $L=d_*/r_*$ with $|d/L-r_d|\le1800(b_d+b_*)$ on good classes. These prices are on actual dates. The relative error is at most $3.6\cdot10^{-5}$, so $|\log(d/(Lr_d))|\le1801(b_d+b_*)$ by the mean-value theorem. Bad classes have total density at most $10^8 E$. Thus
 $$
                D(J)\le K E,\qquad K=100004000. \tag{2}
 $$
@@ -37,7 +37,7 @@ Since $(2K+1)\varepsilon<1/2$, the first line gives $D(I)\le2(2K+1)/a+8KH/3$. To
 
 ## A shorter span under a prescribed minimum
 
-Use the [restricted-minimality prefix and sum-of-squares bounds](three_date_span.md#keeping-a-prescribed-lower-bound-on-the-minimum-deadline). Write $R_i=\sum_{j\le i}1/d_j$ and $Q=\sum_j1/d_j^2$ with deadlines in increasing order. Those bounds give
+Use the [restricted-minimality prefix and sum-of-squares bounds](../density_bounds/three_date_span.md#keeping-a-prescribed-lower-bound-on-the-minimum-deadline). Write $R_i=\sum_{j\le i}1/d_j$ and $Q=\sum_j1/d_j^2$ with deadlines in increasing order. Those bounds give
 $$
                  aQ\le \frac98(a/n)^{1/3}-\frac{a}{8n},\qquad d_n\le3n-3. \tag{3}
 $$
@@ -60,7 +60,7 @@ For the last inequality put $z=3x/(2+3x)$. Since $\log(1+3x)=2\operatorname{arct
 $$
  P(z)=25z^4-50z^3+100z^2-63z+12>0.
 $$
-Here $P''(z)=300(z-1/2)^2+125\ge125$, $P(2/5)=6/25$ and $P'(2/5)=-3/5$. The quadratic tangent lower bound gives $P(z)\ge6/25-(3/5)^2/250>0$. Equations (3) and (4) now imply $n/a<(225/56)^3<65$ and $d_n<195a$. For a counterexample with the fewest tasks globally the [unrestricted span](three_date_span.md) remains stronger.
+Here $P''(z)=300(z-1/2)^2+125\ge125$, $P(2/5)=6/25$ and $P'(2/5)=-3/5$. The quadratic tangent lower bound gives $P(z)\ge6/25-(3/5)^2/250>0$. Equations (3) and (4) now imply $n/a<(225/56)^3<65$ and $d_n<195a$. For a counterexample with the fewest tasks globally the [unrestricted span](../density_bounds/three_date_span.md) remains stronger.
 
 ## Width and number of exceptional tasks
 

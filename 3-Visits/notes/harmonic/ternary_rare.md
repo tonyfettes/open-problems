@@ -1,6 +1,6 @@
 # Two common deadlines near a three-to-one ratio accommodate an arbitrary third deadline
 
-**Theorem.** Suppose three deadline classes $d,f,e$ have multiplicities $a,b,k$, and write $w=|f-3d|$. If $k\ge1$, $a,b\ge20(k+w)$, and total density is at most one, every task can receive three visits. The same construction covers $f=3d$ and deviations on either side, with arbitrary positive integer $e$. In particular if both ordinary multiplicities are bounded below by a positive proportion of $d$, the theorem covers $k+w=o(d)$. [Scheduling program and daily verification](../scripts/check_ternary_rare.py)
+**Theorem.** Suppose three deadline classes $d,f,e$ have multiplicities $a,b,k$, and write $w=|f-3d|$. If $k\ge1$, $a,b\ge20(k+w)$, and total density is at most one, every task can receive three visits. The same construction covers $f=3d$ and deviations on either side, with arbitrary positive integer $e$. In particular if both ordinary multiplicities are bounded below by a positive proportion of $d$, the theorem covers $k+w=o(d)$. [Scheduling program and daily verification](../../scripts/calendars/check_ternary_rare.py)
 
 Write $M=\max(3d,f)$ and $D=M-3a-b$. By the density condition,
 $$

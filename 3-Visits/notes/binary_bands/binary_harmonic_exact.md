@@ -2,13 +2,13 @@
 
 **Theorem.** Fix integers $g\ge1$ and $0\le m\le g$, and put $r=g-m$. Let $m$ short tasks have deadlines in $\{g-1,g,g+1\}$ and exactly $2r$ long tasks have deadlines in $\{2g-1,2g,2g+1\}$. Use only positive deadlines. If density is at most $1$, all tasks admit a legal 3-Visits schedule. Each of the six deadline classes may be empty, including the short class with deadline exactly $g$.
 
-We give a construction below. Coverage of the choices of end blocks uses a quantifier-free linear integer arithmetic check with unbounded integer parameter $g$ and unbounded multiplicities. Small cases are checked directly. Run `python3 -B scripts/check_binary_harmonic_exact.py` with the Z3 command-line executable installed to reproduce the checks. [Full construction and checker](../scripts/check_binary_harmonic_exact.py)
+We give a construction below. Coverage of the choices of end blocks uses a quantifier-free linear integer arithmetic check with unbounded integer parameter $g$ and unbounded multiplicities. Small cases are checked directly. Run `python3 -B scripts/calendars/check_binary_harmonic_exact.py` with the Z3 command-line executable installed to reproduce the checks. [Full construction and checker](../../scripts/calendars/check_binary_harmonic_exact.py)
 
 ## Positions in the first three blocks
 
 Put the $r$ long tasks with largest deadlines in $A$ and the remaining $r$ in $B$. Use $g$ symbols. The first $m$ denote real short tasks. The other $r$ each denote one $A$ task and are called virtual symbols. Construct three rows, each a permutation of these $g$ symbols. Virtual symbols in rows one and three visit their respective $A$ tasks. Virtual positions in row two visit $B$. Write the short-task offset as $s=d-g$ and the long-task offset as $s=d-2g$, both taking values $-1,0,1$. For real symbols each of the two successive increases in column number must be at most $s$. For virtual symbols the total increase from row one to row three must be at most $s$.
 
-Write the $B$ tasks of row two in order as list $B'$, and the $A$ tasks of row three in order as $A'$. After the three rows append $B',A',B'$. Every task now receives exactly three visits. Each $A$ task has final gap at most $g+r=2g-m$, and each $B$ task has final gap $2r$. It suffices to consider $m\ge2,r\ge1$. If $r=0$ or $m\le1$, all but at most one deadline are at least the total number of tasks minus one, so the existing theorem applies. [Second-smallest-deadline construction](second_minimum.md)
+Write the $B$ tasks of row two in order as list $B'$, and the $A$ tasks of row three in order as $A'$. After the three rows append $B',A',B'$. Every task now receives exactly three visits. Each $A$ task has final gap at most $g+r=2g-m$, and each $B$ task has final gap $2r$. It suffices to consider $m\ge2,r\ge1$. If $r=0$ or $m\le1$, all but at most one deadline are at least the total number of tasks minus one, so the existing theorem applies. [Second-smallest-deadline construction](../fixed_count/second_minimum.md)
 
 This schedule has two further boundary conditions.
 
@@ -61,7 +61,7 @@ $$
 $$
 For integer multiplicities with $g\ge10$ the checker imposes these constraints together with $m=q+z+p$, $r=g-m$ and $l_-+l_0+l_+=2r$, and requires every rule to fail. After excluding the three explicit cases below, Z3 reports unsatisfiability. Every sufficiently large instance satisfying density therefore has a construction. For $1\le g\le10$, all 10,406 multiplicity vectors satisfying density are enumerated directly and the generated schedules verified day by day.
 
-The linear check handles the following cases separately. For just two deadlines, use the two-class virtual clock. When all real and long-task offsets are nonnegative, use the same construction at baseline deadlines $g$ and $2g$. [Two-deadline virtual clock](upper_deadline.md)
+The linear check handles the following cases separately. For just two deadlines, use the two-class virtual clock. When all real and long-task offsets are nonnegative, use the same construction at baseline deadlines $g$ and $2g$. [Two-deadline virtual clock](../fixed_count/upper_deadline.md)
 
 The final family has $r=1,z=0,p=q+1$ and the two long-task offsets $-1,+1$. Here $q\ge1$. Let $V$ be the virtual symbol with offset $+1$ and let the positive real symbols be $P_0,\ldots,P_q$. Take three rows
 

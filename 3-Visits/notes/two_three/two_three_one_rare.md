@@ -4,9 +4,9 @@
 $$
 \frac a{2g}+\frac b{3g}+\frac1e\le1,
 $$
-then a 3-Visits schedule exists. The scale $g$ is any positive integer and either ordinary multiplicity may be zero. [Construction and day-by-day verification](../scripts/check_two_three_one_rare.py)
+then a 3-Visits schedule exists. The scale $g$ is any positive integer and either ordinary multiplicity may be zero. [Construction and day-by-day verification](../../scripts/calendars/check_two_three_one_rare.py)
 
-Let $D=6g-3a-2b$. The density condition is equivalent to $D\ge1$ and $e\ge\lceil6g/D\rceil$. If either ordinary group is empty there are at most two deadlines, so use the [two-class virtual clocks](upper_deadline.md). Assume both ordinary deadlines occur.
+Let $D=6g-3a-2b$. The density condition is equivalent to $D\ge1$ and $e\ge\lceil6g/D\rceil$. If either ordinary group is empty there are at most two deadlines, so use the [two-class virtual clocks](../fixed_count/upper_deadline.md). Assume both ordinary deadlines occur.
 
 **Large slack.** If $D\ge9$, give the exceptional task three consecutive visits first. Temporarily tighten the ordinary deadlines to $2g-3,3g-3$. Their density is at most
 $$
@@ -39,4 +39,4 @@ This is exactly the number of columns to add. In the original table every ordina
 
 It remains to check $X$. Every word with $g_0=3$ begins with `XXX`, so the task still finishes within the first three days after expansion. For $D=5$ the $X$ visits occur on $1,2,g+1$ with return gaps at most $g\le e$. For $D=6$ the task $X$ uses the first three rows of the same column, giving gap $g=e$ at the minimum allowed deadline. For $D=1$ the task $X$ uses rows 5, 8 and 9 of one column, starting by $5g$ with both gaps at most $3g$, hence at most $e$. Delete unused days after all tasks finish.
 
-The two branches outside the table also have no scale limit. For $D=4$ we have $b\equiv1\pmod3$. If $b=1$ there is one common deadline $2g$ and two exceptions, so apply the [two-exception theorem](two_exceptional_tasks.md). For $D=7$ the count $a$ is odd and $b\equiv1\pmod3$. Only $a=b=1,g=2$ remains outside the table. Here $e\ge2$ and the word `XXaXBaaBB` is valid. This covers every slack value.
+The two branches outside the table also have no scale limit. For $D=4$ we have $b\equiv1\pmod3$. If $b=1$ there is one common deadline $2g$ and two exceptions, so apply the [two-exception theorem](../common_deadline/two_exceptional_tasks.md). For $D=7$ the count $a$ is odd and $b\equiv1\pmod3$. Only $a=b=1,g=2$ remains outside the table. Here $e\ge2$ and the word `XXaXBaaBB` is valid. This covers every slack value.

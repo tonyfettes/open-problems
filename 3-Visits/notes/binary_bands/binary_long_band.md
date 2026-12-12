@@ -43,4 +43,4 @@ If $B=3$, use levels $1,2,3$, requiring no further demand increase. Bound (2) is
 
 $$B-2-\lfloor(B-1)/2\rfloor\ge B/4$$
 
-The total remaining capacity is at least $rB/4\ge(5/2)BU$, covering (2). This gives both orderings. Every day of the schedule and each task's first visit and return gaps can be verified directly. [Construction and checker](../scripts/check_binary_long_band.py)
+The total remaining capacity is at least $rB/4\ge(5/2)BU$, covering (2). This gives both orderings. Every day of the schedule and each task's first visit and return gaps can be verified directly. [Construction and checker](../../scripts/binary_bands/check_binary_long_band.py)

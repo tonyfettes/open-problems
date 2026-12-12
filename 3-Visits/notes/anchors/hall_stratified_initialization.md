@@ -119,7 +119,7 @@ order is imposed. This is a reformulation, not an integrality proof.
 
 The independent stratum matching, shifted partial witness, and final
 unrestricted outer-job matching are checked by
-[check_hall_stratified_initialization.py](../scripts/check_hall_stratified_initialization.py).
+[check_hall_stratified_initialization.py](../../scripts/anchors/check_hall_stratified_initialization.py).
 The following counts use the same deadline box as the compact-phase
 note (all density<=1 profiles through n=5 and minimal profiles for
 n=6,7). They concern one deterministic construction, not the minimum
@@ -156,9 +156,9 @@ The global D=1 escape conjecture is also still open.
 
 Reproduce from the repository root:
 
-    python3 -B 3-Visits/scripts/check_hall_stratified_initialization.py --max-n 5
-    python3 -B 3-Visits/scripts/check_hall_stratified_initialization.py --min-n 6 --max-n 7 --minimal --repair
-    python3 -B 3-Visits/scripts/check_hall_stratified_initialization.py --max-n 1 --random 80 --repair
+    python3 -B 3-Visits/scripts/anchors/check_hall_stratified_initialization.py --max-n 5
+    python3 -B 3-Visits/scripts/anchors/check_hall_stratified_initialization.py --min-n 6 --max-n 7 --minimal --repair
+    python3 -B 3-Visits/scripts/anchors/check_hall_stratified_initialization.py --max-n 1 --random 80 --repair
 
 The random profile generator is heuristic; all density tests, supports,
 matchings, and deficiencies of the generated profiles use exact arithmetic.

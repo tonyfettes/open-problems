@@ -135,4 +135,4 @@ The window relaxation of even one deadline class can have nonintegral vertices. 
 
 **Finite verification.** For each $1\le d\le7$ enumerate subsets of $[1,3d]$ with size divisible by three. An independent subset dynamic program tries deleting each legal triple containing the greatest date and declares success if any remainder is feasible. Of 798,914 pairs $(d,S)$ (including the empty set for each $d$), 122,810 were feasible. Predecessor-query greedy, handling $t>2d$ first followed by the two-interval sorting test, and checking (1) and (2) together all agreed with dynamic programming throughout.
 
-The source reproduces the comparison of window counts, lexicographic greedy and subset dynamic programming. Run `c++ -std=c++20 -O2 scripts/check_class_dates.cpp -o /tmp/check_class_dates && /tmp/check_class_dates`. [Checker](../scripts/check_class_dates.cpp)
+The source reproduces the comparison of window counts, lexicographic greedy and subset dynamic programming. Run `c++ -std=c++20 -O2 scripts/anchors/check_class_dates.cpp -o /tmp/check_class_dates && /tmp/check_class_dates`. [Checker](../../scripts/anchors/check_class_dates.cpp)

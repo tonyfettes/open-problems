@@ -31,7 +31,7 @@ exactly unit fractional load, and each label has total pattern weight 1.
 This proves fractional feasibility on the compact calendar with **strict**
 legal visit patterns, without weak repeated dates or an expanded LCM
 calendar. It is related to the earlier fractional clock construction in
-[2-Visits cycle rounding](../../2-Visits/notes/cycle_rounding.md#5-return-to-2-visits)
+[2-Visits cycle rounding](../../../2-Visits/notes/special_cases/cycle_rounding.md#5-return-to-2-visits)
 and the uniform phases in [phase prices](phase_prices.md), but makes the
 compact phase-support domain explicit.
 
@@ -115,7 +115,7 @@ an exchange outside the restricted domains or a different initialization.
 
 ## 5. Exact finite experiments
 
-The [checker](../scripts/check_hall_compressed_phases.py) verifies
+The [checker](../../scripts/anchors/check_hall_compressed_phases.py) verifies
 every pattern, exact rational weights, per-day unit load, and the
 middle support interval formula. It exhausts exact covers of the phase
 patterns and minimizes D over distinct supported anchors using the
@@ -144,8 +144,8 @@ No larger or unbounded enumeration is claimed.
 
 Reproduce from the repository root:
 
-    python3 -B 3-Visits/scripts/check_hall_compressed_phases.py
-    python3 -B 3-Visits/scripts/check_hall_compressed_phases.py --min-n 6 --max-n 7 --minimal
+    python3 -B 3-Visits/scripts/anchors/check_hall_compressed_phases.py
+    python3 -B 3-Visits/scripts/anchors/check_hall_compressed_phases.py --min-n 6 --max-n 7 --minimal
 
 ## 6. Ordered initialization fails; the unordered question is open
 

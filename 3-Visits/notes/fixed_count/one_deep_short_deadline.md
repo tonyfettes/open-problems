@@ -66,4 +66,4 @@ The four construction branches passed 687,803 eligible profiles, including 389 a
 
 For (3,4,6,6,12), with labels A through E in that order, an exact-density calendar is `AAABDCEBCDEBECD`. For the last branch, (2,3,12,12) has the calendar `AABADBCDBDCC`.
 
-[Executable verifier](../scripts/check_one_deep_short_deadline.mjs) · [Generalization of the two-long case to any number of shorter deadlines](two_long_deadlines.md)
+[Executable verifier](../../scripts/fixed_count/check_one_deep_short_deadline.mjs) · [Generalization of the two-long case to any number of shorter deadlines](two_long_deadlines.md)

@@ -154,7 +154,7 @@ The proof does not rely on the enumeration.
 
 From the repository root (assertions enabled):
 
-    c++ -O3 -std=c++17 3-Visits/scripts/hall_d1_check.cpp -o /tmp/hall_d1_check
+    c++ -O3 -std=c++17 3-Visits/scripts/anchors/hall_d1_check.cpp -o /tmp/hall_d1_check
     /tmp/hall_d1_check 4
     /tmp/hall_d1_check 5 minimal
 

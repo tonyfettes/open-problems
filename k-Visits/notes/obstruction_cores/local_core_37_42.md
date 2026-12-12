@@ -130,10 +130,10 @@ successful trial. Add $\lfloor Q/u_i\rfloor/Q$ to $L_i$. If
 $L_i\ge37/42$, no obstruction of density strictly below $37/42$ can
 have at least $i$ entries.
 
-The [integer recurrence](../scripts/bound_local_cores_37_42.py) uses
+The [integer recurrence](../../scripts/obstruction_cores/bound_local_cores_37_42.py) uses
 arbitrary precision integers, including a squared comparison for the
 large-minimum guarantee after first checking positivity. It yields
-the following [recorded bounds](../data/local_core_37_42_bounds.log).
+the following [recorded bounds](../../data/local_core_37_42_bounds.log).
 
 | Upper bound on minimum | Upper bound on size |
 |---:|---:|
@@ -157,7 +157,7 @@ weak conjecture.
 
 ## Finite box verification through size 44
 
-The [native checker](../scripts/check_local_cores_37_42.cpp) starts
+The [native checker](../../scripts/obstruction_cores/check_local_cores_37_42.cpp) starts
 with the coordinate bounds above. For sorted deadline boxes it
 discards boxes whose upper endpoints already have density at least
 $37/42$ or whose proper prefix cannot satisfy the necessary total-sum
@@ -206,7 +206,7 @@ times that LCM has 195 bits, leaving ample room for the integer
 density and chord computations. The constructive bitsets use
 positions at most 60.
 
-The [coverage ledger](../data/local_core_37_42_verified.log) records
+The [coverage ledger](../../data/local_core_37_42_verified.log) records
 39 complete sizes, 6 through 44, visiting 322,843 boxes. Every row
 has zero unknown nodes and satisfies
 $\text{boxes}=2(\text{density}+\text{cuts}+\text{words}+\text{proper})-1$.
@@ -230,8 +230,8 @@ From the repository root (Python 3, C++17 compiler and Boost.Multiprecision
 headers; keep assertions enabled):
 
 ~~~sh
-python3 -B k-Visits/scripts/bound_local_cores_37_42.py
-c++ -O3 -std=c++17 k-Visits/scripts/check_local_cores_37_42.cpp -o /tmp/check-local-cores
+python3 -B k-Visits/scripts/obstruction_cores/bound_local_cores_37_42.py
+c++ -O3 -std=c++17 k-Visits/scripts/obstruction_cores/check_local_cores_37_42.cpp -o /tmp/check-local-cores
 /tmp/check-local-cores 6 30 2000000
 /tmp/check-local-cores 31 38 2000000
 /tmp/check-local-cores 39 42 2000000

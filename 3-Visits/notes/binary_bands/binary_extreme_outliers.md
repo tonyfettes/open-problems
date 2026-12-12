@@ -13,7 +13,7 @@ Let $T$ denote the right side of (1). Every sufficiently late instance is feasib
 
 ## Scheduling the removed tasks
 
-The genuine ordinary density is bounded below by a positive constant depending only on $\eta$. Consequently the tasks in $S$ alone have density at most $1-c$ for a fixed $c>0$. Their minimum tends to infinity. The [large-minimum density bound](logarithmic_concentration.md) gives a schedule of their three visits whenever $S$ is nonempty and $g$ is large. Compact their schedule to exactly $3k$ days.
+The genuine ordinary density is bounded below by a positive constant depending only on $\eta$. Consequently the tasks in $S$ alone have density at most $1-c$ for a fixed $c>0$. Their minimum tends to infinity. The [large-minimum density bound](../large_minimum/logarithmic_concentration.md) gives a schedule of their three visits whenever $S$ is nonempty and $g$ is large. Compact their schedule to exactly $3k$ days.
 
 Delete $S,L$ and subtract $3k$ from every retained deadline. Each retained outlier has original deadline greater than $g/3$, and $3k=o(g)$. Thus every remaining deadline is at least $g/4$ eventually, and the ordinary bands keep their stated centers and sublinear widths. For the original ordinary deadlines $d_i$, uniformity in the two bands gives
 $$
@@ -33,9 +33,9 @@ Append any schedule at the shortened deadlines to the $3k$-day prefix. The prefi
 
 ## Paying for the remaining outliers
 
-The [sparse reservation theorem with unused density](sparse_calendar_reservations.md#an-alternative-condition-using-the-unused-density) applies to the shortened instance, whose remaining outliers all have deadlines at least $g/4$. It gives feasibility if $g(1-\rho')\ge C_\eta\log(r+2)$ with a sufficiently large constant. The logarithm can be replaced by the smaller of this quantity and the number of distinct remaining exceptional deadlines, using the same note's reservation by deadline class. If $r=0$ the pure two-band theorem also applies directly.
+The [sparse reservation theorem with unused density](../sparse_bands/sparse_calendar_reservations.md#an-alternative-condition-using-the-unused-density) applies to the shortened instance, whose remaining outliers all have deadlines at least $g/4$. It gives feasibility if $g(1-\rho')\ge C_\eta\log(r+2)$ with a sufficiently large constant. The logarithm can be replaced by the smaller of this quantity and the number of distinct remaining exceptional deadlines, using the same note's reservation by deadline class. If $r=0$ the pure two-band theorem also applies directly.
 
-For the bound involving only $g$, suppose a sequence of shortened instances still fails. Its minimum and maximum are comparable to $g$. The [logarithmic concentration theorem](logarithmic_concentration.md) gives a scale $D$ and multipliers from $P=\{1,2\}$ or $P=\{1,3/2,3\}$ such that
+For the bound involving only $g$, suppose a sequence of shortened instances still fails. Its minimum and maximum are comparable to $g$. The [logarithmic concentration theorem](../large_minimum/logarithmic_concentration.md) gives a scale $D$ and multipliers from $P=\{1,2\}$ or $P=\{1,3/2,3\}$ such that
 $$
 \sum_i \frac1{d_i}\min\{1,\min_{p\in P}|\log(d_i/(Dp))|\}
 =O(\log g/g)

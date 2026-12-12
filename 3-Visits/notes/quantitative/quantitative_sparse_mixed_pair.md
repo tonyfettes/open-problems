@@ -5,9 +5,9 @@ $$
  q+s+2\le\epsilon G,\qquad s<42\cdot10^{102},\qquad
  A_0,C_0\ge q/10 .
 $$
-If $q\ge10^{125}$ the instance has a three-visit schedule. Thus any failure at these parameters has fewer than $10^{126}$ labels outside the ordinary group. This supplies the balanced mixed branch of the [single-band count reduction](sampling_template_bound.md#a-single-band-bound-in-three-near-resonant-branches).
+If $q\ge10^{125}$ the instance has a three-visit schedule. Thus any failure at these parameters has fewer than $10^{126}$ labels outside the ordinary group. This supplies the balanced mixed branch of the [single-band count reduction](../large_minimum/sampling_template_bound.md#a-single-band-bound-in-three-near-resonant-branches).
 
-We verify the [mixed outer-pair calendar](single_sparse_mixed_two_thirds_double.md) at these finite constants. Suppose there were an infeasible instance with $q\ge10^{125}$. Put $V=q+s+1$. We have $s+1<5\cdot10^{-22}q$ and every deadline is at least $G/21$. If $m_0+3(q+s)\le(1-\epsilon)G$, give every nonordinary label a consecutive triple in the first $3(q+s)<G/21$ days and use three ordinary rounds. Otherwise
+We verify the [mixed outer-pair calendar](../single_band/single_sparse_mixed_two_thirds_double.md) at these finite constants. Suppose there were an infeasible instance with $q\ge10^{125}$. Put $V=q+s+1$. We have $s+1<5\cdot10^{-22}q$ and every deadline is at least $G/21$. If $m_0+3(q+s)\le(1-\epsilon)G$, give every nonordinary label a consecutive triple in the first $3(q+s)<G/21$ days and use three ordinary rounds. Otherwise
 $$
  (1-4\epsilon)G<m_0\le(1+\epsilon)G .
 $$
@@ -15,7 +15,7 @@ The upper bound follows from ordinary density.
 
 ## Ordinary offsets and terminal eligibility
 
-Take $L=1000V$. As in the [count horizon](single_sparse_mixed_two_thirds_double.md#counts-through-the-second-row), start at $2m_0+3A_0+C_0$ and add the sum of the $s$ terms $\min(3,\lfloor(T+L)/e\rfloor)$ iteratively until the map stabilizes. For a summand $j>0$ with $je\ge T$, transfer its label to the band of weight $j$, with ordinary weight two, fast weight three and slow weight one. Every transferred label satisfies $T\le je\le T+L$. Write $m,A,C$ for updated counts and $X$ for the untransferred residuals. Then
+Take $L=1000V$. As in the [count horizon](../single_band/single_sparse_mixed_two_thirds_double.md#counts-through-the-second-row), start at $2m_0+3A_0+C_0$ and add the sum of the $s$ terms $\min(3,\lfloor(T+L)/e\rfloor)$ iteratively until the map stabilizes. For a summand $j>0$ with $je\ge T$, transfer its label to the band of weight $j$, with ordinary weight two, fast weight three and slow weight one. Every transferred label satisfies $T\le je\le T+L$. Write $m,A,C$ for updated counts and $X$ for the untransferred residuals. Then
 $$
  2H=T=2m+3A+C+\sum_Xj,\qquad |H-G|\le4\epsilon G .
 $$
@@ -25,13 +25,13 @@ Let $p$ be the density of everything outside the updated ordinary group, and let
 $$
  u'\le 84042\epsilon q+s+6<10^{-20}q .
 $$
-Both outer counts are at least $q/10$, and each remaining scaled deadline is at least $\lfloor q/63\rfloor\ge q/64$ by the original $G/21$ lower bound. Consequently the scale and both counts exceed $2000u'$ and the exceptional deadlines exceed $100u'$. The [three-band theorem with an empty middle band](three_bands_with_outliers.md) schedules all marked labels.
+Both outer counts are at least $q/10$, and each remaining scaled deadline is at least $\lfloor q/63\rfloor\ge q/64$ by the original $G/21$ lower bound. Consequently the scale and both counts exceed $2000u'$ and the exceptional deadlines exceed $100u'$. The [three-band theorem with an empty middle band](../harmonic/three_bands_with_outliers.md) schedules all marked labels.
 
 Any interval of $d$ days contains at least $\lfloor rd\rfloor$ marked and at least $\lfloor(1-r)d\rfloor$ unmarked dates, including initial windows. Thus it suffices for the ordinary group to meet the latter integer deadlines.
 
 Put $y_i=(1-p)d_i-m$ and $z_i=\lfloor(1-r)d_i\rfloor-m$. The ideal periods $(1-p)d_i$ have density at most one, hence $\sum y_i\ge0$ by the reciprocal tangent. Since $d_i\le2G$ and $e_{\min}\ge G/21$, we have $0\le y_i-z_i\le50$. Both offset magnitudes are at most $W'=\lceil3000\epsilon G\rceil$, by the preceding bounds on $H-m$, $p$, and $W$.
 
-If at least 600 ordinary labels have $y_i\ge450$, the $z_i$ calendar exists. For details let $k'$ be the largest integer for which $3k'$ offsets $z_i$ reach $2k'$. Then $k'\ge200$, $\sum z_i\ge-50m\ge-k'm/4$ and $m\ge200W'$. In the [positive-source calendar](finite_exception_cap.md#proof-of-the-scheduling-alternative), truncation at $2k'+1$ costs at most $5k'W'$, at least $m/6$ labels reach $-k'$, and the moving net is at least $3mk'/4-15k'W'>6(3k'+1)W'$. The same rank and endpoint bounds therefore give the three permutations. Combining the ordinary and marked schedules would contradict failure. So at most 599 labels reach $450$. In particular
+If at least 600 ordinary labels have $y_i\ge450$, the $z_i$ calendar exists. For details let $k'$ be the largest integer for which $3k'$ offsets $z_i$ reach $2k'$. Then $k'\ge200$, $\sum z_i\ge-50m\ge-k'm/4$ and $m\ge200W'$. In the [positive-source calendar](../large_minimum/finite_exception_cap.md#proof-of-the-scheduling-alternative), truncation at $2k'+1$ costs at most $5k'W'$, at least $m/6$ labels reach $-k'$, and the moving net is at least $3mk'/4-15k'W'>6(3k'+1)W'$. The same rank and endpoint bounds therefore give the three permutations. Combining the ordinary and marked schedules would contradict failure. So at most 599 labels reach $450$. In particular
 $$
  \sum(y_i)_-\le\sum(y_i)_+\le450m+600W'\le451m .
 $$
@@ -51,7 +51,7 @@ The second bound uses the $m-U$ deadlines at most $d_*$ and $\lceil H\rceil-H\le
 
 ## Actual dates and row counts
 
-Use the [reservation table and terminal pairs](single_sparse_mixed_two_thirds_double.md#the-reservations). The following bounds give explicit margins for implementing that table. The first two rows end at $\lfloor H\rfloor$ and $T$. They have $m$ ordinary slots each. If $R=T-2m$, their nonordinary counts must be $R_1=\lfloor R/2\rfloor$ and $R_2=\lceil R/2\rceil$. Reserve the $2k$ terminal dates $T-2k+1,\ldots,T$ for the eligible labels, and the last $k$ dates of row one for their designated pairs.
+Use the [reservation table and terminal pairs](../single_band/single_sparse_mixed_two_thirds_double.md#the-reservations). The following bounds give explicit margins for implementing that table. The first two rows end at $\lfloor H\rfloor$ and $T$. They have $m$ ordinary slots each. If $R=T-2m$, their nonordinary counts must be $R_1=\lfloor R/2\rfloor$ and $R_2=\lceil R/2\rceil$. Reserve the $2k$ terminal dates $T-2k+1,\ldots,T$ for the eligible labels, and the last $k$ dates of row one for their designated pairs.
 
 * An eligible fast label at $t$ uses $t-2D,t-D,t$ with $D=\lceil T/3\rceil\le e$. The three sets of exact dates are disjoint and separated from the row-one terminal block by at least $H/4$ since $k<4\cdot10^{-16}q$ and $V\le\epsilon G$. Its slow partner starts at its assigned row-one end date or at $.70H$, then uses $2.45H$ and the tail. An eligible slow label starts at $t\le T\le f$ and returns twice in the tail. Its fast partner uses $.40H$, an assigned row-one end date or $.88H$, and $1.45H$. The largest perturbed fast wait in this last prescription is at most $.61H$.
 * Let $b=\lfloor\min(A,C)/8\rfloor\ge q/81$. For each of $b$ blocks use two fast and two slow labels. The first fast finishes in the row-one starting block. The first slow starts in the row-two starting block, uses $2.60H$, then the tail. The second fast uses $.55H,1.15H,1.72H$. The second slow starts near $T-W-20V$ and returns twice in the tail. Its actual first day is at most $T-W$ and is strictly greater than $T-U$. The other slow waits are below $1.61H$, and the second fast waits are below $.61H$.
@@ -78,4 +78,4 @@ It is at most $q$ and respects the physical base bound. Each $v_i$ is at least $
 $$
  (m-U)\lfloor b/4\rfloor-m-3\cdot10^{-16}mq>mb/5 .
 $$
-The positive cap is $\lfloor b/4\rfloor$, and negative requirements have magnitude at most $W+1$. The [three-permutation displacement bound](single_outlier.md#early-retirements-and-positions-in-three-rows) requires only $6\lfloor b/4\rfloor(W+1)<mb/5$. Its central permutations finish the schedule, contradicting the assumed failure.
+The positive cap is $\lfloor b/4\rfloor$, and negative requirements have magnitude at most $W+1$. The [three-permutation displacement bound](../single_band/single_outlier.md#early-retirements-and-positions-in-three-rows) requires only $6\lfloor b/4\rfloor(W+1)<mb/5$. Its central permutations finish the schedule, contradicting the assumed failure.

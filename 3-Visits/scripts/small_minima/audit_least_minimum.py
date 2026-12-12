@@ -3,13 +3,13 @@
 
 Usage:
   # Audit a full minimum-a run against a committed ledger (and optional word dump):
-  python3 3-Visits/scripts/audit_least_minimum.py --minimum 9 --ledger 3-Visits/data/least_minimum_nine.csv replay.log [words.txt]
+  python3 3-Visits/scripts/small_minima/audit_least_minimum.py --minimum 9 --ledger 3-Visits/data/least_minimum_nine.csv replay.log [words.txt]
 
   # Audit a targeted subset of (second, n) pairs (e.g. the 27 open a=14 profiles):
-  python3 3-Visits/scripts/audit_least_minimum.py --subset --ledger 3-Visits/data/least_minimum_fourteen_27.csv replay.log [words.txt]
+  python3 3-Visits/scripts/small_minima/audit_least_minimum.py --subset --ledger 3-Visits/data/least_minimum_fourteen_27.csv replay.log [words.txt]
 
   # Build a CSV ledger from a verified replay log (after checking coverage & tree accounting):
-  python3 3-Visits/scripts/audit_least_minimum.py --minimum 9 --write-ledger 3-Visits/data/least_minimum_nine.csv replay.log [words.txt]
+  python3 3-Visits/scripts/small_minima/audit_least_minimum.py --minimum 9 --write-ledger 3-Visits/data/least_minimum_nine.csv replay.log [words.txt]
 """
 import argparse
 import csv

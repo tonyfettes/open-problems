@@ -1,5 +1,5 @@
 // Exact replay of the k >= 34 extension (new quotas k = 34 through 43).
-// Run as documented in ../notes/k_visits_34.md with Node.js 18 or later.
+// Run as documented in ../../notes/sharp_threshold/k_visits_34.md with Node.js 18 or later.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 

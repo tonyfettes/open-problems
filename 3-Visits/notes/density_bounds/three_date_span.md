@@ -14,11 +14,11 @@ a<n<\frac{7+3\sqrt5}{2}\,a<6.855a,
 \qquad d_n\le3n-3<20.565a.
 $$
 
-The bound comes from reserving three dates for one shortest task and measuring how much this increases the density on the remaining dates. It strengthens the [earlier span bound](minimal_counterexample.md) and yields the universal guarantee $\rho\le4251/5000=0.8502$ below.
+The bound comes from reserving three dates for one shortest task and measuring how much this increases the density on the remaining dates. It strengthens the [earlier span bound](../counterexamples/minimal_counterexample.md) and yields the universal guarantee $\rho\le4251/5000=0.8502$ below.
 
 ## The density cost of three reserved dates
 
-The [small-deadline theorem](small_minima.md) lets us assume $a\ge5$. We have $n>a$, since otherwise three rounds in a fixed order suffice. Also $d_n\le3n-3$, since for $d_n\ge3n-2$ we can schedule the other tasks by minimality, then append the last task on three consecutive days.
+The [small-deadline theorem](../small_minima/small_minima.md) lets us assume $a\ge5$. We have $n>a$, since otherwise three rounds in a fixed order suffice. Also $d_n\le3n-3$, since for $d_n\ge3n-2$ we can schedule the other tasks by minimality, then append the last task on three consecutive days.
 
 Reserve days $a,2a,3a$ for task 1. For each remaining task $j$, write
 
@@ -54,7 +54,7 @@ $$
 
 ## Bounding the sum by the prefix densities
 
-Put $R_i=\sum_{j\le i}1/d_j$. The [prefix splitting argument](minimal_counterexample.md#splitting-off-a-prefix) gives $R_{i+1}>R_i(1+1/(3ci))$ for $1\le i<n$. Since $c\le1$ and $(1+1/(3i))^3\ge(i+1)/i$, multiplying from $i$ to $n-1$ yields $R_i\le R_n(i/n)^{1/3}\le c(i/n)^{1/3}$. Combining with $R_i\le i/a$, put
+Put $R_i=\sum_{j\le i}1/d_j$. The [prefix splitting argument](../counterexamples/minimal_counterexample.md#splitting-off-a-prefix) gives $R_{i+1}>R_i(1+1/(3ci))$ for $1\le i<n$. Since $c\le1$ and $(1+1/(3i))^3\ge(i+1)/i$, multiplying from $i$ to $n-1$ yields $R_i\le R_n(i/n)^{1/3}\le c(i/n)^{1/3}$. Combining with $R_i\le i/a$, put
 
 $$
 F(t)=\min\{t/a,\ c(t/n)^{1/3}\},
@@ -86,7 +86,7 @@ If $a\ge402$, then $1-3/\sqrt a>4251/5000$. The perpetual scheduling theorem of 
 
 For $n\ge10$, Lemmas 12 and 13 of Fujiwara et al. give a periodic schedule for the **original** instance. Their potential equals the sum with the longest task omitted, and their minimum-period condition is $a\ge4$. For $n\le9$, the [exhaustive finite checks](three_visits.md#3-large-computational-checks-for-3-visits-at-density-one) cover the required range $d_n\le3(n-1)$ up to density one. For each prefix of $n-1$ deadlines the verified boundary vector has a last deadline no larger than the given one. This rules out a minimum-task counterexample in every case. [A Simple Computer-Assisted Proof of the 5/6-Bound for Real-Period Pinwheel Scheduling, Section 5](https://arxiv.org/html/2611.10624v1#S5)
 
-Let $\theta_3$ be the infimum of infeasible densities. If $\theta_3<1$, some infeasible instance [attains the infimum](minimal_counterexample.md#every-density-bound-strictly-below-1-is-finitely-decidable). Equality with $4251/5000$ would contradict the guarantee just proved, so $\theta_3>4251/5000$.
+Let $\theta_3$ be the infimum of infeasible densities. If $\theta_3<1$, some infeasible instance [attains the infimum](../counterexamples/minimal_counterexample.md#every-density-bound-strictly-below-1-is-finitely-decidable). Equality with $4251/5000$ would contradict the guarantee just proved, so $\theta_3>4251/5000$.
 
 ## Keeping a prescribed lower bound on the minimum deadline
 

@@ -36,10 +36,10 @@ The sorted tree starts at $(3)$ and permits a next deadline of at least four. Af
 
 Both maps have integers $p,g>0$ with $f(d+p)=f(d)+g$. For a word these are its period and free-slot count. For a filter multiplying by $(a-m)/a$ and taking the floor, first multiply the preceding period and increment by the least positive factor that makes the new increment integral. On each residue class the capacity margin $f(d)S-dr$ increases by $gS-pr>0$. The verifier computes the last failure of either test on each residue class and takes the largest across all of them. **Every** allowed next deadline up to that largest failure gets a child, even if the individual deadline already passes. Any larger next deadline certifies the whole sorted tail.
 
-The [certificate](../scripts/k_visits_30_certificate.json) has 290 reachable nodes, comprising 114 filter records, 101 periodic words and 75 finite words. Two finite leaves attain $C$ with the core alone. The [verifier](../scripts/verify_k_visits_30.py) recomputes all branching bounds, checks all words, and requires the set of reached prefixes to equal the set of records. From the repository root run
+The [certificate](../../scripts/sharp_threshold/k_visits_30_certificate.json) has 290 reachable nodes, comprising 114 filter records, 101 periodic words and 75 finite words. Two finite leaves attain $C$ with the core alone. The [verifier](../../scripts/sharp_threshold/verify_k_visits_30.py) recomputes all branching bounds, checks all words, and requires the set of reached prefixes to equal the set of records. From the repository root run
 
 ```sh
-python3 -B k-Visits/scripts/verify_k_visits_30.py
+python3 -B k-Visits/scripts/sharp_threshold/verify_k_visits_30.py
 ```
 
 The replay uses Python's standard library and the checked-in certificate. Some periodic words and filters were found by reusing schedules from the [earlier classification](k_visits_34.md#reproduction).

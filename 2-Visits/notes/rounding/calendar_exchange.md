@@ -52,7 +52,7 @@ $$
 {\bf1}_{p+d_j\le s}-{\bf1}_{p+d_i\le s}.
 $$
 
-Give this edge flow $y_{pj}$. The equal class multiplicities of the two assignments make this a circulation. Its total cost is $L_y(s)-L_f(s)<0$. Decomposing it into simple directed cycles yields at least one negative-cost cycle. A simple cycle visits at most $q$ classes, with outgoing edges belonging to distinct rows. Relabeling simultaneously along it preserves row eligibility and multiplicities and reduces $L_f(s)$ by at least one. We can also search the graph directly for a negative cycle without knowing $y$ in advance. Density at most one guarantees the existence of such a fractional assignment $y$. [Fractional feasibility](cycle_rounding.md#5-return-to-2-visits)
+Give this edge flow $y_{pj}$. The equal class multiplicities of the two assignments make this a circulation. Its total cost is $L_y(s)-L_f(s)<0$. Decomposing it into simple directed cycles yields at least one negative-cost cycle. A simple cycle visits at most $q$ classes, with outgoing edges belonging to distinct rows. Relabeling simultaneously along it preserves row eligibility and multiplicities and reduces $L_f(s)$ by at least one. We can also search the graph directly for a negative cycle without knowing $y$ in advance. Density at most one guarantees the existence of such a fractional assignment $y$. [Fractional feasibility](../special_cases/cycle_rounding.md#5-return-to-2-visits)
 
 The negative cycle may overload earlier dates. At any date the increase in $L$ is at most the number of cycle rows receiving a shorter deadline. At least one receives a longer deadline, giving an upper bound of $q-1$. From any assignment with two deadlines and density at most 1, one swap always suffices even when all earlier dates must be protected. With three deadlines a strict improvement can require arbitrarily many rows. [Proofs for two and three deadlines](strict_exchange.md)
 
@@ -76,7 +76,7 @@ In the existing five-deadline instance, `unit_flow` of the unit-segment graph gi
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Deadline | 69 | 68 | 72 | 69 | 71 | 72 | 68 | 71 |
 
-The only overloaded days are $103,104,110$, each with one excess row. Internal row 34 receives 69 and external row 42 receives 85. Swapping them changes their due dates from $103,127$ to $119,111$. By Section 1, $L$ decreases by one on $103,\ldots,110$ and increases by one on $119,\ldots,126$. Original slack on the latter interval is $1,2,2,3,4,4,5,6$ in order, so after the swap all 81 tasks can be matched to slots. In the other, 37-task instance every unit-segment full flow already satisfies all calendar cuts. [Both original datasets and verification script](../scripts/check_flow_rounding.py)
+The only overloaded days are $103,104,110$, each with one excess row. Internal row 34 receives 69 and external row 42 receives 85. Swapping them changes their due dates from $103,127$ to $119,111$. By Section 1, $L$ decreases by one on $103,\ldots,110$ and increases by one on $119,\ldots,126$. Original slack on the latter interval is $1,2,2,3,4,4,5,6$ in order, so after the swap all 81 tasks can be matched to slots. In the other, 37-task instance every unit-segment full flow already satisfies all calendar cuts. [Both original datasets and verification script](../../scripts/check_flow_rounding.py)
 
 ## 6. With fractional feasibility alone, three deadlines can require arbitrarily many preparatory steps
 

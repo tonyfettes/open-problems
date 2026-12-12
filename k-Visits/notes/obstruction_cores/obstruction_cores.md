@@ -1,7 +1,7 @@
 # Irreducible local insertion obstructions
 
 This note isolates a permutation problem suggested by the four-task obstruction
-in [the sharp threshold proof](k_visits_sharp.md). It also records improved
+in [the sharp threshold proof](../sharp_threshold/k_visits_sharp.md). It also records improved
 upper bounds for four and five visits. The proposed extremal theorem for
 arbitrary core size remains a conjecture.
 
@@ -135,7 +135,7 @@ require that the list fails the profile test while the list without
 its last entry passes.
 
 The following full searches were replayed using the
-[enumerator](../scripts/enumerate_obstruction_cores.py). The restriction
+[enumerator](../../scripts/obstruction_cores/enumerate_obstruction_cores.py). The restriction
 to density at most one is enough to check the proposed minimum and its
 uniqueness, since $c_m<1$.
 
@@ -189,14 +189,14 @@ first and second visits before days $m+1$ and $2(m+1)$; the local obstruction
 then forbids the second outside visit. This gives an all-size fixed-count
 upper bound of $1+2/(n^3-n)$ for $n=m+1$, with a matching lower bound
 in two structural regimes and exact checks through nine tasks.
-[Proof and fixed-count conjecture](../../3-Visits/notes/fixed_count_threshold.md).
+[Proof and fixed-count conjecture](../../../3-Visits/notes/fixed_count/fixed_count_threshold.md).
 For $m=2,3$ the converse is already covered by the
-[three-task criterion](k_visits_theta.md#1-upper-bound-and-exact-threshold-for-23m)
-and the [four-task criterion](k_visits_sharp.md#an-exact-feasibility-criterion-for-four-tasks).
+[three-task criterion](../sharp_threshold/k_visits_theta.md#1-upper-bound-and-exact-threshold-for-23m)
+and the [four-task criterion](../sharp_threshold/k_visits_sharp.md#an-exact-feasibility-criterion-for-four-tasks).
 It was also tested at the two boundary deadlines $M=b_{m,k},b_{m,k}+1$
 for $2\le m\le7$ and $2\le k\le6$.
 
-In particular, a separate [exhaustive compact-calendar checker](../scripts/check_core_tail.py)
+In particular, a separate [exhaustive compact-calendar checker](../../scripts/obstruction_cores/check_core_tail.py)
 certifies these four cases, including feasibility after increasing the
 last deadline by one:
 
@@ -242,8 +242,8 @@ obstructions may not arise from a single local core at all.
 From the repository root, run:
 
 ~~~sh
-python3 -B k-Visits/scripts/enumerate_obstruction_cores.py --max-size 8
-python3 -B k-Visits/scripts/check_core_tail.py
+python3 -B k-Visits/scripts/obstruction_cores/enumerate_obstruction_cores.py --max-size 8
+python3 -B k-Visits/scripts/obstruction_cores/check_core_tail.py
 ~~~
 
 The first script uses only exact integer and rational arithmetic.

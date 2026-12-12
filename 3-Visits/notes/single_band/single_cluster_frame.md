@@ -1,10 +1,10 @@
 # A unit-density construction when all deadlines are near the task count
 
-**Theorem.** Suppose $n$ tasks have positive integer deadlines satisfying $|d_i-n|\le W$ with $W\ge1$. Let $C(u)$ be the explicit threshold from the [three-round construction for bounded offsets](fixed_width_packets.md) and set
+**Theorem.** Suppose $n$ tasks have positive integer deadlines satisfying $|d_i-n|\le W$ with $W\ge1$. Let $C(u)$ be the explicit threshold from the [three-round construction for bounded offsets](../fixed_count/fixed_width_packets.md) and set
 $$
 N(W)=C(W+1)+(W+3)(W+1).
 $$
-If $n\ge N(W)$ and density $\rho\le1$, all tasks admit three visits. Multiplicities are arbitrary, and as few as one or two tasks may have deadline above $n$. For fixed $W$ only the finite range $n<N(W)$ needs separate treatment. Since $C(W)=O(W^4)$ the theorem also covers $W=o(n^{1/4})$. [Construction and day-by-day verification](../scripts/check_single_cluster_frame.py)
+If $n\ge N(W)$ and density $\rho\le1$, all tasks admit three visits. Multiplicities are arbitrary, and as few as one or two tasks may have deadline above $n$. For fixed $W$ only the finite range $n<N(W)$ needs separate treatment. Since $C(W)=O(W^4)$ the theorem also covers $W=o(n^{1/4})$. [Construction and day-by-day verification](../../scripts/calendars/check_single_cluster_frame.py)
 
 ## Gaining one day of slack between visits
 
@@ -14,7 +14,7 @@ $$
 $$
 we see that if $b$ offsets are nonnegative then $n-b\le bW$, hence $b\ge n/(W+1)\ge W+2$. The first inequality follows by expanding $1/(n+s_i)$ termwise and using $\rho\le1$.
 
-If every deadline is at least $n$, use round robin. If the maximum is at most $n+1$ apply the [maximum-deadline theorem](upper_deadline.md). If just one deadline exceeds $n$ use the [single-long-deadline construction](one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline). Otherwise select $P$ with deadline at least $n+2$ and another task $C_2$ with deadline at least $n+1$. Choose $C_1$ of deadline at least $n$ and a negative-offset task $A$ to finish early. Besides $P,C_1,C_2$ reserve $W-1$ nonnegative-offset tasks to form, with $P$, an ordered list $F$ of length $W$ ending in $P$. The lower bound on $b$ ensures these choices exist.
+If every deadline is at least $n$, use round robin. If the maximum is at most $n+1$ apply the [maximum-deadline theorem](../fixed_count/upper_deadline.md). If just one deadline exceeds $n$ use the [single-long-deadline construction](one_fast_one_slow.md#arbitrarily-many-short-tasks-and-a-single-long-deadline). Otherwise select $P$ with deadline at least $n+2$ and another task $C_2$ with deadline at least $n+1$. Choose $C_1$ of deadline at least $n$ and a negative-offset task $A$ to finish early. Besides $P,C_1,C_2$ reserve $W-1$ nonnegative-offset tasks to form, with $P$, an ordered list $F$ of length $W$ ending in $P$. The lower bound on $b$ ensures these choices exist.
 
 Fix days for the three special tasks as follows.
 $$
@@ -45,7 +45,7 @@ The checker uses exact integer arithmetic for density and checks each task in th
 
 ## Width proportional to the number of tasks
 
-**Stronger theorem.** For any $W\ge1$, if $n\ge2\,000\,000W$, $|d_i-n|\le W$, and $\rho\le1$, a three-visit schedule exists with no bound on class multiplicities. Thus single-cluster instances whose offsets are all $o(n)$ have schedules for sufficiently large $n$. The constant follows from the uniform bounds below. The earlier $N(W)$ may be smaller for small widths. [Full construction and checker](../scripts/check_linear_single_cluster.py)
+**Stronger theorem.** For any $W\ge1$, if $n\ge2\,000\,000W$, $|d_i-n|\le W$, and $\rho\le1$, a three-visit schedule exists with no bound on class multiplicities. Thus single-cluster instances whose offsets are all $o(n)$ have schedules for sufficiently large $n$. The constant follows from the uniform bounds below. The earlier $N(W)$ may be smaller for small widths. [Full construction and checker](../../scripts/calendars/check_linear_single_cluster.py)
 
 ### Choosing how many tasks retire early
 
@@ -93,7 +93,7 @@ S\ge\frac{nk}{4L^2}-2(10+Q)-\frac{10}{128}(n/L+1)
 $$
 The last step uses $Q\le2W/L$ and $n\ge2\,000\,000W$.
 
-Apply the exchange blocks of the [bounded-offset construction](fixed_width_packets.md#repeating-the-same-exchange-in-succession) group by group. The actual calendar already has a fixed suffix, so no further suffix is needed within a group. We verify the task counts below.
+Apply the exchange blocks of the [bounded-offset construction](../fixed_count/fixed_width_packets.md#repeating-the-same-exchange-in-succession) group by group. The actual calendar already has a fixed suffix, so no further suffix is needed within a group. We verify the task counts below.
 
 1. For each positive offset $p\le10$, reserve $R$ tasks (or all if fewer exist) for the initial groups of exchange blocks. Their total positive offset is at most $55R$.
 2. For each $(\widehat q,p)$ remove as many full batches of $\widehat q$ positive tasks and $p$ negative tasks as possible. Each removes equal positive and negative totals. All batches of the same pair share an initial group of length $\widehat q$. For each $p$ the combined initial length is at most $R$. If fewer than $R$ were reserved for a type, there are no remaining positive tasks of that type for batching.

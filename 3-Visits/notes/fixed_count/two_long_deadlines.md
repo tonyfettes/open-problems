@@ -30,4 +30,4 @@ The exact-density instance with three deadlines 8, five deadlines 9, and long de
 
 The verifier passed 121,670 eligible instances with at least one deadline below P, including 197 at exact density one and cases with up to 450 deadlines below P. It exhaustively checks the stated program grid and then seeded inputs through P=500. Visit verification is separate from the exact reciprocal test.
 
-[Executable verifier](../scripts/check_two_long_deadlines.mjs) · [Theorem for at most one deadline below N−1](one_deep_short_deadline.md)
+[Executable verifier](../../scripts/fixed_count/check_two_long_deadlines.mjs) · [Theorem for at most one deadline below N−1](one_deep_short_deadline.md)

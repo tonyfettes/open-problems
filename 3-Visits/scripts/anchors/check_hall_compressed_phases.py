@@ -2,8 +2,8 @@
 """Exact compact-phase fractions and supported-anchor deficiency diagnostics.
 
 Run from the repo root:
-  python3 -B 3-Visits/scripts/check_hall_compressed_phases.py
-  python3 -B 3-Visits/scripts/check_hall_compressed_phases.py --min-n 6 --max-n 7 --minimal
+  python3 -B 3-Visits/scripts/anchors/check_hall_compressed_phases.py
+  python3 -B 3-Visits/scripts/anchors/check_hall_compressed_phases.py --min-n 6 --max-n 7 --minimal
 """
 from fractions import Fraction as Q
 from itertools import combinations_with_replacement

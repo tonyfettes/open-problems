@@ -10,7 +10,7 @@ Whenever $e_k\ge3(m+k)-2$, remove that job. Upon restoring it, give it three con
 $$
              (k-3)(d-3)\le3 .
 $$
-For $2\le d\le4$, apply the [small-minimum theorem](small_minima.md). Henceforth assume $d\ge5$. For $k\le2$ use [the theorem for two arbitrary further jobs](two_exceptional_tasks.md).
+For $2\le d\le4$, apply the [small-minimum theorem](../small_minima/small_minima.md). Henceforth assume $d\ge5$. For $k\le2$ use [the theorem for two arbitrary further jobs](two_exceptional_tasks.md).
 
 For $k=3$, the core bound is $e_3\le3d+3$. Consequently
 $$
@@ -19,7 +19,7 @@ e_1\ge\frac{d(3d+3)}{d+3}>2d,\qquad e_3\ge3d .
 $$
 Leave column 1 free in three consecutive rows of $d$ days, assigning each common job to one of the other columns. Put the jobs with periods $e_3,e_2,e_1$ in that order at the three free dates $1,d+1,2d+1$. After day $3d$, visit these three jobs twice in the same order. Their first return gaps are respectively $3d,2d+1,d+2$ and their final gaps are 3.
 
-This leaves $k=4$ and $d\in\{5,6\}$. The core bound $e_4\le3d+6$ gives $e_1\ge d(3d+6)/6\ge3(d-1)+4$. Finish the common jobs in three rounds, then visit the four further jobs in three rounds. This proves the theorem. The [constructor and replay](../scripts/check_deficiency_one.py) implement the part for $d\ge5$.
+This leaves $k=4$ and $d\in\{5,6\}$. The core bound $e_4\le3d+6$ gives $e_1\ge d(3d+6)/6\ge3(d-1)+4$. Finish the common jobs in three rounds, then visit the four further jobs in three rounds. This proves the theorem. The [constructor and replay](../../scripts/calendars/check_deficiency_one.py) implement the part for $d\ge5$.
 
 ## Bounds valid for all positive deficiencies
 
@@ -53,7 +53,7 @@ For $d\ge 2(3r-1)c+2r+2$, this is at least $5d/2+r+1$. Leave $r$ consecutive col
 
 **Theorem.** For every specified integer $r\ge1$, it is decidable whether every instance in this family of density at most one has a three-visit schedule. The number, periods and multiplicities of the further jobs are all unrestricted.
 
-For $d\ge6r$, (1) bounds $k$ in a core by $5r-1$. The parameters satisfy the linear restrictions $d\le re_i$ and $e_i\le3(d-r+k)-3$. For each fixed $k,r$, impose these restrictions and $d\ge6r$ in [the decision algorithm for a fixed exceptional count](fixed_exception_count.md). Its Presburger test for an unschedulable calendar and its test of $\sum_i d/e_i\le r$ inside each resulting linear set apply verbatim. Each detected counterexample belongs to the original family. Conversely a counterexample has an unschedulable core.
+For $d\ge6r$, (1) bounds $k$ in a core by $5r-1$. The parameters satisfy the linear restrictions $d\le re_i$ and $e_i\le3(d-r+k)-3$. For each fixed $k,r$, impose these restrictions and $d\ge6r$ in [the decision algorithm for a fixed exceptional count](../large_minimum/fixed_exception_count.md). Its Presburger test for an unschedulable calendar and its test of $\sum_i d/e_i\le r$ inside each resulting linear set apply verbatim. Each detected counterexample belongs to the original family. Conversely a counterexample has an unschedulable core.
 
 The small-$d$ argument proves a separate fact: **for every prescribed positive deadline $d$, the density-one conjecture for all instances containing that deadline is decidable**. One can also fix the minimum deadline. In fact, fix any $d$ and $1\le m<d$, and put $q=(1-m/d)$, $\eta=(1-q)/2>0$. A least counterexample among instances with these $m$ designated jobs has the following restrictions for every $j=0,\ldots,k-1$. Write $s=3(m+j)$. If
 $$

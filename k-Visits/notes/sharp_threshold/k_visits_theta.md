@@ -246,8 +246,8 @@ The only branch attaining the bound of its scheduling theorem is 3g with one dea
 
 ## Verification script
 
-[verify_k_visits_theta.py](../scripts/verify_k_visits_theta.py) uses exact rational arithmetic (`fractions.Fraction`) to check all periodic templates, their maximum cyclic gaps, the exact $\sup d/w(d)$ over $[d_{\min},\infty)$ (checking the first allowed deadline in each residue class), and the density inequalities in the classification. Lemma 2 proves the finite-core claim algebraically for every $k$. Run the following command from `k-Visits/` to reproduce the template checks.
+[verify_k_visits_theta.py](../../scripts/sharp_threshold/verify_k_visits_theta.py) uses exact rational arithmetic (`fractions.Fraction`) to check all periodic templates, their maximum cyclic gaps, the exact $\sup d/w(d)$ over $[d_{\min},\infty)$ (checking the first allowed deadline in each residue class), and the density inequalities in the classification. Lemma 2 proves the finite-core claim algebraically for every $k$. Run the following command from `k-Visits/` to reproduce the template checks.
 
 ```sh
-python3 -B scripts/verify_k_visits_theta.py
+python3 -B scripts/sharp_threshold/verify_k_visits_theta.py
 ```

@@ -7,7 +7,7 @@ there is a three-visit word for arbitrary multiplicities. With either ordinary
 class empty, the two-period construction applies directly.
 
 For $k=2$ and $\min(m,g-m)\le2$, an [independent construction using
-residues modulo the long deadline](near_binary_sparse.md) also gives
+residues modulo the long deadline](../binary_bands/near_binary_sparse.md) also gives
 explicit schedules.
 
 Distinguish the $m$ short labels $A$ and the $n$ long labels $B$.
@@ -35,7 +35,7 @@ The [separated-period theorem and balanced calendar](separated_period_outlier.md
 cover all $f\ge3g$ and all counts $n+3\le\lceil fr/g\rceil$. The latter
 condition is $D\ge2$ on the plus side or $D\ge3$ on the minus side.
 If $n\le r$, every ordinary deadline is at least $g\ge m+n=N-1$, so the
-[second-smallest-deadline theorem](second_minimum.md) applies with the
+[second-smallest-deadline theorem](../fixed_count/second_minimum.md) applies with the
 single exceptional deadline $e$. Below assume $n>r$.
 
 For $f=3g-1$ only $D=1,2$ remain. If $D=1$, then $e>f$. Schedule $A$
@@ -141,6 +141,6 @@ fall after day $3g$, with a gap of at most $n+1\le f$.
 
 ## Replay
 
-`python3 scripts/check_near_harmonic_outlier.py` checks each actual date and gap at
+`python3 scripts/calendars/check_near_harmonic_outlier.py` checks each actual date and gap at
 the smallest admissible $e$ for every $2\le g\le25$, $1\le m<g$,
 $2\le k\le8$, both signs, and every positive admissible $n$. This covers 179,900 profiles.

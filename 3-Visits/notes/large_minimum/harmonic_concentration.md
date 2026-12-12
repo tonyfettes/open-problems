@@ -13,7 +13,7 @@ and $1-\rho=O(a^{-1/2})$. The ratio of largest to smallest deadline is unrestric
 
 ## Ratios between two deadlines with small deficits
 
-Use [rounding with six vacancies and the single-deadline stability lemma](multiplicity_growth.md). Put $h=\lfloor\sqrt a\rfloor$ and let the block deadline be $j(d)=\lfloor d/h\rfloor-1$. There exist nonnegative block prices $p_t$ summing to one. If $c_j$ is the price of the cheapest legal triple of its class and $b_j=1-jc_j$ its deficit, then
+Use [rounding with six vacancies and the single-deadline stability lemma](../counterexamples/multiplicity_growth.md). Put $h=\lfloor\sqrt a\rfloor$ and let the block deadline be $j(d)=\lfloor d/h\rfloor-1$. There exist nonnegative block prices $p_t$ summing to one. If $c_j$ is the price of the cheapest legal triple of its class and $b_j=1-jc_j$ its deficit, then
 $$
  0\le b_j\le1,\qquad \sum_i b_{j(d_i)}/d_i < E:=4h/a+6/h.
 $$
@@ -64,4 +64,4 @@ The last error is $O(1/\sqrt a)$ since $j_*\ge a/h-2$. Multiply by $1/d$ and sum
 
 ## Error in days for a fixed number of distinct deadlines
 
-The price analysis needed only an upper bound for the weighted deficit and a sufficiently large minimum block deadline. [Day-by-day quota rounding](quota_rounding.md) gives another set of prices directly on actual dates with error $E=O(\sum_{d\text{ present}}1/d)\le O(q/a)$, where $q$ counts distinct deadlines. Repeat the proof taking $j(d)=d$ and $L=j_*/r_{j_*}$. The final $6/j_*$ term from rounding the block deadline then disappears. For fixed $q$ the right side of (1) can thus be replaced by $C'q/a$. If $d_{\max}\le Ba$ and every class contributes density at least $\sigma>0$, the distance in days from each deadline to the same set $LS$ is $O_{q,B,\sigma}(1)$.
+The price analysis needed only an upper bound for the weighted deficit and a sufficiently large minimum block deadline. [Day-by-day quota rounding](../anchors/quota_rounding.md) gives another set of prices directly on actual dates with error $E=O(\sum_{d\text{ present}}1/d)\le O(q/a)$, where $q$ counts distinct deadlines. Repeat the proof taking $j(d)=d$ and $L=j_*/r_{j_*}$. The final $6/j_*$ term from rounding the block deadline then disappears. For fixed $q$ the right side of (1) can thus be replaced by $C'q/a$. If $d_{\max}\le Ba$ and every class contributes density at least $\sigma>0$, the distance in days from each deadline to the same set $LS$ is $O_{q,B,\sigma}(1)$.

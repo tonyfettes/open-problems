@@ -1,4 +1,4 @@
-"""Verify the fixed-second-deadline cases in notes/minimum_five.md."""
+"""Verify the fixed-second-deadline cases in notes/small_minima/minimum_five.md."""
 
 import argparse
 from bisect import bisect_right

@@ -12,21 +12,21 @@ For fixed task count $n\ge2$, Fetik's Theorem B in
 [*Sharp density thresholds for finite two-visit scheduling*](https://doi.org/10.5281/zenodo.23089289)
 states that the minimum infeasible two-visit density is
 $\alpha_n=1+1/[n(n-1)]$, attained uniquely by $(n-1,n,\ldots,n)$.
-See the [source and inspection record](../../2-Visits/README.md#full-density-one-results).
+See the [source and inspection record](../../../2-Visits/README.md#full-density-one-results).
 The argument packs intervals of short-task deficits into nondecreasing
 long-task capacities, keeping two orders of visits. The ordered reciprocal
 inequality proves that the auxiliary calendar meets its completion bounds.
 
 There are several closely related earlier constructions in this repository:
 
-- [Packing deadline deficits](../../2-Visits/notes/packing_progress.md) and
-  [the single-machine clock](../../2-Visits/notes/clock_progress.md) model
+- [Packing deadline deficits](../../../2-Visits/notes/constructions/packing_progress.md) and
+  [the single-machine clock](../../../2-Visits/notes/constructions/clock_progress.md) model
   shortened deadlines as extra demand intervals. The final
-  [proportional-block proof](../../2-Visits/density_one.md) controls overlap
+  [proportional-block proof](../../../2-Visits/density_one.md) controls overlap
   with reciprocal-density budgets, then globally matches free slots by EDF.
   Fetik instead preserves each cluster's partner slice and controls the
   relative ranks in two separate permutations.
-- [Irreducible local insertion obstructions](../../k-Visits/notes/obstruction_cores.md)
+- [Irreducible local insertion obstructions](../../../k-Visits/notes/obstruction_cores/obstruction_cores.md)
   ask for permutations $p,q$ of $1,\ldots,m$ with $p_i+q_i\le d_i$.
   Writing $p_i=m+1-r_i$, $q_i=s_i$ identifies this with a two-round gap
   $m+s_i-r_i$ plus one inserted day. The balanced deficient-total obstruction
@@ -108,7 +108,7 @@ relaxation (up to sorting) of $E_n$.
 This proves the $k=3$ case of the proposed core-plus-tail converse for
 every core size $m=n-1\ge2$ at the boundary $M=m+2$; all smaller tail
 deadlines are excluded by monotonicity. See
-[the original local-core conjecture](../../k-Visits/notes/obstruction_cores.md#finite-visit-consequences-and-open-questions).
+[the original local-core conjecture](../../../k-Visits/notes/obstruction_cores/obstruction_cores.md#finite-visit-consequences-and-open-questions).
 The old candidate $\theta_{3,n}=\alpha_n$ is already false for $n=3$:
 $(2,3,4)$ is infeasible at $13/12<7/6$. The new upper bound approaches
 one at order $n^{-3}$, not $n^{-2}$.
@@ -292,7 +292,7 @@ Every other next-label choice is explored until feasibility is found
 or all choices fail. This is a finite exact decision, not timeout-based.
 
 The following run on 2026-12-12 checked the Python reference
-implementation [check_fixed_count_threshold.py](../scripts/check_fixed_count_threshold.py):
+implementation [check_fixed_count_threshold.py](../../scripts/fixed_count/check_fixed_count_threshold.py):
 
 | n | beta_n | Minimal profiles checked | Infeasible profiles |
 |---:|---:|---:|---|
@@ -312,12 +312,12 @@ exhaustive computation and the appendage and monotonicity arguments.
 No larger enumeration is claimed. Reproduce from the repository root:
 
 ~~~sh
-python3 -B 3-Visits/scripts/check_fixed_count_threshold.py 9
+python3 -B 3-Visits/scripts/fixed_count/check_fixed_count_threshold.py 9
 ~~~
 
 ## 6. Research direction and limitations
 
-A [middle-anchor repair note](adaptive_middle_repair.md) now gives an exact interval-Hall characterization after fixing second visits. It tests active rematching and single-anchor changes against the standard deletion induction on 9,230 minimal profiles through eight tasks. All nine misses fall in independently solved classes. This is finite evidence for a possible repair invariant, not a general proof.
+A [middle-anchor repair note](../anchors/adaptive_middle_repair.md) now gives an exact interval-Hall characterization after fixing second visits. It tests active rematching and single-anchor changes against the standard deletion induction on 9,230 minimal profiles through eight tasks. All nine misses fall in independently solved classes. This is finite evidence for a possible repair invariant, not a general proof.
 
 The direct finite construction route is promising because the
 reciprocal budget and rank exchanges already prove a matching

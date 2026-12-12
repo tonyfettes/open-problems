@@ -16,7 +16,7 @@ Both $|l|$ and the absolute charges are at most $(C+1)/c+2C+4$. The interval len
 
 ## The fast chain
 
-Take a prefix containing all $q$ ratios above one, whose values are $\beta_1,\ldots,\beta_q$. Write the remaining ratios there as $\alpha_0\le\cdots\le\alpha_m<1$; hence $n=m+1+q$. Equal deficits on either side of one at the cutoff do not matter once the finite slow list is included. All sufficiently long prefixes extend the increasing list of fast ratios in this order. Let $\gamma_i=1/\alpha_i-1$. Use the seed $s$ and fast columns of the [carry construction](single_band_carries.md#the-phases-and-their-cost):
+Take a prefix containing all $q$ ratios above one, whose values are $\beta_1,\ldots,\beta_q$. Write the remaining ratios there as $\alpha_0\le\cdots\le\alpha_m<1$; hence $n=m+1+q$. Equal deficits on either side of one at the cutoff do not matter once the finite slow list is included. All sufficiently long prefixes extend the increasing list of fast ratios in this order. Let $\gamma_i=1/\alpha_i-1$. Use the seed $s$ and fast columns of the [carry construction](../single_band/single_band_carries.md#the-phases-and-their-cost):
 $$
  x_0=s,\qquad t_i=\lfloor(1+x_{i-1})/\alpha_i\rfloor,\qquad
  x_i=1+x_{i-1}-t_i\alpha_i,\qquad C_m=\sum_{i=1}^m(t_i-1).
@@ -32,11 +32,11 @@ $$
  G_m>x_m+a\quad\hbox{(split)},\qquad
  G_m>1+x_m+a\quad\hbox{(early)} .                                  \tag{3}
 $$
-Among the admissible increases of $s$ avoid finite zero remainders and limiting phase $1$. Each event excludes a countable set of seeds by (2) and the recurrence for $x_i$, since the carry array has finite support. The tail phases now have a limit in $(0,1)$. Decrease the finitely many link periods through some index beyond the last carry, including at least two regular steps there, by a small common amount, preserving all floors. The later phases translate by a small constant and still stay below the next true period. The finitely many initial gaps and the tail first dates acquire fixed strict margins. The [translated predecessor visits](single_band_carries.md#exceptional-visits-on-three-rows) give all the fast appointments. The columns count $m+C_m$ before the two terminal deletions in row three and the single terminal deletion in row two. All unused cells can be recorded as fixed idle slots.
+Among the admissible increases of $s$ avoid finite zero remainders and limiting phase $1$. Each event excludes a countable set of seeds by (2) and the recurrence for $x_i$, since the carry array has finite support. The tail phases now have a limit in $(0,1)$. Decrease the finitely many link periods through some index beyond the last carry, including at least two regular steps there, by a small common amount, preserving all floors. The later phases translate by a small constant and still stay below the next true period. The finitely many initial gaps and the tail first dates acquire fixed strict margins. The [translated predecessor visits](../single_band/single_band_carries.md#exceptional-visits-on-three-rows) give all the fast appointments. The columns count $m+C_m$ before the two terminal deletions in row three and the single terminal deletion in row two. All unused cells can be recorded as fixed idle slots.
 
 ## Slow insertions and separation
 
-If $q>0$, write $R=\sum_{j=1}^q1/\beta_j$. Tighten the trial slow periods slightly so their reciprocal sum $\sigma$ has integer part $k=\lfloor R\rfloor$, is nonintegral, and $0<\sigma-R<a/8$. The [fixed slow lattice](fixed_slow_carry.md#an-insertion-schedule-on-three-rows) with $v=1-(\sigma-k)$ gives three appointments per label. All true slow deadlines have a fixed strict margin. On open ordinary intervals its two consecutive-row insertion counts at phase $t$ are bounded by $k+E_v(t)$ and $k+1+E_v(t)$, where $E_y(t)=\mathbf1_{t\ge y}$. At most $k$ slow appointments lie in the first row. The trial multiplier can be varied in an open interval to avoid equality of $v$ and the limiting fast phase. One may also avoid a non-tail slow appointment on an integer boundary. Indeed if the trial weights are $p_j=u/\beta_j$, fixing $k$ fixes $v=k+1-uR$. With initial lattice phase $p_1v$, an appointment at an integer $r$ requires
+If $q>0$, write $R=\sum_{j=1}^q1/\beta_j$. Tighten the trial slow periods slightly so their reciprocal sum $\sigma$ has integer part $k=\lfloor R\rfloor$, is nonintegral, and $0<\sigma-R<a/8$. The [fixed slow lattice](../single_band/fixed_slow_carry.md#an-insertion-schedule-on-three-rows) with $v=1-(\sigma-k)$ gives three appointments per label. All true slow deadlines have a fixed strict margin. On open ordinary intervals its two consecutive-row insertion counts at phase $t$ are bounded by $k+E_v(t)$ and $k+1+E_v(t)$, where $E_y(t)=\mathbf1_{t\ge y}$. At most $k$ slow appointments lie in the first row. The trial multiplier can be varied in an open interval to avoid equality of $v$ and the limiting fast phase. One may also avoid a non-tail slow appointment on an integer boundary. Indeed if the trial weights are $p_j=u/\beta_j$, fixing $k$ fixes $v=k+1-uR$. With initial lattice phase $p_1v$, an appointment at an integer $r$ requires
 $$
         r p_j-p_1v-\sum_{i\le j}p_i\in\mathbb Z .
 $$
@@ -46,7 +46,7 @@ Include the interior slow event coordinates and $v$ in the ordered separation of
 
 ## Integer charges and admissible tail widths
 
-In the old row units $H=N+C_m-q$, the [physical row formulas](single_band_carries.md#ordinary-dates-and-available-displacement) bound the fixed-rank gaps before slow insertions by $H+1-E_{X_m}(t)$ and $H-E_{P_m}(t)$. Combining with the slow bounds and $P_m<X_m$ permits the following upper charges, with $D=C_m-q$:
+In the old row units $H=N+C_m-q$, the [physical row formulas](../single_band/single_band_carries.md#ordinary-dates-and-available-displacement) bound the fixed-rank gaps before slow insertions by $H+1-E_{X_m}(t)$ and $H-E_{P_m}(t)$. Combining with the slow bounds and $P_m<X_m$ permits the following upper charges, with $D=C_m-q$:
 $$
  g(t)=
  \begin{cases}

@@ -9,7 +9,7 @@ $$
 $$
 All later prices are zero. In particular, the importance of rows two and three follows from the deadline ratio itself.
 
-**Necessity.** Use the [nonnegative interval decomposition of tight day prices](phase_prices.md). Prices are supported on the first $6g$ days, and $p$ is the convolution of a length-$2g$ interval with a nonnegative sequence $q$. The total mass of $q$ is $1/(2g)$ and its first term is $p_1\ge1/(6g)$. The projection of $q$ modulo $3g$ is invariant under addition of $2g$. Thus residues $1,1+g,1+2g$ each have mass at least $1/(6g)$. This exhausts the mass of $q$. Thus $q$ can be nonzero only in positions congruent to 1 modulo $g$. Its convolution $p$ is constant on each row.
+**Necessity.** Use the [nonnegative interval decomposition of tight day prices](../anchors/phase_prices.md). Prices are supported on the first $6g$ days, and $p$ is the convolution of a length-$2g$ interval with a nonnegative sequence $q$. The total mass of $q$ is $1/(2g)$ and its first term is $p_1\ge1/(6g)$. The projection of $q$ modulo $3g$ is invariant under addition of $2g$. Thus residues $1,1+g,1+2g$ each have mass at least $1/(6g)$. This exhausts the mass of $q$. Thus $q$ can be nonzero only in positions congruent to 1 modulo $g$. Its convolution $p$ is constant on each row.
 
 Let $P_j$ denote the per-day price in row $j$ multiplied by $g$. Tight phase identities across the residue classes give
 $$

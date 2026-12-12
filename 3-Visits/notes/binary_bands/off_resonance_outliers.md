@@ -37,7 +37,7 @@ $$
 
 Suppose otherwise. There would be a sequence with $D\to\infty$, $\eta\to0$, and sum $o(q)$. All weights $D/E_i$ are bounded below. From each group of $q$ transferred tasks select a task of smallest deficit. For each candidate set separately, select a minimum-deficit task among its at least $\delta q$ separated original outliers. The deficits of all these selected tasks tend to zero. On a subsequence all selected ratios converge, and the transferred ratios have limits one and, in the two-band case, two as well.
 
-Apply the [common labels for good deadlines](harmonic_concentration.md#one-set-of-ratios-for-all-good-classes) to the selected deadlines with their shared distribution $p$. The argument there uses the deficits, the divergence of the smallest selected grid deadline, and total price one. Its ratio error for two selected deadlines tends to zero with the sum of their deficits by the [pairwise price bound](harmonic_concentration.md#ratios-between-two-deadlines-with-small-deficits). Therefore all selected limiting ratios belong to one scaled copy of $\{1,2\}$ or $\{1,3/2,3\}$.
+Apply the [common labels for good deadlines](../large_minimum/harmonic_concentration.md#one-set-of-ratios-for-all-good-classes) to the selected deadlines with their shared distribution $p$. The argument there uses the deficits, the divergence of the smallest selected grid deadline, and total price one. Its ratio error for two selected deadlines tends to zero with the sum of their deficits by the [pairwise price bound](../large_minimum/harmonic_concentration.md#ratios-between-two-deadlines-with-small-deficits). Therefore all selected limiting ratios belong to one scaled copy of $\{1,2\}$ or $\{1,3/2,3\}$.
 
 With only the anchor one, the three possible scalings of $\{1,3/2,3\}$ containing it are exactly the three one-band candidate sets. Each scaling of $\{1,2\}$ containing one is a subset of one of these candidates. With anchors one and two, the first template has no third distinct center, and the only pair in ratio two in the second template is $3/2,3$. Its remaining center is $2/3$ on the scale where that pair is $1,2$. In both cases some candidate set must contain every selected limit. This contradicts the inclusion of a selected outlier whose limit is at distance at least $\varepsilon/2$ from that candidate, proving (1).
 
@@ -56,7 +56,7 @@ $$
 \min (I+2J)/3\ \le\ g\rho_X-\xi q.
 $$
 
-Use the [rounding lemma for weak triples](multiplicity_growth.md#six-spare-slots-per-block-suffice-for-rounding) to choose one actual triple per task in $X$, preserving the integer number of tasks of each grid deadline and raising each slot load by at most six. Integer triples can be assigned to tasks within each grid class in any order. Every $D$-slot window gains at most $6D$. From now on $I,J$ denote the actual integral first and maximum window loads. As $D$ is fixed and $q\to\infty$,
+Use the [rounding lemma for weak triples](../counterexamples/multiplicity_growth.md#six-spare-slots-per-block-suffice-for-rounding) to choose one actual triple per task in $X$, preserving the integer number of tasks of each grid deadline and raising each slot load by at most six. Integer triples can be assigned to tasks within each grid class in any order. Every $D$-slot window gains at most $6D$. From now on $I,J$ denote the actual integral first and maximum window loads. As $D$ is fixed and $q\to\infty$,
 $$
 0\le I\le J\le3Q,\qquad (I+2J)/3\le g\rho_X-\xi q/2 .
 $$
@@ -83,7 +83,7 @@ $$
 $$
 Here $r,J=O(q)$ and $w+J=o(g)$. Moreover $J-r\le (I+2J)/3+1\le g\rho_X-\xi q/2+1$, so the tightened density is at most one.
 
-Its ordinary bands have centers $g'=g-J$ and $2g'$, with the original width $w=o(g')$. When both bands are present, their retained counts are each at least $\beta g/2$ for large $g$. Apply the [two populated bands theorem](binary_sublinear_width.md). When there is only one band, write $m'$ for the retained count. If $m'\le\min d'_i$, use three rounds. Otherwise $\min d'_i<m'\le\max d'_i$, the upper bound following from density. Then $m'$ is of order $g$ and $|d'_i-m'|\le2w=o(m')$ for every retained task. The [single-band theorem](single_cluster_frame.md#width-proportional-to-the-number-of-tasks) supplies the schedule. In either case the lift completes the original instance.
+Its ordinary bands have centers $g'=g-J$ and $2g'$, with the original width $w=o(g')$. When both bands are present, their retained counts are each at least $\beta g/2$ for large $g$. Apply the [two populated bands theorem](binary_sublinear_width.md). When there is only one band, write $m'$ for the retained count. If $m'\le\min d'_i$, use three rounds. Otherwise $\min d'_i<m'\le\max d'_i$, the upper bound following from density. Then $m'$ is of order $g$ and $|d'_i-m'|\le2w=o(m')$ for every retained task. The [single-band theorem](../single_band/single_cluster_frame.md#width-proportional-to-the-number-of-tasks) supplies the schedule. In either case the lift completes the original instance.
 
 Along a sequence of hypothetical counterexamples with $q\to\infty$, for every fixed $\varepsilon>0$ the smallest fraction of outliers outside the $\varepsilon$-neighborhood of a candidate set must tend to zero. In the two-band case there is only one such set. The theorem leaves open the cases of bounded exceptional counts and of outliers increasingly concentrated near compatible ratios.
 
@@ -94,7 +94,7 @@ In the two-populated-band case, consider a hypothetical counterexample sequence 
 * If $\lambda>0$, the remaining count $q'$ satisfies $q'/q\to\lambda$, and all but $o(q')$ of the remaining ratios are within $v_g$ of $2/3$.
 * If $\lambda=0$, the remaining count is $o(q)$. If this count still diverges, the argument applies to this smaller list and the enlarged ordinary bands.
 
-In the first case an additional bound in *days* lets the [three-band theorem with outliers](three_bands_with_outliers.md) finish the construction. Suppose a common width $W=o(g)$ covers both ordinary bands and all but $s$ of the remaining tasks around $2g/3$. Increase $W$ by at most three days to use the integer center $\operatorname{round}(g/3)$ for the three-band theorem. Its outer counts are $q'-s$ and at least $\beta g$, its residual count is $s=o(g)$, and every residual deadline is at least $cg$. The large-scale hypotheses on $g$, the long count and the residual deadlines therefore hold. A counterexample must satisfy
+In the first case an additional bound in *days* lets the [three-band theorem with outliers](../harmonic/three_bands_with_outliers.md) finish the construction. Suppose a common width $W=o(g)$ covers both ordinary bands and all but $s$ of the remaining tasks around $2g/3$. Increase $W$ by at most three days to use the integer center $\operatorname{round}(g/3)$ for the three-band theorem. Its outer counts are $q'-s$ and at least $\beta g$, its residual count is $s=o(g)$, and every residual deadline is at least $cg$. The large-scale hypotheses on $g$, the long count and the residual deadlines therefore hold. A counterexample must satisfy
 $$
 q'-s<2000(W+s+1),\qquad q'<2000(W+1)+2001s ,
 $$

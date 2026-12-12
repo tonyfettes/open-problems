@@ -24,7 +24,7 @@ The first $X$ visit is on day $b_k+1$, and subsequent gaps are at most 3. The ma
 
 **Necessity.** By monotonicity it suffices to rule out $M=b_k$. Write $k=2m+r$, where $m\ge1$ and $r\in\{0,1\}$, so $b=b_k=4m+r$. If $X$ is visited in the first three days, let $s$ be its visit day. Otherwise set $s=0$.
 
-First, $s\in\{0,1,2\}$, and there has been no visit to $A$ by day $s$. The first four days must accommodate the initial visits to $A,B,C$, leaving room for at most one early $X$. If $A$ is on day 1 and $X$ is on day 2 or 3, $A$ must recur by day 4, leaving five visits to fit in four days. If $A$ is on day 2 and $X$ on day 3, days 1 and 4 must be occupied by $B,C$ in some order. The day-1 task and $A$ must both recur by day 5. This rules out every case with $A$ before an early $X$. Nor can $X$ first appear on day 3, since $A$ would miss its initial deadline of 3. [Five-day local lemma](../agda/KVisits/ObstructionPrelude.agda)
+First, $s\in\{0,1,2\}$, and there has been no visit to $A$ by day $s$. The first four days must accommodate the initial visits to $A,B,C$, leaving room for at most one early $X$. If $A$ is on day 1 and $X$ is on day 2 or 3, $A$ must recur by day 4, leaving five visits to fit in four days. If $A$ is on day 2 and $X$ on day 3, days 1 and 4 must be occupied by $B,C$ in some order. The day-1 task and $A$ must both recur by day 5. This rules out every case with $A$ before an early $X$. Nor can $X$ first appear on day 3, since $A$ would miss its initial deadline of 3. [Five-day local lemma](../../agda/KVisits/ObstructionPrelude.agda)
 
 Set $H=s+b$. The next visit to $X$ after day $s$ occurs at some $4\le t\le H$, since the initial wait or return gap is at most $b$ and $k\ge2$. Count the visits within the first $H$ days. For any deadline $d$, the first $jd$ days contain at least $\min(j,k)$ visits. While the task is unfinished, every consecutive window of length $d$ contains a visit. Once it is finished there have already been $k$ visits. This gives the table below. The extra visit to $A$ when $s=2$ follows from $3(m+1)\le4m+2\le H$ and $m+1\le k$.
 
@@ -36,9 +36,9 @@ Set $H=s+b$. The next visit to $X$ after day $s$ occurs at some $4\le t\le H$, s
 
 Each total exceeds $H$ by exactly one day. Hence $B$ is unfinished at $H$. Interchanging $B,C$ gives the same conclusion for $C$.
 
-If $A$ were still unfinished on day $t$, the three days before $t$ and the three days after it would each permute $A,B,C$. Every task must appear in the preceding three days because the four-day window ending at $t$ must contain it. The last visits are at most $t-1$, so the next ones are at most $t+3$. The three gaps across $t$ would sum to 12, but the deadlines sum to only $3+4+4=11$. Thus $A$ has finished by $t$. [Seven-day local lemma](../agda/KVisits/ObstructionLocal.agda)
+If $A$ were still unfinished on day $t$, the three days before $t$ and the three days after it would each permute $A,B,C$. Every task must appear in the preceding three days because the four-day window ending at $t$ must contain it. The last visits are at most $t-1$, so the next ones are at most $t+3$. The three gaps across $t$ would sum to 12, but the deadlines sum to only $3+4+4=11$. Thus $A$ has finished by $t$. [Seven-day local lemma](../../agda/KVisits/ObstructionLocal.agda)
 
-All $k$ visits to $A$ therefore lie in $[s+1,s+b]$. Since $B,C$ are unfinished, each occurs at least $\lfloor b/4\rfloor=m$ times in this window. Counting the $X$ on day $t$ as well requires $k+2m+1=b+1$ days, a contradiction. This proves necessity for every $k\ge2$. [Agda proof](../agda/KVisits/Obstruction.agda) · [Independent exhaustive check for small parameters](../scripts/verify_k_visits_sharp.py)
+All $k$ visits to $A$ therefore lie in $[s+1,s+b]$. Since $B,C$ are unfinished, each occurs at least $\lfloor b/4\rfloor=m$ times in this window. Counting the $X$ on day $t$ as well requires $k+2m+1=b+1$ days, a contradiction. This proves necessity for every $k\ge2$. [Agda proof](../../agda/KVisits/Obstruction.agda) · [Independent exhaustive check for small parameters](../../scripts/sharp_threshold/verify_k_visits_sharp.py)
 
 ## From a single tail task to an arbitrary tail
 
@@ -68,6 +68,6 @@ $$
 \ \le\ \theta_k\ \le\ \frac56+\frac1{b_k}.
 $$
 
-The four-task counterexample gives the upper bound. For $2\le k<308$ the lower guarantee includes the endpoint $5/6+1/616$. Within this density bound every instance except $(3,4,4,616)$ admits 308 visits, and the exception itself admits 307 visits since $616>b_{307}=613$. Keep the first $k$ visits of each task and compact the calendar to obtain a schedule for $k$ visits. [Agda proof of the full-range bounds](../agda/KVisits/AllK.agda)
+The four-task counterexample gives the upper bound. For $2\le k<308$ the lower guarantee includes the endpoint $5/6+1/616$. Within this density bound every instance except $(3,4,4,616)$ admits 308 visits, and the exception itself admits 307 visits since $616>b_{307}=613$. Keep the first $k$ visits of each task and compact the calendar to obtain a schedule for $k$ visits. [Agda proof of the full-range bounds](../../agda/KVisits/AllK.agda)
 
-From `k-Visits/` run `python3 -B scripts/verify_k_visits_theta.py` to check the isolation templates. Run `python3 -B scripts/verify_k_visits_sharp.py` to exhaust the small-parameter boundary cases of the four-task criterion and replay the even and odd constructions.
+From `k-Visits/` run `python3 -B scripts/sharp_threshold/verify_k_visits_theta.py` to check the isolation templates. Run `python3 -B scripts/sharp_threshold/verify_k_visits_sharp.py` to exhaust the small-parameter boundary cases of the four-task criterion and replay the even and odd constructions.

@@ -92,7 +92,7 @@ Use three rows of length $D$. Reserve the first $3f$ columns, the $a$ consecutiv
 
 After day $3D$ visit every unfinished task once, then visit each still unfinished task once more. All tail dates are by $3D+2k$. For a late column $p\ge D-\tau-r$, the gap from row two to any tail date is at most $D+\tau+B$; from row one it is at most $2D+\tau+B$. A paired $G$ task also starts by $2D$. The late donors reach the tail within $\tau+r+2k$. A middle row-two date has first and tail gap at most $3D/2+B$. For any free middle date, or either later row in the left group, the corresponding bound is $5D/2+B$. The gaps of whole-column $U$ tasks are $D$. All within-tail gaps are at most $2k\le D/r$. This verifies every deadline.
 
-The [constructor and replay](../scripts/check_many_slow_exceptions.py) represent the pinned common columns as ranges. The checker verifies every exceptional date, including at the exact count $k=13r/5$ with both even and odd pairing groups.
+The [constructor and replay](../../scripts/common_deadline/check_many_slow_exceptions.py) represent the pinned common columns as ranges. The checker verifies every exceptional date, including at the exact count $k=13r/5$ with both even and odd pairing groups.
 
 At unit density the endpoint is attained, for every multiple $r$ of five and every even $D\ge1000r^2$, by $2r$ deadlines $5D/2$ and $3r/5$ deadlines $3D$. In this construction there are $r$ pairs and $r$ late columns. Exactly $3r/5$ of their row-three dates receive a task and the other $2r/5$ are idle.
 

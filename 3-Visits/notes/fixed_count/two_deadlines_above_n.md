@@ -348,7 +348,7 @@ All three instances below have exact reciprocal density $\rho=1$, at least one n
 
 ## Direct replays
 
-The standalone verifier [check_two_deadlines_above_n.py](../scripts/check_two_deadlines_above_n.py) implements the exact case split of the proof above using `fractions.Fraction` for exact density checks and an independent $3N$-day day-by-day visit verifier (zero search and zero fallback heuristics). Running `python3 -B 3-Visits/scripts/check_two_deadlines_above_n.py` passes **23,993 eligible instances** (**5,927 at exact density one**, **0 failures**), exercising every branch of the proof:
+The standalone verifier [check_two_deadlines_above_n.py](../../scripts/fixed_count/check_two_deadlines_above_n.py) implements the exact case split of the proof above using `fractions.Fraction` for exact density checks and an independent $3N$-day day-by-day visit verifier (zero search and zero fallback heuristics). Running `python3 -B 3-Visits/scripts/fixed_count/check_two_deadlines_above_n.py` passes **23,993 eligible instances** (**5,927 at exact density one**, **0 failures**), exercising every branch of the proof:
 
 | Suite | Eligible | Exact density one |
 |---|---:|---:|
@@ -358,4 +358,4 @@ The standalone verifier [check_two_deadlines_above_n.py](../scripts/check_two_de
 | Seeded & adversarial large-$N$ suite ($N=20..10000$, full $3N$-day calendars) | 4,558 | 948 |
 | **Total** | **23,993** | **5,927** |
 
-[Executable verifier](../scripts/check_two_deadlines_above_n.py) · [Two deadlines at least $N$](two_long_deadlines.md) · [At most one deadline below $N-1$](one_deep_short_deadline.md) · [Unit-short deadlines](unit_short_deadlines.md) · [Unit-long deadlines](unit_long_deadlines.md)
+[Executable verifier](../../scripts/fixed_count/check_two_deadlines_above_n.py) · [Two deadlines at least $N$](two_long_deadlines.md) · [At most one deadline below $N-1$](one_deep_short_deadline.md) · [Unit-short deadlines](unit_short_deadlines.md) · [Unit-long deadlines](unit_long_deadlines.md)

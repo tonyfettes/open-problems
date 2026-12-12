@@ -16,7 +16,7 @@ The [finite search reduction](fixed_minimum_decision.md#the-smaller-search-for-t
 | 14 | All 2,349 root profiles certified: 2,322 in the earlier replays and all 27 remaining profiles certified by the extended native checker (5,900,629 boxes, 81,677 canonical words). |
 | 15 | 2,123 of 2,970 root profiles certified; 847 unresolved. The 25- and 26-task bands are closed; 9 roots with 51 tasks remain open. |
 
-The 27 previously unresolved profiles for $a=14$ (each with a single deadline equal to 14) are all now certified in [least_minimum_fourteen_27.csv](../data/least_minimum_fourteen_27.csv):
+The 27 previously unresolved profiles for $a=14$ (each with a single deadline equal to 14) are all now certified in [least_minimum_fourteen_27.csv](../../data/least_minimum_fourteen_27.csv):
 
 | Task count | Second deadlines | Profiles | Status |
 | ---: | --- | ---: | --- |
@@ -26,6 +26,6 @@ The 27 previously unresolved profiles for $a=14$ (each with a single deadline eq
 | 42 | 24, 25, 26, 27, 28, 29, 30, 31 | 8 | Certified |
 | 43 | 25, 26, 27, 28, 29, 30, 31 | 7 | Certified |
 
-For $a=8$ through $11$, the native checker, committed CSV ledgers ([8](../data/least_minimum_eight.csv), [9](../data/least_minimum_nine.csv), [10](../data/least_minimum_ten.csv), [11](../data/least_minimum_eleven.csv)), and replay audits ([eight](../scripts/audit_least_minimum_eight.py), [general](../scripts/audit_least_minimum.py)) provide standalone reproducible finite verifications. For $a=12,13$, the remaining 2,322 profiles of $a=14$, and the 2,123 closed profiles of $a=15$, this table reports coverage from the recursive replays; the 27 final profiles of $a=14$ have a standalone reproducible ledger and word replay via [audit_least_minimum.py](../scripts/audit_least_minimum.py).
+For $a=8$ through $11$, the native checker, committed CSV ledgers ([8](../../data/least_minimum_eight.csv), [9](../../data/least_minimum_nine.csv), [10](../../data/least_minimum_ten.csv), [11](../../data/least_minimum_eleven.csv)), and replay audits ([eight](../../scripts/small_minima/audit_least_minimum_eight.py), [general](../../scripts/small_minima/audit_least_minimum.py)) provide standalone reproducible finite verifications. For $a=12,13$, the remaining 2,322 profiles of $a=14$, and the 2,123 closed profiles of $a=15$, this table reports coverage from the recursive replays; the 27 final profiles of $a=14$ have a standalone reproducible ledger and word replay via [audit_least_minimum.py](../../scripts/small_minima/audit_least_minimum.py).
 
-Thus **if a density-at-most-one counterexample exists, any one with globally fewest tasks has minimum deadline at least 15** (and at least 12 from the standalone in-repository native ledgers alone). This does not rule out counterexamples with more tasks and a smaller minimum. The [global cutoff](computable_large_minimum.md) is computable but its numerical value has not been evaluated, and the conjecture remains open.
+Thus **if a density-at-most-one counterexample exists, any one with globally fewest tasks has minimum deadline at least 15** (and at least 12 from the standalone in-repository native ledgers alone). This does not rule out counterexamples with more tasks and a smaller minimum. The [global cutoff](../large_minimum/computable_large_minimum.md) is computable but its numerical value has not been evaluated, and the conjecture remains open.

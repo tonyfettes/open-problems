@@ -1,6 +1,6 @@
 // Rule out requested subranges of minima 6 through 16 in a global
 // minimum-task counterexample to density-one 3-Visits. Run from 3-Visits:
-//   c++ -O3 -pthread -std=c++17 scripts/check_least_minimum.cpp -o /tmp/check-least
+//   c++ -O3 -pthread -std=c++17 scripts/small_minima/check_least_minimum.cpp -o /tmp/check-least
 //   /tmp/check-least 6
 // Optional second-deadline range: /tmp/check-least 8 8 23
 // Optional task-count range: /tmp/check-least 8 8 23 10 54
@@ -12,7 +12,7 @@
 //
 // Global minimality supplies a schedule for every smaller density-one
 // instance, including a suffix whose deadlines have been tightened below the
-// original minimum. See notes/three_date_span.md and notes/minimum_five.md.
+// original minimum. See notes/density_bounds/three_date_span.md and notes/small_minima/minimum_five.md.
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -832,7 +832,7 @@ struct Solver {
     return false;
   }
 
-  // Retiring-column reinsertion criterion (notes/retiring_column_reduction.md).
+  // Retiring-column reinsertion criterion (notes/counterexamples/retiring_column_reduction.md).
   bool covered_reinsertion(const Deadlines &l, const Deadlines &u) const {
     int T = 3 * (n - 1);
     for (int i = 0; i < n; ++i) {
@@ -868,7 +868,7 @@ struct Solver {
     // Keep exact historical baselines for minima 6, 7 and 8.
     if (l[0] < 7) return false;
     if (l[0] >= 9) {
-      // notes/one_deep_short_deadline.md, two_long_deadlines.md,
+      // notes/fixed_count/one_deep_short_deadline.md, two_long_deadlines.md,
       // one_fast_one_slow.md, upper_deadline.md, width_four.md.
       if (l[1] >= n - 1 || (n >= 3 && u[n - 3] <= n - 1) ||
           (n >= 2 && u[n - 2] <= n) || u[n - 1] <= n + 1 ||
@@ -917,7 +917,7 @@ struct Solver {
     ++counts.boxes;
 
     if (l[0] >= 9) {
-      // Boundary & multiplicity domain propagation (notes/two_long_deadlines.md,
+      // Boundary & multiplicity domain propagation (notes/fixed_count/two_long_deadlines.md,
       // one_fast_one_slow.md, upper_deadline.md, width_four.md,
       // six_exceptional_tasks.md, deficiency_four.md).
       if (n >= 4) {
@@ -1162,7 +1162,7 @@ struct Solver {
     low[0] = high[0] = minimum;
     low[1] = high[1] = second;
     // The prefix + three rounds construction gives d_j <= n+2j-3
-    // for one-based indices j: see notes/minimum_five.md.
+    // for one-based indices j: see notes/small_minima/minimum_five.md.
     for (int j = 2; j < n; ++j) {
       low[j] = second;
       high[j] = n + 2 * (j + 1) - 3;
@@ -1197,7 +1197,7 @@ struct Solver {
   }
 };
 
-// Exact integer floor of ((7 + 3*sqrt(5))/2) * minimum (notes/three_date_span.md).
+// Exact integer floor of ((7 + 3*sqrt(5))/2) * minimum (notes/density_bounds/three_date_span.md).
 int global_max_n(int minimum) {
   int bound = 0;
   while ((2 * (bound + 1) - 7 * minimum) <= 0 ||

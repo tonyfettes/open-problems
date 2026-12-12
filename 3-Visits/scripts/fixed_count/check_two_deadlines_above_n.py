@@ -6,7 +6,7 @@ Exact constructive verifier for Theorem A (two_deadlines_above_n):
   with at most two deadlines strictly greater than N (i.e. d_{N-2} <= N)
   admits a 3-Visits schedule on {1, ..., 3N}.
 
-Every branch mirrors the exact proof in 3-Visits/notes/two_deadlines_above_n.md
+Every branch mirrors the exact proof in 3-Visits/notes/fixed_count/two_deadlines_above_n.md
 with zero search, zero heuristics, and exact rational arithmetic (fractions.Fraction).
 An independent day-by-day verifier checks all 3N days and every task's three visits
 and return gaps.
@@ -144,7 +144,7 @@ def build_two_long_z0(
     x_id: int,
     y_id: int,
 ) -> list[int]:
-    """Exact construction from notes/two_long_deadlines.md (P = N - 1, z = 0)."""
+    """Exact construction from notes/fixed_count/two_long_deadlines.md (P = N - 1, z = 0)."""
     # Split short_ids into strictly below P (h >= 2) and equal to P (h == 1)
     deep_ids = [tid for tid, h in zip(short_ids, hs) if h >= 2]
     unit_ids = [tid for tid, h in zip(short_ids, hs) if h == 1]
@@ -179,7 +179,7 @@ def build_one_deep_short_zge1(
     y_id: int,
     neutral_ids: list[int],
 ) -> list[int]:
-    """notes/one_deep_short_deadline.md block for s=1, z>=1, M_Y >= N+2."""
+    """notes/fixed_count/one_deep_short_deadline.md block for s=1, z>=1, M_Y >= N+2."""
     r = len(short_ids)
     a1 = short_ids[0]
     units = short_ids[1:]  # length u = r - 1

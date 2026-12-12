@@ -4,7 +4,7 @@ Conditional bounded-depth reduction; see the [independent interface audit](expli
 
 ## 1. The three finite tests and a uniform radius
 
-Fix the parameters of one of the three coverage tests: the integer cap C>=1, the rational span 0<c<=1<=2<=R, D_0=100(C+1), K=100(D_0+C+1), and, for the populated-binary test, the positive rational population fraction d_*>0. See the [half-period test](quantitative_half_templates.md#a-computable-uniform-bound-for-profiles-with-a-numerical-offset-cap), [double-period test](quantitative_double_templates.md#a-terminating-cutoff-for-the-double-period-population), and [populated-binary test](ratio_independent_exception_bound.md#a-uniform-bound-at-the-original-entry).
+Fix the parameters of one of the three coverage tests: the integer cap C>=1, the rational span 0<c<=1<=2<=R, D_0=100(C+1), K=100(D_0+C+1), and, for the populated-binary test, the positive rational population fraction d_*>0. See the [half-period test](../quantitative/quantitative_half_templates.md#a-computable-uniform-bound-for-profiles-with-a-numerical-offset-cap), [double-period test](../quantitative/quantitative_double_templates.md#a-terminating-cutoff-for-the-double-period-population), and [populated-binary test](ratio_independent_exception_bound.md#a-uniform-bound-at-the-original-entry).
 
 Write the clipped type-tagged ratios as (t_i,alpha_i), t_i in {1,2}, with deviations b_i=|alpha_i-t_i| in decreasing order, sum b_i<=C, and at most C coordinates with alpha_i>t_i. We use the existing tests, including their charge-shift and retagging conditions. All ratios are in [c,R].
 
@@ -76,7 +76,7 @@ Counting roots among the rounded labels twice only weakens this estimate. The to
 
 ## 4. A uniform margin for the bounded slow chains
 
-Apply the [decreasing-ratio chain construction](binary_mid_slow_chains.md) to the mesh list B_s,C_s. Its gain u_s is nonnegative for closed chains, or strictly greater than 1-t for an open terminal at 2+t, 0<t<1. Use t=1 for the closed case. Thus u_s>=1-t.
+Apply the [decreasing-ratio chain construction](../binary_bands/binary_mid_slow_chains.md) to the mesh list B_s,C_s. Its gain u_s is nonnegative for closed chains, or strictly greater than 1-t for an open terminal at 2+t, 0<t<1. Use t=1 for the closed case. Thus u_s>=1-t.
 
 All prescribed interior phases and all three normalized waits admit strict margins for each finite mesh list, as proved in that construction. We can quantify these margins without a second unbounded search. For any such list of at most 8C mesh labels, choose the finite word, its open or closed terminal, and the phase order supplied by the finite chain proof. Let zeta be a slack variable. Fix that word and require all interior phases to be between zeta and 1-zeta, all distinct phases to be separated by at least zeta, and all three waits to be at most their surrogate ratio minus zeta. Intentional reuse of a single X column is one variable; repeated tail visits have normalized time three. In the open case also require u_s>=1-t+zeta. The existing strict finite construction makes zeta>0 feasible. All these inequalities are linear; the word has at most 3(8C)+2 variables for phases and slack, with integer coefficient magnitudes at most two. Bound their number by m_0=100(C+1).
 
@@ -92,7 +92,7 @@ The mesh chain can therefore be chosen with every strictly checked wait and endp
 
 ## 5. Uniform fast-chain allocation
 
-The following is the main replacement for the limiting-sum case analysis in [binary_growing_return_chains.md](binary_growing_return_chains.md#positive-limiting-margin).
+The following is the main replacement for the limiting-sum case analysis in [binary_growing_return_chains.md](../binary_bands/binary_growing_return_chains.md#positive-limiting-margin).
 
 A rooted list of total weight B<1, in increasing order of a_i, uses a starting X return at phase y_0>0 and consecutive increments ell_i. Its right end for item i is at most y_0+a_i B, so a uniform upper bound on list weight below one gives a uniform first-wait margin. For disjoint intervals in increasing order of a_i, the right end is y_0 plus the corresponding prefix of ell_i. In either placement the midpoint gives the middle Y, and both normalized return gaps initially equal a_i.
 
@@ -179,7 +179,7 @@ The [anchored-spacing and adaptive sparse-depth research extension](adaptive_bin
 Run the following exact rational regression of the allocation and gain inequalities:
 
 ~~~sh
-python3 -B 3-Visits/scripts/check_binary_depth.py
+python3 -B 3-Visits/scripts/large_minimum/check_binary_depth.py
 ~~~
 
-The test exercises both witness branches, disjoint and spare-root layouts, and rooted lists at and near integral S. It checks the scalar inequalities and greedy load bound only; it is not an exhaustive profile cover, a calendar checker, a QE implementation, or an independent proof of the finite slow-chain and physical lifting theorems. The [interface audit](explicit_cutoff_audit.md) supplies details of the finite-radius argument, mesh-chain slack inventory, and word/cut conventions. An additional exact-rational typed-word regression is available via `python3 -B 3-Visits/scripts/check_binary_phase_certificate.py`; it checks the three positive acceptance predicates and rejects six invalid word mutations. Neither regression independently proves the physical lifting theorems.
+The test exercises both witness branches, disjoint and spare-root layouts, and rooted lists at and near integral S. It checks the scalar inequalities and greedy load bound only; it is not an exhaustive profile cover, a calendar checker, a QE implementation, or an independent proof of the finite slow-chain and physical lifting theorems. The [interface audit](explicit_cutoff_audit.md) supplies details of the finite-radius argument, mesh-chain slack inventory, and word/cut conventions. An additional exact-rational typed-word regression is available via `python3 -B 3-Visits/scripts/large_minimum/check_binary_phase_certificate.py`; it checks the three positive acceptance predicates and rejects six invalid word mutations. Neither regression independently proves the physical lifting theorems.

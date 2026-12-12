@@ -1,6 +1,6 @@
 # Evenly spaced vacancies can fail at both critical multiplicities
 
-Let the ordinary deadlines be $d,f$ with multiplicities $m,n$, and let the exceptional task with deadline $e$ be $X$. Assign each short task a residue modulo $d$ for its first three rounds of visits. Put $r=d-m$. If vacancies during the first $3d$ days are spaced as evenly as possible, allowing any cyclic shift and releasing all dates once the short tasks finish, the [balanced-calendar theorem](separated_period_outlier.md) covers $n\le C-3$, where $C=\lceil fr/d\rceil$. Density gives $n<C$. The following constructions explain the difficulty at the two remaining multiplicities.
+Let the ordinary deadlines be $d,f$ with multiplicities $m,n$, and let the exceptional task with deadline $e$ be $X$. Assign each short task a residue modulo $d$ for its first three rounds of visits. Put $r=d-m$. If vacancies during the first $3d$ days are spaced as evenly as possible, allowing any cyclic shift and releasing all dates once the short tasks finish, the [balanced-calendar theorem](../harmonic/separated_period_outlier.md) covers $n\le C-3$, where $C=\lceil fr/d\rceil$. Density gives $n<C$. The following constructions explain the difficulty at the two remaining multiplicities.
 
 ## An infinite family with $n=C-1$
 
@@ -46,7 +46,7 @@ $$
 (1,2,3),\quad(4,13,15),\quad(8,16,22),\quad(9,19,23),\quad(10,20,24).
 $$
 
-The finite check can allow arbitrary idle days. It suffices to enumerate the first $3(n+1)$ vacancies. If a schedule skips a vacancy $s$ in this prefix, let $t>s$ be the latest date used by any non-short task. Take the first two visits of the task occupying $t$, add $s$, and sort the three dates. The resulting visits are legal. If $s$ precedes the old first visit, the new gap is bounded by the old first-visit date. Between the first two visits it splits a legal gap, and after the old middle visit it shortens the last gap. Repeating this replacement fills the prefix. [Exhaustive check and schedule verification](../scripts/check_balanced_obstruction.py)
+The finite check can allow arbitrary idle days. It suffices to enumerate the first $3(n+1)$ vacancies. If a schedule skips a vacancy $s$ in this prefix, let $t>s$ be the latest date used by any non-short task. Take the first two visits of the task occupying $t$, add $s$, and sort the three dates. The resulting visits are legal. If $s$ precedes the old first visit, the new gap is bounded by the old first-visit date. Between the first two visits it splits a legal gap, and after the old middle visit it shortens the last gap. Repeating this replacement fills the prefix. [Exhaustive check and schedule verification](../../scripts/calendars/check_balanced_obstruction.py)
 
 One more endpoint can be excluded directly. Suppose $f<3d$ and $n=3r-1$. Write $f=3d-s$ with $s$ a positive integer. Density gives $rs<d$ and
 
@@ -54,4 +54,4 @@ $$
  e\ge\frac{3d-s}{1-rs/d}=3d+\frac{(3r-1)s}{1-rs/d}.
 $$
 
-If $s\ge2$, the right-hand side is at least $3d+6r-2=3(m+n)+1$. Schedule both ordinary classes first, then visit $X$ on three consecutive days. The case $s=1$ follows from the [near-integer-ratio construction](near_harmonic_outlier.md). On the other hand, if $n\le r$, then $m+n\le d$, and every deadline except that of $X$ is at least the total number of tasks minus one. The [second-smallest-deadline theorem](second_minimum.md) applies. The remaining candidates with two ordinary deadlines and one exception must therefore satisfy $f<3d$, $r+1\le n\le3r-2$ and $n\in\{C-2,C-1\}$ simultaneously.
+If $s\ge2$, the right-hand side is at least $3d+6r-2=3(m+n)+1$. Schedule both ordinary classes first, then visit $X$ on three consecutive days. The case $s=1$ follows from the [near-integer-ratio construction](../harmonic/near_harmonic_outlier.md). On the other hand, if $n\le r$, then $m+n\le d$, and every deadline except that of $X$ is at least the total number of tasks minus one. The [second-smallest-deadline theorem](../fixed_count/second_minimum.md) applies. The remaining candidates with two ordinary deadlines and one exception must therefore satisfy $f<3d$, $r+1\le n\le3r-2$ and $n\in\{C-2,C-1\}$ simultaneously.

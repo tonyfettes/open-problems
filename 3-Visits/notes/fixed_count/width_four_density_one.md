@@ -2,7 +2,7 @@
 
 **Theorem.** For any $n$ tasks satisfying $\sum_i1/d_i=1$ and $\max_i d_i-\min_i d_i\le4$, a 3-Visits schedule exists.
 
-If $d_{\max}\le n+1$ use the [maximum-deadline theorem](upper_deadline.md). If $d_{\min}\ge n-1$ use the [minimum-deadline theorem](three_visits.md). Remaining instances must have $d_{\min}=n-2$ and $d_{\max}=n+2$ since these endpoints are already four apart. Assume this case below. In particular $n>2$.
+If $d_{\max}\le n+1$ use the [maximum-deadline theorem](upper_deadline.md). If $d_{\min}\ge n-1$ use the [minimum-deadline theorem](../density_bounds/three_visits.md). Remaining instances must have $d_{\min}=n-2$ and $d_{\max}=n+2$ since these endpoints are already four apart. Assume this case below. In particular $n>2$.
 
 ## Four possible combinations of density shares
 
@@ -54,4 +54,4 @@ Set $b=(3k+1)\bmod 2$. Use $\lfloor(3k+1)/2\rfloor,\,2k+1-b,\,b$ blocks in table
 
 For round three again remove $A$ from round two, append $C$ and swap each designated group with the preceding positive task. The preceding item is $X$ or the previous block's final $E$, so all swaps are possible. Each $S$ moves two slots left from its round-two position, each $N$ at least one left and each crossed positive task at most one right net. The dates for $A$ are $1,3,n+1$ and for $C$ they are $n+2,2n+1,3n$. Task $U$ occupies slots 4 and 3 in rounds one and two and slot 2 in round three. Task $X$ occupies slots 2 and 4 in rounds one and two and at most slot 5 in round three. The terminal $V$ also meets its deadline. This completes the constructions for all share combinations.
 
-The [checker](../scripts/check_width_four.py) independently verifies the share classification and the resulting day-by-day schedules. Running `python3 scripts/check_width_four.py` enumerates all twelve congruence classes and checks $1\le k\le100$ in the first family and $0\le k\le100$ in the second. The within-round position argument proves both constructions for all $k$.
+The [checker](../../scripts/calendars/check_width_four.py) independently verifies the share classification and the resulting day-by-day schedules. Running `python3 scripts/calendars/check_width_four.py` enumerates all twelve congruence classes and checks $1\le k\le100$ in the first family and $0\le k\le100$ in the second. The within-round position argument proves both constructions for all $k$.

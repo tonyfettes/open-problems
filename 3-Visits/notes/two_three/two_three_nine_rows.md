@@ -2,7 +2,7 @@
 
 There are $a$ tasks of deadline $d$, $b$ of deadline $f$, and a further $k$ with common deadline $e$. All parameters are positive integers. Set $M=\max(3d,2f)$ and $\Delta=|3d-2f|$.
 
-**Theorem.** If $\min(a,b)\ge200(k+\Delta+6)$ and the density is at most 1, a 3-Visits schedule exists. In particular, if $d,f$ are a bounded number of days away from an exact 2-to-3 ratio, a third group of any deadline can be accommodated when its multiplicity is small enough relative to the first two. This holds for either parity of $d$ and every residue of $f$ modulo 3. [Day-by-day construction and verification](../scripts/check_two_three_heterogeneous.py)
+**Theorem.** If $\min(a,b)\ge200(k+\Delta+6)$ and the density is at most 1, a 3-Visits schedule exists. In particular, if $d,f$ are a bounded number of days away from an exact 2-to-3 ratio, a third group of any deadline can be accommodated when its multiplicity is small enough relative to the first two. This holds for either parity of $d$ and every residue of $f$ modulo 3. [Day-by-day construction and verification](../../scripts/calendars/check_two_three_heterogeneous.py)
 
 ## Outer and inner tables and their date bounds
 
@@ -33,7 +33,7 @@ Take $L=\Delta+6$ and choose outer table one if $3d=M$, otherwise table two. Thu
 
 For the ordinary class with the smaller scaled deadline, the actual deadline falls short of its corresponding bound $pM/6$ by at most $\Delta/2$ days. The strict slack $L$ covers the difference and rounding. The coarser bounds for fewer rows or cuts also meet the deadlines because $G\le M/6$ and $M\ge3a+2b\ge1000(k+L)$. This verifies all ordinary tasks.
 
-For a very short $e\le\min(d,f)/3$, cycle the $k$ exceptional tasks three times first, then schedule the ordinary tasks with both deadlines tightened by $3k$. Density gives $k<e$, and the tightened density is at most $(1-k/e)d_0/(d_0-3k)\le1$, where $d_0=\min(d,f)$. [Two-deadline clocks](upper_deadline.md). Henceforth $e>d_0/3\ge(M-\Delta)/9>3L+3k$, so allocation 3 is always feasible.
+For a very short $e\le\min(d,f)/3$, cycle the $k$ exceptional tasks three times first, then schedule the ordinary tasks with both deadlines tightened by $3k$. Density gives $k<e$, and the tightened density is at most $(1-k/e)d_0/(d_0-3k)\le1$, where $d_0=\min(d,f)$. [Two-deadline clocks](../fixed_count/upper_deadline.md). Henceforth $e>d_0/3\ge(M-\Delta)/9>3L+3k$, so allocation 3 is always feasible.
 
 It remains to consider $D<3k$. Let $P=M/(j+1)$ and set
 $$
@@ -47,4 +47,4 @@ e-P\ge \frac{P(s+\eta)}{D-\eta}
 $$
 The last step uses $s\ge1$ and the assumed multiplicities. By the bound for the leading $s$ copies all lower-allocation tasks are timely. For higher allocation 1 or 2 the original baseline is at least $M/6$ below $P$, enough to pay $3L+3k+6$. Allocation 3 was already checked. This completes the proof.
 
-For three deadlines, suppose two classes each contribute at least a fixed $\sigma>0$ and $|3d-2f|$ is bounded. For sufficiently large $d$ the third class $e^k$ can always be scheduled. If the multiplicity condition fails, $k$ is at least a fixed positive fraction of $d$. If $e\ge3(a+b)+k$, schedule the ordinary tasks first. Otherwise $k/e$ too has a fixed positive lower bound. Since $e\ge k$, the minimum deadline grows with $d$ and the [positive-density class theorem](rare_deadline_class.md) applies. Thus the entire bounded neighborhood of the 2-to-3 ratio is excluded from the [remaining ratios for three deadlines](two_populated_periods.md).
+For three deadlines, suppose two classes each contribute at least a fixed $\sigma>0$ and $|3d-2f|$ is bounded. For sufficiently large $d$ the third class $e^k$ can always be scheduled. If the multiplicity condition fails, $k$ is at least a fixed positive fraction of $d$. If $e\ge3(a+b)+k$, schedule the ordinary tasks first. Otherwise $k/e$ too has a fixed positive lower bound. Since $e\ge k$, the minimum deadline grows with $d$ and the [positive-density class theorem](../counterexamples/rare_deadline_class.md) applies. Thus the entire bounded neighborhood of the 2-to-3 ratio is excluded from the [remaining ratios for three deadlines](../binary_bands/two_populated_periods.md).

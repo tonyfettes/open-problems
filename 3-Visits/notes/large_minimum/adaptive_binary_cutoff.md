@@ -126,7 +126,7 @@ The single-band carry construction has a similar issue: subtracting the terminal
 
 ## Reproduction and scope
 
-    python3 -B 3-Visits/scripts/check_binary_phase_certificate.py
-    python3 -B 3-Visits/scripts/check_adaptive_binary_depth.py
+    python3 -B 3-Visits/scripts/large_minimum/check_binary_phase_certificate.py
+    python3 -B 3-Visits/scripts/large_minimum/check_adaptive_binary_depth.py
 
 The second command replays 89 complete typed words using the anchored construction and checks their original coverage predicates again with actual margins. It separately checks 41 packing fixtures (including ties, collars, endpoint anchors and up to 250 movable points) and 14 successive dyadic full-word edges, including four charge changes. A synthetic proportional-growth run with deliberately enlarged chi=1/4 reaches the cap after 1323 steps. The small real-word dyadic fixtures exercise the increment and saturated cases, not a long unsaturated failure run. The larger exact-rational dyadic experiment was stopped because of runtime; no result is claimed for it. The regression is not an exhaustive profile cover, a QE implementation, or a physical integer calendar. The stopping bound follows from the preceding proof, not empirical exhaustion. Both explicit cutoff notes and their original references remain valid alternatives under their stated hypotheses.

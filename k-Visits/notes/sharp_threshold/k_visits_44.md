@@ -1,10 +1,10 @@
 # The exact threshold for k ≥ 44
 
-Let $b_k=2k-(k\bmod2)$ and let density be the sum of reciprocals of the integer deadlines, counting multiplicities. In the [finite k-Visits model](../README.md), for every $k\ge44$,
+Let $b_k=2k-(k\bmod2)$ and let density be the sum of reciprocals of the integer deadlines, counting multiplicities. In the [finite k-Visits model](../../README.md), for every $k\ge44$,
 $$
 \theta_k=\frac56+\frac1{b_k}.
 $$
-Every instance below the threshold is feasible. At equality, the unique infeasible multiset is $(3,4,4,b_k)$. This proof uses an exact finite certificate and external perpetual scheduling theorems. The existing [Agda proof](../agda/KVisits.agda) still covers $k\ge94$.
+Every instance below the threshold is feasible. At equality, the unique infeasible multiset is $(3,4,4,b_k)$. This proof uses an exact finite certificate and external perpetual scheduling theorems. The existing [Agda proof](../../agda/KVisits.agda) still covers $k\ge94$.
 
 ## Reductions by the smallest deadline
 
@@ -38,7 +38,7 @@ From the repository root, use Python 3 and the pinned upstream archive:
 
 ~~~sh
 curl -fL https://raw.githubusercontent.com/FanShuwi/finite-pinwheel-scheduling/1f9ba6a0352b227e66c3655b76b386a8d651dead/proofs-and-certificates.zip -o /tmp/k-visits-upstream.zip
-python3 -B k-Visits/scripts/verify_k_visits_44.py /tmp/k-visits-upstream.zip
+python3 -B k-Visits/scripts/sharp_threshold/verify_k_visits_44.py /tmp/k-visits-upstream.zip
 ~~~
 
 The verifier checks the upstream JSON hash and all reached records with standard-library rational arithmetic. It needs neither a schedule search nor an optimization solver.

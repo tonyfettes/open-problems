@@ -4,7 +4,7 @@
 $d_1,\ldots,d_n$ and density $\rho=\sum_i 1/d_i\le13/15$ has a feasible schedule.
 
 **Proof.** The empty instance is trivial. If the minimum deadline is at most 4,
-the [small-minimum results](small_minima.md) cover density up to 1: the opening
+the [small-minimum results](../small_minima/small_minima.md) cover density up to 1: the opening
 theorem handles minima at most 3, and the final section handles minimum 4.
 
 Otherwise every deadline is at least 5. Apply [Arisan's Theorem 1.3](https://github.com/sigact-stoc/stoc2027/releases/download/papers-1/387.pdf#page=2)

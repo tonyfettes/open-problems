@@ -1,6 +1,6 @@
 # Reserving visits on consecutive days at the end
 
-Assign each task $i$ a visit index $p_i\in\{1,2,3\}$. On each of the last $K$ consecutive days we want to place visit $p_i$ of a different task, while assigning distinct days to all their other visits as well. The construction may select from all tasks, so any group may be small or empty. The [schedule for three perturbed deadline groups](fully_perturbed_tiers.md) uses this reservation idea, with a simpler direct count when both extreme groups are large.
+Assign each task $i$ a visit index $p_i\in\{1,2,3\}$. On each of the last $K$ consecutive days we want to place visit $p_i$ of a different task, while assigning distinct days to all their other visits as well. The construction may select from all tasks, so any group may be small or empty. The [schedule for three perturbed deadline groups](../harmonic/fully_perturbed_tiers.md) uses this reservation idea, with a simpler direct count when both extreme groups are large.
 
 ## Terminal reservation lemma
 

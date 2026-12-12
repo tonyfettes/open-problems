@@ -10,7 +10,7 @@ $$
 $$
 For example, if all three ratios $1,4/3,2$ retain positive limiting density and the normalized distributions converge along the whole sequence, then all sufficiently late instances are schedulable. The ratio $s$ is the smallest limiting deadline with positive mass. A single shortest task may contribute vanishing density, so $s$ can exceed 1.
 
-We group days into blocks. Integer infeasibility forces fractional schedules to use almost all the capacity. Common day prices then imply (1). See the [time-block theorem](phase_prices.md) for the finite linear program and pricing formula.
+We group days into blocks. Integer infeasibility forces fractional schedules to use almost all the capacity. Common day prices then imply (1). See the [time-block theorem](../anchors/phase_prices.md) for the finite linear program and pricing formula.
 
 ## From integer daily schedules to block prices
 
@@ -60,17 +60,17 @@ Now take $s=\min\operatorname{supp}\mu$. Let all three coordinates coincide at a
 $$
 (I-\tau_D)\nu_D=df=(I-\tau_E)\nu_E.
 $$
-Project onto the circle modulo $E$. The right side vanishes, so the projection of $\nu_D$ is invariant under addition of $D$. The atom at zero modulo $E$ has mass at least $1/(3s)$. If $D/E$ were irrational, its orbit would yield infinitely many equal-mass atoms, contradicting total mass $1/D$. If the orbit has length $v$, then $vD\le3s$, and $vD$ is the least positive common multiple of $D,E$. First take $D=s$ and then compare the remaining support values as in the last step of the [finite price argument](phase_prices.md) to obtain (1).
+Project onto the circle modulo $E$. The right side vanishes, so the projection of $\nu_D$ is invariant under addition of $D$. The atom at zero modulo $E$ has mass at least $1/(3s)$. If $D/E$ were irrational, its orbit would yield infinitely many equal-mass atoms, contradicting total mass $1/D$. If the orbit has length $v$, then $vD\le3s$, and $vD$ is the least positive common multiple of $D,E$. First take $D=s$ and then compare the remaining support values as in the last step of the [finite price argument](../anchors/phase_prices.md) to obtain (1).
 
 ## When the integer deadlines have exactly these ratios
 
-With at most two deadlines, apply the [two-deadline virtual-clock construction](upper_deadline.md). If all three occur, write them as $2g,3g,6g$ with multiplicities $A,B,C$. The density condition is $3A+2B+C\le6g$. Add dummy tasks of the longest deadline to obtain equality. The residue classes modulo $g$ partition the calendar into $g$ subcalendars with deadlines $2,3,6$. Each can hold two deadline-2 tasks or three deadline-3 tasks. If $\lceil A/2\rceil+\lceil B/3\rceil\le g$, assign separate subcalendars to these two classes and fill each with longest-deadline tasks on a six-day cycle. Otherwise write $A=2u+r, B=3v+t$. Capacity gives $r=t=1, u+v=g-1,C=1$. In the remaining subcalendar, use `AABACBCBC` for deadlines $(2,3,6)$. Discard dummy tasks and compact. Thus exact deadlines in (1) are schedulable. The limit theorem also allows scale-dependent perturbations near these ratios and a vanishing minority of tasks away from them.
+With at most two deadlines, apply the [two-deadline virtual-clock construction](../fixed_count/upper_deadline.md). If all three occur, write them as $2g,3g,6g$ with multiplicities $A,B,C$. The density condition is $3A+2B+C\le6g$. Add dummy tasks of the longest deadline to obtain equality. The residue classes modulo $g$ partition the calendar into $g$ subcalendars with deadlines $2,3,6$. Each can hold two deadline-2 tasks or three deadline-3 tasks. If $\lceil A/2\rceil+\lceil B/3\rceil\le g$, assign separate subcalendars to these two classes and fill each with longest-deadline tasks on a six-day cycle. Otherwise write $A=2u+r, B=3v+t$. Capacity gives $r=t=1, u+v=g-1,C=1$. In the remaining subcalendar, use `AABACBCBC` for deadlines $(2,3,6)$. Discard dummy tasks and compact. Thus exact deadlines in (1) are schedulable. The limit theorem also allows scale-dependent perturbations near these ratios and a vanishing minority of tasks away from them.
 
 ## Density 1 is finitely decidable under a multiplicity bound
 
 If each integer deadline occurs at most $M$ times, the density in any normalized interval $[x,x+\delta]$ is at most $M(\delta+1/a)$. The limit as $a\to\infty$ is therefore atomless, contradicting (1). For bounded deadline ratios and fixed $M$, all instances with sufficiently large minimum deadline are schedulable.
 
-This cutoff is computable, although the direct algorithm is large. Choose a counterexample with the fewest tasks among those of multiplicity at most $M$. The [span theorem](minimal_counterexample.md) still applies, since removing a prefix and subtracting the same integer from all suffix deadlines preserve the multiplicity bound. It suffices to consider $d_n<42a$.
+This cutoff is computable, although the direct algorithm is large. Choose a counterexample with the fewest tasks among those of multiplicity at most $M$. The [span theorem](../counterexamples/minimal_counterexample.md) still applies, since removing a prefix and subtracting the same integer from all suffix deadlines preserve the multiplicity bound. It suffices to consider $d_n<42a$.
 
 Starting at integer $Q=2$ and increasing it, consider all block quantity vectors $b_j$ for $Q-1\le j\le84Q$ that satisfy
 $$

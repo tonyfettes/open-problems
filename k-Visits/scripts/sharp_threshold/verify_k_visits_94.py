@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact checks for the k >= 94 extension in notes/k_visits_94.md."""
+"""Exact checks for the k >= 94 extension in notes/sharp_threshold/k_visits_94.md."""
 
 from fractions import Fraction as Q
 from math import ceil

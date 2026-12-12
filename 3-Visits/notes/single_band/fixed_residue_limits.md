@@ -2,7 +2,7 @@
 
 Fix an integer $g\ge1$. Take $12g-3$ short tasks of deadline $12g$, four long tasks of deadline $21g$, and one task $X$ of positive integer deadline $e$. The density is at most one exactly when $e\ge\lceil84g/5\rceil$.
 
-**Theorem.** If every short task visits on days $c,c+12g,c+24g$ for its own column $1\le c\le12g$, a schedule exists exactly when $e\ge18g$. If one short task can choose its three days freely, there is a schedule for every $e\ge16g$. In particular, for $g=5h$ and $e=84h$ the density is exactly one and at least one short task must change columns. In the notation of the [balanced-calendar criterion](balanced_short_obstruction.md), $r=3$, $C=6$ and $n=C-2=4$.
+**Theorem.** If every short task visits on days $c,c+12g,c+24g$ for its own column $1\le c\le12g$, a schedule exists exactly when $e\ge18g$. If one short task can choose its three days freely, there is a schedule for every $e\ge16g$. In particular, for $g=5h$ and $e=84h$ the density is exactly one and at least one short task must change columns. In the notation of the [balanced-calendar criterion](../binary_bands/balanced_short_obstruction.md), $r=3$, $C=6$ and $n=C-2=4$.
 
 ## Two schedules
 
@@ -23,7 +23,7 @@ Divide dates by $g$ and write the three free columns as $0<u\le v\le w\le12$. Th
 
 These tests involve only comparisons of dates or date differences with integers. Keep the integer parts of $u,v,w$. Replace the distinct positive fractional parts in increasing order by $1/4,2/4,3/4$, using only as many as necessary. Exact integers keep fractional part zero. The integer parts and the relative order of the fractional parts determine every one of the strict and weak comparisons above, including those after translating a date by $12$ or $24$. Hence all comparisons are preserved. The search may even allow equal coordinates, treating coincident indices as separate slots.
 
-After multiplying by four, enumerate the nondecreasing triples of integers from $1$ through $48$ whose positive residues modulo four form an initial segment of $1,2,3$. These are 7,928 triples. At each triple enumerate all subsets of one to three indices of the nine early slots. Keep those satisfying the long-label tests in one list and the $X$ tests in another. Starting with the empty set, take a disjoint union with a long-label subset four times in succession. No resulting subset has its complement in the $X$ list for any triple. This finite calculation rules out fixed columns for all $g$ simultaneously. The replay checks both constructions above for $1\le g\le100$. [Exhaustive check and schedule replay](../scripts/check_fixed_residue_limits.py)
+After multiplying by four, enumerate the nondecreasing triples of integers from $1$ through $48$ whose positive residues modulo four form an initial segment of $1,2,3$. These are 7,928 triples. At each triple enumerate all subsets of one to three indices of the nine early slots. Keep those satisfying the long-label tests in one list and the $X$ tests in another. Starting with the empty set, take a disjoint union with a long-label subset four times in succession. No resulting subset has its complement in the $X$ list for any triple. This finite calculation rules out fixed columns for all $g$ simultaneously. The replay checks both constructions above for $1\le g\le100$. [Exhaustive check and schedule replay](../../scripts/calendars/check_fixed_residue_limits.py)
 
 ## The other critical multiplicity
 
@@ -37,7 +37,7 @@ $$
 $$
 Here $B$ visits its fixed column modulo $16g$.
 
-For the sharp fixed-column result, the whole calendar has length $3L$. The short tasks have all retired by day $48g<3L$. As in the earlier exchange, every unused date before $3L$ can be filled by moving a later non-short visit, with the fixed columns preserved. Let $S(j)$ count the nine special visits of the two short tasks and $X$ in $(j,j+L]$. The complementary long dates have window counts $L-S(j)$. By the [single-class window characterization](class_dates.md), these dates support all $L-3$ long labels exactly when
+For the sharp fixed-column result, the whole calendar has length $3L$. The short tasks have all retired by day $48g<3L$. As in the earlier exchange, every unused date before $3L$ can be filled by moving a later non-short visit, with the fixed columns preserved. Let $S(j)$ count the nine special visits of the two short tasks and $X$ in $(j,j+L]$. The complementary long dates have window counts $L-S(j)$. By the [single-class window characterization](../anchors/class_dates.md), these dates support all $L-3$ long labels exactly when
 $$
  S(0)+2S(j)\le9,\qquad S(0)+S(j)+S(L+i)\le9
  \qquad(0\le i\le j\le L).
@@ -58,4 +58,4 @@ There is a finite quantifier-free linear-real-arithmetic check for these five re
 $$
  K=\{0,18\}\cup\{t,t-18,t-36:t\in T\}.
 $$
-Both $S(j)$ and $S(18+j)$ are constant between consecutive cuts and take their right-hand value at a cut. Rounding $i,j$ down to the nearest cuts in $[0,18]$ preserves their order and both window counts. For each candidate $j\in K$ in this range impose the first window inequality, and for every ordered pair of candidates impose the second. Expand each window count as a sum of nine indicators of linear inequalities. The resulting formula at $e/g=24$ is unsatisfiable over the reals. The same encoding at bound 25 is satisfiable. The checker generates both formulas for Z3 and verifies the two explicit repairs above. [Normalized window test and replay](../scripts/check_fixed_residue_windows.py)
+Both $S(j)$ and $S(18+j)$ are constant between consecutive cuts and take their right-hand value at a cut. Rounding $i,j$ down to the nearest cuts in $[0,18]$ preserves their order and both window counts. For each candidate $j\in K$ in this range impose the first window inequality, and for every ordered pair of candidates impose the second. Expand each window count as a sum of nine indicators of linear inequalities. The resulting formula at $e/g=24$ is unsatisfiable over the reals. The same encoding at bound 25 is satisfiable. The checker generates both formulas for Z3 and verifies the two explicit repairs above. [Normalized window test and replay](../../scripts/calendars/check_fixed_residue_windows.py)

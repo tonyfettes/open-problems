@@ -10,7 +10,7 @@ The integer $T$ is the stopping depth of the populated-binary coverage test spec
 
 ## Concentration and the two possible populations
 
-Apply the [restricted minimization and quantitative band reduction](quantitative_band_entry.md) with cutoff $a_{\rm in}$. Write $a\ge a_{\rm in}$ for the minimum of the resulting representative. The search for the representative is finite given the input task count. The prefix estimates and concentration give $n<6.37a$ and $d_{\max}<19.11a$. In particular the required span for the original sampling theorem is available even when minimality was restricted to deadlines at least $a_{\rm in}$.
+Apply the [restricted minimization and quantitative band reduction](../quantitative/quantitative_band_entry.md) with cutoff $a_{\rm in}$. Write $a\ge a_{\rm in}$ for the minimum of the resulting representative. The search for the representative is finite given the input task count. The prefix estimates and concentration give $n<6.37a$ and $d_{\max}<19.11a$. In particular the required span for the original sampling theorem is available even when minimality was restricted to deadlines at least $a_{\rm in}$.
 
 Use $z=10^{-800}$. The explicit concentration estimate gives original band width plus exceptional count plus one at most $za$ whenever $a\ge10^{3252}$, by (2) of the cited reduction. Dispatch the three-center case $2g,3g,6g$ by its outer counts. If this leaves the pair $2g,3g$, its nine-row schedule applies once both populations reach $10^7$ times the new width plus count plus one. Otherwise at most $3\cdot10^{10}za$ labels remain outside a single designated band. A binary pair with one population at most $10^{-50}a$ likewise leaves a single designated band. In these cases the cited reduction verifies the hypotheses of the original one-band sample iteration, which gives the asserted output with minimum at least $0.99a$.
 
@@ -40,7 +40,7 @@ Denote the final center by $g'$. Then $.99g\le g'\le g$. Assign every label stri
 
 ## An absolute bound on the third population
 
-Use the [three-band calendar with two populated binary groups](quantitative_populated_thirds.md) at scale $g'$ with
+Use the [three-band calendar with two populated binary groups](../quantitative/quantitative_populated_thirds.md) at scale $g'$ with
 $$
  c=1/50,\quad \beta=5\cdot10^{-54},\quad
  d=\min(1/4,\beta/5,c)=10^{-54},\quad u=(d/10^{12})^{10}=10^{-660}.
@@ -59,7 +59,7 @@ $$
 $$
 The integer $W=\lceil3w'+9l+12\rceil$ bounds both native offsets after subtracting $3l$ days. The size in (1) already exceeds $10^{3252}$, hence $9l+13\le\theta g'$, $h>.98g'$, and $W/h<5\theta<d^4/10^{18}$. Both $m,\lfloor b/2\rfloor$ exceed $dh$ by the surviving population bounds.
 
-Apply the [additive shortening and finite cap lemma](quantitative_populated_sources.md#a-bounded-arbitrary-list-gives-a-finite-cap). If either true type has at least $20k_*$ tasks at least $40k_*$ days above its native count center, for $k_*=\lceil10^8(3l+1)/d^2\rceil$, the native instance tolerates shortening all deadlines by $3l$, and the prefix of exceptional triples finishes a schedule. In failure take $L_0=100k_*+2l+4<10^{1920}$. Give each exceptional label either native type, retaining the original native types, and write $t_i\in\{1,2\}$ for the assignments and $g_*=\sum_i1/t_i$. This changes the binary short-period center by at most $l+1$. In particular $.98g'<g_*<1.02g'$, $g_*>a/4$, and $1/50\le d_i/g_*\le100$ for all tasks. The cap lemma and the reciprocal tangent give
+Apply the [additive shortening and finite cap lemma](../quantitative/quantitative_populated_sources.md#a-bounded-arbitrary-list-gives-a-finite-cap). If either true type has at least $20k_*$ tasks at least $40k_*$ days above its native count center, for $k_*=\lceil10^8(3l+1)/d^2\rceil$, the native instance tolerates shortening all deadlines by $3l$, and the prefix of exceptional triples finishes a schedule. In failure take $L_0=100k_*+2l+4<10^{1920}$. Give each exceptional label either native type, retaining the original native types, and write $t_i\in\{1,2\}$ for the assignments and $g_*=\sum_i1/t_i$. This changes the binary short-period center by at most $l+1$. In particular $.98g'<g_*<1.02g'$, $g_*>a/4$, and $1/50\le d_i/g_*\le100$ for all tasks. The cap lemma and the reciprocal tangent give
 $$
  \#\{i:d_i>t_i g_*+C\}\le C,\qquad \sum_i|d_i/g_*-t_i|\le C,
                     \qquad C=10^{1930}.                               \tag{2}

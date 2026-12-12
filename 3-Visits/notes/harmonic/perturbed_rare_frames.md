@@ -4,9 +4,9 @@
 $$
 (d,f)=(2g,3g-w)\quad\text{or}\quad(d,f)=(2g-w,3g).
 $$
-The multiplicities of deadlines $d,f,e$ are $a,b,k$ respectively, with arbitrary positive integer $e$. Total density at most 1 guarantees a three-visit schedule. In particular this covers all scales and all $e$ when $w=k=1$ and both ordinary groups have at least 160 tasks. [Scheduling program and day-by-day checks](../scripts/check_perturbed_rare_frames.py)
+The multiplicities of deadlines $d,f,e$ are $a,b,k$ respectively, with arbitrary positive integer $e$. Total density at most 1 guarantees a three-visit schedule. In particular this covers all scales and all $e$ when $w=k=1$ and both ordinary groups have at least 160 tasks. [Scheduling program and day-by-day checks](../../scripts/calendars/check_perturbed_rare_frames.py)
 
-We place the [four small schedules for exact $2g,3g$](sparse_exact_two_three.md) in ordinary columns, then use the [five-column schedules](two_three_frame.md) to advance the start of the ordinary columns across rows so that each affected ordinary task saves at least $w$ days.
+We place the [four small schedules for exact $2g,3g$](../two_three/sparse_exact_two_three.md) in ordinary columns, then use the [five-column schedules](../two_three/two_three_frame.md) to advance the start of the ordinary columns across rows so that each affected ordinary task saves at least $w$ days.
 
 ## Properties of the original five-column schedules over nine rows
 
@@ -28,7 +28,7 @@ $$
 $$
 Hence $D>0$ and $e\ge k$. The five-column schedules satisfy $3a_0+2b_0=30$, so after removing the retained columns of width $5w$, the integer slack in the ordinary columns is still $D$.
 
-First suppose $D<3k$. Set $j=\lfloor D/k\rfloor\in\{0,1,2\}$ and $s=(j+1)k-D$. At the front of the insertion use the [construction with four small schedules](sparse_exact_two_three.md), first taking $s$ copies with usage $j$ and then $k-s$ copies with usage $j+1$. Set $P=6g/(j+1)$. The first $s$ third-class tasks appear by $P+s+3w$, since their first visits stay in the first $s$ inserted columns of row $P/g+1$ and the cuts delay them by at most $3w$. By $P\ge2g>D$,
+First suppose $D<3k$. Set $j=\lfloor D/k\rfloor\in\{0,1,2\}$ and $s=(j+1)k-D$. At the front of the insertion use the [construction with four small schedules](../two_three/sparse_exact_two_three.md), first taking $s$ copies with usage $j$ and then $k-s$ copies with usage $j+1$. Set $P=6g/(j+1)$. The first $s$ third-class tasks appear by $P+s+3w$, since their first visits stay in the first $s$ inserted columns of row $P/g+1$ and the cuts delay them by at most $3w$. By $P\ge2g>D$,
 $$
 e-P\ge\frac{P(s+\delta)}{D-\delta}\ge s+\frac{2g\delta}{3k}.
 $$

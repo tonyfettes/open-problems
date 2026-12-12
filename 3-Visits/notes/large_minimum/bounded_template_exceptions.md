@@ -37,7 +37,7 @@ For the first assertion, suppose each of the three candidates has at least $s_0$
 
 For the second assertion suppose there are $s_0$ separated witnesses for $\{2/3,1,2\}$. Take $n=s_0$ witnesses, $n$ genuine main labels and $n$ secondary anchors within $w$ of $\lambda g$. These three groups are disjoint because $u<\epsilon$. Now $Q=3n$. In both constructions at least $m-n\ge3n$ genuine main labels remain for early retirements.
 
-Write $p=\sum_{i\in X}1/d_i$ for the density of the selected reservation set $X$. Apply the [explicit price saving and grid conversion](fixed_minimum_decision.md#an-explicit-saving-for-separated-sparse-exceptions) with $q=n$, $B_0=B$, and $\delta=1/3$. Indeed
+Write $p=\sum_{i\in X}1/d_i$ for the density of the selected reservation set $X$. Apply the [explicit price saving and grid conversion](../small_minima/fixed_minimum_decision.md#an-explicit-saving-for-separated-sparse-exceptions) with $q=n$, $B_0=B$, and $\delta=1/3$. Indeed
 $$
  \frac{B(w+D+1)+6Q+1}{g}
  \le (B+18)u+\frac{B(D+1)+1}{g}\le T/2,
@@ -45,7 +45,7 @@ $$
 $$
 The anchor error is at most $\eta$ on the grid and the witnesses remain at distance at least $\epsilon/2$ after grid conversion. For $\lambda=2/3$ the same price proof applies with its anchor at one as the reference. If every selected group had a member of deficit at most $\tau$, all their harmonic labels would lie in one template $\{1,2\}$ or $\{1,3/2,3\}$. The normalized label ratio of the second anchor would differ from $2/3$ by at most $4\eta+2400\tau<1/6$. The possible ratios have separation at least $1/6$, so its ratio must be $2/3$. It comes from the pair $1,3/2$ of the latter template. Relative to the main anchor the complete template is $\{2/3,1,2\}$, contradicting its separated witness as in the price proof. The case $\lambda=2$ uses the pair $3/2,3$ or the binary template. The price saving is thus valid in both cases.
 
-With $P=\lceil g+w\rceil$ the integral reservations leave the first $3Q$ dates vacant. Write $I$ for the number reserved in the first $P$ days and $J$ for the greatest number in any $P$ consecutive days. The [real-day embedding](off_resonance_outliers.md#choosing-and-rounding-the-reservations) gives
+With $P=\lceil g+w\rceil$ the integral reservations leave the first $3Q$ dates vacant. Write $I$ for the number reserved in the first $P$ days and $J$ for the greatest number in any $P$ consecutive days. The [real-day embedding](../binary_bands/off_resonance_outliers.md#choosing-and-rounding-the-reservations) gives
 $$
  0\le I\le J\le3Q\le9n,\qquad
  (I+2J)/3\le gp-\kappa n/2.                         \tag{1}

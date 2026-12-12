@@ -2,9 +2,9 @@
 
 **Theorem.** Given $n$ tasks each requiring three visits, if $\sum_i1/d_i\le1$ and $\max d_i-\min d_i\le4$ then they are feasible.
 
-If the minimum deadline is at least $n-1$ use the [minimum-deadline theorem](three_visits.md). If the maximum is at most $n+1$ use the [maximum-deadline theorem](upper_deadline.md). Otherwise the endpoints are exactly $n-2$ and $n+2$. If these are the only deadlines, the two-deadline virtual clocks give a schedule. Write the offsets as $s_i=d_i-n$ and the multiplicities of the five classes $-2,-1,0,+1,+2$ as $a,b,z,c,d$, with $a,d\ge1$.
+If the minimum deadline is at least $n-1$ use the [minimum-deadline theorem](../density_bounds/three_visits.md). If the maximum is at most $n+1$ use the [maximum-deadline theorem](upper_deadline.md). Otherwise the endpoints are exactly $n-2$ and $n+2$. If these are the only deadlines, the two-deadline virtual clocks give a schedule. Write the offsets as $s_i=d_i-n$ and the multiplicities of the five classes $-2,-1,0,+1,+2$ as $a,b,z,c,d$, with $a,d\ge1$.
 
-We give a day-by-day construction. For $n\ge25$ we prove directly that density supplies the tasks needed. For $n\le24$ we enumerate all 35,074 multiplicity vectors with both endpoints present and density at most 1, and independently check the first visit, both return gaps and the count for each task in every schedule. Enumeration uses the least common multiple of the five deadlines as common denominator. [Finite boundary checks and constructor](../scripts/check_width_four_all.py)
+We give a day-by-day construction. For $n\ge25$ we prove directly that density supplies the tasks needed. For $n\le24$ we enumerate all 35,074 multiplicity vectors with both endpoints present and density at most 1, and independently check the first visit, both return gaps and the count for each task in every schedule. Enumeration uses the least common multiple of the five deadlines as common denominator. [Finite boundary checks and constructor](../../scripts/calendars/check_width_four_all.py)
 
 ## Positive offsets available from the density bound
 
@@ -76,4 +76,4 @@ Absorb one pair into the prefix. Let $G,F$ be two $-2$ tasks, $E,D$ two $+2$ tas
 
 Middle tasks shift by their offsets from round one to two and all move two places earlier from round two to three. Task $G$ retires with visits on days $1,3,4$. The dates of $F$ are $5,n+3,n+5$ and the dates of $E$ are $2,n+4,2n+3$. Task $C$ starts on $n+1$ and $D$ starts on $n+2$. Each occupies the same column in round two and early in round three, and their third visits occupy the last two days. Both terminal tasks meet their deadlines. This settles the final case.
 
-The [general construction and day-by-day checker](../scripts/check_width_four_all.py) implements the proof. An independent [arithmetic classification at density exactly one](width_four_density_one.md) uses deadline shares to give a short endpoint classification and explicit constructions for its two parameter families.
+The [general construction and day-by-day checker](../../scripts/calendars/check_width_four_all.py) implements the proof. An independent [arithmetic classification at density exactly one](width_four_density_one.md) uses deadline shares to give a short endpoint classification and explicit constructions for its two parameter families.

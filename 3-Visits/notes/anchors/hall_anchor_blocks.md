@@ -31,7 +31,7 @@ These intervals are within the physical date range. In particular 12s≤x≤18s 
 
 ## Replay and scope
 
-The interval replay checked 1,530 supported assignments across eleven scales through s=1,000, covering the feasible permutations and sampled wrapping splits. A separate exhaustive exact matching replay checks all block orders and all possible anchor choices for s=1 through 4. As a comparison, an exhaustive search allowing four linear runs regardless of their first and last groups found minimum D=1,2,3 for s=1,2,3. That bounded observation makes no claim about four runs for general s. A ten-run order suffices for supported D=0 at every scale by lifting the existing interior unordered base schedule. [Hall-window replay](../scripts/check_circular_deadline_block_obstruction.js) · [Exhaustive circular-block replay](../scripts/check_circular_deadline_block_obstruction_small.js)
+The interval replay checked 1,530 supported assignments across eleven scales through s=1,000, covering the feasible permutations and sampled wrapping splits. A separate exhaustive exact matching replay checks all block orders and all possible anchor choices for s=1 through 4. As a comparison, an exhaustive search allowing four linear runs regardless of their first and last groups found minimum D=1,2,3 for s=1,2,3. That bounded observation makes no claim about four runs for general s. A ten-run order suffices for supported D=0 at every scale by lifting the existing interior unordered base schedule. [Hall-window replay](../../scripts/anchors/check_circular_deadline_block_obstruction.js) · [Exhaustive circular-block replay](../../scripts/anchors/check_circular_deadline_block_obstruction_small.js)
 
 ## Extension: the shortest class alone must be split
 

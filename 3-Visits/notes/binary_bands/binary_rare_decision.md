@@ -6,7 +6,7 @@ For bounded $g$ the multiplicities $a,b$ are bounded, and only the least density
 
 ## A bounded number of exceptional tasks in the first three rows
 
-Fix $R$ and put $C=1+|R|+|s|+k,\ K=20C,\ J=3(K+k)$. If $a$ or $b$ is below $100C$, only one class has unbounded multiplicity. Guess dates for the bounded number of other labels and test the remaining dates with the [common-deadline window criterion](quota_rounding.md). This gives a Presburger schedulability formula in $a,b,g,e$. Assume henceforth $a,b\ge100C$.
+Fix $R$ and put $C=1+|R|+|s|+k,\ K=20C,\ J=3(K+k)$. If $a$ or $b$ is below $100C$, only one class has unbounded multiplicity. Guess dates for the bounded number of other labels and test the remaining dates with the [common-deadline window criterion](../anchors/quota_rounding.md). This gives a Presburger schedulability formula in $a,b,g,e$. Assume henceforth $a,b\ge100C$.
 
 Compress a schedule and lay out its first $3g$ days as three rows of $g$ cells. There are enough visits since $a+b+k-g=(b-R)/2+k>0$. By the end of day $2g$ each short task has received at least two visits, and at most $\max(0,s)$ long tasks have yet to start. Relative to a baseline of two visits per short task and one per long task, the total excess is at most $|R|+\max(0,s)$. Mark every ordinary task below or above baseline. Their count satisfies $P\le2C$. Every remaining short task occurs once in each row. Indeed, a second visit in row one would force the third by day $2g$, already marked. Every remaining long task occurs exactly once in the first two rows together.
 
@@ -18,7 +18,7 @@ The right-hand side lists only visits in the first three rows. Each ordinary $E$
 
 ## A finite-state scan of the first three rows
 
-For all marked tasks and the $k$ exceptions, guess the row of each visit or designate it as after row three. Read three rows simultaneously by column, assigning each cell one ordinary pattern or a specified mark. The [counting image of the regular language](fixed_width.md) records pattern totals, column count $g$ and exact columns of marks within rows. Order and deadline constraints on marked visits, and distinctness of marked tail dates, are linear in these counts and date variables.
+For all marked tasks and the $k$ exceptions, guess the row of each visit or designate it as after row three. Read three rows simultaneously by column, assigning each cell one ordinary pattern or a specified mark. The [counting image of the regular language](../fixed_count/fixed_width.md) records pattern totals, column count $g$ and exact columns of marks within rows. Order and deadline constraints on marked visits, and distinctness of marked tail dates, are linear in these counts and date variables.
 
 For a row prefix write $A_i(t),E_i(t)$ for the corresponding counts in row $i$ through column $t$. Match ordinary tasks by rank. Short tasks follow the same order in all three rows, requiring $A_2(t)-A_1(t),A_3(t)-A_2(t)\ge0$. Early long tasks can increase their columns by at most $s$ from row one to row three, requiring $E_1(t)\le E_3(t+s)$. Extend counts by endpoint values outside the row and require corresponding totals to agree at the end. For $s<0$ forbid entries in the last $-s$ columns of the target row of type $E$ to cover the maximum source column $g$. Testing the equality at $t=g$ also ensures this. Tasks of type $Y$ must start by $f$, so when $s<0$ forbid the last $-s$ cells of row two to $Y$. These conditions are necessary and sufficient because compatible next-visit upper bounds are monotone in the preceding date.
 

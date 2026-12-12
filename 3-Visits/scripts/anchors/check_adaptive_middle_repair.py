@@ -2,7 +2,7 @@
 """Finite diagnostic for middle-anchor repair; not an unrestricted proof.
 
 Run from the repository root:
-    python3 -B 3-Visits/scripts/check_adaptive_middle_repair.py 8
+    python3 -B 3-Visits/scripts/anchors/check_adaptive_middle_repair.py 8
 
 For each eligible deletion try one deterministic tightened schedule.
 The repair exhausts all legal root triples and, if necessary, all single

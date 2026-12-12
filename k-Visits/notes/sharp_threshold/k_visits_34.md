@@ -6,7 +6,7 @@ $$
 $$
 Every instance below this threshold has a finite schedule. At equality the only infeasible multiset, up to reordering, is $(3,4,4,b_k)$.
 
-This note covers $34\le k\le43$; the [previous computer-assisted proof](k_visits_44.md) covers $k\ge44$. The [Agda theorem](../agda/KVisits.agda) is unchanged and covers $k\ge94$.
+This note covers $34\le k\le43$; the [previous computer-assisted proof](k_visits_44.md) covers $k\ge44$. The [Agda theorem](../../agda/KVisits.agda) is unchanged and covers $k\ge94$.
 
 ## Classification up to $173/204$
 
@@ -37,7 +37,7 @@ From the repository root, with Node.js 18+ and unzip:
 ~~~sh
 curl -fL https://raw.githubusercontent.com/FanShuwi/finite-pinwheel-scheduling/1f9ba6a0352b227e66c3655b76b386a8d651dead/proofs-and-certificates.zip -o /tmp/k-visits-upstream.zip
 unzip -p /tmp/k-visits-upstream.zip large-quotas/two-visits/stability/min3-certificate.json > /tmp/k-visits-min3.json
-node k-Visits/scripts/verify_k_visits_34.mjs /tmp/k-visits-min3.json
+node k-Visits/scripts/sharp_threshold/verify_k_visits_34.mjs /tmp/k-visits-min3.json
 ~~~
 
 The checker authenticates the input JSON by its pinned SHA-256 and reuses records from [FanShuwi's archive](https://github.com/FanShuwi/finite-pinwheel-scheduling/blob/1f9ba6a0352b227e66c3655b76b386a8d651dead/proofs-and-certificates.zip) and the earlier $k\ge44$ certificate. It checks their validity at the new density rather than trusting the old ranges. The new supplement references reused records without copying the upstream archive. No schedule search, MILP solver or Agda replay is needed for this computation.

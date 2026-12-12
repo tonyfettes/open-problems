@@ -154,7 +154,7 @@ $$
 
 When the deadlines are distinct, this condition is also sufficient. For each task with $s_i\le2n$ reserve day $s_i$. Match these tasks in increasing deadline order to the remaining dates from earliest to latest. If $2s_i\le2n$, there are $2s_i-H(2s_i)\ge H(s_i)=i$ unreserved days by day $2s_i$, so the $i$-th unreserved day is no later than $2s_i$. If $2s_i>2n$, all unreserved days already lie within that bound. For tasks with deadline greater than $2n$, pair the remaining dates arbitrarily. The paper also gives a linear-time decision procedure and construction for distinct deadlines. [SODA 2026, Section 4.3](https://arxiv.org/pdf/2507.11681#page=12)
 
-**Corollary.** The condition holds automatically when $\rho\le1$ because each task contributes at most $u/s_i$ to the left-hand side. In a general instance with multiplicities, we may also select one task from each class and apply this result. Combined with the flow guarantee of $n-q+1$, at least $\max(q,n-q+1)$ complete tasks can be scheduled. [Flow deficit bound](flow_rounding.md#2-rounding-all-class-prefixes-with-one-unit-capacity-flow)
+**Corollary.** The condition holds automatically when $\rho\le1$ because each task contributes at most $u/s_i$ to the left-hand side. In a general instance with multiplicities, we may also select one task from each class and apply this result. Combined with the flow guarantee of $n-q+1$, at least $\max(q,n-q+1)$ complete tasks can be scheduled. [Flow deficit bound](../rounding/flow_rounding.md#2-rounding-all-class-prefixes-with-one-unit-capacity-flow)
 
 **Theorem.** Among instances with distinct deadlines, the exact density threshold guaranteeing schedulability is $\log 4$ (natural logarithm).
 

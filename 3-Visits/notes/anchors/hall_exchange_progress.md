@@ -1,6 +1,6 @@
 # Canonical Hall obstructions and middle-anchor augmenting chains
 
-Research note for `3-Visits/notes/adaptive_middle_repair.md`. The interval
+Research note for `3-Visits/notes/anchors/adaptive_middle_repair.md`. The interval
 identities, uncrossing, and single-window expansion lemma below are proved.
 The anchor-chain conjecture is not proved; the exhaustive check covers at
 most four tasks.
@@ -207,7 +207,7 @@ Total states: 583022. The checker cross-checks matching deficiency against
 the interval DP for every state at n<=3 and includes the explicit examples
 above as regressions. Reproduce with:
 
-    python3 3-Visits/scripts/hall_exchange_check.py 4
+    python3 3-Visits/scripts/anchors/hall_exchange_check.py 4
 
 This is exhaustive for the stated task counts only; it is not an
 asymptotic proof. A separate exploratory sample for n=5..8 found escape

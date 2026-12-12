@@ -51,8 +51,8 @@ Substitute each of these six linear changes of variables into the expression abo
 | $3X\le Z\le4X$ | 72 | 20 | 72 |
 | $4X\le Z$ | 24 | 20 | 72 |
 
-Thus $K\ge72B^3>0$ in every row. This finite certificate is independent of the number of tasks and requires only integer polynomial expansion to verify. [SymPy verification script](../scripts/check_multiplicity_three.py)
+Thus $K\ge72B^3>0$ in every row. This finite certificate is independent of the number of tasks and requires only integer polynomial expansion to verify. [SymPy verification script](../../scripts/check_multiplicity_three.py)
 
 ## The same construction can fail at multiplicity four
 
-Take four copies of each of the deadlines $16,20,21,22,23$, with density $105857/106260<1$. The canonical reserved days are $4,\ldots,23$. The fourth task receives the ordered pair $(7,24)$, with gap $17>16$. Simply swapping the reserved days assigned to tasks 4 and 5 gives them $(8,24)$ and $(7,25)$ respectively, while all other ordered pairs remain valid. Thus three is the largest multiplicity that guarantees ordered canonical matching succeeds at density at most 1. Allowing reserved days to be reassigned gives schedules for arbitrary multiplicities. [General density theorem](../density_one.md)
+Take four copies of each of the deadlines $16,20,21,22,23$, with density $105857/106260<1$. The canonical reserved days are $4,\ldots,23$. The fourth task receives the ordered pair $(7,24)$, with gap $17>16$. Simply swapping the reserved days assigned to tasks 4 and 5 gives them $(8,24)$ and $(7,25)$ respectively, while all other ordered pairs remain valid. Thus three is the largest multiplicity that guarantees ordered canonical matching succeeds at density at most 1. Allowing reserved days to be reassigned gives schedules for arbitrary multiplicities. [General density theorem](../../density_one.md)

@@ -4,7 +4,7 @@
 $$
 \frac a{2g}+\frac b{3g}+\frac{k}{e}\le1,
 $$
-then a three-visit schedule exists. This holds for all $g,e,k$, even when the third deadline is shorter than both common deadlines. For $k=1$ there is also a [construction without lower bounds on ordinary multiplicities](two_three_one_rare.md). [Full program and day-by-day checks](../scripts/check_sparse_exact_two_three.py)
+then a three-visit schedule exists. This holds for all $g,e,k$, even when the third deadline is shorter than both common deadlines. For $k=1$ there is also a [construction without lower bounds on ordinary multiplicities](two_three_one_rare.md). [Full program and day-by-day checks](../../scripts/calendars/check_sparse_exact_two_three.py)
 
 ## Four column blocks with different slack costs
 

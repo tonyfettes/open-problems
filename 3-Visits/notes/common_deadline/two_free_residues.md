@@ -8,7 +8,7 @@ all short tasks can keep one residue modulo $d$ for all three visits.
 It suffices to consider $d\ge3$ since at $d=2$ no short tasks are
 present and the two-period construction applies. For $n\le2$, all tasks
 except possibly $X$ have deadline at least the number of tasks minus
-one, so the [second-minimum theorem](second_minimum.md) applies. Below
+one, so the [second-minimum theorem](../fixed_count/second_minimum.md) applies. Below
 take $n\ge3$. Density gives
 $$
                          n/f+1/e\le2/d .
@@ -86,7 +86,7 @@ The first $X$ date is $3d+6$.
 
 ## Long deadlines of at least three short periods
 
-For $f\ge3d$, use the [balanced calendar](separated_period_outlier.md)
+For $f\ge3d$, use the [balanced calendar](../harmonic/separated_period_outlier.md)
 when $n+3\le\lceil2f/d\rceil$. Otherwise $e>f/3\ge d$. With any
 two short-free residues, the number of free dates through $f$ is exactly
 $L=f-3(d-2)\ge2f/d$. If $e\ge f$, then $L\ge n+1$. Assign the
@@ -105,6 +105,6 @@ two rounds starting at $f+2$. Since day 1 was reserved, the $j$th
 long first is at least $j+1$ and its first gap is at most $f$.
 Removing idle dates gives a compact word in all cases.
 
-The [checker](../scripts/check_two_free_residues.py) replays the modular dates
+The [checker](../../scripts/common_deadline/check_two_free_residues.py) replays the modular dates
 and each tail entry and also tests the two nontrivial changes of
 regime in $e$ for $f\ge3d$.

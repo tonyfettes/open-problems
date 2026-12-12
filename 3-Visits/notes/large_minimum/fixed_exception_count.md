@@ -1,6 +1,6 @@
 # Effective decision for unit density with a fixed number of exceptional tasks
 
-**Theorem.** Given an integer $k\ge0$, a terminating algorithm decides the following assertion. Arbitrarily many tasks of common deadline $D$ together with at most $k$ tasks of arbitrary deadlines admit a 3-Visits schedule whenever density is at most one. If the assertion is false the algorithm can return a counterexample. The parameter is the **number of exceptional tasks**, with no bound on deadline offsets or ratios. For $k\le2$ a [direct construction](two_exceptional_tasks.md) is available. The following decision procedure handles general $k$.
+**Theorem.** Given an integer $k\ge0$, a terminating algorithm decides the following assertion. Arbitrarily many tasks of common deadline $D$ together with at most $k$ tasks of arbitrary deadlines admit a 3-Visits schedule whenever density is at most one. If the assertion is false the algorithm can return a counterexample. The parameter is the **number of exceptional tasks**, with no bound on deadline offsets or ratios. For $k\le2$ a [direct construction](../common_deadline/two_exceptional_tasks.md) is available. The following decision procedure handles general $k$.
 
 ## Only a constant number of vacant columns are needed for the common deadline
 
@@ -21,7 +21,7 @@ $$
 
 Introduce three date variables per exceptional task. Require the $3\ell$ dates to be distinct, with first visits and successive gaps meeting each deadline. For the common tasks remove all used dates from $[1,3D]$, leaving $S$. Its cardinality equals $3D$ minus the number of exceptional visits in the interval. The window $[j+1,j+D]$ for $0\le j\le2D$ also lies entirely inside. Define $W(j)=D$ minus the number of exceptional visits in that window. Each such count is expressible using finitely many date comparisons and additions since at most $3\ell$ dates are counted.
 
-By the [exact rank formula for one deadline](quota_rounding.md), these dates extend to a complete schedule precisely when $|S|\ge3(D-r)$ and both window conditions below hold:
+By the [exact rank formula for one deadline](../anchors/quota_rounding.md), these dates extend to a complete schedule precisely when $|S|\ge3(D-r)$ and both window conditions below hold:
 
 $$
 \begin{aligned}

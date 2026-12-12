@@ -5,7 +5,7 @@ have positive integer deadlines $a\le b\le c\le e$. Every such instance
 of density at most one admits a three-visit schedule.
 
 There are $D+1$ tasks. If $b\ge D$, the [second-smallest-deadline
-theorem](second_minimum.md) applies. If $e\ge3D+1$, first schedule the
+theorem](../fixed_count/second_minimum.md) applies. If $e\ge3D+1$, first schedule the
 other $D$ tasks by the [three-exception theorem](three_exceptional_tasks.md). Then visit $E$ on days
 $3D+1,3D+2,3D+3$. It remains to treat $b<D$ and $e\le3D$.
 Density says
@@ -48,5 +48,5 @@ inequalities give the respective bounds $b,c,e$. The gaps of $A$ are
 $D-a,a$, those of $B$ and $C$ are $b,a$, and those of $E$ are
 $D+2-z,1$. They meet their deadlines since $a>D/2$, $b\le c$,
 $z\ge3$, and $e>D$.
-The [checker](../scripts/check_four_exceptional_r3.py) constructs the original
+The [checker](../../scripts/calendars/check_four_exceptional_r3.py) constructs the original
 calendar and checks the individual visit dates.

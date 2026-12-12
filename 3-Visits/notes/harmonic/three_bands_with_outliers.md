@@ -98,11 +98,11 @@ Thus every $C$ task still awaiting a visit returns within $H_0$ virtual days. It
 
 ## Consequence for concentrated counterexamples
 
-Fix $B\ge1$ and consider hypothetical counterexamples of density at most one with minimum deadline $d_*=\min_i d_i\to\infty$ and maximum deadline at most $Bd_*$. This includes the span restriction on a [counterexample with the fewest tasks](minimal_counterexample.md). Put
+Fix $B\ge1$ and consider hypothetical counterexamples of density at most one with minimum deadline $d_*=\min_i d_i\to\infty$ and maximum deadline at most $Bd_*$. This includes the span restriction on a [counterexample with the fewest tasks](../counterexamples/minimal_counterexample.md). Put
 $$
 v=\sqrt{\frac{1+\log d_*}{d_*}}.
 $$
-The [logarithmic concentration theorem](logarithmic_concentration.md) gives a scale $L_0$ and a template $S=\{1,2\}$ or $S=\{1,3/2,3\}$. The density-weighted sum of the log distances to the nearest center $L_0s$, truncated at one, is $O(v^2)$. For $v<1$, tasks at log distance greater than $v$ therefore have total density $O(v)$. Since every deadline is at most $Bd_*$, there are at most $O_B(d_*v)$ such tasks. The full density tends to one, so at least one task lies within log distance $v$ of a center. Its deadline gives
+The [logarithmic concentration theorem](../large_minimum/logarithmic_concentration.md) gives a scale $L_0$ and a template $S=\{1,2\}$ or $S=\{1,3/2,3\}$. The density-weighted sum of the log distances to the nearest center $L_0s$, truncated at one, is $O(v^2)$. For $v<1$, tasks at log distance greater than $v$ therefore have total density $O(v)$. Since every deadline is at most $Bd_*$, there are at most $O_B(d_*v)$ such tasks. The full density tends to one, so at least one task lies within log distance $v$ of a center. Its deadline gives
 $$
 \frac{d_*}{3e^v}\le L_0\le Bd_*e^v .
 $$

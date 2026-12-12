@@ -6,7 +6,7 @@ Write $H=3q+2m+b$, $G=H/2$, $b=2r+\epsilon$ with $\epsilon=0,1$, and $h=m+r$. Th
 
 ## Offsets in a putative counterexample
 
-It suffices to contradict an infinite sequence of counterexamples. All counts are $O(g)$ by density. Put $p=\sum_i1/a_i=o(1)$. On the free calendar the [sparse reservation theorem](sparse_calendar_reservations.md#when-ordinary-tasks-can-pay-the-rounding-error) gives the following necessary condition. With at most $O(\log(q+2))$ exceptions, the effective ordinary deadlines $(1-p)d_i,(1-p)f_i$ exceed their count targets $h,2h+\epsilon$ by at most $O(\log(q+2))$ days. In this statement “exceed by at most” is a one-sided upper bound.
+It suffices to contradict an infinite sequence of counterexamples. All counts are $O(g)$ by density. Put $p=\sum_i1/a_i=o(1)$. On the free calendar the [sparse reservation theorem](../sparse_bands/sparse_calendar_reservations.md#when-ordinary-tasks-can-pay-the-rounding-error) gives the following necessary condition. With at most $O(\log(q+2))$ exceptions, the effective ordinary deadlines $(1-p)d_i,(1-p)f_i$ exceed their count targets $h,2h+\epsilon$ by at most $O(\log(q+2))$ days. In this statement “exceed by at most” is a one-sided upper bound.
 
 In particular some middle task has $(1-p)d_i\le h+O(\log(q+2))$, so $h\ge g-o(g)$. Conversely, $H$ is the number of entries in the list formed from three copies of $3a_i$, two copies of $2d_i$, and one copy of $f_i$ per respective task. The reciprocal sum of this list is the density. Hence $H\le\max_i(3a_i,2d_i,f_i)\le 2g+o(g)$. It follows that $G/g\to1$. Define
 $$
@@ -32,7 +32,7 @@ K=\max\bigl(0,\max_{1\le j\le b}(H-b+j-f_j)\bigr).
 $$
 For $K>0$ choose a maximizing $j$, and set $t=b-j$, $\delta=K+t=H-f_j$. Since $\delta\le W$ we have $j\ge b-W=\Omega(g)$, and these $j$ tasks each have $z_i\le-K$. By (1), $K=o(q)$.
 
-At least $K$ tasks among the first two groups satisfy $3a_i\ge H$ or $2d_i\ge H$, respectively. Here is the [terminal counting argument](fully_perturbed_tiers.md#how-many-positions-must-move) with the dependence on the group sizes made explicit. Let $S$ be the number of such eligible tasks, and let $M$ be the maximum of the $H$ list entries used above. In $H-(H-1)\rho=\sum_D(1-(H-1)/D)$ at most $3S+t$ terms are positive. The first $j$ long entries each contribute at most $-(\delta-1)/(H-1)$. Therefore
+At least $K$ tasks among the first two groups satisfy $3a_i\ge H$ or $2d_i\ge H$, respectively. Here is the [terminal counting argument](../harmonic/fully_perturbed_tiers.md#how-many-positions-must-move) with the dependence on the group sizes made explicit. Let $S$ be the number of such eligible tasks, and let $M$ be the maximum of the $H$ list entries used above. In $H-(H-1)\rho=\sum_D(1-(H-1)/D)$ at most $3S+t$ terms are positive. The first $j$ long entries each contribute at most $-(\delta-1)/(H-1)$. Therefore
 $$
 1\le(3S+t)\frac{M-H+1}{M}-j\frac{\delta-1}{H-1}.
 $$

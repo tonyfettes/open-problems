@@ -51,7 +51,7 @@ For $W=2,\ k\le4$ or $W=3,\ k\le3$ every qualifying instance is schedulable. For
 | 2 | 4 | 9,101 | 8,403 |
 | 3 | 3 | 8,359 | 7,492 |
 
-The remaining visit words come from existing constructions, virtual clocks, earliest-due-date schedules, swapping two visits, or inserting a column into a smaller schedule. Search supplies candidates. The conclusion uses words verified day by day and the insertion lemma. The [checker](../scripts/check_sparse_harmonic_pumping.py) takes $W,k$ in order. From `3-Visits/scripts/` run it with Python 3 using arguments $(2,4)$ and $(3,3)$ to reproduce the table.
+The remaining visit words come from existing constructions, virtual clocks, earliest-due-date schedules, swapping two visits, or inserting a column into a smaller schedule. Search supplies candidates. The conclusion uses words verified day by day and the insertion lemma. The [checker](../../scripts/calendars/check_sparse_harmonic_pumping.py) takes $W,k$ in order. From `3-Visits/scripts/` run it with Python 3 using arguments $(2,4)$ and $(3,3)$ to reproduce the table.
 
 ## Other integer harmonics
 

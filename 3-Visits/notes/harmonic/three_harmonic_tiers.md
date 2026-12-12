@@ -36,4 +36,4 @@ Continue in cyclic order on available dates. In period two, positions $1,\ldots,
 $$
  H-w-b-c\ge3a+b-w-f\ge0.
 $$
-Thus each such window can hold a full round of the long group, including tasks that started in period two. [Day-by-day construction and check](../scripts/check_three_harmonic_tiers.py)
+Thus each such window can hold a full round of the long group, including tasks that started in period two. [Day-by-day construction and check](../../scripts/calendars/check_three_harmonic_tiers.py)

@@ -91,4 +91,4 @@ The seed is $1/3+\eta$ for small $\eta>0$. Each successive pair of the other $2k
 $$
   1/3<L=1/3+\eta+\sum_{i\ge1}\frac1{2^{i+2}+1}<3/5
 $$
-for sufficiently small $\eta$, since the sum is less than $1/4$. Thus $4/3$ uses one column and $8/5$ uses none, with the same fast profile. [Calendar verifier](../scripts/check_single_band_carries.py)
+for sufficiently small $\eta$, since the sum is less than $1/4$. Thus $4/3$ uses one column and $8/5$ uses none, with the same fast profile. [Calendar verifier](../../scripts/calendars/check_single_band_carries.py)

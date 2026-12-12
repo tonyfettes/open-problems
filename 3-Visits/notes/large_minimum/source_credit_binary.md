@@ -1,6 +1,6 @@
 # Source-credit populated binary lifting
 
-Research refinement of [quantitative_binary_cuts.md](quantitative_binary_cuts.md) and [adaptive_binary_cutoff.md](adaptive_binary_cutoff.md). This reuses the integer word, guard, holder, matching and rank-sweep arguments of the former. Conditional on those constructions, a population-sized source credit replaces the uniform surplus assumption and separates the inverse phase margin from the thirtieth power. It gives a new *alternative* populated coverage predicate; it does not assert that the original predicate terminates sooner, or evaluate a global numerical cutoff.
+Research refinement of [quantitative_binary_cuts.md](../quantitative/quantitative_binary_cuts.md) and [adaptive_binary_cutoff.md](adaptive_binary_cutoff.md). This reuses the integer word, guard, holder, matching and rank-sweep arguments of the former. Conditional on those constructions, a population-sized source credit replaces the uniform surplus assumption and separates the inverse phase margin from the thirtieth power. It gives a new *alternative* populated coverage predicate; it does not assert that the original predicate terminates sooner, or evaluate a global numerical cutoff.
 
 ## 1. Lifting with source credit
 
@@ -118,6 +118,6 @@ Trim trailing zero deviations. The all-zero case is the original pure branch. If
 
 Run:
 
-    python3 -B 3-Visits/scripts/check_source_credit.py
+    python3 -B 3-Visits/scripts/large_minimum/check_source_credit.py
 
 It tests exact rational budget inequalities for both source types (including nearly zero and negative net surplus), and constructs and checks native phase words including an instance with negative post-separation net gain, which fails the old positive-net-gain predicate. The regression is not an exhaustive profile cover, a physical ordinary-rank-sweep implementation, or a proof of the linked integer word constructions. The original tests and their cutoff statements remain available. The single-band adaptive depth question is still open; the next target is an analogous improvement of the single-band filler or more adaptive construction of the phase scale itself.

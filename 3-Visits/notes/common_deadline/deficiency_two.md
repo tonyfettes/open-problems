@@ -10,7 +10,7 @@ Repeatedly remove an exceptional job with period at least $3(d-2+k)-2$. It can b
 $$
  c=3(d-2+k)-3,\qquad e_k\le c,\qquad (k-6)(d-6)\le18.
 $$
-The last bound follows from $kd\le2e_k$. These are the [general core bounds](deficiency_reduction.md). A core with $k\le3$ has at most $d+1$ jobs. At most one of its periods can be smaller than $d$ by the density bound, so the [second-smallest-deadline theorem](second_minimum.md) applies.
+The last bound follows from $kd\le2e_k$. These are the [general core bounds](deficiency_reduction.md). A core with $k\le3$ has at most $d+1$ jobs. At most one of its periods can be smaller than $d$ by the density bound, so the [second-smallest-deadline theorem](../fixed_count/second_minimum.md) applies.
 
 ## All $d\ge9$ and $4\le k\le6$
 
@@ -19,7 +19,7 @@ $$
  4\le b_1\le\cdots\le b_k\le32,\qquad
  \sum_{i=1}^k \frac8{b_i+1}<2 .
 $$
-For each componentwise minimal integer profile satisfying this strict inequality, look for a word with six jobs of period 8 and further jobs of periods $b_i$. The [checker](../scripts/check_deficiency_two.py) enumerates all sorted profiles in $[4,32]^k$ using integer arithmetic. A profile passing the inequality is minimal exactly when lowering any one coordinate while preserving the ordering and the lower bound violates the inequality. For $k=4,5,6$ the numbers of minimal profiles are respectively 232, 1,037 and 2,142. Except for $(15,15,15,16)$, the checker generates an actual word for each and verifies the three visits and all gaps for every label.
+For each componentwise minimal integer profile satisfying this strict inequality, look for a word with six jobs of period 8 and further jobs of periods $b_i$. The [checker](../../scripts/calendars/check_deficiency_two.py) enumerates all sorted profiles in $[4,32]^k$ using integer arithmetic. A profile passing the inequality is minimal exactly when lowering any one coordinate while preserving the ordering and the lower bound violates the inequality. For $k=4,5,6$ the numbers of minimal profiles are respectively 232, 1,037 and 2,142. Except for $(15,15,15,16)$, the checker generates an actual word for each and verifies the three visits and all gaps for every label.
 
 Given one of these words, embed its day $t$ into day $\lceil td/8\rceil$. A gap of at most $b_i$ days becomes at most $\lceil b_i d/8\rceil\le e_i$ days, including the first gap from day zero. The eight phases in every row of $d$ days reserved to this embedded calendar leave $d-8$ other phases. Assign one new ordinary job to each such phase in three rows. Together with the six embedded ordinary jobs this gives all $d-2$ required ordinary jobs. The embedding is valid also when the word extends past its third row. Remove empty dates. A certified minimal profile covers every coordinatewise larger profile.
 
@@ -40,9 +40,9 @@ For each of the 31 possible pairs $(d,k)$, the checker generates a full schedule
 
 ## $d\le8$
 
-For $d=3,4$ at least one task has period at most 4 and the [small-minimum theorem](small_minima.md) applies. For $d=5,6,7,8$, use the prefix-tree certificate from that proof with all $m=d-2$ designated jobs present at the root. The exceptional jobs are read in increasing order. The following describes exactly which continuations the checker inspects.
+For $d=3,4$ at least one task has period at most 4 and the [small-minimum theorem](../small_minima/small_minima.md) applies. For $d=5,6,7,8$, use the prefix-tree certificate from that proof with all $m=d-2$ designated jobs present at the root. The exceptional jobs are read in increasing order. The following describes exactly which continuations the checker inspects.
 
-After any $j$ exceptional periods, try cutting after the $m+j$ known tasks with shift $s=3(m+j)-1$. If the remaining jobs have periods above $s$ and their density after subtracting $s$ is at most $5/6$, a periodic schedule supplies their three visits after this prefix, including the one-day improvement in first visits proved in [the prefix-cut lemma](small_minima.md). A least counterexample at the chosen $d$ cannot admit any such cut, since the shorter prefix contains all its designated jobs.
+After any $j$ exceptional periods, try cutting after the $m+j$ known tasks with shift $s=3(m+j)-1$. If the remaining jobs have periods above $s$ and their density after subtracting $s$ is at most $5/6$, a periodic schedule supplies their three visits after this prefix, including the one-day improvement in first visits proved in [the prefix-cut lemma](../small_minima/small_minima.md). A least counterexample at the chosen $d$ cannot admit any such cut, since the shorter prefix contains all its designated jobs.
 
 At a node, write $R=2/d-\sum_{i\le j}1/e_i$. For an earlier cut, let $a=5/6$ minus the already known part of the tightened tail density. All unseen periods at least $t>s$ have tightened density in total at most $Rt/(t-s)$. Whenever $a>R$, all choices of the next period at least $\max(s+1,\lceil sa/(a-R)\rceil)$ can therefore be discarded. The most recent cut has $a=5/6>R$, so there is always a finite upper bound $U$ on the next period.
 
@@ -55,4 +55,4 @@ For efficiency, the checker first bounds the total number of additional uncut jo
 | 7 | 1,159 | 845 |
 | 8 | 2,026 | 1,437 |
 
-All needed words are checked by reconstructing actual visit dates. Run `python3 -B scripts/check_deficiency_two.py` from the `3-Visits/` directory to replay the certificate.
+All needed words are checked by reconstructing actual visit dates. Run `python3 -B scripts/calendars/check_deficiency_two.py` from the `3-Visits/` directory to replay the certificate.

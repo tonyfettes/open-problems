@@ -11,7 +11,7 @@ R=6g-3a-2b,\qquad
 e_{\min}=\left\lceil\frac{2g(3g-1)}{g(R-2)+a}\right\rceil .
 $$
 
-This is the exact lower bound imposed by density, and the denominator must be positive. It suffices to consider $e=e_{\min}$. An empty ordinary class permits the two-class clock construction. A singleton permits the [construction for a common deadline and two exceptional tasks](two_exceptional_tasks.md). Assume $a,b\ge2$.
+This is the exact lower bound imposed by density, and the denominator must be positive. It suffices to consider $e=e_{\min}$. An empty ordinary class permits the two-class clock construction. A singleton permits the [construction for a common deadline and two exceptional tasks](../common_deadline/two_exceptional_tasks.md). Assume $a,b\ge2$.
 
 If $R\ge9$, visit the exceptional task on the first three consecutive days, then schedule the ordinary classes with virtual clocks for $2g-3,3g-4$. Indeed $3a+2b\le6g-9$ and $(3g-4)/(3g)\ge(2g-3)/(2g)>0$, so the tightened total density is at most one. This leaves $1\le R\le8$.
 
@@ -65,6 +65,6 @@ W(0)+W(j)+\min_{0\le i\le j}W(D+i)\ge3(D-r)
 \qquad(0\le j\le D).
 $$
 
-The [exact rank formula for a common deadline](quota_rounding.md) makes these conditions necessary and sufficient. A minority visit on day $t$ can change the two window counts only at $t,t-D,t-2D$, so it suffices to scan these critical integers and both endpoints. The small-calendar embedding and due-date heuristic only find candidate days. Every finite instance is reverified by this criterion or a complete visit word. Run `python3 -B scripts/check_offset_rare_sparse.py` to reproduce all finite checks. [Checker](../scripts/check_offset_rare_sparse.py)
+The [exact rank formula for a common deadline](../anchors/quota_rounding.md) makes these conditions necessary and sufficient. A minority visit on day $t$ can change the two window counts only at $t,t-D,t-2D$, so it suffices to scan these critical integers and both endpoints. The small-calendar embedding and due-date heuristic only find candidate days. Every finite instance is reverified by this criterion or a complete visit word. Run `python3 -B scripts/calendars/check_offset_rare_sparse.py` to reproduce all finite checks. [Checker](../../scripts/calendars/check_offset_rare_sparse.py)
 
 The program also verifies complete visit words for all 267 finite inputs. To enlarge an existing arrangement, embed all original tasks by the same phase map, then assign each new residue modulo $D$ to a new majority task. Sort and compact the visits, then recheck the three dates for every label.

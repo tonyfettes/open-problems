@@ -55,8 +55,8 @@ All fixed slots, cuts and designated labels fit J(n); charge magnitudes and the 
 
 From the repository root:
 
-    python3 -B 3-Visits/scripts/check_binary_phase_certificate.py
-    python3 -B 3-Visits/scripts/check_explicit_single_band.py
+    python3 -B 3-Visits/scripts/large_minimum/check_binary_phase_certificate.py
+    python3 -B 3-Visits/scripts/large_minimum/check_explicit_single_band.py
 
 The binary checker replays 89 rational typed phase words, including every allocation mode, and rejects six deliberately invalid words. The single-band checker replays 18 rational separated-witness fixtures (400 or more distinct witness ratios, early and split roots, near-unit slow labels, several slow tasks, a rate sum crossing an integer, and up to 23 extra carry columns). It constructs the full fixed-slot word, including idle slots and the three legal deletions; then computes physical integer dates via compressed free-rank counts at a scale satisfying the filler size bound. It checks first/return dates for every head and borrowed label and the exact same-rank gap and suffix bounds. It does not allocate the huge ordinary population or execute the ordinary-rank sweep. The fixtures need the separated-witness hypotheses, not the actual recursively calculated QE scales. Neither script is a proof or an exhaustive cover.
 

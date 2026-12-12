@@ -1,6 +1,6 @@
 # Two deadline bands varying simultaneously near $2g,3g$
 
-**Theorem.** Assume $w\ge1$ and $g\ge2000(w+1)^2$. Set $L=5(w+1)$. There are $a\ge50L$ tasks of type $A$ with deadlines in $[2g-w,2g+w]$, and $b\ge10L$ tasks of type $B$ with deadlines in $[3g-w,3g+w]$. Density $\rho\le1$ suffices for a three-visit schedule. Individual multiplicities are arbitrary. The count $a$ can be odd, and $b$ need not be divisible by 3. If both group counts are proportional to $g$, this covers every $w=o(\sqrt g)$ and sufficiently small constant multiples of the square-root width. [Construction and day-by-day verification](../scripts/check_two_three_frame.py)
+**Theorem.** Assume $w\ge1$ and $g\ge2000(w+1)^2$. Set $L=5(w+1)$. There are $a\ge50L$ tasks of type $A$ with deadlines in $[2g-w,2g+w]$, and $b\ge10L$ tasks of type $B$ with deadlines in $[3g-w,3g+w]$. Density $\rho\le1$ suffices for a three-visit schedule. Individual multiplicities are arbitrary. The count $a$ can be odd, and $b$ need not be divisible by 3. If both group counts are proportional to $g$, this covers every $w=o(\sqrt g)$ and sufficiently small constant multiples of the square-root width. [Construction and day-by-day verification](../../scripts/calendars/check_two_three_frame.py)
 
 ## Two five-column schedules
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit a complete minimum-eight checker replay against the committed ledger.
 
-Usage: python3 scripts/audit_least_minimum_eight.py replay.log [words.txt]
+Usage: python3 scripts/small_minima/audit_least_minimum_eight.py replay.log [words.txt]
 The optional word dump must be produced from an initially empty file with
 CHECK_LEAST_DUMP_WORDS set. This audits coverage accounting and physical words,
 not the theorem-based pruning or a proof trace for every search box.
@@ -18,7 +18,7 @@ def require(ok, message):
 
 
 def main():
-    ledger = Path(__file__).resolve().parents[1] / "data" / "least_minimum_eight.csv"
+    ledger = Path(__file__).resolve().parents[2] / "data" / "least_minimum_eight.csv"
     with ledger.open(newline="") as f:
         expected = list(csv.DictReader(f))
     rows = []

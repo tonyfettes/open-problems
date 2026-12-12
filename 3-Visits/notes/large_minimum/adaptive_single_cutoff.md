@@ -1,6 +1,6 @@
 # Adaptive single-band coverage: linear filling and a direct small-deficit branch
 
-Research refinement of [quantitative_single_fill.md](quantitative_single_fill.md) and [explicit_single_band_cutoff.md](explicit_single_band_cutoff.md). Conditional on the same sorted matching and three-permutation displacement theorems, the general strict-word filler needs only one inverse power of the budget margin. For a restricted all-fast profile we also give a direct word with a fixed geometric scale and amortize the actual head deficit. Neither refinement evaluates QE or proves the 3-Visits conjecture.
+Research refinement of [quantitative_single_fill.md](../quantitative/quantitative_single_fill.md) and [explicit_single_band_cutoff.md](explicit_single_band_cutoff.md). Conditional on the same sorted matching and three-permutation displacement theorems, the general strict-word filler needs only one inverse power of the budget margin. For a restricted all-fast profile we also give a direct word with a fixed geometric scale and amortize the actual head deficit. Neither refinement evaluates QE or proves the 3-Visits conjecture.
 
 ## 1. A proportional two-charge allocation lemma
 
@@ -22,7 +22,7 @@ This proves the claim. Unlike the earlier small-group/large-group argument, no c
 
 ## 2. Linear-margin quantitative filling
 
-Keep all hypotheses of the original [single-band filler](quantitative_single_fill.md), including the actual integer density, the two adjacent charge levels, the head/borrowed appointment checks, the offset bounds, and both budget inequalities with margin eta. Put A=J+1. Replace its F by
+Keep all hypotheses of the original [single-band filler](../quantitative/quantitative_single_fill.md), including the actual integer density, the two adjacent charge levels, the head/borrowed appointment checks, the offset bounds, and both budget inequalities with margin eta. Put A=J+1. Replace its F by
 
     F_lin = 10^7 (K+1)^2/(eta*lambda).
 
@@ -49,12 +49,12 @@ Every free interval retains at least lambda N/(4A) positions after taking the su
 
 Now subtract the smaller charge from each capped ordinary offset. The resulting uncharged integer allowances y_i have range R<=W+K and positive part at most 2(K+1). By (1), R<eta N/8. Equation (2) is exactly the net hypothesis of section 1. Thus each of the two groups is either stationary or has mean adjusted allowance at least eta/4, *independently of its size*.
 
-Apply the [sorted proportional matching](binary_many_cuts.md#assigning-symbols-to-all-the-intervals) inside each nonstationary group. Each interval gets its exact number of symbols and loses at most W+K from its proportional share. Its net is at least
+Apply the [sorted proportional matching](../binary_bands/binary_many_cuts.md#assigning-symbols-to-all-the-intervals) inside each nonstationary group. Each interval gets its exact number of symbols and loses at most W+K from its proportional share. Its net is at least
 
     eta lambda N/(16A) - (W+K)
        > 12(K+1)(W+K+1).
 
-For the strict inequality use eta lambda N/(16A)>=10^7(K+1)^2 W/16 and W>=1. The positive cap is at most 2(K+1), and the absolute negative bound at most W+K+1. The [all-real rank-sweep bound](single_outlier.md#early-retirements-and-positions-in-three-rows) needs only six times the product of these two caps. The original slot-count check then gives both actual returns; the suffix gives the first waits. Compact idle dates.
+For the strict inequality use eta lambda N/(16A)>=10^7(K+1)^2 W/16 and W>=1. The positive cap is at most 2(K+1), and the absolute negative bound at most W+K+1. The [all-real rank-sweep bound](../single_band/single_outlier.md#early-retirements-and-positions-in-three-rows) needs only six times the product of these two caps. The original slot-count check then gives both actual returns; the suffix gives the first waits. Compact idle dates.
 
 This proves the alternative filler at (1), conditional on the cited matching and rank-sweep results. In particular its reciprocal-margin dependence is linear rather than quadratic. No positive lower bound on either charge group's relative size is necessary.
 
@@ -78,7 +78,7 @@ Here is a genuine ordinary-source branch in the single-band case. Assume a nonem
 
 No assumption about the separation, multiplicities or relative sizes of the b_i is made. The selected head ratios are unchanged by the positive-offset clipping, so the head excess P=sum b_i/(1-b_i) is the true one.
 
-If all actual deadlines are <=N+1, use the [maximum-deadline theorem](upper_deadline.md), which covers arbitrary integer instances of density at most one. Otherwise select an ordinary label P_* of deadline >=N+2 (it cannot belong to the strictly fast head). Borrow two further ordinary labels C_1,C_2 of deadline >=N+1 from the filler's eligible pool, avoiding P_*. Use the [one-day gain frame](single_band_accumulating_fast.md#shortening-both-ordinary-return-gaps), retiring the fastest head task instead of its ordinary root. The following explicit cuts avoid the original qualitative seed choice.
+If all actual deadlines are <=N+1, use the [maximum-deadline theorem](../fixed_count/upper_deadline.md), which covers arbitrary integer instances of density at most one. Otherwise select an ordinary label P_* of deadline >=N+2 (it cannot belong to the strictly fast head). Borrow two further ordinary labels C_1,C_2 of deadline >=N+1 from the filler's eligible pool, avoiding P_*. Use the [one-day gain frame](../single_band/single_band_accumulating_fast.md#shortening-both-ordinary-return-gaps), retiring the fastest head task instead of its ordinary root. The following explicit cuts avoid the original qualitative seed choice.
 
 Write zeta=kappa/64. If n>=2, set
 
@@ -123,7 +123,7 @@ This is a quantitative branch for native negative profiles with total deficit be
 
 ## 5. Amortized depth for the restricted all-fast profile
 
-Suppose the whole clipped profile has no positive deviations and total deficit at most 1-kappa. Fix b_min=10^-8. If b_1<=b_min, the actual offsets have width at most N b_min+C+2, and N>=10^8(C+2) implies the [linear pure-band theorem](single_cluster_frame.md#width-proportional-to-the-number-of-tasks) applies. This avoids a tiny initial gain. Otherwise B_1>b_min.
+Suppose the whole clipped profile has no positive deviations and total deficit at most 1-kappa. Fix b_min=10^-8. If b_1<=b_min, the actual offsets have width at most N b_min+C+2, and N>=10^8(C+2) implies the [linear pure-band theorem](../single_band/single_cluster_frame.md#width-proportional-to-the-number-of-tasks) applies. This avoids a tiny initial gain. Otherwise B_1>b_min.
 
 For dyadic heads n=1,2,4,..., suppose (3) fails at 2n. Monotonicity gives
 
@@ -151,7 +151,7 @@ Every chosen head has eta>=eta_min, and the maximum over its possible physical s
 
 Run:
 
-    python3 -B 3-Visits/scripts/check_adaptive_single_fill.py
+    python3 -B 3-Visits/scripts/large_minimum/check_adaptive_single_fill.py
 
 The regression checks 5,194 exact two-charge allocations (including 476 exchange cases), 200 sets of size inequalities, and 125 full fixed-slot native-fast words by compressed integer free-rank counts. It checks all head and designated ordinary dates, same-rank return bounds, and the last free first date. It does not allocate the huge ordinary populations, implement QE or replay a complete physical rank sweep.
 

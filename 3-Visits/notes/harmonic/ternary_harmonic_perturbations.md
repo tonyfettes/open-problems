@@ -6,7 +6,7 @@ Let $m,\ell$ be the numbers of short and long tasks and set $T=3m+\ell$. If only
 $$
 T\le3g+1+\frac{2m}{g+1}<3g+3.
 $$
-If $m=1$ the total task count is $n=T-2\le3g$ and each long deadline is at least $n-1$, so the second-smallest deadline theorem gives a schedule. [Small-span corollary](upper_deadline.md) and [second-smallest deadline theorem](second_minimum.md)
+If $m=1$ the total task count is $n=T-2\le3g$ and each long deadline is at least $n-1$, so the second-smallest deadline theorem gives a schedule. [Small-span corollary](../fixed_count/upper_deadline.md) and [second-smallest deadline theorem](../fixed_count/second_minimum.md)
 
 Assume $m\ge2,\ell\ge1$. If $T\le3g-1$, then $m\le g-1$. Cycle through the short tasks for three rounds in fixed order, then do the same for the long tasks. The first long-task round finishes on day $T$ and both return gaps equal $\ell\le3g-1$. It suffices to consider $T=3g+\delta$ with $\delta\in\{0,1,2\}$.
 
@@ -41,7 +41,7 @@ $$
 p-k-q\ge \frac{2q}{n'-1},\qquad
 \frac{p-k}{n'+1}\ge\frac q{n'-1}.
 $$
-The unselected short tasks have new deadlines $n'-1,n',n'+1$ and the last inequality says precisely that their density is at most $1$. Apply the existing near-equal-deadline construction. [Maximum-deadline theorem](upper_deadline.md)
+The unselected short tasks have new deadlines $n'-1,n',n'+1$ and the last inequality says precisely that their density is at most $1$. Apply the existing near-equal-deadline construction. [Maximum-deadline theorem](../fixed_count/upper_deadline.md)
 
 ### Long tasks
 
@@ -59,4 +59,4 @@ Remove unassigned days to obtain schedule length $3(m+\ell)$.
 
 ## Verification for small parameters
 
-For $1\le g\le9$ the same reductions leave only $3g\le T\le3g+2$ to check. The checker enumerates nonnegative integer multiplicities, filters by density using integer arithmetic with a common denominator, and tries the same construction for each $0\le k\le\min(3,p)$. Every instance yielded a legal word. Extending to $g=12$ cross-checks the general proof. The program verifies 64,421 multiplicity combinations in this narrow band day by day, independently checking each word's length, three occurrences of each task, first visits, and return gaps. [Construction and reproducible checker](../scripts/check_ternary_harmonic.py)
+For $1\le g\le9$ the same reductions leave only $3g\le T\le3g+2$ to check. The checker enumerates nonnegative integer multiplicities, filters by density using integer arithmetic with a common denominator, and tries the same construction for each $0\le k\le\min(3,p)$. Every instance yielded a legal word. Extending to $g=12$ cross-checks the general proof. The program verifies 64,421 multiplicity combinations in this narrow band day by day, independently checking each word's length, three occurrences of each task, first visits, and return gaps. [Construction and reproducible checker](../../scripts/calendars/check_ternary_harmonic.py)

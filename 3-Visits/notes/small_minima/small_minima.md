@@ -36,7 +36,7 @@ ABCABDABCDCD
 AAADBCEFGBDCBEFCDGEFG
 ```
 
-For example, the third row directly covers $(3,3,6,6)$. The letter subsets of the four rows cover every prefix in the table. The checker recomputes required deadlines from the original strings and generates the entire prefix tree with exact rational arithmetic. Run `python3 -B scripts/check_small_minima.py` to reproduce the verification. [Certificate checker](../scripts/check_small_minima.py)
+For example, the third row directly covers $(3,3,6,6)$. The letter subsets of the four rows cover every prefix in the table. The checker recomputes required deadlines from the original strings and generates the entire prefix tree with exact rational arithmetic. Run `python3 -B scripts/small_minima/check_small_minima.py` to reproduce the verification. [Certificate checker](../../scripts/small_minima/check_small_minima.py)
 
 ## Minimum deadline 4
 
@@ -58,4 +58,4 @@ Replaying with exact rationals gives the table by prefix length. The verifier ch
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Prefixes checked | 1 | 13 | 101 | 598 | 2,522 | 7,097 | 9,142 | 4,855 | 547 | 36 | 16 |
 
-For 20,622 prefixes a single auxiliary vector covered the whole subtree. Run `python3 -B scripts/check_prefix_subtrees.py 4` to independently recompute these counts and verify the schedules. [Minimum-deadline-4 checker](../scripts/check_prefix_subtrees.py)
+For 20,622 prefixes a single auxiliary vector covered the whole subtree. Run `python3 -B scripts/calendars/check_prefix_subtrees.py 4` to independently recompute these counts and verify the schedules. [Minimum-deadline-4 checker](../../scripts/calendars/check_prefix_subtrees.py)

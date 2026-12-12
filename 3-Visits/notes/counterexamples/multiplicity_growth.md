@@ -145,7 +145,7 @@ $$
 1082\eta r+h+1\ \le\ 69{,}252r/\sqrt a
 $$
 
-integers, since $h(j+1)\le d<h(j+2)$. With at least $r/2$ good tasks this gives the multiplicity lower bound $5\cdot10^{-7}\sqrt a$. Further restrictions on which ratios can occur together are given in [quantitative concentration of harmonic deadlines](harmonic_concentration.md).
+integers, since $h(j+1)\le d<h(j+2)$. With at least $r/2$ good tasks this gives the multiplicity lower bound $5\cdot10^{-7}\sqrt a$. Further restrictions on which ratios can occur together are given in [quantitative concentration of harmonic deadlines](../large_minimum/harmonic_concentration.md).
 
 In particular, for fixed multiplicity bound $M$ every counterexample satisfies $a\le\max(2^{44},4\cdot10^{12}M^2)$. A counterexample with the fewest tasks in this class also satisfies $n<14a$ and $d_n<42a$ by the [minimal-counterexample span theorem](minimal_counterexample.md). For distinct deadlines take $M=1$ to bound the shortest deadline by $2^{44}$. This bound serves to establish finiteness.
 

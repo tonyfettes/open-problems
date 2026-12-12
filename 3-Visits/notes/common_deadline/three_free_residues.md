@@ -1,8 +1,8 @@
 # Two ordinary deadlines and an exceptional task with three free columns
 
-**Theorem.** Suppose $d-3$ tasks have deadline $d\ge3$, $n$ tasks have deadline $f\ge d$, and one task $X$ has any positive deadline $e$. If the density is at most one, the instance has a three-visit schedule, with no upper bound on the parameters. In some unit-density instances at least one short task must move between columns. [Sharp fixed-column obstructions](fixed_residue_limits.md)
+**Theorem.** Suppose $d-3$ tasks have deadline $d\ge3$, $n$ tasks have deadline $f\ge d$, and one task $X$ has any positive deadline $e$. If the density is at most one, the instance has a three-visit schedule, with no upper bound on the parameters. In some unit-density instances at least one short task must move between columns. [Sharp fixed-column obstructions](../single_band/fixed_residue_limits.md)
 
-Write the density condition as $3f>nd$ and $e\ge df/(3f-nd)$. If $n\le3$, the ordinary deadlines are all at least the total task count minus one, so the [second-minimum theorem](second_minimum.md) applies. If $f\ge3d$, apply the [separated-period construction](separated_period_outlier.md). Thus one need only consider $4\le n\le8$ and $f<3d$. At any point, if $e\ge3(d-3+n)+1$, first schedule both ordinary classes, then append three visits to $X$.
+Write the density condition as $3f>nd$ and $e\ge df/(3f-nd)$. If $n\le3$, the ordinary deadlines are all at least the total task count minus one, so the [second-minimum theorem](../fixed_count/second_minimum.md) applies. If $f\ge3d$, apply the [separated-period construction](../harmonic/separated_period_outlier.md). Thus one need only consider $4\le n\le8$ and $f<3d$. At any point, if $e\ge3(d-3+n)+1$, first schedule both ordinary classes, then append three visits to $X$.
 
 For $n=4$ the [four-long-task construction](four_long_tasks.md) covers all ratios. For the remaining counts we give the long labels successive names from $B,C,D,F,G,H,I$. A row word assigns the indicated three columns in increasing order in each of three rows of length $d$. Short labels occupy the other columns. The tail starts on day $3d+1$.
 
@@ -14,7 +14,7 @@ $$
 $$
 Take columns $a+1,2a+1,3a+1$, with rows $XBC$, $DFG$, $BCX$, then append $DFGBCXDFG$. The first-return gaps for $B,C$ equal $2d-a$. For $D,F,G$ these gaps are $2d-a,2d+1-2a,2d+2-3a$ and their last first visit is at $d+3a+1\le f$. The gap from the first to the third row for $X$ is $2d+2a$. The remaining long gaps are at most $\max(6,d+3-a,d+4-2a)\le f$, using $d\ge4a+1$.
 
-For $f=2d$ we have $e\ge2d$, so $X$ can join the five long tasks. For $f=2d+1$ use the [near-integer-ratio construction](near_harmonic_outlier.md). For $f\ge2d+2$, take columns $1,2,3$ with rows $XXX$, $BCD$, $FGB$, then append $CDFGBCDFG$. The last long first visit is at day $2d+2$. The return gaps are at most $\max(2d-1,d+4,5)\le2d+2$.
+For $f=2d$ we have $e\ge2d$, so $X$ can join the five long tasks. For $f=2d+1$ use the [near-integer-ratio construction](../harmonic/near_harmonic_outlier.md). For $f\ge2d+2$, take columns $1,2,3$ with rows $XXX$, $BCD$, $FGB$, then append $CDFGBCDFG$. The last long first visit is at day $2d+2$. The return gaps are at most $\max(2d-1,d+4,5)\le2d+2$.
 
 ## Six long tasks
 
@@ -40,7 +40,7 @@ For $s\ge2$ we have $e\ge3d+16$ and can append $X$. The case $s=1$ is covered by
 
 ## Finite checks
 
-For each remaining pair with six or seven long tasks take the least integer $e$ allowed by density, construct a full word, and verify each task's three visits against its deadline. Increasing $e$ preserves each witness. The same [constructor and direct replay](../scripts/check_three_free_residues.py) checked 59,907 profiles at their tightest exceptional deadline, including the two finite ranges above.
+For each remaining pair with six or seven long tasks take the least integer $e$ allowed by density, construct a full word, and verify each task's three visits against its deadline. Increasing $e$ preserves each witness. The same [constructor and direct replay](../../scripts/calendars/check_three_free_residues.py) checked 59,907 profiles at their tightest exceptional deadline, including the two finite ranges above.
 
 ## A sufficient condition with any number of free columns
 

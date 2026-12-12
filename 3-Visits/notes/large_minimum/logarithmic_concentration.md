@@ -26,7 +26,7 @@ relative to the [earlier harmonic concentration bound](harmonic_concentration.md
 
 ## The price estimate on actual dates
 
-We use the following consequence of the [daily rounding theorem](quota_rounding.md#price-error-with-few-deadline-classes)
+We use the following consequence of the [daily rounding theorem](../anchors/quota_rounding.md#price-error-with-few-deadline-classes)
 and the [harmonic ratio proof](harmonic_concentration.md#ratios-between-two-deadlines-with-small-deficits).
 Let $J$ be an unschedulable instance of density $\sigma$, write $m_d$ for its
 multiplicities and $H=\sum_{d:m_d>0}1/d$. The dual of daily rounding gives

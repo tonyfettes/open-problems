@@ -48,4 +48,4 @@ At N=14 take deadlines (10,12,12,15×11), with density one. The first three labe
     L A D E F G B H I C J K M N
     L L D E B F G C H I J K M N
 
-[Executable verifier](../scripts/check_unit_long_deadlines.mjs)
+[Executable verifier](../../scripts/fixed_count/check_unit_long_deadlines.mjs)

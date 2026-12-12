@@ -22,7 +22,7 @@ The transformed deadlines on a free stream can use the finite guarantee of $17/2
 
 Put $P=17/20$ and $\delta=C_k-P$. If the total density exceeds $P$, take the shortest sorted prefix $B=(d_1,\ldots,d_n)$ of density greater than $P$. Its proper prefixes have density at most $P$, and the tail following $B$ has density at most $\delta$. At total density at most $P$ use Fujiwara et al.'s Theorem 4 directly. [Fujiwara et al.](https://arxiv.org/html/2611.10624#S1)
 
-The **potential** of $B$ is its density with the last reciprocal omitted, hence at most $P$. For $n\ge10$, Lemmas 12 and 13 of Fujiwara et al. give a perpetual schedule for $B$. For $n=9$ the first claim in the proof of Lemma 12 gives the same conclusion when $4\le d_1\le20/3$, which includes $d_1=4$. For $n\le4$ use round robin. For $5\le n\le8$ and $d_n\le4k$, the accompanying cycles cover all possible first-crossing prefixes. Each cycle is checked by its sorted maximum gaps, including wraparound. After a prefix of density $s$, its $j$th further deadline is at least $\lceil j/(C_k-s)\rceil$. If one cycle dominates these simultaneous lower bounds the whole branch is covered. Otherwise the verifier tries each possible next deadline. When there are $h$ tasks left and $s<P$, a next deadline $d$ with $s+h/d\le P$ cannot give a crossing. [Potential lemmas and the nine-task domain](https://arxiv.org/html/2611.10624#S5) · [Certificate of 427 cycles](../scripts/k_visits_four_cycles.json)
+The **potential** of $B$ is its density with the last reciprocal omitted, hence at most $P$. For $n\ge10$, Lemmas 12 and 13 of Fujiwara et al. give a perpetual schedule for $B$. For $n=9$ the first claim in the proof of Lemma 12 gives the same conclusion when $4\le d_1\le20/3$, which includes $d_1=4$. For $n\le4$ use round robin. For $5\le n\le8$ and $d_n\le4k$, the accompanying cycles cover all possible first-crossing prefixes. Each cycle is checked by its sorted maximum gaps, including wraparound. After a prefix of density $s$, its $j$th further deadline is at least $\lceil j/(C_k-s)\rceil$. If one cycle dominates these simultaneous lower bounds the whole branch is covered. Otherwise the verifier tries each possible next deadline. When there are $h$ tasks left and $s<P$, a next deadline $d$ with $s+h/d\le P$ cannot give a crossing. [Potential lemmas and the nine-task domain](https://arxiv.org/html/2611.10624#S5) · [Certificate of 427 cycles](../../scripts/sharp_threshold/k_visits_four_cycles.json)
 
 Orient such a perpetual core schedule with a deadline-four task $A$ on day 1. Keep its first $k$ visits. Its first released slot is by day $4k+1$ and successive slots are at most four days apart. Give each tail task $k$ successive released slots in increasing deadline order. The $j$th starts by day $4jk+1\le j(4k+1)$ and has deadline at least $j/\delta$. The verifier checks $(4k+1)\delta\le1$.
 
@@ -58,6 +58,6 @@ The upper bound comes from $(3,4,4,29)$. At 15 visits the target density exceeds
 From the repository root run both commands with Python 3. The first establishes the finite backend used in the second. The replay checks the schedules and all infinite-tail cutoffs with integer or rational arithmetic.
 
 ```sh
-python3 -B k-Visits/scripts/verify_k_visits_30.py
-python3 -B k-Visits/scripts/verify_k_visits_below_30.py
+python3 -B k-Visits/scripts/sharp_threshold/verify_k_visits_30.py
+python3 -B k-Visits/scripts/sharp_threshold/verify_k_visits_below_30.py
 ```

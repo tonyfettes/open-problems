@@ -6,7 +6,7 @@ $$
 \sum_i\frac{g_i}{D-g_i}\le h .
 $$
 
-Row $p$ can receive deficit $g$ only if $p\le D-g$. At date $D+v$ this row consumes one more unit of slack than it would with the maximum deadline exactly when $p-g\le v<p$. For $1\le D+v\le 2n$ and dates by which a positive-deficit task could be due, the slack with all rows assigned the maximum deadline is $h+\min(h,\max(v,0))$. Indeed, the slots are $[1,h]\cup[D+1,2n]$, and every positive-deficit row has actual due date later than $h$. [Calendar capacities and two-deadline windows](strict_exchange.md#2-with-two-deadlines-one-swap-always-improves-the-selected-day)
+Row $p$ can receive deficit $g$ only if $p\le D-g$. At date $D+v$ this row consumes one more unit of slack than it would with the maximum deadline exactly when $p-g\le v<p$. For $1\le D+v\le 2n$ and dates by which a positive-deficit task could be due, the slack with all rows assigned the maximum deadline is $h+\min(h,\max(v,0))$. Indeed, the slots are $[1,h]\cup[D+1,2n]$, and every positive-deficit row has actual due date later than $h$. [Calendar capacities and two-deadline windows](../rounding/strict_exchange.md#2-with-two-deadlines-one-swap-always-improves-the-selected-day)
 
 ## 1. A construction for large maximum deficit
 
@@ -65,7 +65,7 @@ $$
 \le(m+1)\left(1-\frac1{m+3}\right)-m=\frac2{m+3}.
 $$
 
-Hence $\sum_{i\le m}(m+1-d_i)\le2(m+1)/(m+3)<2$. The first $m$ terms have just two possible deadlines $m,m+1$, so even with the tail task there are at most three deadlines. The three-deadline theorem gives a schedule. [Three-deadline theorem](cycle_rounding.md)
+Hence $\sum_{i\le m}(m+1-d_i)\le2(m+1)/(m+3)<2$. The first $m$ terms have just two possible deadlines $m,m+1$, so even with the tail task there are at most three deadlines. The three-deadline theorem gives a schedule. [Three-deadline theorem](../special_cases/cycle_rounding.md)
 
 ## 4. Merging all blocks for task counts greater than $h^2$
 

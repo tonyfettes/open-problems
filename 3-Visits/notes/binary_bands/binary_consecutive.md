@@ -6,7 +6,7 @@ Put $r=g-m$. If a group is empty, use the two-deadline theorem. Otherwise $r>0$,
 
 $$E=cg/r,\qquad B=\lfloor E\rfloor,\qquad \theta=E-B.$$
 
-If $E\le b$, tightening every long deadline to $b$ still leaves total density at most one. Apply the [two-deadline virtual clock](upper_deadline.md). Otherwise density gives $b<E\le b+1$. If $E=b+1$, all long tasks must have deadline $b+1$ and a schedule again exists. Henceforth write $B=b$ and $0<\theta<1$. Let $p$ count the tasks with deadline $B+1$. From
+If $E\le b$, tightening every long deadline to $b$ still leaves total density at most one. Apply the [two-deadline virtual clock](../fixed_count/upper_deadline.md). Otherwise density gives $b<E\le b+1$. If $E=b+1$, all long tasks must have deadline $b+1$ and a schedule again exists. Henceforth write $B=b$ and $0<\theta<1$. Let $p$ count the tasks with deadline $B+1$. From
 
 $$\frac{c-p}{B}+\frac p{B+1}\le\frac cE$$
 
@@ -41,8 +41,8 @@ For $\phi$ uniform on $[0,1)$, the gap equals $B+1$ with probability $\theta$ an
 
 ## Applicability to all multiplicities
 
-Return to $b<E<b+1$ and $4b\ge7g$, which imply $c/r>7/4$. If $m=1$, then $b=\lfloor cg/(g-1)\rfloor\ge c$, so at most one deadline is below $n-1=c$ and the [second-smallest-deadline theorem](second_minimum.md) applies. If $c\ge3r$, cycle through all short tasks three times, followed by three rounds of long tasks. The last long task starts by $3m+c\le E$, hence also by $B$. The remaining case has $m\ge2$ and $3r/2<c<3r$. From
+Return to $b<E<b+1$ and $4b\ge7g$, which imply $c/r>7/4$. If $m=1$, then $b=\lfloor cg/(g-1)\rfloor\ge c$, so at most one deadline is below $n-1=c$ and the [second-smallest-deadline theorem](../fixed_count/second_minimum.md) applies. If $c\ge3r$, cycle through all short tasks three times, followed by three rounds of long tasks. The last long task starts by $3m+c\le E$, hence also by $B$. The remaining case has $m\ge2$ and $3r/2<c<3r$. From
 
 $$2E-(2c+3m)=m(2c/r-3)>1$$
 
-we obtain the integer inequality $2c+3m-2B=2\theta-m(2c/r-3)<1$, hence $2c+3m\le2B$. The lemma applies, proving the theorem. [Construction and task-by-task verification](../scripts/check_binary_consecutive.py)
+we obtain the integer inequality $2c+3m-2B=2\theta-m(2c/r-3)<1$, hence $2c+3m\le2B$. The lemma applies, proving the theorem. [Construction and task-by-task verification](../../scripts/calendars/check_binary_consecutive.py)

@@ -17,7 +17,7 @@ then all tasks admit a 3-Visits schedule. In particular, $m\ge3k$ and $e\ge3d+3k
 
 ## Construction and proof
 
-Generate short-class visits at virtual times $jd/m$ and long-class visits at times $jf/n$ for $j=1,2,\dots$. Cycle through the labels of each class and put short events first in a tie. Merge the events and assign them consecutive real days. For a long label, successive events are $f$ apart in virtual time, giving a real gap of at most $n+\lceil fm/d\rceil=f-S$ days. The first visit satisfies the same bound. Similarly, short labels have initial waits and gaps at most $m+\lceil dn/f\rceil\le d$. In particular, $S\ge0$. [Two virtual clocks](upper_deadline.md)
+Generate short-class visits at virtual times $jd/m$ and long-class visits at times $jf/n$ for $j=1,2,\dots$. Cycle through the labels of each class and put short events first in a tie. Merge the events and assign them consecutive real days. For a long label, successive events are $f$ apart in virtual time, giving a real gap of at most $n+\lceil fm/d\rceil=f-S$ days. The first visit satisfies the same bound. Similarly, short labels have initial waits and gaps at most $m+\lceil dn/f\rceil\le d$. In particular, $S\ge0$. [Two virtual clocks](../fixed_count/upper_deadline.md)
 
 Keep only the first three events of each label. All short events finish by virtual time $3d$. Take $U=3d+\eta$. After all retained events at or before $U$, insert three rounds of the $k$ exceptional tasks in fixed order. The number of real events before insertion is exactly
 
@@ -39,4 +39,4 @@ $$
 k\min(1,\operatorname{dist}(e/L,\mathcal H))\le Cq\, e/a\le42Cq.
 $$
 
-Thus a deadline separated from every compatible harmonic position by a fixed relative distance has bounded multiplicity. With three deadlines, suppose the two other classes have densities bounded below by a positive constant and the exceptional deadline satisfies $e\ge(3+\epsilon)d$. At sufficiently large scale the absorption construction rules out a counterexample. Here $d$ is the shorter of the two other deadlines. For a deviation of only $o(d)$ the concentration bound allows the exceptional multiplicity to grow. [Deadline span](minimal_counterexample.md) · [Quantitative harmonic concentration](harmonic_concentration.md)
+Thus a deadline separated from every compatible harmonic position by a fixed relative distance has bounded multiplicity. With three deadlines, suppose the two other classes have densities bounded below by a positive constant and the exceptional deadline satisfies $e\ge(3+\epsilon)d$. At sufficiently large scale the absorption construction rules out a counterexample. Here $d$ is the shorter of the two other deadlines. For a deviation of only $o(d)$ the concentration bound allows the exceptional multiplicity to grow. [Deadline span](../counterexamples/minimal_counterexample.md) · [Quantitative harmonic concentration](../large_minimum/harmonic_concentration.md)

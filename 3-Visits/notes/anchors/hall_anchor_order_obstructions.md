@@ -18,7 +18,7 @@ In deadline order the triples are
 (8,19,29), (11,22,27).
 They cover precisely days 1 through 30. All first waits and both gaps meet their deadlines, and each middle date is supported. The middle sequence is not increasing across deadline groups.
 
-Independent exhaustive augmentation found 1,001 ordered choices, with minimum D=2. Their D=2,3,4,5 counts are 573, 390, 37, 1. Quotienting permutations of equal deadlines, the unordered check found 91,924 choices, including five at D=0. [Exact independent checker](../scripts/check_ordered_anchor_counterexample.js)
+Independent exhaustive augmentation found 1,001 ordered choices, with minimum D=2. Their D=2,3,4,5 counts are 573, 390, 37, 1. Quotienting permutations of equal deadlines, the unordered check found 91,924 choices, including five at D=0. [Exact independent checker](../../scripts/anchors/check_ordered_anchor_counterexample.js)
 
 
 ## Blow-up: the ordered deficiency is unbounded
@@ -54,10 +54,10 @@ Bounded inversions do not suffice uniformly either. Inverted adjacent anchors ca
 From the repository root (Node.js, no dependencies):
 
 ```sh
-node 3-Visits/scripts/check_ordered_anchor_counterexample.js
-node 3-Visits/scripts/check_scaled_anchor_inversion_bound.js
-node 3-Visits/scripts/check_scaled_ordered_anchor_upper.js
-node 3-Visits/scripts/check_circular_deadline_block_obstruction.js
-node 3-Visits/scripts/check_circular_deadline_block_obstruction_small.js
-node 3-Visits/scripts/check_shortest_block_obstruction.js
+node 3-Visits/scripts/anchors/check_ordered_anchor_counterexample.js
+node 3-Visits/scripts/anchors/check_scaled_anchor_inversion_bound.js
+node 3-Visits/scripts/anchors/check_scaled_ordered_anchor_upper.js
+node 3-Visits/scripts/anchors/check_circular_deadline_block_obstruction.js
+node 3-Visits/scripts/anchors/check_circular_deadline_block_obstruction_small.js
+node 3-Visits/scripts/anchors/check_shortest_block_obstruction.js
 ```

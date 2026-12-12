@@ -17,13 +17,13 @@ $$
 $$
 Take the least $t\in[l_i,u_i]$ satisfying this inequality as the new lower bound on $e_i$. The upper endpoint satisfies it because $u$ is sorted and passed the discard test. Each admissible input dominates the new vector of lower bounds componentwise.
 
-Try constructing a full word for the common jobs and these new lower bounds. A verified word covers the whole box. If none is found, split an unfixed coordinate $i$ at an interior integer threshold $p$, into $e_i\le p$ and $e_i\ge p+1$. Sorting permits tightening all earlier upper bounds in the first child and all later lower bounds in the second. Both children decrease the number of integer vectors left in the box. The [checker](../scripts/check_deficiency_three_finite.py) uses a common multiple of $d$ and $1,\ldots,C$ to evaluate all density inequalities exactly. It independently verifies every accepted word, whether the lower bounds themselves have density above or below one.
+Try constructing a full word for the common jobs and these new lower bounds. A verified word covers the whole box. If none is found, split an unfixed coordinate $i$ at an interior integer threshold $p$, into $e_i\le p$ and $e_i\ge p+1$. Sorting permits tightening all earlier upper bounds in the first child and all later lower bounds in the second. Both children decrease the number of integer vectors left in the box. The [checker](../../scripts/calendars/check_deficiency_three_finite.py) uses a common multiple of $d$ and $1,\ldots,C$ to evaluate all density inequalities exactly. It independently verifies every accepted word, whether the lower bounds themselves have density above or below one.
 
 The 30 medium-width pairs use 311 verified box words; the numbers by width $10,11,12,13,14,15$ are $56,44,47,43,57,64$. The 182 high-count pairs use 184 verified box words.
 
 ## Arbitrary exceptional counts at widths five through nine
 
-For $d=4$ there is a job of deadline at most four, so the [small-minimum theorem](small_minima.md) applies. For $5\le d\le9$ run the [prefix-tree certificate used for two unoccupied columns](deficiency_two.md#dle8) with $m=d-3$ root jobs, starting exceptional-density budget $3/d$, and the unchanged periodic threshold $5/6$. Since $3/d<5/6$, its most recent cut always bounds the next uncut period. The root jobs stay in every shorter prefix used in the minimality argument. The certification does not impose an upper bound on the input's original number of exceptional jobs.
+For $d=4$ there is a job of deadline at most four, so the [small-minimum theorem](../small_minima/small_minima.md) applies. For $5\le d\le9$ run the [prefix-tree certificate used for two unoccupied columns](deficiency_two.md#dle8) with $m=d-3$ root jobs, starting exceptional-density budget $3/d$, and the unchanged periodic threshold $5/6$. Since $3/d<5/6$, its most recent cut always bounds the next uncut period. The root jobs stay in every shorter prefix used in the minimality argument. The certification does not impose an upper bound on the input's original number of exceptional jobs.
 
 | $d$ | Visited prefixes | Subtrees covered by a single verified word |
 |---:|---:|---:|
@@ -33,12 +33,12 @@ For $d=4$ there is a job of deadline at most four, so the [small-minimum theorem
 | 8 | 48,089 | 32,789 |
 | 9 | 104,555 | 63,485 |
 
-Run `python3 -B scripts/check_deficiency_three_finite.py` to replay all prefix trees and box covers.
+Run `python3 -B scripts/calendars/check_deficiency_three_finite.py` to replay all prefix trees and box covers.
 
 ## The remaining counts at arbitrary width
 
 For $d\ge16$, the bound above and the verified high-count boxes leave $k\le9$. For $k\le5$ use the [five-exception theorem](five_exceptional_tasks.md). Its proof covers its own three-column row directly.
 
-For each of $k=6,7,8,9$ leave three columns free and put the $d-3$ common jobs in the other columns. Write one of the candidate words into the first $3k$ free dates, including dates after $3d$. The [large-width checker](../scripts/check_deficiency_three_large_k.py) gives respectively 10, 4, 6 and 3 candidate words. It uses the difference constraints and density inequalities proved in the [five-exception certificate](five_exceptional_tasks.md), now with $r=3$ and $k$ exceptional deadlines. The only other assumptions in these four checks are $d\ge16$, sorted positive deadlines, and $e_k\le3d+3k-12$ from the core bound. In each row Z3 finds simultaneous failure of all words unsatisfiable. Nonnegative cycle weights give integer column positions for every integer input.
+For each of $k=6,7,8,9$ leave three columns free and put the $d-3$ common jobs in the other columns. Write one of the candidate words into the first $3k$ free dates, including dates after $3d$. The [large-width checker](../../scripts/calendars/check_deficiency_three_large_k.py) gives respectively 10, 4, 6 and 3 candidate words. It uses the difference constraints and density inequalities proved in the [five-exception certificate](five_exceptional_tasks.md), now with $r=3$ and $k$ exceptional deadlines. The only other assumptions in these four checks are $d\ge16$, sorted positive deadlines, and $e_k\le3d+3k-12$ from the core bound. In each row Z3 finds simultaneous failure of all words unsatisfiable. Nonnegative cycle weights give integer column positions for every integer input.
 
-Thus every reduced instance is schedulable. Restore removed jobs in reverse order by placing each one's three visits at the end. Run `python3 -B scripts/check_deficiency_three_large_k.py` to repeat the four unbounded checks and replay example calendars.
+Thus every reduced instance is schedulable. Restore removed jobs in reverse order by placing each one's three visits at the end. Run `python3 -B scripts/calendars/check_deficiency_three_large_k.py` to repeat the four unbounded checks and replay example calendars.

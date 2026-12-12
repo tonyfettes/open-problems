@@ -57,7 +57,7 @@ at its minimum-anchor-sum state.
 
 ## 3. Regressions and a limit on hole potentials
 
-The extended [checker](../scripts/hall_d1_check.cpp) verifies the
+The extended [checker](../../scripts/anchors/hall_d1_check.cpp) verifies the
 left move for every applicable D=1 state and the direct certificates
 above for all unrestricted left-stable states. The same 427342 D=1
 states as in the preceding note were checked; all assertions passed.

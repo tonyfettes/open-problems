@@ -22,14 +22,14 @@ $$
 $$
 If $b$ labels have $u_i\ge-k$, then $\sum_i u_i\le(3k+1)b-kn$. Since $3B\le k/4$, $W\le n/200$ and $3k+1\le4k$, this gives $b\ge29n/160>n/6$. In particular $b>W+3k$.
 
-Use the [early-retirement calendar](single_cluster_frame.md#choosing-how-many-tasks-retire-early). Of the $3k$ qualifying labels choose $2k$ for its special positions between rows and $k$ for the last $k$ ranks of its fixed suffix. Choose another $W-k$ labels of offset at least $-k$ for the rest of the suffix. Retire $k$ other ordinary labels in the first $3k$ days of the ordinary calendar; all their first dates are at most $n-W$. For the special labels the latest first visit is $n+k$ and the two gaps are at most $n$. The first $W-k$ suffix labels start by $n-k$, the last $k$ by $n+2k$, and the remaining prefix starts by $n-W$.
+Use the [early-retirement calendar](../single_band/single_cluster_frame.md#choosing-how-many-tasks-retire-early). Of the $3k$ qualifying labels choose $2k$ for its special positions between rows and $k$ for the last $k$ ranks of its fixed suffix. Choose another $W-k$ labels of offset at least $-k$ for the rest of the suffix. Retire $k$ other ordinary labels in the first $3k$ days of the ordinary calendar; all their first dates are at most $n-W$. For the special labels the latest first visit is $n+k$ and the two gaps are at most $n$. The first $W-k$ suffix labels start by $n-k$, the last $k$ by $n+2k$, and the remaining prefix starts by $n-W$.
 
 The moving prefix has $n-W-3k$ ranks in each of three rows. For an increase of $j$ ranks its actual gap is at most $n-k+j$, so the permitted increase of label $i$ is $u_i+k$. Removing the $W+3k$ fixed or retired labels costs at most $(W+3k)(3k+1)\le10kW$ in this allowance. The moving labels therefore retain
 $$
              \sum_{\rm moving}(u_i+k)\ge nk-3Bn-15kW
                    \ge \tfrac{27}{40}nk > 6(3k+1)W .
 $$
-The last strict inequality follows from $6(3k+1)W\le24kW\le3nk/25$. The [all-real three-permutation bound](single_outlier.md#early-retirements-and-positions-in-three-rows) requires net allowance at least $6PQ$, with $P$ bounding positive moves and $Q$ bounding the magnitude of negative allowances. Here $P=3k+1$ and $Q=W$. Its permutations give both required returns. The cap assertion follows by contraposition; each excess above $C_B$ is at most $w$.
+The last strict inequality follows from $6(3k+1)W\le24kW\le3nk/25$. The [all-real three-permutation bound](../single_band/single_outlier.md#early-retirements-and-positions-in-three-rows) requires net allowance at least $6PQ$, with $P$ bounding positive moves and $Q$ bounding the magnitude of negative allowances. Here $P=3k+1$ and $Q=W$. Its permutations give both required returns. The cap assertion follows by contraposition; each excess above $C_B$ is at most $w$.
 
 ## A finite-width corollary
 
@@ -43,7 +43,7 @@ Indeed the ordinary density is at least $n/(n+w)$. If $w=0$, a nonempty exceptio
 $$
  \frac{3Bn}{(n-w)(n-w-3B)}<\frac{5B}{n},
 $$
-since both denominator factors are at least $9n/10$. After deleting all exceptions the tightened ordinary instance still has density at most one and its width around $n$ is at most $w+3B$. The [single-band theorem with numerical width constant](single_cluster_frame.md#width-proportional-to-the-number-of-tasks) now schedules it. Prepending the exceptional triples completes the construction.
+since both denominator factors are at least $9n/10$. After deleting all exceptions the tightened ordinary instance still has density at most one and its width around $n$ is at most $w+3B$. The [single-band theorem with numerical width constant](../single_band/single_cluster_frame.md#width-proportional-to-the-number-of-tasks) now schedules it. Prepending the exceptional triples completes the construction.
 
 At the other end, a deadline at least $3(n+B)$ can always be handled by appending its three visits to a compacted schedule of the other tasks. This also works for several such deadlines. These estimates allow a fixed-$B$ analysis in the displayed width range to restrict the remaining exceptional ratios to $[1/(12B),\,3(n+B)/n]$ and use the explicit ordinary cap above. They give no cutoff for intermediate ratios with fewer than $36B$ high ordinary deadlines, nor a value for the unrestricted large-minimum threshold.
 

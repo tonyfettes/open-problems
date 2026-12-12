@@ -78,6 +78,6 @@ This substantially shortens the nested radius recursion: later QE input dimensio
 
 Run from the repository root:
 
-    python3 -B 3-Visits/scripts/check_short_witness_recursion.py
+    python3 -B 3-Visits/scripts/large_minimum/check_short_witness_recursion.py
 
 The exact-rational checks exercise both rooted cases, the low-S disjoint prefix bound, and the telescoping local carry count. The local count is attained in equal-period examples; separated witness fixtures check the actual carry-free interval and its contribution. This is not QE, exhaustive profile coverage, or physical calendar replay.

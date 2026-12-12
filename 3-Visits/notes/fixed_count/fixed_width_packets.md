@@ -56,4 +56,4 @@ $$
 
 shows that $\rho\le 1-C(W)/n^2$ suffices for $K\ge C(W)$. Thus for fixed $W$ this result covers densities within $O_W(n^{-2})$ of one from below at the stated bound. At $\rho=1$, however, $K=\sum_i s_i^2/(n+s_i)$. For fixed $W$ and sufficiently large $n$, this is at most about $W^2$, so the theorem leaves open the small-total-offset case at unit density.
 
-**Verification.** Run [check_width_packets.py](../scripts/check_width_packets.py) to generate complete schedules for fixed-seed mixed-multiplicity samples with $1\le W\le8$ and an enumerated sample for $W=2$. Across 1,536 instances it checks first visits, successive gaps and round multiplicities day by day.
+**Verification.** Run [check_width_packets.py](../../scripts/calendars/check_width_packets.py) to generate complete schedules for fixed-seed mixed-multiplicity samples with $1\le W\le8$ and an enumerated sample for $W=2$. Across 1,536 instances it checks first visits, successive gaps and round multiplicities day by day.

@@ -2,7 +2,7 @@
 
 **Theorem.** Let $n$ tasks have sorted positive integer deadlines $d_1\le\cdots\le d_n$ with $\sum_i1/d_i\le1$. If at most one task has deadline below $n-1$, there is a schedule of length $3n$ visiting each task exactly three times, with its first visit and both return gaps at most its deadline.
 
-When $d_1\ge n-1$ use the [minimum-deadline construction (Theorem 2)](three_visits.md). Use the empty schedule for an empty instance and three consecutive visits for a singleton. Consider $a=d_1<n-1\le d_2$. Let $A$ be the first task and write $h=n-a\ge2$. Positivity of the other tasks' density gives $a\ge2$ and hence $n\ge4$. Each table row represents $n$ consecutive days. Each string lists tasks in visit order.
+When $d_1\ge n-1$ use the [minimum-deadline construction (Theorem 2)](../density_bounds/three_visits.md). Use the empty schedule for an empty instance and three consecutive visits for a singleton. Consider $a=d_1<n-1\le d_2$. Let $A$ be the first task and write $h=n-a\ge2$. Positivity of the other tasks' density gives $a\ge2$ and hence $n\ge4$. Each table row represents $n$ consecutive days. Each string lists tasks in visit order.
 
 ## Finishing A first
 
@@ -67,4 +67,4 @@ In each of the first three blocks of length $P$ reserve positions $1$ and $y=P-a
 
 Task $A$ has gaps $P-a,a$. Task $X$ first appears on day $2P-a+1$ with subsequent gaps $P,P+1-y$. Task $Y$ first appears on day $2P+1$ with subsequent gaps $P+1,1$. Total length is exactly $3P+3=3n$. The four constructions cover all cases.
 
-The [Python construction and daily checker](../scripts/second_minimum.py) accepts unsorted input and returns zero-based task IDs in original input order. Run `python3 -B scripts/second_minimum.py` to check examples, finite deadline ranges, and boundary instances with very large tail deadlines.
+The [Python construction and daily checker](../../scripts/calendars/second_minimum.py) accepts unsorted input and returns zero-based task IDs in original input order. Run `python3 -B scripts/calendars/second_minimum.py` to check examples, finite deadline ranges, and boundary instances with very large tail deadlines.

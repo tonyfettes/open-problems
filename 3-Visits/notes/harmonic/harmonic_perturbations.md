@@ -2,7 +2,7 @@
 
 **Theorem.** Fix a positive integer $g$. Suppose $m$ tasks have deadline $g$ and the remaining $\ell$ tasks each have a deadline in $\{2g-1,2g,2g+1\}$. If the total density is at most $1$, a 3-Visits schedule exists. Any class may have multiplicity zero.
 
-When $m=0$, the deadlines differ by at most $2$, so the [small-span corollary](upper_deadline.md) gives a schedule. Assume $m\ge1$ and write $r=g-m$. The density bound gives $r\ge0$. When $r=0$, the short tasks use all the available density, so these $g$ tasks constitute the entire instance. Repeat them in the same order for three rounds. An empty long-task class is equally straightforward.
+When $m=0$, the deadlines differ by at most $2$, so the [small-span corollary](../fixed_count/upper_deadline.md) gives a schedule. Assume $m\ge1$ and write $r=g-m$. The density bound gives $r\ge0$. When $r=0$, the short tasks use all the available density, so these $g$ tasks constitute the entire instance. Repeat them in the same order for three rounds. An empty long-task class is equally straightforward.
 
 For $0<m<g$, the density available to long tasks is at most $r/g$. Since every long deadline is at most $2g+1$,
 $$
@@ -37,4 +37,4 @@ Each task in $S$ occupies the same position in the first three blocks, so its fi
 
 Each task in $A$ has a deadline allowance of $2g$. For $B_j$ with $j<r$, the first visit occurs by day $2g-1$. Only $B_r$ must wait until day $2g$. Both return gaps for $B$ are at most $2g-1$, including when $m=1$ or $r=1$. The schedule has length $3g+3r=3(m+2r)$ and visits each task exactly three times.
 
-The [Python construction and checker](../scripts/check_harmonic_perturbations.py) accepts $g,m$ and the long deadlines in input order. Run `python3 -B scripts/check_harmonic_perturbations.py` to enumerate every combination of multiplicities satisfying the density bound in the range $1\le g\le17$ and check each resulting schedule day by day.
+The [Python construction and checker](../../scripts/calendars/check_harmonic_perturbations.py) accepts $g,m$ and the long deadlines in input order. Run `python3 -B scripts/calendars/check_harmonic_perturbations.py` to enumerate every combination of multiplicities satisfying the density bound in the range $1\le g\le17$ and check each resulting schedule day by day.

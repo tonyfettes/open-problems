@@ -8,15 +8,21 @@ $$
 \theta_k=\frac56+\frac1{b_k}.
 $$
 
-Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. At $k=11$ the endpoint is $37/42$ and the exception is $(3,4,4,21)$. It admits ten visits. The [11-visit proof](notes/k_visits_11.md) extends the [12-visit theorem](notes/k_visits_12.md) with periodic schedules for bounded cores in $[7,83]$, $[9,99]$, $[11,119]$, $[13,278]$, and $[33,650]$, together with unbounded nine-period thresholds above minimum deadlines 66 and 118. The [13-visit certificate](notes/k_visits_13.md) also gives a periodic schedule for minimum deadline at least thirteen whenever the density after omitting one largest deadline is at most $131/150$. The [Agda proof](notes/k_visits_94.md) covers $k\ge94$.
+Every instance of strictly smaller density is feasible. At the endpoint, the only infeasible deadline multiset is $(3,4,4,b_k)$. Consequently $k(\theta_k-5/6)$ converges to $1/2$. At $k=11$ the endpoint is $37/42$ and the exception is $(3,4,4,21)$. It admits ten visits. The [11-visit proof](notes/sharp_threshold/k_visits_11.md) extends the [12-visit theorem](notes/sharp_threshold/k_visits_12.md) with periodic schedules for bounded cores in $[7,83]$, $[9,99]$, $[11,119]$, $[13,278]$, and $[33,650]$, together with unbounded nine-period thresholds above minimum deadlines 66 and 118. The [13-visit certificate](notes/sharp_threshold/k_visits_13.md) also gives a periodic schedule for minimum deadline at least thirteen whenever the density after omitting one largest deadline is at most $131/150$. The [Agda proof](notes/sharp_threshold/k_visits_94.md) covers $k\ge94$.
 
-For $3\le k\le10$, truncation gives the closed density guarantee $37/42$. The four-task family gives the upper bound $\min(1,5/6+1/b_k)$, sharpened to $19/20$ for $k=4$ and $207/220$ for $k=5$ by the [larger local obstruction cores](notes/obstruction_cores.md#finite-visit-consequences-and-open-questions). The same note gives a second obstruction at density $11/12$ for $k=6$ and an extremal conjecture for irreducible local insertion obstructions, verified through core size eight. At $k=10$ the interval is $[37/42,53/60]$, of width $1/420$. The [10-visit partial results](notes/k_visits_10.md) settle minimum deadlines 2 and 3 at $53/60$ (with $(3,4,4,20)$ the only exception in those branches), and give further pointwise and fewest-task reductions; they do not narrow the global interval. For $k=2$ the exact threshold is 1 and equality guarantees a schedule. The existing charts retain the four-task upper bounds: [Threshold chart](threshold-bounds.png) · [Interactive chart](threshold-bounds.html) · [Two-visit theorem](../2-Visits/density_one.md)
+For $3\le k\le10$, truncation gives the closed density guarantee $37/42$. The four-task family gives the upper bound $\min(1,5/6+1/b_k)$, sharpened to $19/20$ for $k=4$ and $207/220$ for $k=5$ by the [larger local obstruction cores](notes/obstruction_cores/obstruction_cores.md#finite-visit-consequences-and-open-questions). The same note gives a second obstruction at density $11/12$ for $k=6$ and an extremal conjecture for irreducible local insertion obstructions, verified through core size eight. At $k=10$ the interval is $[37/42,53/60]$, of width $1/420$. The [10-visit partial results](notes/ten_visits/k_visits_10.md) settle minimum deadlines 2 and 3 at $53/60$ (with $(3,4,4,20)$ the only exception in those branches), and give further pointwise and fewest-task reductions; they do not narrow the global interval. For $k=2$ the exact threshold is 1 and equality guarantees a schedule. The existing charts retain the four-task upper bounds: [Threshold chart](figures/threshold-bounds.png) · [Interactive chart](figures/threshold-bounds.html) · [Two-visit theorem](../2-Visits/density_one.md)
 
-An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/finite_threshold_sources.md)
+An independent public manuscript proves the same formula for $k\ge76$. For three visits, the [separate density guarantee](../3-Visits/notes/density_bounds/density_13_15.md) is $13/15$. [External proofs, ranges, and reproducible certificates](notes/sharp_threshold/finite_threshold_sources.md)
+
+## Research notes
+
+- [Sharp thresholds from eleven visits onward](notes/sharp_threshold/README.md)
+- [Ten visits at density 53/60](notes/ten_visits/README.md)
+- [Local insertion obstructions](notes/obstruction_cores/README.md)
 
 ## Local obstruction cores
 
-The [local insertion finiteness theorem](notes/local_core_37_42.md) bounds the size of irreducible cores at every fixed density ceiling $c<1$ by $O((1-c)^{-4})$. Exact native box replays exclude sizes 6 through 44 below density $37/42$; the analytic and integer reductions leave only $45\le m\le3304$ and minimum deadline between 10 and 635 for a possible counterexample to the weak core conjecture. The full extremal conjecture and its connection to global finite-visit infeasibility remain open. This is not an improvement of the global density lower bound.
+The [local insertion finiteness theorem](notes/obstruction_cores/local_core_37_42.md) bounds the size of irreducible cores at every fixed density ceiling $c<1$ by $O((1-c)^{-4})$. Exact native box replays exclude sizes 6 through 44 below density $37/42$; the analytic and integer reductions leave only $45\le m\le3304$ and minimum deadline between 10 and 635 for a possible counterexample to the weak core conjecture. The full extremal conjecture and its connection to global finite-visit infeasibility remain open. This is not an improvement of the global density lower bound.
 
 ## Agda theorems
 
@@ -30,27 +36,15 @@ The Agda sufficiency proof uses two infinite pinwheel theorems from a published 
 
 ## Reproducing the results
 
-From the repository root, replay the extensions down to 11 visits in order. The eleven-, twelve-, and thirteen-visit checkers use a C++17 compiler available as `c++` for their nine-period coverage checks.
-
-```sh
-python3 -B k-Visits/scripts/verify_k_visits_30.py
-python3 -B k-Visits/scripts/verify_k_visits_below_30.py
-python3 -B k-Visits/scripts/verify_k_visits_15.py
-python3 -B k-Visits/scripts/verify_k_visits_14.py
-python3 -B k-Visits/scripts/verify_k_visits_13.py
-python3 -B k-Visits/scripts/verify_k_visits_12.py
-python3 -B k-Visits/scripts/verify_k_visits_11.py
-```
-
-The [preceding certificate](notes/k_visits_34.md#reproduction) verifies quotas 34 through 43. The commands below check the earlier Agda result and its Python companions.
+See the [extension checks](notes/sharp_threshold/README.md#reproducing-the-extensions) for the proofs down to eleven visits. The commands below check the earlier Agda result and its Python companions.
 
 Run the commands below from this directory with Agda 2.6.4.1 and standard library 2.0 registered as `standard-library`. The Python checkers use only the standard library.
 
 ```sh
 agda --safe --without-K -l standard-library -i agda agda/KVisits.agda
-python3 -B scripts/verify_k_visits_theta.py
-python3 -B scripts/verify_k_visits_sharp.py
-python3 -B scripts/verify_k_visits_94.py
+python3 -B scripts/sharp_threshold/verify_k_visits_theta.py
+python3 -B scripts/sharp_threshold/verify_k_visits_sharp.py
+python3 -B scripts/sharp_threshold/verify_k_visits_94.py
 ```
 
-The first Python program recomputes the periodic templates and verifies their coverage for unbounded deadlines. The second exhausts both boundary cases for the four-task family for $2\le k\le19$ and replays the construction day by day. The third checks the new templates, density bounds, and finite state graph for the third prefix. [Template checker](scripts/verify_k_visits_theta.py) · [Four-task checker](scripts/verify_k_visits_sharp.py) · [Extension checker](scripts/verify_k_visits_94.py)
+The first Python program recomputes the periodic templates and verifies their coverage for unbounded deadlines. The second exhausts both boundary cases for the four-task family for $2\le k\le19$ and replays the construction day by day. The third checks the new templates, density bounds, and finite state graph for the third prefix. [Template checker](scripts/sharp_threshold/verify_k_visits_theta.py) · [Four-task checker](scripts/sharp_threshold/verify_k_visits_sharp.py) · [Extension checker](scripts/sharp_threshold/verify_k_visits_94.py)

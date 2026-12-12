@@ -60,7 +60,7 @@ $m=g-1$, $n=t+1$, and $n< f/g-1=2+t/g$ by $e<f$. Hence
 $t(g-1)<g$, so $t=0$ or $1$ since $g\ge2$.
 
 * When $t=0$, $n=1$ and there are $N=g+1$ tasks with all deadlines
-  at least $g=N-1$. The [minimum-deadline theorem](three_visits.md)
+  at least $g=N-1$. The [minimum-deadline theorem](../density_bounds/three_visits.md)
   supplies the word.
 * When $t=1$, $n=2$ and density gives
   $e\ge g(3g+1)/(g+1)\ge 2g$. Use middle date $1+2g$ in the same
@@ -68,6 +68,6 @@ $t(g-1)<g$, so $t=0$ or $1$ since $g\ge2$.
   $2g$ and $g+1$, both within $e$.
 
 The constructor and direct replay are in
-[check_separated_period_outlier.py](../scripts/check_separated_period_outlier.py).
+[check_separated_period_outlier.py](../../scripts/calendars/check_separated_period_outlier.py).
 The default grid verifies 527,386 separated profiles and 117,635 additional
 balanced-calendar profiles with $f<3g$.
