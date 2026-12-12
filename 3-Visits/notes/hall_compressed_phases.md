@@ -2,8 +2,9 @@
 
 Follow-up to [prefix normal form](hall_prefix_normal_form.md). The compact
 fractional construction, its exact anchor support, and the weighted Hall
-consequence below are proved. The deficiency-one initialization conjecture
-and the exchange conjecture are both open.
+consequence below are proved. The ordered deficiency-one initialization
+conjecture is false. Unordered supported initialization at deficiency at most
+one and the exchange conjecture are both open.
 
 ## 1. An explicit compact fractional calendar, for every k
 
@@ -146,18 +147,23 @@ Reproduce from the repository root:
     python3 -B 3-Visits/scripts/check_hall_compressed_phases.py
     python3 -B 3-Visits/scripts/check_hall_compressed_phases.py --min-n 6 --max-n 7 --minimal
 
-## 6. New proof target
+## 6. Ordered initialization fails; the unordered question is open
 
-**Ordered compact-phase initialization conjecture.** For every
-density-at-most-one 3-Visits instance, there are distinct anchors in
-the domains M_i, in sorted deadline order, whose outer-visit matching
-deficiency is at most one.
+The ordered compact-phase initialization conjecture is false. For
+`(9,9,9,9,10,11,11,11,11,11)` at density `989/990`, every supported
+anchor choice sorted by deadline has deficiency at least two. An
+unordered choice for this very instance has deficiency zero.
+[The Hall counterexample and blow-up](hall_anchor_order_obstructions.md)
+show that ordered deficiency can grow without bound at this fixed density.
 
-The evidence does not prove the conjecture. It is stronger than merely
-having some D<=1 initialization. If it holds, the general density-one
-problem would follow from the existing D=1 exchange conjecture,
-without a higher-deficiency exchange theorem or asymptotic cutoff.
-A promising concrete rounding problem is to use the monotone domains
-and the fractional Hall witness to establish that the total maximum
-interval deficiency of an integral choice is <=1 (not merely bound
-each interval separately). No such rounding guarantee is established.
+Even admitting a subquadratic number of cross-deadline inversions is
+not enough on this family; see [the inversion bound](hall_anchor_inversions.md).
+Nor is it enough to reorder or rotate contiguous deadline blocks; see
+[the block obstruction](hall_anchor_blocks.md).
+
+The original finite scan in Section 5 is unchanged; it did not extend to
+this ten-label example. What remains open is whether **unordered**
+distinct supported anchors with deficiency at most one always exist.
+That claim, together with the separate deficiency-one exchange
+conjecture, would give the density-one result. None of the order
+obstructions is a counterexample to unrestricted 3-Visits.
