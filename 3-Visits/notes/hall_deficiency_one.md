@@ -276,3 +276,11 @@ Even proving the D=1 conjecture alone would not settle density-one
 configuration, or prove augmenting chains for larger deficiencies. The
 stronger fixed-count ceiling beta_n and endpoint uniqueness remain
 open for general n.
+
+## 8. Prefix normal form (follow-up)
+
+[Left-hole rotation and prefix normal form](hall_prefix_normal_form.md)
+prove safe leftward relocations for nonprefix positive spans and late
+anchors at a prefix boundary. They reduce the remaining D=1 exchange
+problem to explicit prefix-normal-form states without a density estimate.
+The checker now includes those regression assertions.
