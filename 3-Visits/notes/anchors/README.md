@@ -12,6 +12,7 @@ The order and block obstructions rule out two restrictions on anchor positions. 
 - [One circular block per deadline still forces unbounded anchor deficiency](hall_anchor_blocks.md) · [`check_circular_deadline_block_obstruction.js`](../../scripts/anchors/check_circular_deadline_block_obstruction.js) · [`check_circular_deadline_block_obstruction_small.js`](../../scripts/anchors/check_circular_deadline_block_obstruction_small.js)
 - [Phase-stratum rounding: a uniform bound in the number of deadline classes](hall_stratified_initialization.md) · [`check_hall_stratified_initialization.py`](../../scripts/anchors/check_hall_stratified_initialization.py)
 - [Supported-anchor plateaus and canonical defect transport](hall_supported_exchange.md) · [`check_hall_supported_exchange.py`](../../scripts/anchors/check_hall_supported_exchange.py)
+- [Pivot coupling and fixed-capacity anchor chains](hall_pivot_coupling.md) · [`check_hall_pivot_coupling.py`](../../scripts/anchors/check_hall_pivot_coupling.py)
 - [Deficiency-one Hall spans and exchange certificates](hall_deficiency_one.md) · [`hall_d1_check.cpp`](../../scripts/anchors/hall_d1_check.cpp)
 
 ## Further notes
