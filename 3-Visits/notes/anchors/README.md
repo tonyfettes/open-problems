@@ -13,6 +13,7 @@ The order and block obstructions rule out two restrictions on anchor positions. 
 - [Phase-stratum rounding: a uniform bound in the number of deadline classes](hall_stratified_initialization.md) · [`check_hall_stratified_initialization.py`](../../scripts/anchors/check_hall_stratified_initialization.py)
 - [Supported-anchor plateaus and canonical defect transport](hall_supported_exchange.md) · [`check_hall_supported_exchange.py`](../../scripts/anchors/check_hall_supported_exchange.py)
 - [Pivot coupling and fixed-capacity anchor chains](hall_pivot_coupling.md) · [`check_hall_pivot_coupling.py`](../../scripts/anchors/check_hall_pivot_coupling.py)
+- [Fixed-capacity alternating closures and escape diagnostics](hall_fixed_capacity.md) · [`check_hall_fixed_capacity.py`](../../scripts/anchors/check_hall_fixed_capacity.py)
 - [Deficiency-one Hall spans and exchange certificates](hall_deficiency_one.md) · [`hall_d1_check.cpp`](../../scripts/anchors/hall_d1_check.cpp)
 
 ## Further notes
