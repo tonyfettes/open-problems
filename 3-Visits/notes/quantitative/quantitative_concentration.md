@@ -1,6 +1,6 @@
 # Explicit concentration and deadline bands for three visits
 
-The [later estimate](linear_concentration.md) improves the left side of (1) to a strict upper bound of $910000/a$, independently of these constants.
+The [later estimate](linear_concentration.md) improves the left side of (1) to a strict upper bound of $910000/a$, independently of these constants. The [logarithmic prefix comparison](../counterexamples/log_prefix.md#3-a-prescribed-lower-bound-on-the-minimum) improves the restricted task count below to $n<6.362a$.
 
 Let $a$ be the shortest deadline and $\rho=\sum_i1/d_i\le1$. Write $D(I)$ for the minimum, over $L>0$ and $S=\{1,2\}$ or $\{1,3/2,3\}$, of
 $$

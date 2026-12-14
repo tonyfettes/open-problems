@@ -2,18 +2,20 @@
 
 [3-Visits overview](../../README.md)
 
-Start with minimality and the [span bound](../density_bounds/three_date_span.md). The class-size restrictions narrow the possible profiles. Reinsertion would yield an induction if suitable dates could always be found.
+Start with minimality and the [logarithmic prefix bound](log_prefix.md). The class-size restrictions narrow the possible profiles. Reinsertion would yield an induction if suitable dates could always be found.
 
 - A counterexample must have more than 30 tasks by the [fixed-count computation](../fixed_count/box_counts.md). Its deadline ratio must exceed $7/6$ and its density must exceed $1-12/a$ by [scaling consecutive bands](../density_bounds/scaled_bands.md).
 - Every counterexample needs [at least four distinct deadlines](../anchors/three_classes.md), regardless of the minimum deadline.
 - Some interval of $k$ consecutive integers must contain more than $k+\lfloor a/16\rfloor$ tasks by the [ordered reservation theorem](../density_bounds/distinct_returns.md), where $a$ is the minimum.
 - A counterexample with the fewest tasks globally must have minimum deadline at least 12 by standalone native box checks (excluding minima 6 through 11, with task counts up to 75), and at least 15 together with the recursive certificate replays through minimum 14. [Finite search and checker](../small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture) · [Replay status](../small_minima/fixed_minimum_replay_status.md)
-- If a counterexample exists, one with the fewest tasks satisfies $N<6.855a$ and has maximum deadline less than $20.565a$, where $a$ is its minimum deadline. For any prescribed lower bound on the minimum deadline, a minimum-task counterexample among the instances satisfying that bound has $N<65a$ and maximum deadline below $195a$. [Global span](../density_bounds/three_date_span.md) · [Restricted span and numerical concentration](../quantitative/quantitative_concentration.md)
+- The [prefix comparison](log_prefix.md) and [prefix retirement](prefix_retirement.md) give $N<\min(4.89a,4a+90)$ for a globally fewest-task counterexample, $N<6.362a$ when minimality preserves a given lower bound on the minimum, and $N+12<72.805a$ when it preserves the exact minimum $a$. All three satisfy $d_N\le3N-3$.
 - Every infeasible input at density at most one has a deadline of [multiplicity greater than $a/34000$](../density_bounds/band_gain.md). The [harmonic concentration estimate](../quantitative/linear_concentration.md) bounds the sum of the density shortfall and the weighted truncated log distance to a harmonic template by $910000/a$. Both results apply without a span bound. [Earlier logarithmic estimate](../large_minimum/logarithmic_concentration.md)
 - Removing one task and reinserting its three visits gives a sufficient condition for ruling out a minimal counterexample. It remains open whether one can always choose a suitable task and insertion dates. [Reinsertion criterion](retiring_column_reduction.md)
 
 ## Reading order
 
+- [Retiring a whole prefix and the bound $n<4a+90$](prefix_retirement.md) · [Checks](../../scripts/counterexamples/check_prefix_retirement.py)
+- [Logarithmic prefix bounds for three different minimality assumptions](log_prefix.md) · [Checks](../../scripts/counterexamples/check_log_prefix.py)
 - [Deadline span of a minimal counterexample](minimal_counterexample.md) · [`check_prefix_subtrees.py`](../../scripts/calendars/check_prefix_subtrees.py) · [`check_density_band.py`](../../scripts/density_bounds/check_density_band.py)
 - [A unit-density counterexample must have a deadline of square-root multiplicity](multiplicity_growth.md)
 - [A unit-density counterexample must contain a rare deadline class at large scales](rare_deadline_class.md)

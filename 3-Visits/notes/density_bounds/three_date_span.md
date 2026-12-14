@@ -1,5 +1,7 @@
 # A shorter deadline span for a minimal three-visit counterexample
 
+At density one the [logarithmic prefix comparison](../counterexamples/log_prefix.md) improves the global bound to $n<4.89a$. It also gives separate bounds for a prescribed minimum and a prescribed lower cutoff.
+
 Fix a density ceiling $0<c\le1$. If an infeasible instance of density at most $c$ exists, choose one with the fewest tasks among **all** such instances. Write $a=d_1\le\dots\le d_n$ for its deadlines and $r=n/a$. Then
 
 $$

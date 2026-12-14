@@ -12,8 +12,8 @@ Each task $i$ must be visited on three distinct days, with at most one visit per
 
 Let $a$ be the minimum deadline and $N$ the task count.
 
-1. **All instances.** Density one suffices for [$a\le5$](notes/small_minima/README.md) and for [$a\ge A$](notes/large_minimum/README.md). The cutoff $A$ is computable. Its numerical value has yet to be evaluated.
-2. **A counterexample with globally fewest tasks.** The [finite reduction](notes/small_minima/fixed_minimum_decision.md) and [certificate replays](notes/small_minima/fixed_minimum_replay_status.md) leave $15\le a<A$ and $N<6.855a$. The recorded search at $a=15$ is incomplete.
+1. **All instances.** Density one suffices for [$a\le5$](notes/small_minima/README.md) and for [$a\ge A$](notes/large_minimum/README.md). For each prescribed exact minimum $a$, a [linear search bound](notes/counterexamples/log_prefix.md#4-a-prescribed-exact-minimum) gives $N+12<72.805a$ in a fewest-task counterexample at that minimum. The cutoff $A$ is computable. Its numerical value has yet to be evaluated.
+2. **A counterexample with globally fewest tasks.** The [finite reduction](notes/small_minima/fixed_minimum_decision.md) and [certificate replays](notes/small_minima/fixed_minimum_replay_status.md) leave $15\le a<A$ and [$N<\min(4.89a,4a+90)$](notes/counterexamples/prefix_retirement.md). The recorded search at $a=15$ is incomplete.
 3. **Structure.** Every counterexample would require at least four distinct deadlines and some deadline occurring more than $a/34000$ times. The [multiplicity bound](notes/density_bounds/band_gain.md) and [harmonic concentration estimate](notes/quantitative/linear_concentration.md) apply at every minimum. [Distinct deadlines](notes/density_bounds/distinct_returns.md) are fully settled. More [necessary conditions](notes/counterexamples/README.md) follow from the fixed-count and reservation constructions.
 
 With [distinct deadlines](notes/density_bounds/distinct_returns.md) the guarantee reaches $\log(71/25)>1$. At density one the same proof allows repetitions if every interval of $k$ consecutive integers contains at most $k+\lfloor a/16\rfloor$ tasks.

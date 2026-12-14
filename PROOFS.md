@@ -103,9 +103,9 @@ flowchart TD
     Window -.-> Open["Open: settle the remaining cases"]
 ```
 
-The [fixed-minimum argument](3-Visits/notes/small_minima/fixed_minimum_decision.md#a-finite-decision-with-minimum-exactly-a) gives $n<6912(a+1)^2$ and $d_n\le3n-3$ independently of $A$. The [global span argument](3-Visits/notes/density_bounds/three_date_span.md) gives the smaller bounds
+The [logarithmic prefix comparison](3-Visits/notes/counterexamples/log_prefix.md) gives $n+12<72.805a$ and $d_n\le3n-3$ at a specified exact minimum, independently of $A$. It uses the analytic $1-12/a$ guarantee only in this case. With a prescribed lower cutoff on the minimum it gives $n<6.362a$. Combined with [three reserved dates](3-Visits/notes/density_bounds/three_date_span.md) and [retiring a prefix](3-Visits/notes/counterexamples/prefix_retirement.md), together with the [suffix test](3-Visits/notes/small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture), it gives the smaller bounds
 $$
-n\le\left\lfloor\frac{7+3\sqrt5}{2}a\right\rfloor,\qquad d_j\le n+2j-3\quad(2\le j\le n)
+n<\min(4.89a,4a+90),\qquad d_j\le n+2j-3\quad(2\le j\le n)
 $$
 for a globally smallest counterexample. This distinction matters when reading the [replay ledger](3-Visits/notes/small_minima/fixed_minimum_replay_status.md). The native results alone give $a\ge12$. The full recorded evidence gives $a\ge15$ only for the global search. The [box reduction](3-Visits/notes/small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture) leaves the density-one conjecture open.
 
