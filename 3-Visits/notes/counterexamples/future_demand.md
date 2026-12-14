@@ -9,6 +9,10 @@ can require changing a linear number of already chosen dates. Below
 one it can be hidden for an arbitrarily long number of further steps.
 The inputs themselves have explicit full schedules.
 
+There is a [sharp limit on how late this can happen](terminal_demand.md).
+With $b$ unfinished tasks the counts decide feasibility from day
+$2b-3$ on. One additional pattern suffices a day earlier.
+
 ## One more day
 
 At the end of a legal prefix write $k_i$ for the number of visits still

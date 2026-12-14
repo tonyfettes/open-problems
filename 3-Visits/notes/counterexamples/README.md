@@ -14,12 +14,14 @@ Start with minimality and the [logarithmic prefix bound](log_prefix.md). The cla
 
 ## Reading order
 
+- [A sharp linear obstruction to reserving arbitrary tasks](window_split.md) shows why charging the worst window cannot give a general bounded-size induction. [Checks](../../scripts/counterexamples/check_window_split.py)
 - [Retiring a whole prefix and the bound $n<4a+90$](prefix_retirement.md) · [Checks](../../scripts/counterexamples/check_prefix_retirement.py)
 - [Logarithmic prefix bounds for three different minimality assumptions](log_prefix.md) · [Checks](../../scripts/counterexamples/check_log_prefix.py)
 - [Deadline span of a minimal counterexample](minimal_counterexample.md) · [`check_prefix_subtrees.py`](../../scripts/calendars/check_prefix_subtrees.py) · [`check_density_band.py`](../../scripts/density_bounds/check_density_band.py)
 - [A unit-density counterexample must have a deadline of square-root multiplicity](multiplicity_growth.md)
 - [A unit-density counterexample must contain a rare deadline class at large scales](rare_deadline_class.md)
 - [Large counterexamples require a rare deadline class or two deadlines a bounded distance apart](separated_deadlines.md)
+- [A sharp threshold for the sufficiency of all future counts](terminal_demand.md) and an exact rule with one short gap · [Checker](../../scripts/counterexamples/check_terminal_demand.py)
 - [Incompatible future demand bounds and a linear prefix edit lower bound](future_demand.md) · [Checker](../../scripts/counterexamples/check_future_demand.py)
 - [Deletion induction with just three reinserted days](retiring_column_reduction.md) · [`check_retiring_column.py`](../../scripts/counterexamples/check_retiring_column.py)
 

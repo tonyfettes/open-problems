@@ -129,7 +129,9 @@ At $c=c_N$ this vector is excluded by strictness. A successful check
 there attains the largest cap for that fixed $N$ under this criterion.
 This upper limit is specific to requiring **all** lists satisfying (2).
 For example, a list in that region need not arise from any actual
-split satisfying (3). The sequence $c_N$ tends to one. No verification
+split satisfying (3). The [worst-window obstruction](../counterexamples/window_split.md) gives a different limitation at density one. Even arbitrary reservation dates and an exact virtual scheduler can require a first group of half the tasks, up to rounding. This restriction concerns the uniform virtual deadlines for the other tasks.
+
+The sequence $c_N$ tends to one. No verification
 for arbitrarily large $N$ is implied.
 
 ## 3. Certificates and trust boundary
