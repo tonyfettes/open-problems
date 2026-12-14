@@ -109,6 +109,28 @@ n\le\left\lfloor\frac{7+3\sqrt5}{2}a\right\rfloor,\qquad d_j\le n+2j-3\quad(2\le
 $$
 for a globally smallest counterexample. This distinction matters when reading the [replay ledger](3-Visits/notes/small_minima/fixed_minimum_replay_status.md). The native results alone give $a\ge12$. The full recorded evidence gives $a\ge15$ only for the global search. The [box reduction](3-Visits/notes/small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture) leaves the density-one conjecture open.
 
+### Universal bound for three visits
+
+The [prefix scaling proof](3-Visits/notes/density_bounds/prefix_scale.md) rules out any smallest counterexample at $47/50$. The two finite hypotheses are ordinary density through 30 tasks and a stricter test of a shifted reciprocal sum at 31 tasks. The [independent verifier](3-Visits/scripts/density_bounds/verify_prefix_scale.py) checks the boxes and schedules with integer arithmetic. This proof has no dependency on the numerical cutoff, the fixed-minimum ledgers or perpetual schedules.
+
+The [analytic bound](3-Visits/notes/density_bounds/scaled_bands.md) $1-12/a$ uses the [cumulative row proof](3-Visits/notes/fixed_count/cumulative_rows.md) on a scaled prefix and inducts on a smaller suffix. There is no finite check.
+
+### Two independent approaches for three visits
+
+The [minimum-step lemma](3-Visits/notes/anchors/hall_minimum_step.md) constructs an ordinary deficiency-one matching at a hypothetical feasibility boundary. Combined with [prefix normalization](3-Visits/notes/anchors/hall_prefix_normal_form.md), it leaves the escape from normalized deficiency one open. This implication needs no supported-anchor initialization or large-minimum estimate.
+
+The [fixed-count ceiling](3-Visits/notes/fixed_count/fixed_count_threshold.md) exceeds one. The [three-chain proof](3-Visits/notes/fixed_count/maximum_plus_two.md) and [short-run proof](3-Visits/notes/fixed_count/minimum_minus_two.md) attain it up to the stated exception for maximum at most $n+2$ or minimum at least $n-2$, independently of any enumeration. The explicit obstruction and immediate relaxations, together with [exact-pair enumeration](3-Visits/notes/anchors/tight_pairs.md#finite-fixed-count-verification), give the exact fixed-count result through 15 tasks. The [box proof](3-Visits/notes/fixed_count/box_counts.md) reaches 28 tasks, using the explicit obstruction and the ordinary-density verifier with one exceptional leaf. This finite check uses the number of tasks as its parameter, independently of the minimum-deadline replays.
+
+The [linear multiplicity theorem](3-Visits/notes/density_bounds/band_gain.md) uses the row insertion lemma with a larger rounding allowance, simultaneous prefix matching and the $1-12/a$ bound. The [error bound $910000/a$](3-Visits/notes/quantitative/linear_concentration.md) also uses the two-class criterion and the calendar for $(2,4,6,6)$. Both arguments are independent of the cutoff.
+
+### Number of distinct deadlines
+
+For arbitrary multiplicities and numbers of distinct deadlines, the [relative band proof](3-Visits/notes/fixed_count/cumulative_rows.md) uses the earlier unit-width fixed-count cases and two bounds on the same cumulative capacities to cover $6n/7\le d_i\le8n/7$ at density one.
+
+The [exact two-class criterion](3-Visits/notes/anchors/two_classes.md) uses necessary [window inequalities](3-Visits/notes/anchors/class_dates.md) and a periodic construction. The [three-class theorem](3-Visits/notes/anchors/three_classes.md) proves density one for arbitrary multiplicities. It combines the two near-task-count results above with a signed system of prefix inequalities, an integer identity and a separate periodic construction. Neither proof depends on a search ledger.
+
+The [distinct-deadline theorem](3-Visits/notes/density_bounds/distinct_returns.md) uses two ordered lists of reserved dates. It proves the bound $\log(71/25)$ and covers limited repetition at density one. Its harmonic sum estimates are independent of the class-count and minimum-deadline reductions.
+
 ## General visit counts
 
 Write $b_k=2k-(k\bmod 2)$ and $C_k=5/6+1/b_k$. For every $k\ge2$, the [four-task criterion](k-Visits/notes/sharp_threshold/k_visits_sharp.md#an-exact-feasibility-criterion-for-four-tasks) says that $(3,4,4,M)$ admits $k$ visits exactly when $M>b_k$. This gives the obstruction at $C_k$. Showing that no other instance fails at or below $C_k$ requires a classification.

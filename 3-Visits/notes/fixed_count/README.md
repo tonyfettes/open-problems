@@ -6,11 +6,13 @@ The fixed-count note separates a conjectured exact threshold from proved subclas
 
 ## Fixed number of tasks
 
-**A fixed-count obstruction and partial matching lower bound.** For every $n\ge3$, $(n-1,n,\ldots,n,n+1)$ (with $n-2$ copies of $n$) is infeasible and has density $\beta_n=1+2/(n^3-n)$. Every proper relaxation is feasible. For $n=2$, the corresponding exact obstruction is $(1,3)$ at $4/3$. We conjecture that every other instance of density at most $\beta_n$ is feasible. Exact boundary enumeration verifies this stronger conjecture for $2\le n\le9$ (60,622 minimal profiles). For arbitrary $n\ge3$ it is proved when $\min d_i\ge n-1$ or $\max d_i\le n+1$, extending the earlier unit-density constructions. The unrestricted claim remains open. [Proofs, Fetik comparison, and reproduction](fixed_count_threshold.md)
+**A fixed-count obstruction and partial matching lower bound.** For every $n\ge3$, $(n-1,n,\ldots,n,n+1)$ (with $n-2$ copies of $n$) is infeasible and has density $\beta_n=1+2/(n^3-n)$. Every proper relaxation is feasible. For $n=2$, the corresponding exact obstruction is $(1,3)$ at $4/3$. We conjecture that every other instance of density at most $\beta_n$ is feasible. Exact boundary enumeration verifies this stronger conjecture for $2\le n\le15$ using [pairs with prefix completion](../anchors/tight_pairs.md#finite-fixed-count-verification) and for $2\le n\le28$ by [box certificates](box_counts.md). For arbitrary $n\ge3$ it is proved when [$\min d_i\ge n-2$](minimum_minus_two.md) or [$\max d_i\le n+2$](maximum_plus_two.md), extending the earlier unit-density constructions. The unrestricted claim remains open. [Proofs, Fetik comparison, and reproduction](fixed_count_threshold.md)
 
 ## Restrictions on a possible counterexample
 
-At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](second_minimum.md), or if [at most two deadlines strictly exceed $N$](two_deadlines_above_n.md) (generalizing the case of [exactly two deadlines at least $N$](two_long_deadlines.md)). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines strictly greater than $N$.
+For $U=(n-d_1)_+$ and $V=(d_n-n)_+$, the [cumulative row construction](cumulative_rows.md) also proves the stronger fixed-count conjecture when $n\ge\max(7U,5V+U)$. In particular any deadlines from $6n/7$ to $8n/7$ work at density one.
+
+At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](second_minimum.md), or if [at most two deadlines strictly exceed $N$](two_deadlines_above_n.md) (generalizing the case of [exactly two deadlines at least $N$](two_long_deadlines.md)). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines strictly greater than $N$. The [short runs](minimum_minus_two.md) and [three chains](maximum_plus_two.md) require the two extremes of a counterexample to be at most $N-3$ and at least $N+3$, respectively. Thus an interval of six consecutive deadlines always suffices at density one.
 
 The [construction for deadlines at least $N-1$](unit_short_deadlines.md) allows arbitrary longer deadlines. The [construction for deadlines at most $N+1$](unit_long_deadlines.md) allows arbitrary shorter deadlines. Together they imply feasibility at density at most one whenever all deadlines lie in an interval of four consecutive integers, with arbitrary multiplicities.
 
@@ -25,6 +27,11 @@ python3 -B scripts/fixed_count/check_two_deadlines_above_n.py
 ## Reading order
 
 - [Fixed-task-count thresholds for three visits](fixed_count_threshold.md) · [`check_fixed_count_threshold.py`](../../scripts/fixed_count/check_fixed_count_threshold.py)
+- [Exact thresholds by box certificates](box_counts.md) · [Generator](../../scripts/density_bounds/generate_prefix_scale.cpp) · [Verifier](../../scripts/density_bounds/verify_prefix_scale.py)
+- [First failed horizons and a zero-sum obstruction](critical_horizon.md) · [Prefix checker](../../scripts/fixed_count/check_critical_horizon.py)
+- [Minimum deadline at least $n-2$](minimum_minus_two.md) · [Constructor and checks](../../scripts/fixed_count/check_minimum_minus_two.py)
+- [Maximum deadline at most $n+2$](maximum_plus_two.md) · [Constructor and checks](../../scripts/fixed_count/check_maximum_plus_two.py)
+- [Cumulative capacities and the band of relative width $1/7$ on each side](cumulative_rows.md) · [Constructor and checks](../../scripts/fixed_count/check_cumulative_rows.py)
 - [At most one deadline below $n-1$](second_minimum.md) · [First construction](../../scripts/calendars/second_minimum.py) · [Second construction](../../scripts/fixed_count/check_one_deep_short_deadline.mjs)
 - [Three visits with at most two deadlines strictly greater than the task count](two_deadlines_above_n.md) · [`check_two_deadlines_above_n.py`](../../scripts/fixed_count/check_two_deadlines_above_n.py)
 - [Two long deadlines when every other deadline is below the task count](two_long_deadlines.md) · [`check_two_long_deadlines.mjs`](../../scripts/fixed_count/check_two_long_deadlines.mjs)

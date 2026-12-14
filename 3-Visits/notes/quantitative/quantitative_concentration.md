@@ -1,5 +1,7 @@
 # Explicit concentration and deadline bands for three visits
 
+The [later estimate](linear_concentration.md) improves the left side of (1) to a strict upper bound of $910000/a$, independently of these constants.
+
 Let $a$ be the shortest deadline and $\rho=\sum_i1/d_i\le1$. Write $D(I)$ for the minimum, over $L>0$ and $S=\{1,2\}$ or $\{1,3/2,3\}$, of
 $$
  \sum_i\frac{\ell_{L,S}(d_i)}{d_i},\qquad

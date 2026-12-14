@@ -1,5 +1,7 @@
 # A logarithmic bound on the spread of deadlines in a counterexample
 
+A [later estimate](../quantitative/linear_concentration.md) replaces the logarithmic loss by an explicit bound $910000/a$ using constructive schedules and simultaneous prefix rounding.
+
 Let the positive integer deadlines be $d_i$, let $a=\min_i d_i$, and let
 $\rho=\sum_i 1/d_i\le1$. Write $S_2=\{1,2\}$ and
 $S_3=\{1,3/2,3\}$. For either set $S$ and any scale $L>0$, put

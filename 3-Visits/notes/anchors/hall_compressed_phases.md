@@ -174,3 +174,5 @@ obstructions is a counterexample to unrestricted 3-Visits.
 constructive D<=2q bound for q distinct deadline classes, a sufficient
 slack test, and the exact single-pivot characterization of D<=1. It
 uses arbitrary interleavings and leaves the D<=1 conjecture open.
+The [minimum-step lemma](hall_minimum_step.md) bypasses that
+initialization question if unrestricted D=1 exchange can be proved.

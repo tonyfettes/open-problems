@@ -1,5 +1,7 @@
 # A unit-density counterexample must have a deadline of square-root multiplicity
 
+A [subsequent bound](../density_bounds/band_gain.md) gives multiplicity greater than $a/34000$ at every minimum $a$ by another method.
+
 **Theorem.** There are absolute constants $c>0$ and $a_0$ with the following property. If a 3-Visits instance of density at most 1 and minimum deadline $a\ge a_0$ is unschedulable, some integer deadline occurs at least $c\sqrt a$ times. The deadline ratio and number of distinct deadlines may be arbitrarily large.
 
 We may take $a_0=2^{44}$ and $c=5\cdot10^{-7}$. Thus in a family with $a\to\infty$ and maximum multiplicity $o(\sqrt a)$, all sufficiently late instances are schedulable. We also prove that at least half a unit of density in any hypothetical counterexample lies in the union of nine short intervals. Their widths relative to the corresponding deadline scale are $O(1/\sqrt a)$.

@@ -1,5 +1,7 @@
 # A unit-density construction when all deadlines are near the task count
 
+**Subsequent result.** [Cumulative capacities](../fixed_count/cumulative_rows.md) give the sufficient condition $n\ge7W$ at density one. The constructions below also supply ingredients for other proofs.
+
 **Theorem.** Suppose $n$ tasks have positive integer deadlines satisfying $|d_i-n|\le W$ with $W\ge1$. Let $C(u)$ be the explicit threshold from the [three-round construction for bounded offsets](../fixed_count/fixed_width_packets.md) and set
 $$
 N(W)=C(W+1)+(W+3)(W+1).

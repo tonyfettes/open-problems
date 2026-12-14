@@ -6,6 +6,7 @@ Follow the concentration estimate to the split between one populated band and tw
 
 ## Reading order
 
+- [Harmonic concentration with explicit error $910000/a$](linear_concentration.md) · [Checker](../../scripts/density_bounds/check_linear_concentration.py)
 - [Explicit concentration and deadline bands for three visits](quantitative_concentration.md)
 - [From explicit concentration to one band or two populated binary bands](quantitative_band_entry.md)
 - [Quantitative completion of a binary calendar with two populated groups](quantitative_binary_cuts.md)

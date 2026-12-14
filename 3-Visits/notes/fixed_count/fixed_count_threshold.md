@@ -4,7 +4,12 @@ This note compares the anchor-cluster construction of Fabian Fetik with the
 local insertion and multi-row constructions already in this repository. It
 also proves an all-size obstruction, proves the proposed matching lower bound
 in two structural regimes, and supplies a finite exact check for task counts
-through nine. The unrestricted lower bound remains a conjecture.
+through nine. A [subsequent computation](../anchors/tight_pairs.md#finite-fixed-count-verification)
+extends the finite result through fifteen. A [box proof](box_counts.md) reaches $n=28$. The unrestricted lower bound
+remains a conjecture. A [three-chain construction](maximum_plus_two.md)
+extends the maximum-deadline result to $n+2$ for arbitrary task counts.
+A [construction using short runs](minimum_minus_two.md) extends the
+minimum-deadline result to $n-2$.
 
 ## 1. Relation to the two-visit proofs
 
@@ -260,6 +265,15 @@ deadline at least $n+2$. In particular all profiles in any interval of
 four consecutive deadlines satisfy the conjecture. This follows
 because a profile spanning both excluded ends has width at least four.
 
+**Follow-up.** The [three-chain construction](maximum_plus_two.md)
+strengthens the necessary maximum to at least $n+3$.
+Independently, [short runs with one vacancy](minimum_minus_two.md)
+strengthen the necessary minimum to at most $n-3$. Together they
+prove the fixed-count conjecture for span at most five, including all
+multiplicities and all choices of the shortest deadline.
+Both arguments use the earlier results of this note only for the
+obstruction and the regimes in Sections 3 and 4.
+
 ## 5. Exact finite check for n<=9
 
 At task count $n$, a deadline at least $3n-2$ can be removed and its
@@ -309,7 +323,9 @@ Total: 60,622 minimal profiles, plus each distinct immediate
 relaxation of each endpoint. Thus the fixed-count conjecture is
 verified for $2\le n\le9$, including endpoint uniqueness, by this
 exhaustive computation and the appendage and monotonicity arguments.
-No larger enumeration is claimed. Reproduce from the repository root:
+The [separate pair checker](../anchors/tight_pairs.md#finite-fixed-count-verification)
+reproduces these counts and covers larger task counts.
+Reproduce the original check from the repository root.
 
 ~~~sh
 python3 -B 3-Visits/scripts/fixed_count/check_fixed_count_threshold.py 9
@@ -322,8 +338,8 @@ A [middle-anchor repair note](../anchors/adaptive_middle_repair.md) now gives an
 The direct finite construction route is promising because the
 reciprocal budget and rank exchanges already prove a matching
 fixed-count bound in the two near-count regimes above. There is a
-specific next problem: allow both short deficits of size at least
-two and long capacities of size at least two simultaneously, while
+remaining problem of handling both short deficits of size at least
+three and long capacities of size at least three simultaneously, while
 preserving first-visit bounds and compatibility of the two return
 transitions. Fetik's variable-capacity interval calendar is a natural
 candidate for allocating both transitions together. One should not

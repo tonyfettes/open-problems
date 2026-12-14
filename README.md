@@ -11,7 +11,7 @@ How large can the density $\rho=\sum_i 1/d_i$ be while guaranteeing a schedule? 
 | Visits | Best bounds recorded here | Endpoint or open question |
 |---|---|---|
 | [2](2-Visits/README.md) | $\theta_2=1$ | Equality is feasible. [Construction](2-Visits/density_one.md) · [Agda](2-Visits/agda/TwoVisits.agda) |
-| [3](3-Visits/README.md) | $37/42\le\theta_3\le1$ | Does density one suffice? [Remaining search](3-Visits/notes/small_minima/fixed_minimum_replay_status.md) |
+| [3](3-Visits/README.md) | $47/50\le\theta_3\le1$ | Does density one suffice? [Prefix scaling proof](3-Visits/notes/density_bounds/prefix_scale.md) · [Remaining search](3-Visits/notes/small_minima/fixed_minimum_replay_status.md) |
 | [4–5](k-Visits/notes/obstruction_cores/README.md) | $37/42\le\theta_4\le19/20$ and $37/42\le\theta_5\le207/220$ | Larger obstruction cores improve the four-task bounds. |
 | [6–9](k-Visits/README.md) | $37/42\le\theta_k\le5/6+1/b_k$ | The upper bound comes from four tasks. |
 | [10](k-Visits/notes/ten_visits/README.md) | $37/42\le\theta_{10}\le53/60$ | The gap is $1/420$. |
@@ -24,6 +24,7 @@ The lower bound $37/42$ is inclusive for **3 through 10 visits**. Keep the first
 ## Reading and verification
 
 - [Two visits](2-Visits/README.md) includes a polynomial-time solver and a formal proof. The [earlier approaches](2-Visits/notes/README.md) study stronger restrictions on the schedules.
+- [Three distinct deadlines](3-Visits/notes/anchors/three_classes.md) permit three visits at density one with arbitrary multiplicities and deadline ratios.
 - [Three visits](3-Visits/README.md) connects the large-minimum theorem to a finite search. The cutoff is computable and its numerical value remains unknown.
 - [General visit counts](k-Visits/README.md) separates the computer-assisted proofs from the [Agda result for $k\ge94$](k-Visits/agda/KVisits.agda), which takes two perpetual scheduling theorems as hypotheses.
 

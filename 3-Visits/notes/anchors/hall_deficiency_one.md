@@ -271,11 +271,11 @@ reciprocal density bound to exclude such a component. An inequality
 about just the minimal core, or monotone decrease of P/H, is insufficient
 as the explicit counterexamples show. No such exclusion has been proved.
 
-Even proving the D=1 conjecture alone would not settle density-one
-3-Visits: one would also need to reach D<=1 from some initial anchor
-configuration, or prove augmenting chains for larger deficiencies. The
-stronger fixed-count ceiling beta_n and endpoint uniqueness remain
-open for general n.
+The subsequent [minimum-step lemma](hall_minimum_step.md) supplies
+D<=1 at a hypothetical transition from infeasibility to feasibility.
+Consequently the D=1 conjecture alone **would** settle density-one
+3-Visits. The stronger fixed-count ceiling beta_n and endpoint
+uniqueness remain open for general n.
 
 ## 8. Prefix normal form (follow-up)
 

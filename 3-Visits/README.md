@@ -4,7 +4,9 @@
 
 Each task $i$ must be visited on three distinct days, with at most one visit per day. Its first visit must occur by day $d_i$ and the next two gaps must each be at most $d_i$. For arbitrary positive integer deadlines, does density $\rho=\sum_i 1/d_i\le1$ guarantee a schedule? The general case remains open.
 
-**The inclusive guarantee is $37/42$.** Truncate the [eleven-visit schedules](../k-Visits/notes/sharp_threshold/k_visits_11.md) to three visits and close the gaps. The endpoint exception $(3,4,4,21)$ admits ten visits. The [independent $13/15$ argument](notes/density_bounds/density_13_15.md) uses a perpetual scheduling theorem.
+**Up to three distinct deadlines.** [Density one suffices](notes/anchors/three_classes.md) for every minimum and arbitrary multiplicities. The proof uses a periodic class, difference inequalities for the other two classes and a separate construction when the initial capacity is tight. For [two classes](notes/anchors/two_classes.md) there is an exact test even above density one.
+
+**Universal guarantee.** [Prefix scaling](notes/density_bounds/prefix_scale.md) proves the inclusive bound $47/50$. The argument reduces arbitrary task counts to two finite tests with at most 31 tasks and maximum deadline 90. An independent integer verifier checks all boxes against explicit schedules. The proof applies to arbitrary minima. The analytic [scaled-band argument](notes/density_bounds/scaled_bands.md) gives $\rho\le1-12/a$ for minimum deadline $a$, including $99/100$ for $a\ge1200$.
 
 ## How far is density one from settled?
 
@@ -12,9 +14,15 @@ Let $a$ be the minimum deadline and $N$ the task count.
 
 1. **All instances.** Density one suffices for [$a\le5$](notes/small_minima/README.md) and for [$a\ge A$](notes/large_minimum/README.md). The cutoff $A$ is computable. Its numerical value has yet to be evaluated.
 2. **A counterexample with globally fewest tasks.** The [finite reduction](notes/small_minima/fixed_minimum_decision.md) and [certificate replays](notes/small_minima/fixed_minimum_replay_status.md) leave $15\le a<A$ and $N<6.855a$. The recorded search at $a=15$ is incomplete.
-3. **A smaller target.** At density $9/10$, [a separate reduction](notes/density_bounds/density_09_reduction.md) confines a smallest counterexample to $6\le a\le148$. The general $9/10$ guarantee remains open.
+3. **Structure.** Every counterexample would require at least four distinct deadlines and some deadline occurring more than $a/34000$ times. The [multiplicity bound](notes/density_bounds/band_gain.md) and [harmonic concentration estimate](notes/quantitative/linear_concentration.md) apply at every minimum. [Distinct deadlines](notes/density_bounds/distinct_returns.md) are fully settled. More [necessary conditions](notes/counterexamples/README.md) follow from the fixed-count and reservation constructions.
 
-The [common-deadline constructions](notes/common_deadline/README.md) cover up to six exceptions or at least $D-4$ copies of a deadline $D\ge5$. The [fixed-count conjecture](notes/fixed_count/README.md) asks for a stronger bound depending on $N$. Exact enumeration covers $2\le N\le9$.
+With [distinct deadlines](notes/density_bounds/distinct_returns.md) the guarantee reaches $\log(71/25)>1$. At density one the same proof allows repetitions if every interval of $k$ consecutive integers contains at most $k+\lfloor a/16\rfloor$ tasks.
+
+The [cumulative row construction](notes/fixed_count/cumulative_rows.md) covers every density-one instance with all deadlines between $6N/7$ and $8N/7$. It allows arbitrary repetitions and a number of distinct deadlines growing with $N$. [Normalization](notes/density_bounds/scaled_bands.md#normalizing-one-band) also covers $d_N/d_1\le7/6$.
+
+The [common-deadline constructions](notes/common_deadline/README.md) cover up to six exceptions or at least $D-4$ copies of a deadline $D\ge5$. The [fixed-count conjecture](notes/fixed_count/README.md) asks for a stronger bound depending on $N$. For arbitrary $N\ge3$ this stronger bound holds whenever [$\max d_i\le N+2$](notes/fixed_count/maximum_plus_two.md) or [$\min d_i\ge N-2$](notes/fixed_count/minimum_minus_two.md). In particular it holds for any six consecutive deadlines. The [exact-pair computation](notes/anchors/tight_pairs.md#finite-fixed-count-verification) covers $2\le N\le15$. An independent [box computation](notes/fixed_count/box_counts.md) covers $2\le N\le28$.
+
+For arbitrary minima, [tightening one deadline](notes/anchors/hall_minimum_step.md) reduces density one to finding an exchange from [prefix normal form](notes/anchors/hall_prefix_normal_form.md) at Hall deficiency one. Existence of such an exchange is open.
 
 ## Proof route for large minima
 

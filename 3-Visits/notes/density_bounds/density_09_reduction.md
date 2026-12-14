@@ -1,5 +1,7 @@
 # Towards a 9/10 density guarantee for 3-Visits
 
+**Subsequent result.** [Prefix scaling](prefix_scale.md) proves the $9/10$ guarantee and a stronger universal bound by a different finite reduction. The ledger and open cases below describe the original minimum-based search.
+
 **Status (2026-12-12).** The full guarantee remains open. This note proves a smaller finite reduction and supplies a standalone integer box search for that reduction. It uses the repository at commit [`58b5753`](https://github.com/tonyfettes/open-problems/commit/58b5753c3093e80831e929fda427edbc525f636b) as its mathematical baseline.
 
 **New bounds.** Every instance of density at most $9/10$ and minimum deadline at least 152 is feasible. If any instance of density at most $9/10$ is infeasible, a counterexample of globally minimum task count has
@@ -131,4 +133,4 @@ The last command takes a minimum, an optional task count (0 means all), a per-ro
 
 The search was run with the strengthened reservation and phase-knapsack rules for every minimum 6–12. The ledgers preserve the counters from that run; the final paired mode is opt-in, so mode 1 leaves those search decisions unchanged. Minima 6–8 were also replayed against the final source and the resulting CSVs matched exactly. The two DP implementations agree with separate quadratic reference recurrences on 20,000 uniform and 4,000 fixed-capacity paired seeded tests. The paired augmentation replay constructs exact fractional allocations, performs integer bipartite matching, extracts triples and verifies every actual first date and return gap for 292 inputs. One separating example has 27 classes and 161 tasks, density approximately 0.945049, uniform augmented density 1.008519, and paired augmented density 0.994918. These are regression tests rather than a proof for every input; the analytic lemmas above supply the universal guarantees.
 
-**Remaining work.** Independently audit the new reduction and the pruning code, close the minimum-task searches for $13\le a\le148$, and integrate paired grouping with box-wide (rather than lower-corner only) certificates. The universal $9/10$ guarantee remains unproved. Do not change the numerical threshold plot on the strength of these partial results.
+**Limits of this approach.** The minimum-task searches for $13\le a\le148$ are unfinished here. The [universal guarantee](prefix_scale.md) does not depend on this pruning code or these searches.

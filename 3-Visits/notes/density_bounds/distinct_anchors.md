@@ -1,5 +1,7 @@
 # An explicit density guarantee for distinct deadlines
 
+A [later reservation method](distinct_returns.md) covers density one and reaches $\log(71/25)$. The sharp bound below concerns only the original counting condition.
+
 **Theorem.** If all integer deadlines are distinct and $\rho\le\log(8/3)=0.980829\ldots$ (natural logarithm), a 3-Visits schedule exists. The exact guarantee threshold for the counting condition below is $\log(8/3)$.
 
 Let $d_1<\cdots<d_n$ and write $H(t)=|\{i:d_i\le t\}|$. On the original calendar reserve for task $i$ its day $d_i$. List the remaining dates in increasing order as $u_1,u_2,\ldots$ and give task $i$ the two additional dates $u_{2i-1},u_{2i}$. Provided that

@@ -41,6 +41,7 @@ check-2: need-python
 check-3: need-python
 	$(PY) $(THREE)/large_minimum/check_single_band_cover.py
 	$(PY) $(THREE)/calendars/second_minimum.py
+	$(PY) $(THREE)/density_bounds/check_prefix_scale.py
 
 check-k: need-python
 	$(PY) $(K)/verify_k_visits_theta.py

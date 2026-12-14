@@ -4,6 +4,20 @@
 
 The order and block obstructions rule out two restrictions on anchor positions. Allowing interleaving gives a deficiency bound of $2q$ for $q$ deadline classes. The conjectured bound of one remains open.
 
+## Three arbitrary deadline classes
+
+[Density one for at most three classes](three_classes.md) holds for all multiplicities. The [constructor](../../scripts/anchors/check_three_classes.py) also checks the signed inequalities and the calendars used in the boundary cases.
+
+## Alternative reductions for arbitrary minima
+
+- [One missing visit at the first infeasible tightening](hall_minimum_step.md) reduces the general conjecture to **unrestricted** deficiency-one exchange, independently of supported initialization. [Verification](../../scripts/anchors/check_hall_minimum_step.py)
+- [Reserving two visits exactly one deadline apart](tight_pairs.md) gives a prefix completion rule, a construction for maximum deadline $n+1$ and a finite check of the fixed-count conjecture. [Verification](../../scripts/anchors/check_tight_pairs.cpp)
+- [Averaged Hall inequalities within one deficiency-one component](fractional_pair_obstruction.md) can all hold for an infeasible instance just above density one. [Verification](../../scripts/anchors/check_fractional_pair_obstruction.py)
+- [Counting all future visits due](../counterexamples/future_demand.md) can miss a failed prefix for an arbitrarily long continuation. This does not exclude Hall exchange.
+- [A fractional completion can certify a bad first visit](fractional_prefix.md) even at density one with arbitrarily large minimum deadline. [Verification](../../scripts/anchors/check_fractional_prefix.py)
+- [Offset obstructions](offset_obstructions.md) disprove a proposed induction with an unavailable initial segment.
+- [Exact test for two arbitrary deadline classes](two_classes.md) gives both necessity and a construction, even above density one. [Verification](../../scripts/anchors/check_two_classes.py)
+
 ## Reading order
 
 - [Compact fractional phase calendars and middle-anchor initialization](hall_compressed_phases.md) · [`check_hall_compressed_phases.py`](../../scripts/anchors/check_hall_compressed_phases.py)

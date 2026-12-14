@@ -170,9 +170,9 @@ of a full label using q>m can replace its first visit by q and reclassify
 the sorted triple (m,l,q), provided m<=d and q-l<=d when q>l.
 It moves the hole to the old first date and increases the anchor.
 Not every left-stable state admits this particular right rotation;
-no general escape theorem has been established. The density-one
-3-Visits conjecture would still need a way to reach D<=1 or deal with
-larger D.
+no general escape theorem has been established. The [minimum-step lemma](hall_minimum_step.md)
+now supplies D<=1 at the infeasibility boundary, so a general escape
+from these normal forms would suffice for density one.
 
 ## 7. Follow-up: core rotations and fractional initialization
 
