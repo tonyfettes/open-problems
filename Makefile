@@ -46,6 +46,8 @@ check-3: need-python
 	$(PY) $(THREE)/density_bounds/check_ten.py --limit 16 --trials 32
 	$(PY) $(THREE)/binary_bands/check_one_spare_day.py --limit 12 --trials 20
 	$(PY) $(THREE)/binary_bands/check_tight_horizon.py --limit 10 --trials 32
+	$(PY) $(THREE)/binary_bands/check_third_cut.py --limit 12 --trials 32
+	$(PY) $(THREE)/anchors/check_latest_reservations.py --limit 1 --witness 20
 	$(PY) $(THREE)/anchors/check_offset_packet.py --days 10 --limit 5 --trials 50
 	$(PY) $(THREE)/anchors/check_offset_extension.py --limit 5 --trials 80
 

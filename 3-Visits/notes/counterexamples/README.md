@@ -5,7 +5,7 @@
 Start with minimality and the [logarithmic prefix bound](log_prefix.md). The class-size restrictions narrow the possible profiles. Reinsertion would yield an induction if suitable dates could always be found.
 
 - A counterexample must have more than 30 tasks by the [fixed-count computation](../fixed_count/box_counts.md). Its deadline ratio must exceed $6/5$ by [the extra opening visit](../fixed_count/extra_opening.md) and its density must exceed $1-10/a$ by [prefix rounding](../density_bounds/ten.md).
-- Sort the $2n$ values $d_i,2d_i$ with repetitions. In any counterexample the $j$-th value is at least $j+2$ by [the cut at any horizon](../binary_bands/tight_horizon.md).
+- Sort the $2n$ values $d_i,2d_i$ with repetitions. In any counterexample the $j$-th value is at least $j+2$ by [the cut at any horizon](../binary_bands/tight_horizon.md). The same lower bound holds after sorting the $3n$ values $d_i,3d_i,3d_i$ by [a second cut](../binary_bands/third_cut.md).
 - Every counterexample needs [at least four distinct deadlines](../anchors/three_classes.md), regardless of the minimum deadline.
 - Some interval of $k$ consecutive integers must contain more than $k+\lfloor a/16\rfloor$ tasks by the [ordered reservation theorem](../density_bounds/distinct_returns.md), where $a$ is the minimum.
 - A counterexample with the fewest tasks globally must have minimum deadline at least 12 by standalone native box checks (excluding minima 6 through 11, with task counts up to 75), and at least 15 together with the recursive certificate replays through minimum 14. [Finite search and checker](../small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture) · [Replay status](../small_minima/fixed_minimum_replay_status.md)

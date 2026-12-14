@@ -12,6 +12,7 @@ The order and block obstructions rule out two restrictions on anchor positions. 
 
 - [One missing visit at the first infeasible tightening](hall_minimum_step.md) reduces the general conjecture to **unrestricted** deficiency-one exchange, independently of supported initialization. [Verification](../../scripts/anchors/check_hall_minimum_step.py)
 - [Reserving two visits exactly one deadline apart](tight_pairs.md) gives a prefix completion rule, a construction for maximum deadline $n+1$ and a finite check of the fixed-count conjecture. [Verification](../../scripts/anchors/check_tight_pairs.cpp)
+- [Sharp displacement from the latest reservation set](latest_reservations.md) forces a linear number of changed dates and quadratic total movement, even with arbitrary reassignment. [Verification](../../scripts/anchors/check_latest_reservations.py)
 - [Averaged Hall inequalities within one deficiency-one component](fractional_pair_obstruction.md) can all hold for an infeasible instance just above density one. [Verification](../../scripts/anchors/check_fractional_pair_obstruction.py)
 - [Counting all future visits due](../counterexamples/future_demand.md) can miss a failed prefix for an arbitrarily long continuation. This does not exclude Hall exchange.
 - [A fractional completion can certify a bad first visit](fractional_prefix.md) even at density one with arbitrarily large minimum deadline. [Verification](../../scripts/anchors/check_fractional_prefix.py)

@@ -20,7 +20,7 @@ $$
 $$
 Indeed a deadline 1 forces a singleton by density. Otherwise use
 $D=b_j$. This comparison still leaves open the case with at least
-two days of slack at every horizon. No conclusion about a prescribed
+two days of slack at every horizon. [Counting three visits of the shortest tasks](third_cut.md) covers another family of cuts. No conclusion about a prescribed
 prefix follows from it.
 
 ## 1. The core and the later tasks
