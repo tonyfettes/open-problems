@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter
 from fractions import Fraction as F
+from math import ceil
 from random import Random
 
 
@@ -50,7 +51,7 @@ def construct(D, r, ds, stats):
     middle = [d for d in ds if 2*d <= D < 3*d]
     long = [d for d in ds if 2*d > D]
     s = r-3*len(fast)-2*len(middle)-len(long)
-    assert 0 <= s and D >= 1000*r*s
+    assert 0 <= s and (not s or D >= 30*r)
     used = set()
     jobs = []
 
@@ -125,11 +126,11 @@ def construct(D, r, ds, stats):
         load = F(0)
         for d in group:
             cost = F(D, d)-2
-            if not bins or load+cost > 1-F(9*r, D):
+            if not bins or load+cost > F(9, 10):
                 bins.append([])
                 load = F(0)
             load += cost
-            assert load <= 1-F(9*r, D)
+            assert load <= F(9, 10)
             bins[-1].append(d)
         return bins
 
@@ -138,11 +139,11 @@ def construct(D, r, ds, stats):
         load = 0
         for d in group:
             g = D-d
-            if not bins or load+g > D-3*r:
+            if not bins or 30*(load+g) > 29*D:
                 bins.append([])
                 load = g
             load += g
-            assert load <= D-3*r
+            assert 30*load <= 29*D
             bins[-1].append(d)
         return bins
 
@@ -169,25 +170,21 @@ def construct(D, r, ds, stats):
         exact_groups(D, fast, middle, reserve, record)
         return jobs, used
 
-    near = [d for d in long if 2*d-D < 3*r]
-    long = long[len(near):]
-    n = len(near)
-    assert n <= s
-    e = int(n > 0)
-    S = s-n+e
-    f, b = len(fast), len(middle)
-    stats["near"] += e
+    def index(values):
+        return sum(v >= j for j, v in enumerate(sorted(values, reverse=True), 1))
 
+    near = [d for d in long if 30*(2*d-D) < D]
+    long = long[len(near):]
+    c = len(near)
+    u = (index(2*d-D for d in near)+1)//2
+    S = s-c+u
+    f, b = len(fast), len(middle)+c-u
+    stats["near half"] += bool(u)
+    stats["more near half than spare"] += c > s
+    assert S >= 1 and b >= u-1
     if S == 1 and not f and not b:
-        if not e:
-            single_spare()
-        else:
-            stats["half source"] += 1
-            y = 1+D//2
-            reserve(1, y)
-            record(near[0], 1, y, D+1)
-            chain1(y, long)
-            opposite(near[1:])
+        assert s == 1
+        single_spare()
         return jobs, used
 
     a = min(b, S)
@@ -195,29 +192,69 @@ def construct(D, r, ds, stats):
     idle = S-a-2*t
     H = 3*(f+a+t)+idle
     reserve(*range(1, H+1))
-    retire(fast+middle[:a]+long[:t])
-    if e:
-        x = D-near[0]+1
+    common = middle+near[:c-u]
+    retire(fast+common[:a]+long[:t])
+    for y, d in enumerate(reversed(near[c-u:]), 1):
+        x = D-d+y
         reserve(x)
-        record(near[0], x, D+1, D+x)
-    two = bins2(middle[a:])
-    one = bins1(long[t:])
-    if len(two)+len(one) > H-e:
-        assert not (f or b or e) and idle == 1 and t >= 1
+        record(d, x, D+y, D+x)
+    assert H >= u
+
+    # Any residual near-half tasks use opposite columns at the end.
+    fixed = common[max(a, len(middle)):]
+    mid = middle[a:]
+    long = long[t:]
+    J = sum(10*(3*d-D) < d for d in mid)
+    if J:
+        assert a == S and H >= u+J
+        stats["near third"] += 1
+        stats["third and half"] += bool(u)
+        for y, d in enumerate(reversed(mid[:J]), u+1):
+            x, z = D-2*d+y, D-d+y
+            reserve(x, z)
+            record(d, x, z, D+y)
+        mid = mid[J:]
+
+    pairs = []
+    if t and long:
+        assert not mid and not J
+        special = [i for i, d in enumerate(long) if 0 < 6*(3*d-2*D) <= D]
+        K = index(3*long[i]-2*D for i in special)
+        L = H-u
+        q = max(0, min(K//2, K-u, L-1))
+        if q:
+            stats["two thirds pairs"] += 1
+            stats["pairs and half"] += bool(u)
+            remove = special[-2*q:]
+            pairs = [long[i] for i in reversed(remove)]
+            taken = set(remove)
+            long = [d for i, d in enumerate(long) if i not in taken]
+        for j in range(q):
+            d, e = pairs[2*j+1], pairs[2*j]
+            y = u+j+1
+            assert y <= 3*d-2*D <= 3*e-2*D
+            x = y+D-d
+            z = x+D-e
+            reserve(x, z)
+            record(d, x, D+y, D+z)
+            record(e, z, D+x, 2*D+y)
+
+    two = bins2(mid)
+    one = bins1(long)
+    first = u+J+len(pairs)//2+1
+    if len(two)+len(one) > H-first+1:
+        assert not (f or b or u or pairs) and idle == 1 and t >= 1
         assert S == 2*t+1
         used.remove(H)  # The extra first-row position moves to the special triple.
-        odd_case(t, long[t:])
+        odd_case(t, long)
     else:
         stats["ordinary"] += 1
         stats["both chains"] += bool(two and one)
-        y = e+1
-        for group in two:
-            chain2(y, group)
-            y += 1
-        for group in one:
-            chain1(y, group)
-            y += 1
-    opposite(near[e:])
+        for j, group in enumerate(two, first):
+            chain2(j, group)
+        for j, group in enumerate(one, first+len(two)):
+            chain1(j, group)
+    opposite(fixed)
     return jobs, used
 
 
@@ -253,7 +290,7 @@ def trials(count, rng, stats):
             f = 0
             b = rng.randrange(1, s+1)
         r = 3*f+2*b+n+s
-        D = 1000*r*s+rng.randrange(1000)
+        D = 30*r+rng.randrange(30)
         if D%3 and f:
             D += 3-D%3
         if D%2 and b:
@@ -269,7 +306,7 @@ def trials(count, rng, stats):
             elif j >= f:
                 lo = max(lo, D//3+1)
             d = min(old, rng.choice((lo, old, rng.randint(lo, old),
-                                     max(lo,D//2+rng.randint(1,2*r)))))
+                                     max(lo, D//2+rng.randint(1,2*r)))))
             left = room-F(D,d)
             ds[j] = d
         replay(D, r, tuple(sorted(ds)), stats)
@@ -288,27 +325,57 @@ def boundary(limit, stats):
         # Critical odd count. The two perturbations also test rounding.
         s = 2*j+1
         r = 3*s
-        D = 1000*r*s
+        D = 30*r
         replay(D, r, (D*2//3,)*(2*s), stats)
         for tail in (0, 1, j):
             r = 3*s+tail
-            D = 6*((1000*r*s+5)//6)
+            D = 30*r
             ds = (2*D//3+1,)*(2*s)+(D-1,)*tail
             replay(D, r, ds, stats)
         # All short periods have the same first-row deficit.
-        D = 1000*(j+1)
-        replay(D, j+1, (1000*j,)*j, stats)
+        D = 30*(j+1)
+        replay(D, j+1, (30*j,)*j, stats)
         # The almost-half task frees a source or supplies one itself.
         for b in (0, 1, j):
             r = 2*j+2*b+j
-            D = 1000*r*j
+            D = 30*r
             ds = (D//2,)*b+(D//2+1,)*j+(D-1,)*j
             replay(D, r, ds, stats)
         # Many medium jobs, with the most urgent ones retired early.
         r = 10*j
-        D = 1000*r*(2*j)
+        D = 30*r
         ds = (D//2-D//50,)*(3*j)+(D-D//3,)*(2*j)
         replay(D, r, ds, stats)
+
+
+def thresholds(limit, stats):
+    # Cross the three cutoffs in both directions. Start at the ceiling
+    # of the continuous cost, then round deadlines up and reduce r.
+    def sample(residue, *classes):
+        cap = sum(F(count, 1)/ratio for count, ratio in classes)
+        D = 30*ceil(cap)+residue
+        ds = tuple(sorted(ceil(D*ratio) for count, ratio in classes
+                          for _ in range(count)))
+        r = ceil(sum(F(D, d) for d in ds))
+        replay(D, r, ds, stats)
+
+    for j in range(1, limit+1):
+        for sign in (-1, 0, 1):
+            shift = F(sign, 6000)
+            third = F(10, 29)+shift
+            half = F(31, 60)+shift
+            pair = F(13, 18)+shift
+            sample(j % 30, (12*j, third), (j, half))
+            sample(j % 30, (2*j, half), (12*j, pair))
+            sample(j % 30, (j, F(1, 3)), (j, third), (3*j, half),
+                   (2*j, pair), (3*j, F(29, 30)))
+        sample(j % 30, (3*j, F(18, 35)))
+        # Tiny perturbations of 2/3 can leave just one positive
+        # 3d-2D, so the odd repair must still allow a tail.
+        s = 2*j+1
+        D = 30*(3*s+1)
+        ds = (2*D//3,)*(2*s-1)+(2*D//3+1, D-1)
+        replay(D, 3*s+1, ds, stats)
 
 
 def main():
@@ -321,6 +388,9 @@ def main():
     stats = Counter()
     boundary(args.limit, stats)
     print("boundary", dict(stats), flush=True)
+    stats = Counter()
+    thresholds(args.limit, stats)
+    print("thresholds", dict(stats), flush=True)
     stats = Counter()
     trials(args.trials, Random(20817), stats)
     print("random", dict(stats))

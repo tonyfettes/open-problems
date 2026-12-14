@@ -18,9 +18,9 @@ decide this question. No prescription of the free columns is
 part of the question.
 
 The [chain construction](../common_deadline/longest_chains.md)
-answers it affirmatively for $D\ge1000rs$, where $s$ counts
-the days left through $D$ after all mandatory visits of the
-augmented instance. This includes $D\ge1000r^2$. Two classes
+answers it affirmatively for $D\ge30r$, and also if none of
+the days through $D$ are left after all mandatory visits of the
+augmented instance. Two classes
 and one more day than tasks have [exact-pair proofs](tight_pairs.md).
 Below are a sharp obstruction to even spacing, a possible
 one-chain recurrence and a finite verification.
@@ -88,7 +88,7 @@ equally spaced set needs at least $k-1$ changed columns.
 
 The fixed-column condition matters here. All these instances
 are schedulable by the exhibited calendar. Also, taking $w$
-large gives $D\ge1000rs$ for this example, so even spacing
+large gives $D\ge30r$ for this example, so even spacing
 can fail arbitrarily far into the range of the sparse theorem.
 
 ## 2. A single chain and its collision problem
