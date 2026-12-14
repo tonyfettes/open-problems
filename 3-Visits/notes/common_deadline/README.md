@@ -8,6 +8,7 @@ All results below assume $\rho\le1$. Write $N$ for the total number of tasks and
 
 | Condition | Result at density at most one |
 |---|---|
+| $D$ is the minimum, $m_D\ge6D/7$ and every larger deadline is at least $2D$ | [Insert a middle row](middle_row.md) in the two-visit schedule. [Checks](../../scripts/common_deadline/check_middle_row.py) |
 | $D$ is the minimum, $m_D\ge3D/4$ and the maximum is at most $2D$ | Retire part of the common class early and keep the rest fixed. [Paths of pairs](slow_pairs.md) · [Checks](../../scripts/common_deadline/check_slow_pairs.py) |
 | $D$ is the maximum and $D\ge30r$ for $r=D-m_D$, or $D$ is the maximum with zero spare days through $D$ after the mandatory visits | All $m_D$ tasks can stay in fixed columns. In particular $m_D\ge29D/30$ suffices. [Chains beginning at early retirements](longest_chains.md) · [Finite results and limitations of even spacing](../anchors/longest_columns.md) |
 | $N-m_D\le6$ | Feasible for any common multiplicity and any exceptional deadlines. Fourteen rows of integer certificates cover the new six-exception case. [Six-exception proof and worked schedule](six_exceptional_tasks.md) · [Five-exception proof and an instance requiring a common task to move](five_exceptional_tasks.md) |

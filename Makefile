@@ -52,6 +52,7 @@ check-3: need-python
 	$(PY) $(THREE)/anchors/check_column_paths.py --limit 9 --size 15
 	$(PY) $(THREE)/common_deadline/check_longest_chains.py --limit 5 --trials 32
 	$(PY) $(THREE)/common_deadline/check_slow_pairs.py --limit 12 --boundary 5 --trials 32
+	$(PY) $(THREE)/common_deadline/check_middle_row.py --limit 5 --trials 32
 	$(PY) $(THREE)/anchors/check_offset_packet.py --days 10 --limit 5 --trials 50
 	$(PY) $(THREE)/anchors/check_offset_extension.py --limit 5 --trials 80
 

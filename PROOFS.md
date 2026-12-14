@@ -131,7 +131,7 @@ For arbitrary multiplicities and numbers of distinct deadlines, the [relative ba
 
 The [exact two-class criterion](3-Visits/notes/anchors/two_classes.md) uses necessary [window inequalities](3-Visits/notes/anchors/class_dates.md) and a periodic construction. The [three-class theorem](3-Visits/notes/anchors/three_classes.md) proves density one for arbitrary multiplicities. It combines the two near-task-count results above with a signed system of prefix inequalities, an integer identity and a separate periodic construction. Neither proof depends on a search ledger.
 
-[Paths of slower pairs](3-Visits/notes/common_deadline/slow_pairs.md) handle any list with minimum $D$ of multiplicity at least $3D/4$ and maximum at most $2D$. The construction is self-contained.
+[Paths of slower pairs](3-Visits/notes/common_deadline/slow_pairs.md) handle any list with minimum $D$ of multiplicity at least $3D/4$ and maximum at most $2D$. The construction is self-contained. [A middle-row insertion](3-Visits/notes/common_deadline/middle_row.md) uses the first block in the [two-visit construction](2-Visits/density_one.md) when the minimum occurs at least $6D/7$ times and every larger deadline is at least $2D$.
 
 [Chains starting at early retirements](3-Visits/notes/common_deadline/longest_chains.md) fix all copies of the maximum deadline $D$ under $D\ge30r$ for $r=D-m_D$, or with zero spare days through $D$. They use [one extra column](3-Visits/notes/anchors/tight_pairs.md#one-more-day-than-tasks) in one boundary case. The [maximum-period computation](3-Visits/notes/anchors/longest_columns.md#3-finite-verification) proves the fixed-column property independently through period 26, with exact pairs for the shorter tasks through period 21.
 

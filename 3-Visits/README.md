@@ -22,7 +22,7 @@ With [distinct deadlines](notes/density_bounds/distinct_returns.md) the guarante
 
 The [cumulative row construction](notes/fixed_count/cumulative_rows.md) covers every density-one instance with all deadlines between $6N/7$ and $8N/7$. It allows arbitrary repetitions and a number of distinct deadlines growing with $N$. [One extra opening visit](notes/fixed_count/extra_opening.md) extends coverage to $d_N/d_1\le6/5$.
 
-If at least $3D/4$ tasks have the minimum deadline $D$ and all deadlines are at most $2D$, [paths of pairs](notes/common_deadline/slow_pairs.md) give a schedule. The construction can retire some of the minimum class in the opening days.
+If at least $3D/4$ tasks have the minimum deadline $D$ and all deadlines are at most $2D$, [paths of pairs](notes/common_deadline/slow_pairs.md) give a schedule. When the minimum occurs at least $6D/7$ times and every other deadline is at least $2D$, [inserting a middle row](notes/common_deadline/middle_row.md) into a two-visit schedule suffices. These tests address separate ranges for the other deadlines.
 
 For maximum deadline $D$ occurring $D-r$ times, [multiple chains](notes/common_deadline/longest_chains.md) allow all these tasks to stay in fixed columns if $D\ge30r$ or $N(D)+N(\lfloor D/2\rfloor)+N(\lfloor D/3\rfloor)=D$. A [separate finite check](notes/anchors/longest_columns.md#3-finite-verification) gives fixed columns for every $D\le26$.
 
