@@ -15,7 +15,7 @@ The order and block obstructions rule out two restrictions on anchor positions. 
 - [Averaged Hall inequalities within one deficiency-one component](fractional_pair_obstruction.md) can all hold for an infeasible instance just above density one. [Verification](../../scripts/anchors/check_fractional_pair_obstruction.py)
 - [Counting all future visits due](../counterexamples/future_demand.md) can miss a failed prefix for an arbitrarily long continuation. This does not exclude Hall exchange.
 - [A fractional completion can certify a bad first visit](fractional_prefix.md) even at density one with arbitrarily large minimum deadline. [Verification](../../scripts/anchors/check_fractional_prefix.py)
-- [Offset obstructions](offset_obstructions.md) disprove a proposed induction with an unavailable initial segment.
+- [Offset obstructions](offset_obstructions.md) disprove a weakened induction with an unavailable initial segment. The unmodified offset hypothesis has a [packet reduction](offset_packet.md), an [analytic restriction $C<39a/40$ on a fewest-task counterexample](offset_extension.md) and [finite coverage through 21 tasks](offset_finite.md).
 - [Exact test for two arbitrary deadline classes](two_classes.md) gives both necessity and a construction, even above density one. [Verification](../../scripts/anchors/check_two_classes.py)
 
 ## Reading order

@@ -7,7 +7,7 @@ Run GNU Make at the repository root. Start with `make check` for an offline regr
 | Target | What it checks |
 |---|---|
 | `check-2` | Example schedule, proportional blocks, exhaustive small inputs and larger examples against the [solver](2-Visits/scripts/density_schedule.py) |
-| `check-3` | [Single-band coverage self-test](3-Visits/scripts/large_minimum/check_single_band_cover.py), [second-minimum construction](3-Visits/notes/fixed_count/second_minimum.md) and [prefix scaling reader tests](3-Visits/scripts/density_bounds/check_prefix_scale.py) |
+| `check-3` | [Single-band coverage self-test](3-Visits/scripts/large_minimum/check_single_band_cover.py), [second-minimum construction](3-Visits/notes/fixed_count/second_minimum.md), [prefix scaling reader tests](3-Visits/scripts/density_bounds/check_prefix_scale.py) and short [offset construction and reader checks](3-Visits/notes/anchors/offset_extension.md#5-regression-tests) |
 | `check-k` | Rational template checks, the four-task boundary and the [94-visit extension](k-Visits/notes/sharp_threshold/k_visits_94.md) |
 | `check-links` | Inline local Markdown links, heading fragments and reachability of tracked Markdown files from [README.md](README.md). Stage new files before checking. External URLs are skipped. |
 
@@ -28,6 +28,8 @@ Each target checks its own tools. `make doctor` probes the entire set and exits 
 | Upstream ZIP | `check-upstream` | Follow the [pinned download instructions](k-Visits/notes/sharp_threshold/k_visits_44.md#reproduction). Set `UPSTREAM` to the ZIP path. The probe checks for the member and the replays verify its SHA-256. |
 
 ## Extended checks
+
+The [positive-offset check through 21 tasks](3-Visits/notes/anchors/offset_finite.md#reproduction) uses a separate C++17 generator and Python integer verifier. It is independent of the ordinary density bounds.
 
 The [three-visit prefix scaling replays](3-Visits/notes/density_bounds/prefix_scale.md#4-computer-assisted-results) run separately from Make. The $19/20$ proof uses the C++17 generator and the Python integer verifier with arguments `38 19 20`. The smaller run with `18 9 10` proves $9/10$. The same tools in [fixed-count mode](3-Visits/notes/fixed_count/box_counts.md#reproduction) verify the stronger count-dependent ceilings with one known exception each.
 

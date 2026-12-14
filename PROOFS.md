@@ -115,7 +115,9 @@ The [prefix scaling proof](3-Visits/notes/density_bounds/prefix_scale.md) rules 
 
 The [analytic bound](3-Visits/notes/density_bounds/scaled_bands.md) $1-12/a$ uses the [cumulative row proof](3-Visits/notes/fixed_count/cumulative_rows.md) on a scaled prefix and inducts on a smaller suffix. There is no finite check.
 
-### Two independent approaches for three visits
+### Other approaches for three visits
+
+For [initially unavailable dates](3-Visits/notes/anchors/offset_obstructions.md), the [packet lemma](3-Visits/notes/anchors/offset_packet.md) reduces a class of instances to ordinary density one on fewer tasks. Combined with [a partial second round](3-Visits/notes/anchors/offset_extension.md) it excludes $C\ge39a/40$ in a fewest-task counterexample over all offsets. [Independent box verification](3-Visits/notes/anchors/offset_finite.md) covers positive offsets through 21 tasks. These results use the unchanged two-visit budget $\rho+C/(2a)\le1$ with the rank conditions. The general offset statement is open.
 
 The [minimum-step lemma](3-Visits/notes/anchors/hall_minimum_step.md) constructs an ordinary deficiency-one matching at a hypothetical feasibility boundary. Combined with [prefix normalization](3-Visits/notes/anchors/hall_prefix_normal_form.md), it leaves the escape from normalized deficiency one open. This implication needs no supported-anchor initialization or large-minimum estimate.
 

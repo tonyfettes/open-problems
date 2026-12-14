@@ -71,5 +71,6 @@ $$
 tends to $1/2+1/\lambda<1$. Taking $n\equiv2\bmod3$ still allows
 the offset to be a multiple of three. These examples do not decide
 whether the unmodified two-visit hypotheses suffice for three visits.
-Even such a result for positive offsets would need a different split
+The [packet construction](offset_packet.md) and [partial second round](offset_extension.md) give new reductions for the unmodified hypotheses, with a [separate finite check](offset_finite.md) through 21 tasks.
+A full induction using positive offsets would need a different split
 argument, since finishing $s$ tasks takes $3s$ days.
