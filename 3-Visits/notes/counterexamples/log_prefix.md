@@ -15,7 +15,7 @@ compact schedule of its predecessors.
 | --- | --- |
 | All minima | $n<4.89a$ |
 | Minimum at least a prescribed $A$, with actual minimum $a\ge A$ | $n<(e^3-1)a/3<6.362a$ |
-| Minimum exactly a prescribed $a$ | $n+12<72.805a$ |
+| Minimum exactly a prescribed $a$ | $n+11<67.205a$ |
 
 [Retirement of a scaled prefix](prefix_retirement.md) improves the first row further to $n<4a+90$ for large $a$.
 
@@ -136,9 +136,9 @@ Minimality again gives a contradiction.
 
 Even if the new minimum is much larger than $a$, it may be
 outside the domain of minimality. Instead use the analytic guarantee
-$\rho+12/d_{\min}\le1$ from [scaling consecutive bands](../density_bounds/scaled_bands.md).
+$\rho+11/d_{\min}\le1$ from [the extra opening visit](../fixed_count/extra_opening.md#5-one-band-and-the-unrestricted-density-guarantee).
 More generally take any such guarantee with charge $s\ge0$ in
-place of 12. Then
+place of 11. Then
 $$
                     R_i\le G_{n+s}(i+s). \tag{4}
 $$
@@ -159,7 +159,7 @@ proving (4). At $i=1$ this implies
 $$
               n+s < (1+s)a/\lambda .
 $$
-Taking $s=12$ proves the last row. No induction on a different
+Taking $s=11$ proves the last row. No induction on a different
 minimum is involved.
 
 ## 5. Constants and checks

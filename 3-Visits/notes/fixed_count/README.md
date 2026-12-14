@@ -10,7 +10,7 @@ The fixed-count note separates a conjectured exact threshold from proved subclas
 
 ## Restrictions on a possible counterexample
 
-For $U=(n-d_1)_+$ and $V=(d_n-n)_+$, the [cumulative row construction](cumulative_rows.md) also proves the stronger fixed-count conjecture when $n\ge\max(7U,5V+U)$. In particular any deadlines from $6n/7$ to $8n/7$ work at density one.
+For $U=(n-d_1)_+$ and $V=(d_n-n)_+$, the [cumulative row construction](cumulative_rows.md) also proves the stronger fixed-count conjecture when $n\ge\max(7U,5V+U)$. In particular any deadlines from $6n/7$ to $8n/7$ work at density one. [An extra opening visit](extra_opening.md) gives the alternative condition $n\ge\max(6U+V+1,5V+U)$. Normalizing the deadlines gives density one whenever $5d_n\le6d_1$.
 
 At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](second_minimum.md), or if [at most two deadlines strictly exceed $N$](two_deadlines_above_n.md) (generalizing the case of [exactly two deadlines at least $N$](two_long_deadlines.md)). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines strictly greater than $N$. The [short runs](minimum_minus_two.md) and [three chains](maximum_plus_two.md) require the two extremes of a counterexample to be at most $N-3$ and at least $N+3$, respectively. Thus an interval of six consecutive deadlines always suffices at density one.
 
@@ -31,6 +31,7 @@ python3 -B scripts/fixed_count/check_two_deadlines_above_n.py
 - [First failed horizons and a zero-sum obstruction](critical_horizon.md) · [Prefix checker](../../scripts/fixed_count/check_critical_horizon.py)
 - [Minimum deadline at least $n-2$](minimum_minus_two.md) · [Constructor and checks](../../scripts/fixed_count/check_minimum_minus_two.py)
 - [Maximum deadline at most $n+2$](maximum_plus_two.md) · [Constructor and checks](../../scripts/fixed_count/check_maximum_plus_two.py)
+- [One extra opening visit and scaling at cost eleven](extra_opening.md) · [Checks](../../scripts/fixed_count/check_extra_opening.py)
 - [Cumulative capacities and the band of relative width $1/7$ on each side](cumulative_rows.md) · [Constructor and checks](../../scripts/fixed_count/check_cumulative_rows.py)
 - [At most one deadline below $n-1$](second_minimum.md) · [First construction](../../scripts/calendars/second_minimum.py) · [Second construction](../../scripts/fixed_count/check_one_deep_short_deadline.mjs)
 - [Three visits with at most two deadlines strictly greater than the task count](two_deadlines_above_n.md) · [`check_two_deadlines_above_n.py`](../../scripts/fixed_count/check_two_deadlines_above_n.py)

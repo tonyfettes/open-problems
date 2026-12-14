@@ -103,7 +103,7 @@ flowchart TD
     Window -.-> Open["Open: settle the remaining cases"]
 ```
 
-The [logarithmic prefix comparison](3-Visits/notes/counterexamples/log_prefix.md) gives $n+12<72.805a$ and $d_n\le3n-3$ at a specified exact minimum, independently of $A$. It uses the analytic $1-12/a$ guarantee only in this case. With a prescribed lower cutoff on the minimum it gives $n<6.362a$. Combined with [three reserved dates](3-Visits/notes/density_bounds/three_date_span.md) and [retiring a prefix](3-Visits/notes/counterexamples/prefix_retirement.md), together with the [suffix test](3-Visits/notes/small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture), it gives the smaller bounds
+The [logarithmic prefix comparison](3-Visits/notes/counterexamples/log_prefix.md) gives $n+11<67.205a$ and $d_n\le3n-3$ at a specified exact minimum, independently of $A$. It uses the analytic $1-11/a$ guarantee only in this case. With a prescribed lower cutoff on the minimum it gives $n<6.362a$. Combined with [three reserved dates](3-Visits/notes/density_bounds/three_date_span.md) and [retiring a prefix](3-Visits/notes/counterexamples/prefix_retirement.md), together with the [suffix test](3-Visits/notes/small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture), it gives the smaller bounds
 $$
 n<\min(4.89a,4a+90),\qquad d_j\le n+2j-3\quad(2\le j\le n)
 $$
@@ -113,7 +113,7 @@ for a globally smallest counterexample. This distinction matters when reading th
 
 The [prefix scaling proof](3-Visits/notes/density_bounds/prefix_scale.md) rules out any smallest counterexample at $19/20$. The two finite hypotheses are ordinary density through 37 tasks and a stricter test of a shifted reciprocal sum at 38 tasks. The [independent verifier](3-Visits/scripts/density_bounds/verify_prefix_scale.py) checks the boxes and schedules with integer arithmetic. This proof has no dependency on the numerical cutoff, the fixed-minimum ledgers or perpetual schedules.
 
-The [analytic bound](3-Visits/notes/density_bounds/scaled_bands.md) $1-12/a$ uses the [cumulative row proof](3-Visits/notes/fixed_count/cumulative_rows.md) on a scaled prefix and inducts on a smaller suffix. There is no finite check.
+The [analytic bound](3-Visits/notes/density_bounds/scaled_bands.md) $1-12/a$ uses the [cumulative row proof](3-Visits/notes/fixed_count/cumulative_rows.md) on a scaled prefix and inducts on a smaller suffix. There is no finite check. [An extra opening visit](3-Visits/notes/fixed_count/extra_opening.md) uses the same insertion lemma to reduce the charge to $11/a$ and raise the ratio bound to $6/5$.
 
 ### Other approaches for three visits
 

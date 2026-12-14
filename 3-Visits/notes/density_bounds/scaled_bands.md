@@ -1,5 +1,7 @@
 # Scaling consecutive bands at a cost of twelve
 
+**Improvement.** [An extra opening visit](../fixed_count/extra_opening.md) lowers the charge to $11/a$ and raises the ratio guarantee to $6/5$.
+
 [Three visits](../../README.md) · [Cumulative rows](../fixed_count/cumulative_rows.md) · [Constructor and tests](../../scripts/density_bounds/check_scaled_bands.py)
 
 **Theorem.** For any nonempty list of positive integer deadlines, let

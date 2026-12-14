@@ -42,6 +42,7 @@ check-3: need-python
 	$(PY) $(THREE)/large_minimum/check_single_band_cover.py
 	$(PY) $(THREE)/calendars/second_minimum.py
 	$(PY) $(THREE)/density_bounds/check_prefix_scale.py
+	$(PY) $(THREE)/fixed_count/check_extra_opening.py --all 16 --trials 32
 	$(PY) $(THREE)/anchors/check_offset_packet.py --days 10 --limit 5 --trials 50
 	$(PY) $(THREE)/anchors/check_offset_extension.py --limit 5 --trials 80
 

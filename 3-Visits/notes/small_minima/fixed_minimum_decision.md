@@ -2,7 +2,7 @@
 
 Let $a$ be the smallest integer deadline and $n$ the number of tasks. At density at most one, set $A=\max\{A_{\rm ent},\lceil100U(B)/99\rceil\}$. The large-minimum theorem gives $a_0\le A$, where a terminating single-band coverage search determines $U(B)$. The value of $A$ has not been computed. The following independent argument gives a finite decision for **each specified value of $a$**. [Computable global cutoff](../large_minimum/computable_large_minimum.md)
 
-**Improved task-count bounds.** The [logarithmic prefix comparison](../counterexamples/log_prefix.md) gives $n+12<72.805a$ for a specified exact minimum, and $n<4.89a$ in the global search. [Retiring the prefix](../counterexamples/prefix_retirement.md) also gives $n<4a+90$ globally. The original arguments and the search ranges used in the ledgers are preserved below.
+**Improved task-count bounds.** The [logarithmic prefix comparison](../counterexamples/log_prefix.md) gives $n+11<67.205a$ for a specified exact minimum, and $n<4.89a$ in the global search. [Retiring the prefix](../counterexamples/prefix_retirement.md) also gives $n<4a+90$ globally. The original arguments and the search ranges used in the ledgers are preserved below.
 
 ## A finite decision with minimum exactly a
 
