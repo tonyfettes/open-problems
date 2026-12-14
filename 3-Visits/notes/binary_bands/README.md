@@ -2,7 +2,7 @@
 
 [3-Visits overview](../../README.md)
 
-[Two chains with one spare day](one_spare_day.md) and [a cut at any horizon](tight_horizon.md) give density one for $N(D)+N(\lfloor D/2\rfloor)\ge D-1$ at some integer $D\ge2$, where $N(t)$ counts deadlines through $t$. [Counting three visits of the shortest tasks](third_cut.md) gives the alternative test $N(D)+2N(\lfloor D/3\rfloor)\ge D-1$. [Three-row cut tests](../../scripts/binary_bands/check_third_cut.py) · [Chain tests](../../scripts/binary_bands/check_one_spare_day.py) · [Cut tests](../../scripts/binary_bands/check_tight_horizon.py)
+[Two chains with one spare day](one_spare_day.md) and [a cut at any horizon](tight_horizon.md) give density one for $N(D)+N(\lfloor D/2\rfloor)\ge D-1$ at some integer $D\ge2$, where $N(t)$ counts deadlines through $t$. [Counting three visits of the shortest tasks](third_cut.md) gives the alternative test $N(D)+2N(\lfloor D/3\rfloor)\ge D-1$. [Six rows](six_rows.md) handle the three demands together under divisibility conditions. [Six-row tests](../../scripts/binary_bands/check_six_rows.py) · [Three-row cut tests](../../scripts/binary_bands/check_third_cut.py) · [Chain tests](../../scripts/binary_bands/check_one_spare_day.py) · [Cut tests](../../scripts/binary_bands/check_tight_horizon.py)
 
 Read the growing-outlier result for the general reduction. Bounded outliers and unperturbed ratios have separate constructions.
 

@@ -13,7 +13,8 @@ Equivalently, every counterexample would have at least two spare
 days under this count at every horizon. This restriction and
 [the first-and-second count](tight_horizon.md) are complementary.
 They leave a mixed case when tasks requiring one, two and three
-visits by $D$ occur together.
+visits by $D$ occur together. [Six rows](six_rows.md) handle this
+case under divisibility conditions on the group sizes and horizon.
 
 The main construction uses three rows per period and triples of
 long tasks. Finishing one short task in two rows frees an early
