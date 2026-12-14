@@ -8,12 +8,13 @@ All results below assume $\rho\le1$. Write $N$ for the total number of tasks and
 
 | Condition | Result at density at most one |
 |---|---|
+| $D$ is the maximum and $D\ge1000rs$ for $r=D-m_D$ and $s$ days left through $D$ after the mandatory visits | All $m_D$ tasks can stay in fixed columns. In particular $D\ge1000r^2$ suffices. [Chains beginning at early retirements](longest_chains.md) · [Finite results and limitations of even spacing](../anchors/longest_columns.md) |
 | $N-m_D\le6$ | Feasible for any common multiplicity and any exceptional deadlines. Fourteen rows of integer certificates cover the new six-exception case. [Six-exception proof and worked schedule](six_exceptional_tasks.md) · [Five-exception proof and an instance requiring a common task to move](five_exceptional_tasks.md) |
 | $D\ge5$ and $m_D\ge D-4$ | The remaining tasks may have arbitrary deadlines and multiplicities. The proof reduces any counterexample with $D\ge97$ to six unbounded rows. [Four-vacant-column proof and certificates](deficiency_four.md) · [Three-vacant-column theorem](deficiency_three_finite.md) |
 
 Consequently, for each deadline $D$ occurring in a counterexample, we must have $N-m_D\ge7$ and $m_D\le D-5$. Every deadline in a counterexample must also be at least 6. If 6 occurs, it occurs exactly once.
 
-At $D\ge1000r^2$, write $r=D-m_D$. Repeatedly delete an exceptional task whose three visits can be appended at the end. A counterexample must leave a core whose exceptional count $k$ lies strictly between $4r/9$ and $13r/5$. Both endpoint constructions keep every common task in a fixed column. [Few exceptions relative to the vacant columns](first_row_exceptions.md) · [Many exceptions relative to the vacant columns](many_slow_exceptions.md)
+If $D$ can also be smaller than the maximum, the earlier results give two ranges. At $D\ge1000r^2$, write $r=D-m_D$. Repeatedly delete an exceptional task whose three visits can be appended at the end. A counterexample must leave a core whose exceptional count $k$ lies strictly between $4r/9$ and $13r/5$. Both endpoint constructions keep every common task in a fixed column. [Few exceptions relative to the vacant columns](first_row_exceptions.md) · [Many exceptions relative to the vacant columns](many_slow_exceptions.md)
 
 ## Reproduction
 

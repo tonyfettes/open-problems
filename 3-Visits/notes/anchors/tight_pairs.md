@@ -43,6 +43,11 @@ has reserved mass at most $\rho$, and the full left side at $t$ is
 $\sum_i\min(3,t/d_i)\le t$. The unresolved point is joint integral
 rounding of the two reservations with the prefix constraints.
 
+[Fixing the entire maximum class](longest_columns.md) asks for all
+tasks with the largest deadline to keep exact phases through all
+three visits. A finite computation also obtains exact pairs for
+the shorter tasks through maximum period 21.
+
 ## One more day than tasks
 
 Here is a direct construction of the **exact pairs** when

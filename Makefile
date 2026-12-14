@@ -49,6 +49,8 @@ check-3: need-python
 	$(PY) $(THREE)/binary_bands/check_third_cut.py --limit 12 --trials 32
 	$(PY) $(THREE)/binary_bands/check_six_rows.py --width 3 --trials 32
 	$(PY) $(THREE)/anchors/check_latest_reservations.py --limit 1 --witness 20
+	$(PY) $(THREE)/anchors/check_column_paths.py --limit 9 --size 15
+	$(PY) $(THREE)/common_deadline/check_longest_chains.py --limit 5 --trials 32
 	$(PY) $(THREE)/anchors/check_offset_packet.py --days 10 --limit 5 --trials 50
 	$(PY) $(THREE)/anchors/check_offset_extension.py --limit 5 --trials 80
 

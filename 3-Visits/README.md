@@ -22,6 +22,8 @@ With [distinct deadlines](notes/density_bounds/distinct_returns.md) the guarante
 
 The [cumulative row construction](notes/fixed_count/cumulative_rows.md) covers every density-one instance with all deadlines between $6N/7$ and $8N/7$. It allows arbitrary repetitions and a number of distinct deadlines growing with $N$. [One extra opening visit](notes/fixed_count/extra_opening.md) extends coverage to $d_N/d_1\le6/5$.
 
+For maximum deadline $D$ occurring $D-r$ times, [multiple chains](notes/common_deadline/longest_chains.md) allow all these tasks to stay in fixed columns if $D\ge1000rs$, where $s=D-N(D)-N(\lfloor D/2\rfloor)-N(\lfloor D/3\rfloor)$ counts days left after the mandatory visits. A [separate finite check](notes/anchors/longest_columns.md#3-finite-verification) gives fixed columns for every $D\le26$.
+
 The [common-deadline constructions](notes/common_deadline/README.md) cover up to six exceptions or at least $D-4$ copies of a deadline $D\ge5$. The [fixed-count conjecture](notes/fixed_count/README.md) asks for a stronger bound depending on $N$. For arbitrary $N\ge3$ this stronger bound holds whenever [$\max d_i\le N+2$](notes/fixed_count/maximum_plus_two.md) or [$\min d_i\ge N-2$](notes/fixed_count/minimum_minus_two.md). In particular it holds for any six consecutive deadlines. The [exact-pair computation](notes/anchors/tight_pairs.md#finite-fixed-count-verification) covers $2\le N\le15$. An independent [box computation](notes/fixed_count/box_counts.md) covers $2\le N\le30$.
 
 For arbitrary minima, [tightening one deadline](notes/anchors/hall_minimum_step.md) reduces density one to finding an exchange from [prefix normal form](notes/anchors/hall_prefix_normal_form.md) at Hall deficiency one. Existence of such an exchange is open.

@@ -5,6 +5,7 @@
 Start with minimality and the [logarithmic prefix bound](log_prefix.md). The class-size restrictions narrow the possible profiles. Reinsertion would yield an induction if suitable dates could always be found.
 
 - A counterexample must have more than 30 tasks by the [fixed-count computation](../fixed_count/box_counts.md). Its deadline ratio must exceed $6/5$ by [the extra opening visit](../fixed_count/extra_opening.md) and its density must exceed $1-10/a$ by [prefix rounding](../density_bounds/ten.md).
+- If the maximum deadline $D$ occurs $D-r$ times and $s=D-N(D)-N(\lfloor D/2\rfloor)-N(\lfloor D/3\rfloor)$, then [chains from retired tasks](../common_deadline/longest_chains.md) force $D<1000rs$. Here $N(t)$ counts deadlines at most $t$.
 - Sort the $2n$ values $d_i,2d_i$ with repetitions. In any counterexample the $j$-th value is at least $j+2$ by [the cut at any horizon](../binary_bands/tight_horizon.md). The same lower bound holds after sorting the $3n$ values $d_i,3d_i,3d_i$ by [a second cut](../binary_bands/third_cut.md). For $D$ divisible by six, if $N(D/3)$ is even and $N(D/2)-N(D/3)$ is divisible by three, [six rows](../binary_bands/six_rows.md) give $N(D)+N(D/2)+N(D/3)\le D-2$ in a counterexample.
 - Every counterexample needs [at least four distinct deadlines](../anchors/three_classes.md), regardless of the minimum deadline.
 - Some interval of $k$ consecutive integers must contain more than $k+\lfloor a/16\rfloor$ tasks by the [ordered reservation theorem](../density_bounds/distinct_returns.md), where $a$ is the minimum.
