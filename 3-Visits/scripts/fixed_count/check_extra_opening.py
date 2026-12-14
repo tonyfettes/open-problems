@@ -19,7 +19,8 @@ def extra(ds, counts, audit=False):
     """Run the construction under the new cumulative row hypotheses."""
     n = len(ds)
     U, V = n-ds[0], ds[-1]-n
-    assert min(U, V) >= 2 and n >= max(6*U+V+1, 5*V+U)
+    assert min(U, V) >= 2 and n >= 6*U+V+1
+    assert n >= 5*V+U or 2*n >= 9*V+2*U+4
     if ds[-2] <= n:
         # One longer task, with the same chain as in cumulative_rows.md.
         from check_cumulative_rows import columns
@@ -49,7 +50,7 @@ def extra(ds, counts, audit=False):
     h = next(j for j in range(k+1+odd) if ds[n-1-j] <= n+s-j)
     P, B, C = k-h, V+t, k+odd+Q+W-1
     assert 0 <= h < k and 1 <= P < m
-    assert t*(m+P)+odd*(Q+P) > C*P-W+h*(B-P)
+    assert (t*(m+P)+odd*(Q+P)-C*P+W-1)*(m+B) >= h*(B-P)*(m-W)
     if audit:
         def g(x):
             return F(m*x, m+x)
@@ -106,6 +107,12 @@ def first_band(ds, counts):
     share = density(ds[:i])
     b = [math.ceil(share*d) for d in ds[:i]]
     assert density(b) <= 1
+    assert i >= 6*(i-b[0])+5*(b[-1]-i)-4
+    return i, normalized_word(b, counts), share+F(1, a)
+
+
+def normalized_word(b, counts):
+    i = len(b)
     U, V = i-b[0], b[-1]-i
     if U <= 0:
         word = list(range(i))*3
@@ -114,10 +121,10 @@ def first_band(ds, counts):
     elif U == 1:
         word = unit_short(b)
     else:
-        assert i >= 6*U+5*V-4
+        assert density(b) <= 1
         word = extra(b, counts, audit=True)
     verify_schedule(3, b, word)
-    return i, word, share+F(1, a)
+    return word
 
 
 def construct(ds, counts):

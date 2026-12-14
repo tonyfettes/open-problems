@@ -2,6 +2,8 @@
 
 [Fixed counts](README.md) · [Cumulative rows](cumulative_rows.md) · [Analytic bounds](../density_bounds/README.md) · [Constructor and checks](../../scripts/fixed_count/check_extra_opening.py)
 
+[Prefix rounding](../density_bounds/ten.md) extends the row range and reduces the charge to $10/a$.
+
 **Analytic results.** Let $a=d_1\le\cdots\le d_n$ be positive
 integer deadlines and $\rho=\sum_i 1/d_i$. Each of the following
 conditions suffices for three visits, including equality.
