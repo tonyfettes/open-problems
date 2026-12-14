@@ -21,6 +21,10 @@ The [three-visit obstruction family](3-Visits/notes/fixed_count/fixed_count_thre
 
 The lower bound $37/42$ is inclusive for **3 through 10 visits**. Keep the first $k$ visits to each task in an [eleven-visit schedule](k-Visits/notes/sharp_threshold/k_visits_11.md) and close the gaps. The sole exception at eleven visits, $(3,4,4,21)$, admits ten visits.
 
+## Perpetual pinwheel scheduling
+
+The [minimum-period density threshold survey](Pinwheel/README.md) records the refined conjecture, its confirmed counterexamples for exact minima 6–8, and an independent reachable-state/SCC checker. It also derives minimum-period-specific finite-quota upper bounds from the verified idle budgets.
+
 ## Reading and verification
 
 - [Two visits](2-Visits/README.md) includes a polynomial-time solver and a formal proof. The [earlier approaches](2-Visits/notes/README.md) study stronger restrictions on the schedules.
