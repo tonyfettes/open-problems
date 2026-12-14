@@ -2,6 +2,8 @@
 
 [3-Visits overview](../../README.md)
 
+[Two chains with one spare day](one_spare_day.md) and [a cut at any horizon](tight_horizon.md) give density one for $N(D)+N(\lfloor D/2\rfloor)\ge D-1$ at some integer $D\ge2$, where $N(t)$ counts deadlines through $t$. There is no asymptotic hypothesis. [Chain tests](../../scripts/binary_bands/check_one_spare_day.py) · [Cut tests](../../scripts/binary_bands/check_tight_horizon.py)
+
 Read the growing-outlier result for the general reduction. Bounded outliers and unperturbed ratios have separate constructions.
 
 Let $m,b$ be the respective task counts in the ordinary bands $g\pm w,2g\pm w$, with $w=o(g)$, and assume density at most one. A populated band in this paragraph contains at least $\eta g$ tasks for a fixed $\eta>0$.

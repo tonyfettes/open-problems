@@ -131,6 +131,8 @@ For arbitrary multiplicities and numbers of distinct deadlines, the [relative ba
 
 The [exact two-class criterion](3-Visits/notes/anchors/two_classes.md) uses necessary [window inequalities](3-Visits/notes/anchors/class_dates.md) and a periodic construction. The [three-class theorem](3-Visits/notes/anchors/three_classes.md) proves density one for arbitrary multiplicities. It combines the two near-task-count results above with a signed system of prefix inequalities, an integer identity and a separate periodic construction. Neither proof depends on a search ledger.
 
+[Two chains](3-Visits/notes/binary_bands/one_spare_day.md) use the [one-day construction](3-Visits/notes/anchors/tight_pairs.md#one-more-day-than-tasks) for the case with no short tasks. [The cut at any horizon](3-Visits/notes/binary_bands/tight_horizon.md) adds the [single vacant column theorem](3-Visits/notes/common_deadline/deficiency_reduction.md#one-unoccupied-column) when the core consists only of identical tasks. Together they give a schedule when all but at most one day through some $D\ge2$ are required by first and second deadlines.
+
 The [distinct-deadline theorem](3-Visits/notes/density_bounds/distinct_returns.md) uses two ordered lists of reserved dates. It proves the bound $\log(71/25)$ and covers limited repetition at density one. Its harmonic sum estimates are independent of the class-count and minimum-deadline reductions.
 
 ## General visit counts
