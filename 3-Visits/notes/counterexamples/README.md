@@ -4,7 +4,7 @@
 
 Start with minimality and the [span bound](../density_bounds/three_date_span.md). The class-size restrictions narrow the possible profiles. Reinsertion would yield an induction if suitable dates could always be found.
 
-- A counterexample must have more than 28 tasks by the [fixed-count computation](../fixed_count/box_counts.md). Its deadline ratio must exceed $7/6$ and its density must exceed $1-12/a$ by [scaling consecutive bands](../density_bounds/scaled_bands.md).
+- A counterexample must have more than 30 tasks by the [fixed-count computation](../fixed_count/box_counts.md). Its deadline ratio must exceed $7/6$ and its density must exceed $1-12/a$ by [scaling consecutive bands](../density_bounds/scaled_bands.md).
 - Every counterexample needs [at least four distinct deadlines](../anchors/three_classes.md), regardless of the minimum deadline.
 - Some interval of $k$ consecutive integers must contain more than $k+\lfloor a/16\rfloor$ tasks by the [ordered reservation theorem](../density_bounds/distinct_returns.md), where $a$ is the minimum.
 - A counterexample with the fewest tasks globally must have minimum deadline at least 12 by standalone native box checks (excluding minima 6 through 11, with task counts up to 75), and at least 15 together with the recursive certificate replays through minimum 14. [Finite search and checker](../small_minima/fixed_minimum_decision.md#the-smaller-search-for-the-whole-conjecture) · [Replay status](../small_minima/fixed_minimum_replay_status.md)

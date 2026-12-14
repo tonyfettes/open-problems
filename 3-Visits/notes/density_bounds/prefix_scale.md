@@ -3,7 +3,7 @@
 [Three visits](../../README.md) · [Density bounds](README.md) · [Tree generator](../../scripts/density_bounds/generate_prefix_scale.cpp) · [Independent verifier](../../scripts/density_bounds/verify_prefix_scale.py)
 
 **Computer-assisted theorem.** Every instance of 3-Visits with
-$\rho\le 47/50$ is schedulable. This includes equality. There is no
+$\rho\le 19/20$ is schedulable. This includes equality. There is no
 restriction on the minimum deadline, multiplicities, number of
 deadlines or task count. This settles the [earlier $9/10$
 target](density_09_reduction.md). The full density-one question remains
@@ -11,7 +11,7 @@ open.
 
 The reduction below is mathematical. To prove a bound $c$ it needs
 two **finite** checks. For example $c=9/10$ needs at most 18 tasks
-and deadlines at most 51. For $47/50$ the limits are 31 and 90.
+and deadlines at most 51. For $19/20$ the limits are 38 and 111.
 There is no dependency on the large-minimum estimates, earlier
 certificate files, a perpetual scheduling theorem or the conjectured
 fixed-count thresholds.
@@ -191,6 +191,7 @@ also count as scheduled leaves.
 | 25 | $37/40$ | 793,322 | 0 | 396,673 | 30,099 |
 | 27 | $93/100$ | 1,722,270 | 0 | 861,148 | 53,607 |
 | 31 | $47/50$ | 8,240,546 | 0 | 4,120,288 | 213,738 |
+| 38 | $19/20$ | 85,995,737 | 0 | 42,997,887 | 1,511,106 |
 
 Thus (1)–(4) extend the last finite verification to arbitrary task
 counts. In the second row the single empty leaf is necessary because
@@ -205,7 +206,7 @@ begins with `verified`. Both commands in each pipeline must succeed.
 set -eo pipefail
 cd 3-Visits/scripts/density_bounds
 c++ -std=c++17 -O3 -Wall -Wextra generate_prefix_scale.cpp -o /tmp/v3scale
-for params in "18 9 10" "22 5809 6325" "25 37 40" "27 93 100" "31 47 50"
+for params in "18 9 10" "22 5809 6325" "25 37 40" "27 93 100" "31 47 50" "38 19 20"
 do
   /tmp/v3scale $params | python3 -B verify_prefix_scale.py $params
 done

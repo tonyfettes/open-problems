@@ -2,7 +2,7 @@
 
 [3-Visits overview](../../README.md)
 
-**The inclusive three-visit bound is $47/50$.** The [prefix scaling theorem](prefix_scale.md) uses exact certificates for at most 31 tasks. A shorter check through 18 tasks proves $9/10$. The [eleven-visit theorem](../../../k-Visits/notes/sharp_threshold/k_visits_11.md) gives the independent bound $37/42$ by truncation.
+**The inclusive three-visit bound is $19/20$.** The [prefix scaling theorem](prefix_scale.md) uses exact certificates for at most 38 tasks. A shorter check through 18 tasks proves $9/10$. The [eleven-visit theorem](../../../k-Visits/notes/sharp_threshold/k_visits_11.md) gives the independent bound $37/42$ by truncation.
 
 The analytic [scaled-band construction](scaled_bands.md) gives the closed bound $1-12/a$ for minimum deadline $a$. It also gives density one if the ratio of the largest to smallest deadline is at most $7/6$.
 

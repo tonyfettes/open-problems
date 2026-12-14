@@ -29,7 +29,7 @@ Each target checks its own tools. `make doctor` probes the entire set and exits 
 
 ## Extended checks
 
-The [three-visit prefix scaling replays](3-Visits/notes/density_bounds/prefix_scale.md#4-computer-assisted-results) run separately from Make. The $47/50$ proof uses the C++17 generator and the Python integer verifier with arguments `31 47 50`. The smaller run with `18 9 10` proves $9/10$. The same tools in [fixed-count mode](3-Visits/notes/fixed_count/box_counts.md#reproduction) verify the stronger count-dependent ceilings with one known exception each.
+The [three-visit prefix scaling replays](3-Visits/notes/density_bounds/prefix_scale.md#4-computer-assisted-results) run separately from Make. The $19/20$ proof uses the C++17 generator and the Python integer verifier with arguments `38 19 20`. The smaller run with `18 9 10` proves $9/10$. The same tools in [fixed-count mode](3-Visits/notes/fixed_count/box_counts.md#reproduction) verify the stronger count-dependent ceilings with one known exception each.
 
 ```sh
 make UPSTREAM=/tmp/k-visits-upstream.zip doctor

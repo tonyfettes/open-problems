@@ -5,7 +5,7 @@ local insertion and multi-row constructions already in this repository. It
 also proves an all-size obstruction, proves the proposed matching lower bound
 in two structural regimes, and supplies a finite exact check for task counts
 through nine. A [subsequent computation](../anchors/tight_pairs.md#finite-fixed-count-verification)
-extends the finite result through fifteen. A [box proof](box_counts.md) reaches $n=28$. The unrestricted lower bound
+extends the finite result through fifteen. A [box proof](box_counts.md) reaches $n=30$. The unrestricted lower bound
 remains a conjecture. A [three-chain construction](maximum_plus_two.md)
 extends the maximum-deadline result to $n+2$ for arbitrary task counts.
 A [construction using short runs](minimum_minus_two.md) extends the

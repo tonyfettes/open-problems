@@ -8,7 +8,7 @@ For prior results, Section 7 of the ICALP 2026 paper gives 3-Visits examples whe
 
 | Result | Scope and conclusion | Evidence |
 |---|---|---|
-| [Prefix scaling](prefix_scale.md) | Universal guarantee $\rho\le47/50$ for three visits | Scaling proof and exact verification with at most 31 tasks |
+| [Prefix scaling](prefix_scale.md) | Universal guarantee $\rho\le19/20$ for three visits | Scaling proof and exact verification with at most 38 tasks |
 | Exact threshold for $\{2,3,M\}$ | $k$-Visits is feasible exactly when $M\ge M^*(k)=\lceil(3k+1)/2\rceil$ | Proof and Z3 verification through $k=10$ |
 | First failure of density $1$ | For $k=4$, $\{2,3,6\}$ ($\rho=1$) and $\{4,5,5,5,7\}$ ($\rho=139/140$) are infeasible. For $k\ge 5$ there are explicit three-task counterexamples with $\rho<1$. | Proof and exhaustive check |
 | [Distinct deadlines and limited repetition](distinct_returns.md) | Density $\log(71/25)>1$ for distinct deadlines. At density one, every interval of $k$ deadline values may contain up to $k+\lfloor d_{\min}/16\rfloor$ tasks. | Analytic proof and finite checks |

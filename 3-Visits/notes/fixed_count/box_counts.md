@@ -2,7 +2,7 @@
 
 [Fixed-count conjecture](fixed_count_threshold.md) · [Exact pair search](../anchors/tight_pairs.md#finite-fixed-count-verification) · [Box verification](../density_bounds/prefix_scale.md#3-certificates-and-trust-boundary)
 
-**Computer-assisted theorem.** For $2\le n\le28$, the minimum density
+**Computer-assisted theorem.** For $2\le n\le30$, the minimum density
 of an unschedulable three-visit instance with exactly $n$ tasks equals
 $$
             \beta_n=1+\frac{2}{n^3-n}.
@@ -61,7 +61,7 @@ and the [independent Python verifier](../../scripts/density_bounds/verify_prefix
 set -eo pipefail
 cd 3-Visits/scripts/density_bounds
 c++ -std=c++17 -O3 -Wall -Wextra generate_prefix_scale.cpp -o /tmp/v3beta
-for range in "2 23" "24 26" "27 27" "28 28"
+for range in "2 23" "24 26" "27 27" "28 28" "29 29" "30 30"
 do
     /tmp/v3beta --fixed $range | python3 -B verify_prefix_scale.py --fixed $range
 done
@@ -78,6 +78,8 @@ excluding references. Scheduled leaves include both.
 | 24–26 | 8,146,171 | 0 | 3 | 4,073,084 | 187,790 |
 | 27 | 5,730,647 | 0 | 1 | 2,865,323 | 123,181 |
 | 28 | 8,537,857 | 0 | 1 | 4,268,928 | 171,028 |
+| 29 | 13,964,995 | 0 | 1 | 6,982,497 | 246,354 |
+| 30 | 18,127,385 | 0 | 1 | 9,063,692 | 301,038 |
 
 These are statistics of the checked trees. Different builds may
 produce different valid streams.
