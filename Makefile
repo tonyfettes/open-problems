@@ -51,6 +51,7 @@ check-3: need-python
 	$(PY) $(THREE)/anchors/check_latest_reservations.py --limit 1 --witness 20
 	$(PY) $(THREE)/anchors/check_last_visit_exchange.py --days 9 --trials 64 --obstructions 5
 	$(PY) $(THREE)/anchors/check_second_visit_exchange.py
+	$(PY) $(THREE)/anchors/check_mixed_horizon.py
 	$(PY) $(THREE)/anchors/check_late_slots.py --limit 5 --trials 32
 	$(PY) $(THREE)/anchors/check_late_slots.py --extended --limit 4 --trials 32
 	$(PY) $(THREE)/anchors/check_column_paths.py --limit 9 --size 15

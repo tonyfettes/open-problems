@@ -101,7 +101,9 @@ $$
  d_n<t=n+N(\lfloor(2t-2)/3\rfloor)+N(\lfloor(t-2)/2\rfloor),
  \qquad 2d_1+2\le t .
 $$
-The count can leave all $3n$ visits, for example for $n\ge2$
+If $t\le3d_1$, [three rows at the mixed horizon](mixed_horizon.md)
+give a full schedule at any density. Thus $t>3d_1$ is
+necessary for infeasibility even without minimality. The count can leave all $3n$ visits, for example for $n\ge2$
 identical deadlines $n$. The general density-one problem remains open.
 
 ## 3. One day beyond the bound
