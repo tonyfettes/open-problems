@@ -10,6 +10,9 @@ $$
 Call tasks $1,\ldots,r$ fast and the others slow. Thus
 $d_j\ge n+\lfloor(j-1)/2\rfloor$ for $j>r$.
 
+[Using both ends of the late dates](spread_late_slots.md) extends
+the theorem below to $8r+12\le3n$.
+
 **Theorem.** Suppose $3r+4\le n$. Then the original instance is
 feasible if and only if its first $r$ tasks are feasible. Moreover,
 if $d_j<j+2r$ for any $j>r$, the original instance is feasible

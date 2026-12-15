@@ -121,7 +121,7 @@ For [initially unavailable dates](3-Visits/notes/anchors/offset_obstructions.md)
 
 The [last-visit exchange](3-Visits/notes/anchors/last_visit_exchange.md) is independent of the density bound. Restoring the longer tasks in order leaves three visits on a prefix and two on its complement. If the prefix is empty, the [two-visit proof](2-Visits/density_one.md) settles the instance at density one.
 
-The [late-date construction](3-Visits/notes/anchors/late_slots.md) uses the same rank $r$ but fills all visits directly. When $3r+4\le n$ it reduces to the first $r$ tasks or to a smaller instance below [density $19/20$](3-Visits/notes/density_bounds/prefix_scale.md). To exclude a globally fewest-task counterexample with $3r+4\le n$, minimality suffices in both cases with no finite input.
+The [late-date construction](3-Visits/notes/anchors/late_slots.md) uses the same rank $r$ but fills all visits directly. [Using the first and last late dates](3-Visits/notes/anchors/spread_late_slots.md) extends $3r+4\le n$ to $8r+12\le3n$. It reduces to the first $r$ tasks or to a smaller instance below [density $19/20$](3-Visits/notes/density_bounds/prefix_scale.md). To exclude a globally fewest-task counterexample with $8r+12\le3n$, minimality suffices in both cases with no finite input.
 
 The [minimum-step lemma](3-Visits/notes/anchors/hall_minimum_step.md) constructs an ordinary deficiency-one matching at a hypothetical feasibility boundary. Combined with [prefix normalization](3-Visits/notes/anchors/hall_prefix_normal_form.md), it leaves the escape from normalized deficiency one open. This implication needs no supported-anchor initialization or large-minimum estimate.
 
