@@ -7,4 +7,7 @@ import Pinwheel.TwoVisits.Calendar
 import Pinwheel.TwoVisits.Blocks
 import Pinwheel.TwoVisits.DensityOne
 import Pinwheel.ThreeVisits.UpperBound
+import Pinwheel.ThreeVisits.ExchangeCommon
+import Pinwheel.ThreeVisits.SecondVisitExchange
+import Pinwheel.ThreeVisits.LastVisitExchange
 import Pinwheel.KVisits.FourTask
