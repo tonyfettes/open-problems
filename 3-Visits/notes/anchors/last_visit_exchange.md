@@ -243,7 +243,8 @@ schedule forces that singleton to miss its deadline.
 
 ### From one visit to two
 
-Even $T=2L$ does not work for this variant. Give $X$ deadline
+The [second-visit exchange](second_visit_exchange.md) works through
+$T=\lceil3L/2\rceil$. Even $T=2L$ does not work for this variant. Give $X$ deadline
 three and give the other two tasks deadlines two and three,
 with two visits each. A partial schedule has $X$ at 1 and the
 other tasks at $(2,4)$ and $(3,5)$. In a full schedule with two
