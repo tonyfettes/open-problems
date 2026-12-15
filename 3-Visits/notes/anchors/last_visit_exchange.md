@@ -46,7 +46,9 @@ by the [two-visit theorem](../../../2-Visits/density_one.md).
   $2d_r+2<2n+r$, and two to the rest, whose deadlines satisfy
   $2d_j+2\ge2n+j$ for $j>r$.
 
-This statement at density at most one is **open**. The reduction also
+This statement at density at most one is **open**. If $3r+4\le n$,
+[placing the late visits](late_slots.md) gives a further reduction
+to the first $r$ tasks alone at density at most one. The reduction above also
 works above one. It permits changes to all visits during restoration.
 
 ## 2. Exchanges with the second date at most $L$

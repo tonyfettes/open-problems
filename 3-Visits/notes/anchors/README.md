@@ -11,6 +11,7 @@ The order and block obstructions rule out two restrictions on anchor positions. 
 ## Alternative reductions for arbitrary minima
 
 - [Restoring a third visit](last_visit_exchange.md) reduces three visits to a shorter prefix of triples and a suffix of pairs. The total bound $T\le 2L+2$ for all triples is sharp without a density assumption. [Checks](../../scripts/anchors/check_last_visit_exchange.py)
+- [Filling the late dates](late_slots.md) reduces $3r+4\le n$ to the prefix alone at density one, where $r$ is the last rank failing $2d_i+2\ge2n+i$. [Construction and tests](../../scripts/anchors/check_late_slots.py)
 - [One missing visit at the first infeasible tightening](hall_minimum_step.md) reduces the general conjecture to **unrestricted** deficiency-one exchange, independently of supported initialization. [Verification](../../scripts/anchors/check_hall_minimum_step.py)
 - [Reserving two visits exactly one deadline apart](tight_pairs.md) gives a prefix completion rule, a construction for maximum deadline $n+1$ and a finite check of the fixed-count conjecture. [Verification](../../scripts/anchors/check_tight_pairs.cpp)
 - [Fixing the longest class](longest_columns.md) is possible for $D\le26$ by finite verification and for [sufficiently many copies](../common_deadline/longest_chains.md) by construction. Even spacing can force all but two columns to change. [Search](../../scripts/anchors/check_longest_columns.cpp) · [Spacing and path checks](../../scripts/anchors/check_column_paths.py)
