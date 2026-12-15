@@ -1,0 +1,18 @@
+# Pinwheel (Lean 4)
+
+Core Lean 4 definitions and foundational lemmas for finite and perpetual pinwheel scheduling.
+
+## Build
+
+```bash
+cd lean && lake build
+```
+
+Zero external dependencies (pure Lean 4 core).
+
+## Modules
+
+- `Pinwheel/Basic.lean`: Positive deadline instances (`AllPos`), sortedness (`Sorted`), and the sharp four-task boundary `boundary k = 2k - (k mod 2)`.
+- `Pinwheel/Density.lean`: Exact rational density `density` (`∑ 1/d_i`), exact integer numerator/denominator representation (`densityNum`, `densityDen`), threshold `threshold k = 5/6 + 1/b_k`, permutation invariance, anti-monotonicity in deadlines, and equivalence `density ds ≤ 1 ↔ densityNum ds ≤ densityDen ds`.
+- `Pinwheel/Schedule.lean`: Finite visit-date schedules (`ValidVisits`, `MixedSchedule`, `Schedule k`, `Feasible k`), quota/deadline monotonicity, permutation invariance, idle-day deletion, and the compaction theorem (`exists_compact_schedule`).
+- `Pinwheel/Calendar.lean`: Calendar-word representation (`Calendar`), perpetual schedules (`PerpetualSchedule`, `PerpetualFeasible`), deadline monotonicity, permutation invariance, constructive truncation from perpetual to finite schedules (`PerpetualSchedule.toSchedule`), and finite-to-calendar conversion (`MixedSchedule.toCalendar`).

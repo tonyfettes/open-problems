@@ -1,0 +1,6 @@
+name = "Pinwheel"
+version = "0.1.0"
+defaultTargets = ["Pinwheel"]
+
+[[lean_lib]]
+name = "Pinwheel"
