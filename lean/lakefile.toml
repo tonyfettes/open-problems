@@ -2,5 +2,9 @@ name = "Pinwheel"
 version = "0.1.0"
 defaultTargets = ["Pinwheel"]
 
+[leanOptions]
+linter.unusedVariables = true
+linter.unusedSimpArgs = true
+
 [[lean_lib]]
 name = "Pinwheel"

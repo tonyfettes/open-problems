@@ -278,7 +278,23 @@ theorem density_obstruction {n : Nat} (hn : 2 ≤ n) :
     have hm1 : m + 2 - 1 = m + 1 := by omega
     have hm2 : m + 2 - 2 = m := by omega
     rw [hm1, hm2]
-    grind
+    have hL : (m + 2) * (m + 2 + 1) + (m * ((m + 1) * (m + 2 + 1)) + (m + 1) * (m + 2)) =
+        m * (m * m) + 6 * (m * m) + 11 * m + 8 := by
+      simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]
+      have h1 : m * (m * 2) = 2 * (m * m) := by rw [← Nat.mul_assoc, Nat.mul_comm (m * m) 2]
+      have h2 : m * (2 * m) = 2 * (m * m) := Nat.mul_left_comm m 2 m
+      have h3 : m * 2 = 2 * m := Nat.mul_comm m 2
+      have h4 : m * (m * 1) = m * m := by rw [Nat.mul_one]
+      omega
+    have hR : (m + 1) * (m + 2) * (m + 2 + 1) + 2 =
+        m * (m * m) + 6 * (m * m) + 11 * m + 8 := by
+      simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]
+      have h0 : m * m * m = m * (m * m) := Nat.mul_assoc m m m
+      have h1 : m * m * 2 = 2 * (m * m) := Nat.mul_comm (m * m) 2
+      have h2 : m * 2 * m = 2 * (m * m) := by rw [Nat.mul_comm m 2, Nat.mul_assoc]
+      have h3 : m * 2 = 2 * m := Nat.mul_comm m 2
+      omega
+    rw [hL, hR]
   have h' := congrArg (· * (((n - 1) * n * (n + 1) : Nat) : Rat)⁻¹) hmul
   rw [Rat.mul_assoc, Rat.mul_inv_cancel _ hP, Rat.mul_one,
       Rat.mul_assoc, Rat.mul_inv_cancel _ hP, Rat.mul_one] at h'

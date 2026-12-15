@@ -428,7 +428,15 @@ theorem thin_block_bound (B : Block) (hthin : 2 * B.m ≤ B.D) :
             have hm_c : B.m - c = r := by omega
             have hD_2m : B.D - 2 * B.m = s := by omega
             rw [hm_c, hD_2m, hH', hs, hr]
-            grind
+            simp only [Nat.mul_add, Nat.add_mul]
+            have h1 : c * (2 * c) = 2 * (c * c) := Nat.mul_left_comm c 2 c
+            have h2 : c * (2 * r) = 2 * (c * r) := Nat.mul_left_comm c 2 r
+            have h3 : r * (2 * c) = 2 * (c * r) := by rw [Nat.mul_left_comm, Nat.mul_comm r c]
+            have h4 : r * (2 * r) = 2 * (r * r) := Nat.mul_left_comm r 2 r
+            have h5 : c * (2 * s) = 2 * (c * s) := Nat.mul_left_comm c 2 s
+            have h6 : r * (2 * s) = 2 * (r * s) := Nat.mul_left_comm r 2 s
+            have h7 : r * c = c * r := Nat.mul_comm r c
+            omega
           omega
         exact Nat.le_trans hmul1 (Nat.mul_le_mul_left B.m hu_ge)
     have hrat : ((B.m + c : Nat) : Rat) * (B.D : Rat) ≤ (B.m : Rat) * (u : Rat) := by

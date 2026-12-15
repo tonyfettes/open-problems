@@ -5,10 +5,10 @@ Core Lean 4 definitions and foundational lemmas for finite and perpetual pinwhee
 ## Build
 
 ```bash
-cd lean && lake build
+cd lean && lake build && python3 scripts/lint.py
 ```
 
-Zero external dependencies (pure Lean 4 core).
+Zero external dependencies (pure Lean 4 core). `scripts/lint.py` enforces deterministic, zero-search proofs (forbids `grind`, `aesop`, `tauto`, `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `partial`, and `maxHeartbeats` / linter overrides).
 
 ## Modules
 
