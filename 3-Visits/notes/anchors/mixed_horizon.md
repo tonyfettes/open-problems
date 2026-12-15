@@ -27,6 +27,7 @@ $1+1/(2W+1)$.
 
 In particular every hypothetical counterexample at density at most
 one has some $u\ge3W$ with $P(u)>u$. No minimality is needed.
+[One extra day](extra_horizon.md) is possible at density at most one.
 The theorem does not cover every instance at density one.
 For instance, $(5,6,6,6,7,7)$ has $P(15)=18$ and density $69/70$.
 
