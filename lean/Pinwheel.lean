@@ -3,5 +3,8 @@ import Pinwheel.Density
 import Pinwheel.Schedule
 import Pinwheel.Calendar
 import Pinwheel.TwoVisits.UpperBound
+import Pinwheel.TwoVisits.Calendar
+import Pinwheel.TwoVisits.Blocks
+import Pinwheel.TwoVisits.DensityOne
 import Pinwheel.ThreeVisits.UpperBound
 import Pinwheel.KVisits.FourTask
