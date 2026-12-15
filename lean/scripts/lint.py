@@ -89,7 +89,42 @@ def strip_comments_and_strings(src: str) -> str:
     return "".join(out)
 
 
-def lint_file(path: Path) -> list[str]:
+MAX_DECL_LINES = 300
+DECL_START_RE = re.compile(
+    r"^(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|inductive|instance)\s+(\S+)"
+)
+
+
+def check_decl_lengths(path: Path, cleaned: str) -> list[str]:
+    """Flag overly long top-level declarations (> MAX_DECL_LINES lines)."""
+    warnings: list[str] = []
+    lines = cleaned.splitlines()
+    cur_name: str | None = None
+    cur_start = 0
+    for lineno, line in enumerate(lines, start=1):
+        m = DECL_START_RE.match(line)
+        if m:
+            if cur_name is not None:
+                length = lineno - cur_start
+                if length > MAX_DECL_LINES:
+                    warnings.append(
+                        f"{path}:{cur_start}: declaration `{cur_name}` is {length} lines "
+                        f"(limit {MAX_DECL_LINES}); split into smaller lemmas for fast builds"
+                    )
+            cur_name = m.group(1)
+            cur_start = lineno
+    if cur_name is not None:
+        length = len(lines) - cur_start + 1
+        if length > MAX_DECL_LINES:
+            warnings.append(
+                f"{path}:{cur_start}: declaration `{cur_name}` is {length} lines "
+                f"(limit {MAX_DECL_LINES}); split into smaller lemmas for fast builds"
+            )
+    return warnings
+
+
+def lint_file(path: Path) -> tuple[list[str], list[str]]:
     text = path.read_text(encoding="utf-8")
     cleaned = strip_comments_and_strings(text)
     errors: list[str] = []
@@ -97,18 +132,28 @@ def lint_file(path: Path) -> list[str]:
         for pat, msg in FORBIDDEN_TOKENS:
             if pat.search(line):
                 errors.append(f"{path}:{lineno}: {msg}")
-    return errors
+    warnings = check_decl_lengths(path, cleaned)
+    return errors, warnings
 
 
 def main(argv: list[str]) -> int:
     root = Path(__file__).resolve().parent.parent
-    if len(argv) > 1:
-        files = [Path(p) for p in argv[1:]]
+    strict_size = "--strict-size" in argv[1:]
+    args = [a for a in argv[1:] if a != "--strict-size"]
+    if args:
+        files = [Path(p) for p in args]
     else:
         files = sorted(root.glob("Pinwheel.lean")) + sorted((root / "Pinwheel").rglob("*.lean"))
     all_errors: list[str] = []
+    all_warnings: list[str] = []
     for f in files:
-        all_errors.extend(lint_file(f))
+        errs, warns = lint_file(f)
+        all_errors.extend(errs)
+        all_warnings.extend(warns)
+    for w in all_warnings:
+        print(f"warning: {w}", file=sys.stderr)
+    if strict_size:
+        all_errors.extend(all_warnings)
     if all_errors:
         for err in all_errors:
             print(err, file=sys.stderr)

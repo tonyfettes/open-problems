@@ -11,4 +11,5 @@ import Pinwheel.ThreeVisits.ExchangeCommon
 import Pinwheel.ThreeVisits.SecondVisitExchange
 import Pinwheel.ThreeVisits.LastVisitExchange
 import Pinwheel.ThreeVisits.MixedHorizon
+import Pinwheel.ThreeVisits.OuterPressure.Main
 import Pinwheel.KVisits.FourTask
