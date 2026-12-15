@@ -28,6 +28,8 @@ For maximum deadline $D$ occurring $D-r$ times, [multiple chains](notes/common_d
 
 The [common-deadline constructions](notes/common_deadline/README.md) cover up to six exceptions or at least $D-4$ copies of a deadline $D\ge5$. The [fixed-count conjecture](notes/fixed_count/README.md) asks for a stronger bound depending on $N$. For arbitrary $N\ge3$ this stronger bound holds whenever [$\max d_i\le N+2$](notes/fixed_count/maximum_plus_two.md) or [$\min d_i\ge N-2$](notes/fixed_count/minimum_minus_two.md). In particular it holds for any six consecutive deadlines. The [exact-pair computation](notes/anchors/tight_pairs.md#finite-fixed-count-verification) covers $2\le N\le15$. An independent [box computation](notes/fixed_count/box_counts.md) covers $2\le N\le30$.
 
+[Restoring third visits](notes/anchors/last_visit_exchange.md) gives an exact reduction for any minimum. Sort the deadlines and take the last rank $r$ with $2d_r+2<2n+r$, or zero if none. It suffices to give three visits to the first $r$ tasks and two to the rest. The reduction needs no density bound. Density one for this mixed problem is open.
+
 For arbitrary minima, [tightening one deadline](notes/anchors/hall_minimum_step.md) reduces density one to finding an exchange from [prefix normal form](notes/anchors/hall_prefix_normal_form.md) at Hall deficiency one. Existence of such an exchange is open.
 
 ## Proof route for large minima
