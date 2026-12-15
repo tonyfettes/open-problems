@@ -8,6 +8,7 @@ All results below assume $\rho\le1$. Write $N$ for the total number of tasks and
 
 | Condition | Result at density at most one |
 |---|---|
+| $D$ is the minimum, $D\ge4r$ with $r=D-m_D$, exactly $r$ deadlines in $(D,3D/2]$ and all others outside the common group at least $2D$ | [Mixed reduction and simultaneous Hall displacements](outer_horizon.md), including additional rank tests for larger middle deadlines. [Checks](../../scripts/common_deadline/check_outer_horizon.py) |
 | $D$ is the minimum, $m_D\ge6D/7$ and every larger deadline is at least $2D$ | [Insert a middle row](middle_row.md) in the two-visit schedule. [Checks](../../scripts/common_deadline/check_middle_row.py) |
 | $D$ is the minimum, $r=D-m_D$, $D\ge7r$, every larger deadline is at least $2D-1$ and at most $r$ are less than $2D$ | [Adaptive middle row](mixed_middle_row.md), with wider sufficient ranges and exact interval tests. [Checks](../../scripts/common_deadline/check_mixed_middle_row.py) |
 | $D$ is the minimum, $m_D\ge3D/4$ and the maximum is at most $2D$ | Retire part of the common class early and keep the rest fixed. [Paths of pairs](slow_pairs.md) · [Checks](../../scripts/common_deadline/check_slow_pairs.py) |
