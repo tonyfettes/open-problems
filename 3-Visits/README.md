@@ -34,6 +34,8 @@ The [common-deadline constructions](notes/common_deadline/README.md) cover up to
 
 [Splitting off the pairs and singles](notes/anchors/splitting_pairs.md) solves the mixed instance at density one whenever all tasks retaining three visits have a common deadline. The proof saves one day on every return in the [two-visit problem](../2-Visits/notes/constructions/shorter_returns.md) except for equal deadlines at full density.
 [Two adjacent triple deadlines](notes/anchors/late_pairs.md) also suffice with arbitrary pair deadlines if the retained triples have deadlines $W,W+1$ for the minimum $W$ and no singles remain. [Pairs through $2W$](notes/anchors/adjacent_triples.md) have a separate proof without finite certificates.
+[Two cuts and shifted columns](notes/anchors/adjacent_width.md) cover $T\le 3W+W/100$ for the same adjacent triple deadlines at density at most one, allowing arbitrary pair and singleton deadlines.
+[Starting pairs in row three](notes/anchors/adjacent_long.md) covers $T\ge 3W+3W/4$ in the same setting, with a finite arithmetic check below $W=228$.
 [Allowing longer pairs and singles](notes/anchors/adjacent_singles.md) gives a second sufficient condition for those triple deadlines. It suffices that at least $T-3W$ singles remain at the mixed horizon $T$.
 [Longer mixed horizons](notes/anchors/long_horizon.md) are also covered for these triple deadlines if $T\ge4W$ or more than $3(W-a)$ labels retain just one or two visits, with $a$ triples.
 [Advancing only the opening dates](notes/anchors/early_grid.md) permits arbitrarily many triple deadlines. For $a\ge5$ retained triples and retained pair and singleton density $G\le1/2$, it suffices that $a-(1-G)W\le1/2$ and two triple deadlines reach $W+1,W+2$, respectively.

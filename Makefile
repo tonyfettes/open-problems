@@ -65,6 +65,8 @@ check-3: need-python
 	$(PY) $(THREE)/anchors/check_adjacent_triples.py
 	$(PY) $(THREE)/anchors/check_late_pairs.py
 	$(PY) $(THREE)/anchors/check_adjacent_singles.py
+	$(PY) $(THREE)/anchors/check_adjacent_width.py
+	$(PY) $(THREE)/anchors/check_adjacent_long.py
 	$(PY) $(THREE)/anchors/check_long_horizon.py
 	$(PY) $(THREE)/anchors/check_early_grid.py
 	$(PY) $(THREE)/anchors/check_word_merge.py

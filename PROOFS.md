@@ -129,6 +129,8 @@ The [second-visit exchange](3-Visits/notes/anchors/second_visit_exchange.md) app
 [Two adjacent triple deadlines](3-Visits/notes/anchors/adjacent_triples.md) uses the mixed ranks and the variable cut to handle $W,W+1$ for minimum $W$, with retained pairs through $2W$ and no retained singles.
 [Late pairs](3-Visits/notes/anchors/late_pairs.md) removes the upper bound on pair deadlines, using the long-horizon result and fixed-count certificates below $W=18$.
 [Adding single visits](3-Visits/notes/anchors/adjacent_singles.md) permits arbitrary deadlines on pairs and singles for the same triple band if at least $T-3W$ singles remain. The proof uses fixed-count certificates below $W=12$.
+[Two cuts and shifted columns](3-Visits/notes/anchors/adjacent_width.md) gives $T\le3W+W/100$ for the same triple band, with a direct construction for $4\le T-3W\le W/100$.
+[Starting pairs in row three](3-Visits/notes/anchors/adjacent_long.md) gives $4(T-3W)\ge3W$ in the same setting using a finite check of count parameters and three explicit calendars. A quadratic condition extends this range for large widths.
 [Long mixed horizons](3-Visits/notes/anchors/long_horizon.md) gives an analytic result for the same triple band when $T\ge4W$ or when $b+c>3(W-a)$ and $2b>3(W-a)$, writing $a,b,c$ for the counts of triples, pairs and singles.
 [Advancing a prefix](3-Visits/notes/anchors/early_grid.md) uses the shorter-return theorem and a shifted opening for the triples. It allows arbitrarily many triple deadlines subject to the rate and endpoint tests.
 [Interleaving two prescribed words](3-Visits/notes/anchors/word_merge.md) gives a necessary and sufficient implication test and an infinite obstruction to two cyclic orders.
