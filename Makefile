@@ -59,6 +59,7 @@ check-3: need-python
 	$(PY) $(THREE)/anchors/check_second_visit_exchange.py
 	$(PY) $(THREE)/anchors/check_mixed_horizon.py
 	$(PY) $(THREE)/anchors/check_extra_horizon.py
+	$(PY) $(THREE)/anchors/check_two_extra_days.py --tasks 5 --width 32
 	$(PY) $(THREE)/anchors/check_moving_pair_slots.py
 	$(PY) $(THREE)/anchors/check_splitting_pairs.py
 	$(PY) $(THREE)/anchors/check_adjacent_triples.py
