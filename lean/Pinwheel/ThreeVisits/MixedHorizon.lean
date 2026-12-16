@@ -274,10 +274,10 @@ private theorem restore_step {ds : List Nat} (hpos : AllPos ds) (u : Nat)
             rw [hprev_eq 2 hq2.symm]; exact hprev
           exact last_visit_exchange hq_le X hqX (by omega) hpart
 
-/-- If `P(u) ≤ u` for all `u ≥ u₀` and the prefix `quotaAt ds u₀` is feasible,
+/-- If `P(u) ≤ u` for all `u > u₀` and the prefix `quotaAt ds u₀` is feasible,
 then `Feasible 3 ds`. -/
-theorem restore_from_threshold {ds : List Nat} (hpos : AllPos ds) (u₀ : Nat)
-    (hP : ∀ u, u₀ ≤ u → restorationCount ds u ≤ u)
+theorem restore_from_strict_threshold {ds : List Nat} (hpos : AllPos ds) (u₀ : Nat)
+    (hP : ∀ u, u₀ < u → restorationCount ds u ≤ u)
     (hbase : MixedFeasible ds (quotaAt ds u₀)) :
     Feasible 3 ds := by
   have hall : ∀ m, MixedFeasible ds (quotaAt ds (u₀ + m)) := by
@@ -294,6 +294,14 @@ theorem restore_from_threshold {ds : List Nat} (hpos : AllPos ds) (u₀ : Nat)
     unfold quotaAt
     split <;> split <;> split <;> omega
   rwa [heq] at hfull
+
+/-- If `P(u) ≤ u` for all `u ≥ u₀` and the prefix `quotaAt ds u₀` is feasible,
+then `Feasible 3 ds`. -/
+theorem restore_from_threshold {ds : List Nat} (hpos : AllPos ds) (u₀ : Nat)
+    (hP : ∀ u, u₀ ≤ u → restorationCount ds u ≤ u)
+    (hbase : MixedFeasible ds (quotaAt ds u₀)) :
+    Feasible 3 ds :=
+  restore_from_strict_threshold hpos u₀ (fun u hu => hP u (Nat.le_of_lt hu)) hbase
 
 /-! ## Section 3: Sorted-list count helpers -/
 
