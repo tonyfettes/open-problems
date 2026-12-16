@@ -6,7 +6,7 @@ The first two proofs cover all instances with minimum through five. The decision
 
 **Density at most one suffices when the shortest deadline is at most 5.** For minimum 5, the proof handles second deadlines at least 24 analytically and verifies the intermediate values 6 through 23 by exact finite search. Two tasks of deadline 5 are covered by the [common-deadline theorem](../common_deadline/deficiency_four.md). [Minimum 5 proof and verifier](minimum_five.md) · [Minima through 4](small_minima.md)
 
-The [logarithmic prefix argument](../counterexamples/log_prefix.md) bounds the task count by $n+10<61.604a$ when testing any single exact minimum, and with [prefix retirement](../counterexamples/prefix_retirement.md) by $n<\min(4.89a,4a+90)$ in the global search.
+The [logarithmic prefix argument](../counterexamples/log_prefix.md) bounds the task count by $n+8<50.404a$ when testing any single exact minimum, and with [prefix retirement](../counterexamples/prefix_retirement.md) by $n<\min(4.89a,4a+90)$ in the global search.
 
 ## Reading order
 

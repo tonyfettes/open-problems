@@ -10,6 +10,8 @@ Each task $i$ must be performed exactly twice. Its first visit and the interval 
 
 The general theorem and optimality of the threshold are formalized in Agda. The top-level `density-one` constructs a schedule from any list of deadlines and a proof of the density bound. Each task receives two valid dates, and all the dates together form a permutation of days 1 through $2n$. For every rational $r>1$, `sharp-threshold` gives an unschedulable instance with density in $(1,r]$. [Agda entry point](agda/TwoVisits.agda) · [Definitions of density and schedule](agda/TwoVisits/Model.agda) · [Optimality proof](agda/TwoVisits/Sharpness.agda)
 
+**Shorter returns.** At density at most one the first bound can stay $d_i$ and every return bound can be reduced to $d_i-1$, except when all deadlines equal the task count. A [separate analytic proof](notes/constructions/shorter_returns.md) uses two rates within a block. This strengthening is used in [splitting the mixed three-visit instance](../3-Visits/notes/anchors/splitting_pairs.md).
+
 **External fixed-count refinement.** Fetik's Theorem B identifies the minimum infeasible density for each $n\ge2$ as $1+1/[n(n-1)]$, with unique endpoint obstruction $(n-1,n,\ldots,n)$ up to relabelling. See [related work](#full-density-one-results) for the source and inspection status. This stronger statement is not part of our current Agda theorem.
 
 Ordered canonical matching also has a sharp multiplicity bound. If each deadline occurs at most three times, pairing in order gives a schedule at density at most 1. At multiplicity four, some instances require reassigning reserved days. [Multiplicity theorem and counterexample](notes/special_cases/multiplicity_three.md)

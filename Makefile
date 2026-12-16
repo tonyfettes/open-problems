@@ -37,22 +37,42 @@ check-links: need-python need-git
 check-2: need-python
 	$(PY) 2-Visits/scripts/density_schedule.py 6 6 9 9 9 9 9 9
 	$(PY) 2-Visits/scripts/check_proportional_blocks.py --solver
+	$(PY) 2-Visits/scripts/shorter_returns.py
 
 check-3: need-python
 	$(PY) $(THREE)/large_minimum/check_single_band_cover.py
 	$(PY) $(THREE)/calendars/second_minimum.py
 	$(PY) $(THREE)/density_bounds/check_prefix_scale.py
 	$(PY) $(THREE)/fixed_count/check_extra_opening.py --all 16 --trials 32
+	$(PY) $(THREE)/fixed_count/check_wrapped_rows.py --all 16 --trials 32
 	$(PY) $(THREE)/density_bounds/check_ten.py --limit 16 --trials 32
 	$(PY) $(THREE)/binary_bands/check_one_spare_day.py --limit 12 --trials 20
 	$(PY) $(THREE)/binary_bands/check_tight_horizon.py --limit 10 --trials 32
 	$(PY) $(THREE)/binary_bands/check_third_cut.py --limit 12 --trials 32
 	$(PY) $(THREE)/binary_bands/check_six_rows.py --width 3 --trials 32
+	$(PY) $(THREE)/anchors/check_fractional_exact_pairs.py
+	$(PY) $(THREE)/anchors/check_target_families.py
+	$(PY) $(THREE)/anchors/check_reservation_sum.py
+	$(PY) $(THREE)/anchors/check_unordered_reservations.py
 	$(PY) $(THREE)/anchors/check_latest_reservations.py --limit 1 --witness 20
 	$(PY) $(THREE)/anchors/check_last_visit_exchange.py --days 9 --trials 64 --obstructions 5
 	$(PY) $(THREE)/anchors/check_second_visit_exchange.py
 	$(PY) $(THREE)/anchors/check_mixed_horizon.py
 	$(PY) $(THREE)/anchors/check_extra_horizon.py
+	$(PY) $(THREE)/anchors/check_moving_pair_slots.py
+	$(PY) $(THREE)/anchors/check_splitting_pairs.py
+	$(PY) $(THREE)/anchors/check_adjacent_triples.py
+	$(PY) $(THREE)/anchors/check_late_pairs.py
+	$(PY) $(THREE)/anchors/check_adjacent_singles.py
+	$(PY) $(THREE)/anchors/check_long_horizon.py
+	$(PY) $(THREE)/anchors/check_early_grid.py
+	$(PY) $(THREE)/anchors/check_word_merge.py
+	$(PY) $(THREE)/anchors/check_sparse_reservations.py
+	$(PY) $(THREE)/anchors/check_mixed_tail.py
+	$(PY) $(THREE)/anchors/check_narrow_horizon.py
+	$(PY) $(THREE)/fixed_count/check_near_minimum.py
+	$(PY) $(THREE)/fixed_count/check_single_long.py
+	$(PY) $(THREE)/fixed_count/check_short_load.py
 	$(PY) $(THREE)/anchors/check_late_slots.py --limit 5 --trials 32
 	$(PY) $(THREE)/anchors/check_late_slots.py --extended --limit 4 --trials 32
 	$(PY) $(THREE)/anchors/check_column_paths.py --limit 9 --size 15
@@ -60,6 +80,8 @@ check-3: need-python
 	$(PY) $(THREE)/common_deadline/check_slow_pairs.py --limit 12 --boundary 5 --trials 32
 	$(PY) $(THREE)/common_deadline/check_middle_row.py --limit 5 --trials 32
 	$(PY) $(THREE)/common_deadline/check_outer_horizon.py --limit 2 --trials 16
+	$(PY) $(THREE)/common_deadline/check_shifted_guards.py --limit 2 --trials 32
+	$(PY) $(THREE)/counterexamples/check_inserting_one_task.py --limit 20
 	$(PY) $(THREE)/anchors/check_offset_packet.py --days 10 --limit 5 --trials 50
 	$(PY) $(THREE)/anchors/check_offset_extension.py --limit 5 --trials 80
 

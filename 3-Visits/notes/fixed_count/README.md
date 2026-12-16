@@ -10,7 +10,7 @@ The fixed-count note separates a conjectured exact threshold from proved subclas
 
 ## Restrictions on a possible counterexample
 
-For $U=(n-d_1)_+$ and $V=(d_n-n)_+$, the [cumulative row construction](cumulative_rows.md) also proves the stronger fixed-count conjecture when $n\ge\max(7U,5V+U)$. In particular any deadlines from $6n/7$ to $8n/7$ work at density one. [An extra opening visit](extra_opening.md) gives the alternative condition $n\ge\max(6U+V+1,5V+U)$. [Retaining the exact contribution of the largest offsets](../density_bounds/ten.md#1-a-slightly-larger-range-for-the-rows) allows $2n\ge9V+2U+4$ in place of $n\ge5V+U$ in this last result. Normalizing the deadlines gives density one whenever $5d_n\le6d_1$.
+For $U=(n-d_1)_+$ and $V=(d_n-n)_+$, the [cumulative row construction](cumulative_rows.md) also proves the stronger fixed-count conjecture when $n\ge\max(7U,5V+U)$. In particular any deadlines from $6n/7$ to $8n/7$ work at density one. [An extra opening visit](extra_opening.md) gives the alternative condition $n\ge\max(6U+V+1,5V+U)$. [Retaining the exact contribution of the largest offsets](../density_bounds/ten.md#1-a-slightly-larger-range-for-the-rows) allows $2n\ge9V+2U+4$ in place of $n\ge5V+U$ in this last result. Normalizing the deadlines gives density one whenever $5d_n\le6d_1$. [Earlier third visits](wrapped_rows.md) give density one on the wider band $4d_n\le5d_1+3$.
 
 At density at most one, an instance of $N$ tasks is feasible if [at most one deadline lies below $N-1$](second_minimum.md), or if [at most two deadlines strictly exceed $N$](two_deadlines_above_n.md) (generalizing the case of [exactly two deadlines at least $N$](two_long_deadlines.md)). Fewer than two deadlines at least $N$ are impossible for $N\ge2$ at this density. Thus a counterexample needs at least two deadlines at most $N-2$ and at least three deadlines strictly greater than $N$. The [short runs](minimum_minus_two.md) and [three chains](maximum_plus_two.md) require the two extremes of a counterexample to be at most $N-3$ and at least $N+3$, respectively. Thus an interval of six consecutive deadlines always suffices at density one.
 
@@ -32,8 +32,12 @@ python3 -B scripts/fixed_count/check_two_deadlines_above_n.py
 - [Minimum deadline at least $n-2$](minimum_minus_two.md) · [Constructor and checks](../../scripts/fixed_count/check_minimum_minus_two.py)
 - [Maximum deadline at most $n+2$](maximum_plus_two.md) · [Constructor and checks](../../scripts/fixed_count/check_maximum_plus_two.py)
 - [One extra opening visit and scaling at cost eleven](extra_opening.md) · [Checks](../../scripts/fixed_count/check_extra_opening.py)
+- [Third visits before the third row, ratio $5/4$ and scaling at cost eight](wrapped_rows.md) · [Checks](../../scripts/fixed_count/check_wrapped_rows.py)
+- [Deadlines between $0.998n$ and $1.51n$](near_minimum.md) at density one · [Checks](../../scripts/fixed_count/check_near_minimum.py)
 - [Cumulative capacities and the band of relative width $1/7$ on each side](cumulative_rows.md) · [Constructor and checks](../../scripts/fixed_count/check_cumulative_rows.py)
 - [At most one deadline below $n-1$](second_minimum.md) · [First construction](../../scripts/calendars/second_minimum.py) · [Second construction](../../scripts/fixed_count/check_one_deep_short_deadline.mjs)
+- [Exact threshold with a single deadline above $n$ at arbitrary density](single_long.md) · [Daily search and constructions](../../scripts/fixed_count/check_single_long.py)
+- [The fixed-count bound when $\sum_{d_i<n}(n-d_i)/d_i\le1$](short_load.md) · [Row construction and checks](../../scripts/fixed_count/check_short_load.py)
 - [Three visits with at most two deadlines strictly greater than the task count](two_deadlines_above_n.md) · [`check_two_deadlines_above_n.py`](../../scripts/fixed_count/check_two_deadlines_above_n.py)
 - [Two long deadlines when every other deadline is below the task count](two_long_deadlines.md) · [`check_two_long_deadlines.mjs`](../../scripts/fixed_count/check_two_long_deadlines.mjs)
 

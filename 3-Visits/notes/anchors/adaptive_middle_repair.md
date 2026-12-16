@@ -104,6 +104,13 @@ anchors must succeed. The finite experiments below do not prove it.
 
 ## 3. Strict improvement over insertion of an unchanged word
 
+For the choice of a supplied word there is now a
+[linear obstruction](../counterexamples/inserting_one_task.md#3-linearly-many-positions-for-arbitrary-tightening).
+Every deletion and every density-preserving tightening in that
+family admits a bad word requiring a linear number of middle
+changes, even with arbitrary outer rematching. It remains possible
+to choose a better word in an induction.
+
 Take the five-task profile $(4,4,5,6,7)$. Delete one deadline-four
 label $X$. Name the remaining labels $A,B,C,D$, with true deadlines
 $(4,5,6,7)$ and tightened deadlines $(3,4,5,6)$. A deterministic

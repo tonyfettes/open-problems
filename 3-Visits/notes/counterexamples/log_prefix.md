@@ -15,7 +15,7 @@ compact schedule of its predecessors.
 | --- | --- |
 | All minima | $n<4.89a$ |
 | Minimum at least a prescribed $A$, with actual minimum $a\ge A$ | $n<(e^3-1)a/3<6.362a$ |
-| Minimum exactly a prescribed $a$ | $n+10<61.604a$ |
+| Minimum exactly a prescribed $a$ | $n+8<50.404a$ |
 
 [Retirement of a scaled prefix](prefix_retirement.md) improves the first row further to $n<4a+90$ for large $a$.
 
@@ -136,9 +136,9 @@ Minimality again gives a contradiction.
 
 Even if the new minimum is much larger than $a$, it may be
 outside the domain of minimality. Instead use the analytic guarantee
-$\rho+10/d_{\min}\le1$ from [prefix rounding](../density_bounds/ten.md).
+$\rho+8/d_{\min}\le1$ from [earlier third visits](../fixed_count/wrapped_rows.md).
 More generally take any such guarantee with charge $s\ge0$ in
-place of 10. Then
+place of 8. Then
 $$
                     R_i\le G_{n+s}(i+s). \tag{4}
 $$
@@ -159,7 +159,7 @@ proving (4). At $i=1$ this implies
 $$
               n+s < (1+s)a/\lambda .
 $$
-Taking $s=10$ proves the last row. No induction on a different
+Taking $s=8$ proves the last row. No induction on a different
 minimum is involved.
 
 ## 5. Constants and checks
@@ -187,7 +187,7 @@ python3 -B 3-Visits/scripts/counterexamples/check_log_prefix.py --limit 12
 The run examined 16,600 density-admissible multisets with at least
 two tasks and all deadlines at most 12. In 70 cases the global
 comparison produced a split. In 61 separate larger examples the
-global, lower-bound and exact-minimum tests found 60, 36 and 16
+global, lower-bound and exact-minimum tests found 60, 36 and 20
 splits respectively. The remaining global example, one task at 20
 and 99 at 200, exercises the three-date test. A split verifies the
 shortened density test. The two smaller schedules are supplied by

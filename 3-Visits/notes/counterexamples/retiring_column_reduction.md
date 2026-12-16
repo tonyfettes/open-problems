@@ -1,5 +1,9 @@
 # Deletion induction with just three reinserted days
 
+[Inserting one task into a given calendar](inserting_one_task.md) gives
+an exact test with one day of slack and a limitation of induction when
+the smaller word can be arbitrary.
+
 Let $n$ tasks have density $\rho$. Choose a task of deadline $D\ge2$, let $h=D-1$, and temporarily remove it. For each remaining deadline $e$ choose $p\in\{0,1,2,3\}$ and tighten its virtual deadline to $e'=e-p\ge1$. Write $s=e-pD$ so that $e'=ph+s$. For $p<3$ require $s\le h$. All sums below count tasks with multiplicity.
 
 **Reinsertion criterion.** Suppose the smaller instance has a three-visit schedule and

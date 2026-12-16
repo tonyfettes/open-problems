@@ -33,7 +33,7 @@ def log_interval(z):
 def constants():
     assert log_interval(3/LOW)[0] > 3-LOW
     assert log_interval(3/HIGH)[1] < 3-HIGH
-    assert 11/LOW < F("61.604") and 1/LOW < F("5.601")
+    assert 9/LOW < F("50.404") and 1/LOW < F("5.601")
     assert log_interval(F("20.086"))[0] > 3
     r, L = F("4.89"), F("1.587")
     assert log_interval(r)[0] > L
@@ -61,7 +61,7 @@ def restricted(a, n, i):
 def split(ds, mode, total):
     """Check the last violation against all exact shortened-suffix costs."""
     a, n = ds[0], len(ds)
-    s = 10 if mode == "exact" else 0
+    s = 8 if mode == "exact" else 0
     if mode == "lower" and log_interval(1+F(3*n, a))[0] < 3:
         return
     for i in range(n-1, 0, -1):
@@ -100,7 +100,7 @@ def run(limit):
                 virtual = [x-min(3, (x+a-1)//a) for x in ds[1:]]
                 assert sum(F(1, x) for x in virtual) <= 1
                 cases["three dates"] += 1
-            if mode == "exact" and 1000*(n+10) >= 61604*a:
+            if mode == "exact" and 1000*(n+8) >= 50404*a:
                 assert i
 
     # Enumerate every legal-density multiset with deadlines <= limit.

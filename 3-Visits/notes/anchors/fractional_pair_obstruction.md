@@ -150,3 +150,7 @@ The proof for arbitrary sets above uses only the two endpoint loads.
 ~~~sh
 python3 -B 3-Visits/scripts/anchors/check_fractional_pair_obstruction.py --max-n 250 --intervals 25
 ~~~
+
+[A separate family with an exact pair in every fractional triple](fractional_exact_pairs.md)
+distinguishes fractional patterns from averaging over placements
+with all primary dates disjoint.
