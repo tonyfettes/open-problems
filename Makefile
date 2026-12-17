@@ -62,6 +62,7 @@ check-3: need-python
 	$(PY) $(THREE)/anchors/check_two_extra_days.py --tasks 5 --width 32
 	$(PY) $(THREE)/anchors/check_slack_chains.py --width 32 --trials 100
 	$(PY) $(THREE)/anchors/check_vacancy_paths.py --size 4 --width 32 --trials 64
+	$(PY) $(THREE)/anchors/check_four_extra_days.py --width 32 --trials 100
 	$(PY) $(THREE)/anchors/check_moving_pair_slots.py
 	$(PY) $(THREE)/anchors/check_splitting_pairs.py
 	$(PY) $(THREE)/anchors/check_adjacent_triples.py
