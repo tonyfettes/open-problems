@@ -1,4 +1,6 @@
-# An unconditional linear mixed horizon
+# Linear mixed horizon: derivation and audit
+
+> **Audit status (2026-12-19): the linear mixed-horizon claim below is not yet established.** The corrected density budget and local repairs for Sections 5, 6, 7.2 and 7.3 are recorded in the [audit and repairs](#9-audit-and-repairs). Section 7.1 still has an allocation gap. The original derivation and checker are retained for comparison; their all-left placements are not valid in general. This does not change the unconditional density bound in the [README](../../README.md).
 
 [Three visits](../../README.md) · [Wider rows](wide_rows.md) · [Earlier linear extension](narrow_horizon.md) · [Four extra days](four_extra_days.md) · [Calendar checks](../../scripts/anchors/check_wide_horizon.py)
 
@@ -10,7 +12,7 @@ below $T$, and let $a,b,c$ be the counts of retained triples, pairs
 and singles, with nondecreasing deadlines $D_i,B_i,C_i$ in each group.
 Put $p=W-a$, $p_+=\max(p,0)$ and $F=e+p_+$.
 
-**Theorem (analytic).** Suppose the input has density at most one,
+**Target theorem (analytic; proof incomplete).** Suppose the input has density at most one,
 $e\ge5$, and
 $$
                 W\ge 30{,}000\,e+18{,}000\,p_+ .                  \tag{1}
@@ -19,7 +21,7 @@ Then the full three-visit instance is schedulable. There is no
 restriction on the pair deadlines, the single deadlines, the triple
 slacks, or the retained counts.
 
-**Corollary 1 (unconditional linear mixed horizon, analytic).**
+**Target corollary 1 (linear mixed horizon; conditional on the target theorem).**
 Every instance of density at most one with
 $$
               T\le\left(3+\frac{1}{250{,}000}\right)W
@@ -39,7 +41,7 @@ tasks). Finally, if $e\ge5$, then by the
 $30{,}000\,e+18{,}000\,p_+<246{,}000\,e<250{,}000\,e\le W$, and the
 theorem applies. $\square$
 
-**Corollary 2 (at least $W$ triples).** When $a\ge W$ and $e\ge5$,
+**Target corollary 2 (at least $W$ triples; conditional on the target theorem).** When $a\ge W$ and $e\ge5$,
 the condition $W\ge30{,}000\,e$ suffices analytically with no test on
 the pair deadlines. Combined with
 [four extra days](four_extra_days.md), $T\le3W+\max(4,\lfloor W/30{,}000\rfloor)$
@@ -690,3 +692,77 @@ three subcases of the $(r,G)=(2,2)$ conversion, and Section 9
 reductions) and runs seeded randomized calendars across $a<W$, $a=W$,
 and $a>W$. These finite checks exercise the constructions and are
 independent of the analytic proof.
+
+## 9. Audit and repairs
+
+The section numbers below refer to the original derivation above. These are replacement estimates and constructions, not a sign-off on the full theorem. In particular, do not infer Corollary 1 from the repaired branches alone.
+
+### Density and insertion budgets (Sections 2–3)
+
+In Lemma 2 the middle-band rescaling is measured in **days**, not in normalized density. Since $m\ge W-F$, $k\le F$, and all ordinary deadlines are at least $W$, failure of Test 1 at $k+1$ forces $W-h\le2k+1$. Otherwise every ordinary deadline passes its cutoff and there are more than $3(k+1)$ of them. The rescaling cost is at most $(2/3)l(W-h)_+<2(k+1)F$, using $B>1.5W$ on the middle band. Each clipped ordinary loses less than $4F$, so the total ordinary clipping cost is at most $12(k+1)F$. Test 4 counts individual deadlines: up to $6(k+1)-1$ original virtual columns can clip, not $3(k+1)-1$. Since $B_X\le2W+2e/3$, a clipped virtual loses at most $e/3$ using the same $W-h$ bound, for a total at most $2(k+1)F$.
+
+Per $(k+1)F$, the remaining costs beyond $E_\lambda$ are 1.34 for the low $N$ band, 3.6 for the **shared** high $N$ count, 1.8 for singles and .626 for rounding and the one exceptional middle pair above $2W$. Thus the original coefficient 25 in (10) still suffices. At the transformed scale $h'=h-1$, account for the $2v$ original middle labels separately against reference count $v$, retaining the $+F_{\rm path}/2$ credit on the allowance side. The same Test 1 argument applies; $h'\ge W-F/4-2/3$ changes the high $N$ and single costs to at most 3.5 and 1.95, respectively. For the weaker ordinary test apply the bound with cap 1 before adding the unit bonus.
+
+For (11), let $A$ be the positive cap, $Q$ the largest negative magnitude, and $Q_v$ the largest negative virtual magnitude, with zero for a missing type. After reserving the right stationary positions and zeroing positive virtual capacities, use $K=\max(2Q,g_L+Q_v)$. If there is a negative demand, sufficient **net** budget is $A(K-1)-Q+1$, since the initial target is the capacity of the first $K-1$ positive positions minus $Q-1$. This also guarantees at least $K$ positive ordinary positions. Without negatives use stationary columns with the required clearances. Omitting the $2Q$ floor fails even with two capacities $2,2$ and three unit demands: the final target is 5, not 4.
+
+### Complete rows and the bonus cut (Section 5)
+
+Keep a column in the same interval in all three rows. Write $\theta=.0085$ and $U=.5\theta h+.6F$ for a common negative magnitude bound (not the density charge in (10)). In the regular bonus branch the cut satisfies
+$$
+ (.6\theta+.007)h+10F\le J<.75h,\qquad g_L\le\theta h+2F,\quad
+ g_R\le\theta h+1.2F.
+$$
+The active length is at least $h-1.5F-1$, and the boosted total after removals is at least $(3.1\theta+.012)h+34F$. In particular $J-V>g_L$, and there is room for the right reserve in the suffix. Applying the exact offset, use gross targets $A_L=\max(3U,2g_L+U)+2V$ and $A_R=U+g_R+V$; the suffix has no left clearance because $J>g_L$. The targets plus one swap's overshoot $U+1$ are at most $4.5\theta h+9.45F$. This is smaller than the total.
+
+Start with the $J$ smallest raw allowances of either type; swap toward the $J$ largest until first crossing $A_L$ after adding $J$. If the smallest selection already crosses, it contains a nonnegative raw value, so the right side is stationary. If even the largest selection misses $A_L$, averaging gives $J(1-J/N)$ as a lower bound for its boosted sum, where $N$ is the active length; hence $J<.024h$. Use only ordinary labels on the left in this case. Start with the smallest and stop when all boosted values are nonnegative or their sum reaches $4Q_o+5$, where $Q_o=(h-W)_+$. This costs at most $J$: the initial stationary selection cannot contain a raw $+1$ (otherwise the largest selection gives at least $2J>A_L$); a swap overshoots by at most $Q_o+1$ and $5Q_o+6<J$. The largest ordinary choice cannot still contain a boosted negative and have too small a sum, since then every remaining ordinary raw allowance is at most $-2$, contradicting the positive total after discounting at most $V$ from virtuals. The right budget is then at least the boosted total minus $J$, above $A_R$. In the cap-one no-bonus layout the exact cost is at most $\max(Q,g_L)+g_R+V\le2\theta h+3.95F$.
+
+The active starts before the cut are $O+1,O+h,O+2h-1$ for opening length $O$; the moved slots restore gaps $h,h$ after the cut. The common old-position shifts $0,2,4$ for step insertion cannot increase the number of steps ahead of a column moving right by at most two. For a path of $s$ steps, the final old cut is bounded above by $A_1W+\sum_{i\ge2}a_iW+E$ for an early key, or $\max(A_1W,J+a_1W)+\sum_{i\ge2}a_iW+E$ for a moved key, with $E=1.34F+(s-1)(2(h-W)_++5)$. This follows from the tail lower bound at each step (at most $A_iW+1.25F$), and the increasing-order gap bound between steps. With $s\le119$, opening and step slots included, the phase error is below .014. Use (3) for the $A_1$ envelope and the moved guard margin (at least .018) for the $J+a_1$ envelope. In the $G=1,|N|=1,c=2$ opening, require $d(N_0)\ge h+J+P+O+2$ to move $N_0$; otherwise use $C_2\ge2h+J+P+O+2$ with $O=3$. Both failing would charge $U_{\rm density}>.35$, against (12)'s $<.232$.
+
+#### The single and guard ($q=c=G=1$)
+
+Write $v=C/h-2,\ x=\min(1/6,v/(4+2v))$. Use $D'=x-F_{\rm path}/2$, exactly the positive-part formula; the cap matters for $C>3h$. If $v\ge.06$ the margin $v-J/h$ exceeds .0037. If $F_{\rm path}\ge.08$, the bonus test and (10) give $D'>-.0294$, hence $x>.0106,\ v>.0424$, and $v-J/h>.0301$. Both pay the actual $P+2$ integer allowance for the single. The guard margin exceeds .4235, and the split above applies with the exceptional value of $\tau'$ and $E_\lambda=0$.
+
+For $v<.06,\ F_{\rm path}<.08$, at most nine steps occur. The fixed suffix in the old Section 9 cannot simply be reused. When there is an ordinary $R$ with deadline at least $h+1$, retire another ordinary on days 1–3 and use three rows of width $h-1$. Let $g=\max(\lfloor.02h\rfloor+5,2h-B_g+2)$. In a suffix of length $g+10$, keep $g+8$ ordinary fillers in order. Row one ends with $R,C$; row two inserts the guard after nine fillers and ends with $R$; row three inserts a dummy $C$ after nine fillers and ends with $R$. Delete the dummy. The guard starts at $2h+1-g$ and returns in the tail, $R$ starts at $h+1$ with gaps $h,h-1$, and $C$ starts at $h+2$.
+
+If there is no $R$ but $V>0$, reserve one virtual $X,Y$ and use $g=\max(\lfloor.02h\rfloor+5,2h-\min(B_g,B_X,B_Y)+2)$. Row one ends with guard and $X$; row two inserts $Y$ after nine fillers and ends with $C$; row three inserts guard and $X$ after nine fillers. The guard and $X$ have return gaps $2h-g-1$; $Y$ starts at $2h+1-g$, and $C$ starts at $2h+1$, legal by its retained rank. No dummy is needed.
+
+In both suffix constructions use a stationary $\lfloor.20h\rfloor$ prefix, followed by aligned step blocks, followed by one cumulative-insertion interval for remaining ordinary and virtual columns. A step uses $2s$ ordinary donors, with $s=\lceil(2(h-1)-B_X)_+/2\rceil$: put $X$ after them in row one, $Y$ at the midpoint of row two, $X$ before them in row three, and return $Y$ in the tail. Here $X$ is the shorter step label. The suffix is $<.15h$ and blocks $<.082h$. The raw cap-one sum is at least $-.014564h-12.5F$ by the ordinary/virtual tangents and the exact single cost; the errors are $8.5F,1.25F,.375F,2.375F$ for ordinary clipping, virtual clipping, rounding, and the at most 19 middle labels. Subtract at most $V$ to bound the ordinary sum. This gives $>.49h$ ordinary donors of deadline at least $h$; forced removals take $<.433h$. After the width bonus the center has net $>.11h$, far above the cap-two insertion threshold $3Q$, with $Q<.0043h$. The center's $Y$ dates lie between $1.20h$ and $1.981h$, and their tail gaps are below $1.81h$; no moving column crosses a fixed block.
+
+If neither $R$ nor a virtual exists, use one deadline-$h$ label on $1,2,h+1$. Put each ordinary deficit $b$ in a packet with two private lists $U,V$ of $b-1$ exact ordinary donors, using $UVA,UAV,AUV$. After these packets put $L=P+3+\max_i(2h-B(Y_i))_+$ stationary columns (zero if $P=0$), then the same aligned step blocks. If the early segment has length $E$, insert $C$ at $2h+1+E$ and the guard after $\lfloor h/2\rfloor$ base positions in row two. The tail contains the guard and every step $Y$. For $P>0$, with $H$ the sum of ordinary deficits and $Q_c=vh/(4+2v)$, density gives $H+hF_{\rm path}/2\le Q_c+15$; the correction covers the at most one unit of $W-h$ and the exceptional middle label. The ordered path satisfies $A_1+\sum_i a_i\le4F_{\rm path}/3$, so $E\le(8/3)Q_c+41+15F<.042h$. Since $vh\ge4hf(\theta)-60$, this gives $E+1\le vh$. For $P=0$, the exact tangent gives $H\le Q_c$ and $C\ge2h+1$; the segment length is $2H$ minus the number of positive deficits. Thus the single starts in time in either case. The packets and blocks have baseline gaps $h-1$, donors move right by at most one, and $L$ pays every step $Y$'s tail clearance. The later stationary gaps are at most $h$. This procedure does not drop any step labels.
+
+### Short row (Section 6)
+
+With $r=1$ and at most one ordinary deadline $\ge h$, the cap-one sum is $\le2-m+V\le-h+3.5F+3$, contradicting (10)'s lower bound $>-.691h$. Hence failure to dominate $(h,h+1)$ forces all ordinary deadlines $\le h$. When a column can be broken up, keep the **old** tests and path charge: $r/3+G/6$ is unchanged and breaking a virtual costs at most one in the clipped sum. The extra three error units of the $r=0$ budget absorb this cost. A shortened path still satisfies (3), and the post-break guard margin for $G=5$ is above .0632, not .07, still enough for timing. A broken virtual yields two guards with slack at least $1-\theta$.
+
+When $P=V=0$, Test 2 only bounds the count at or above $1.5h+2$ by five. Charge $(1.5h,1.5h+2)$ separately, at most $4F/(3h)$. The five high terms contribute at most $5(.00442+F/(2h))$, and positive single excess is at most $5F/(9h)$. Their total is $<.023$, and the $N$ excess vanishes if the largest remaining pair/guard deadline is $\le1.5h$. In the one-label chain let $A=d_Z/h$. For $1.15\le A\le1.5$ the reserve is $(A-1)^2/A\ge .01956$; above $1.5$ the reserve after the other guard is at least $A+2/A-8/3\ge1/6$. If $A<1.15$, density excludes any other pair/guard, then integrality gives $H+1\le d_Z-h$ and the singles have deadlines $\ge69h/32$, allowing their columns after the chain. With two singles instead of a real $Z$, put $A=C_c/h$: for $A\ge2.1$ the reserve is $(A-2)^2/A\ge1/210$; otherwise density forces $c=2$, and integrality gives $H+1\le C_c-2h$.
+
+### Conversion (Section 7)
+
+**Section 7.2.** Use $h=h'$, opening length $O$ including the one retirement, and move the $Y_1/X_1$ boundary to $J=\lfloor.534h\rfloor$. Reserve the later converted blocks just before this boundary. Their ordinary donor count $D_b$ and full width are bounded by $F_{\rm path}h+26F$ and $F_{\rm path}h+27F$, respectively: sum the larger labels' $\alpha$'s, add $2(v-1)(h-W)_+$, rounding and the at most one exceptional minimum-size block. There are $>.48h$ deadline-$\ge h$ donors by the transformed allowance bound; fewer than $.31h$ are forced into blocks or openings. The two free segments have lengths $L>.23h$ and $R_f>.46h$. After removals and the left bonus, the sum exceeds
+$$
+ (.534-E_\lambda-1.5F_{\rm path})h-83F>.044h .
+$$
+Use the fixed-size first-crossing selection above with $g_L\le\theta h+3F$, $g_R=\max(2h-\min B_Y,(h-W)_+,0)\le\theta h+1.2F$ (omit the virtual term if there are none). Both gross targets plus one swap cost $<.039h$. The largest left subset has boosted sum $>L R_f/(L+R_f)>.105h$ by averaging, so no low-maximum fallback is needed. The smallest-subset stationary-right case is unchanged.
+
+The left base gaps are $h-1,h-1$, the right $h,h-1$. The rightmost free position in row two is $2h$, and in row one $h$, so the reserve pays both first-date constraints. $Y_1$ starts on $h+J$, $X_1$ uses $h+2,2h+J-1$, and the low charge gives $B(Y_1)>1.53846W$. For later $Y_t$, $\alpha(Y_2)+\sum_{t\ge2}\alpha(X_t)<.472$: pair the later labels' disjoint charges to pay the $X$ sum, and pay $\alpha(Y_2)$ with $f(\alpha(Y_1))$ and at most .172 extra. This pays the earliest possible later $Y$ tail wait even charging the entire block width. The aligned blocks pay their $X$ gaps explicitly. Keep ordinary openings unchanged; a late singleton at day $2h+1+i$ is safe by its suffix rank $c-L_s+i=|N|+2L_s+i$.
+
+**Section 7.3.** The inequality here must include possible positive original virtual sum $\le V$; the resulting bound is $E_\lambda+25.75F/h'<.038$. When $N$ and singles are empty, $f(\theta)/2\simeq.002134$, not .0042, and still exceeds $25.75F/h'$, giving the required contradiction. In the nonempty case $v\le9$; the full converted blocks have width $<.078h'$, including the inserted visits. Fill them and the stationary suffix with exact ordinary labels. The left free prefix with $J=\lfloor.35h'\rfloor$ has net $>.2339h'$. Zeroing positive virtual allowances can cost $2V$; the full guarded cap-one requirement is $\max(Q,g_L)+2V<.009h'$, still well within budget. Converted $Y$'s start before $1.36h'$ and return within $1.74h'$, against deadlines $>1.85W$. With opening length at most $2.5F+2$, moved pair waits are $<1.36h'$ and moved single dates $<2.36h'$, against bounds $1.41h'$ and $2.68h'$. Retained long triples last appear in row three at or after $2h'+1$.
+
+**Section 7.1 remains open.** All-left fails even when the strong ordinary test passes at $k'=1$. Choosing ordinary donors for the reduced allowances of both converted blocks, then selecting both guarded outer subsets, still requires an argument covering the expensive stationary donor case. The Test 2 middle-block dates also require a separate check. Do not use the claimed all-left surplus to conclude the theorem.
+
+### Compressed regression profiles
+
+Notation $m\times d$ means $m$ tasks of deadline $d$; the profile lists full tasks, not retained visits. These cases test claims about specific constructions, not infeasibility. The sorted group ranks and density can be computed exactly from counts.
+
+| Branch | Profile | Regression |
+| --- | --- | --- |
+| Lemma 2 units | $36{,}178{,}000\times36{,}180{,}000,\ 3{,}003\times71{,}998{,}200$ | $T=3W+6$; uncorrected scaling loses about 746,967 days, not $<F/2=1{,}003$. |
+| Lemma 2 virtual clipping | $311{,}991\times312{,}000,\ 12\times623{,}900,\ 4\times624{,}002$ | Four virtual columns clip although Test 4 at $k+1=1$ fails. |
+| Section 5 bonus | $59{,}999{,}767\times60{,}000{,}000,\ 1\times60{,}000{,}100,\ 460\times119{,}491{,}000,\ 3\times180{,}000{,}226$ | Both one-sided choices fail; a 20/210 split gives a valid calendar. |
+| Single/guard fixed suffix | $1\times1{,}600{,}000,\ 1{,}571{,}200\times1{,}600{,}002,\ 28{,}800\times1{,}600{,}003,\ 1\times3{,}104{,}004,\ 1\times3{,}216{,}004$ | Fixed .02-width suffix misses the guard; adaptive $g=96{,}002$. |
+| Single/guard dropped steps | $1\times2{,}000{,}000,\ 1{,}999{,}999\times2{,}000{,}002,\ 3\times3{,}980{,}000,\ 1\times4{,}100{,}004$ | The old checker fallback omits both step labels. The direct packets pass all 6,000,012 dates after restoration. |
+| Single/guard cap | $1\times1{,}500{,}000,\ 1{,}499{,}997\times1{,}500{,}001,\ 1\times2{,}970{,}000,\ 4\times3{,}000{,}002,\ 1\times4{,}500{,}004$ | $C=3h+1$; the capped $D'$ case gives a valid 4,500,012-day calendar. |
+| Section 7.2 capacity | $59{,}999{,}772\times60{,}000{,}000,\ 450\times119{,}491{,}200,\ 4\times117{,}840{,}000$ | Original left capacity 55,679,550 vs demand 57,239,550; checked two-sided witness, 210/15. |
+| Section 7.2 width | $2{,}999{,}986\times3{,}000{,}000,\ 26\times5{,}940{,}000$ | Later blocks occupy 719,964 columns, not $<.15h'$; adaptive cut passed all 9,000,036 dates. |
+| Section 7.3 | $1\times310{,}000,\ 309{,}999\times310{,}003,\ 3\times467{,}790,\ 2\times615{,}350$ | Exact replay with all restored visits passed 930,015 dates. |
+| Section 7.1 (open) | $59{,}999{,}769\times60{,}000{,}000,\ 3\times60{,}000{,}001,\ 452\times119{,}491{,}200,\ 2\times115{,}800{,}000$ | $T=180{,}000{,}224$; left capacity 51,599,546 vs demand 57,493,948. A 197/29 split works for this profile, not yet in general. |
