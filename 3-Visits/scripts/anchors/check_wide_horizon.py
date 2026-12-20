@@ -1048,31 +1048,35 @@ def solve_conv_pos_k(
     Left_len = mid_idx - W1_t
     Right_len = M_act - mid_idx - ell_z - W2_t
 
+    from wide_horizon_71_allocation import split_columns
+
     Q_ord = max(w - W, 0)
     ord_items = [(tid, min(deadlines[tid] - h, cap_clip) + k) for tid in rem_ord]
     virt_items = [(vid, allow) for vid, _, _, allow in virt_labels]
     virt_map = {vid: (X_t, Y_t) for vid, X_t, Y_t, _ in virt_labels}
-    pos_o = sorted([(b, lid) for lid, b in ord_items if b >= 0])
-    stat_r = [lid for _, lid in pos_o[:Q_ord]]
-    sset = set(stat_r)
-    free_o = [it for it in ord_items if it[0] not in sset]
-
-    t_ord = 2 * (Q_ord + 1) * p_shift + Q_ord + p_shift + 10
-    b1_o, free_o = select_subset_with_target(free_o, W1_o, W1_o + t_ord, stop_if_all_ge=1)
-    b2_o, free_o = select_subset_with_target(free_o, W2_o, W2_o + t_ord, stop_if_all_ge=1)
-    r_o, l_o = select_subset_with_target(free_o, Right_len - Q_ord, t_ord, stop_if_all_ge=0)
     min_BY = min((deadlines[Y_t] for _, _, Y_t, _ in virt_labels), default=2 * W)
-    g_left = max(0, T - open1_len - w - min_BY + 1) if virt_labels else 0
+    # The active rows start at O1+1, w+O1+1, 2w+O1+1 and
+    # end at w, 2w, 3w.  Pay the virtual date guards globally.
+    g_left = max(0, T - min_BY - w - open1_len - 1) if virt_labels else 0
+    g_right = max(Q_ord, 2*w - min_BY) if virt_labels else Q_ord
+    stat_l, stat_r, groups = split_columns(
+        ord_items, virt_items,
+        [W1_o, W2_o, Left_len-g_left, Right_len-g_right],
+        [1, 1, 0, 0], g_left, g_right, p_shift)
+    b1_o, b2_o, l_o, r_o = groups
 
-    lr1, lr2, lr3 = cumulative_insert_virtual_guarded(l_o, virt_items, g_left, 0)
-    lr1, lr2, lr3 = expand_virt(lr1, virt_map, 0), expand_virt(lr2, virt_map, 1), expand_virt(lr3, virt_map, 0)
-    b1r1, b1r2, b1r3 = build_special_blocks(b1_o, blocks1)
-    b2r1, b2r2, b2r3 = build_special_blocks(b2_o, blocks2)
-    rr1, rr2, rr3 = cumulative_insert(r_o)
+    def expand(rows):
+        return tuple(expand_virt(row, virt_map, i % 2)
+                     for i, row in enumerate(rows))
+
+    lr1, lr2, lr3 = expand(cumulative_insert(l_o))
+    b1r1, b1r2, b1r3 = expand(build_special_blocks(b1_o, blocks1))
+    b2r1, b2r2, b2r3 = expand(build_special_blocks(b2_o, blocks2))
+    rr1, rr2, rr3 = expand(cumulative_insert(r_o))
     e1, e2, e3 = ell_lists if ell_lists is not None else ([], [], [])
-    return (open1 + lr1 + b1r1 + e1 + b2r1 + rr1 + stat_r + term1
-            + open2 + lr2 + b1r2 + e2 + b2r2 + rr2 + stat_r + term2
-            + open3 + lr3 + b1r3 + e3 + b2r3 + rr3 + stat_r + term3 + tail_extra)
+    return (open1 + stat_l + lr1 + b1r1 + e1 + b2r1 + rr1 + stat_r + term1
+            + open2 + stat_l + lr2 + b1r2 + e2 + b2r2 + rr2 + stat_r + term2
+            + open3 + stat_l + lr3 + b1r3 + e3 + b2r3 + rr3 + stat_r + term3 + tail_extra)
 
 
 def solve_conv_branchA(deadlines, W, T, ord_triples, N_list, spec_pairs, virt_pairs, singles, h, tail_extra):
