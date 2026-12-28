@@ -22,6 +22,8 @@ The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ 
 
 ## Alternative cutoff estimates
 
+[Single-band radius without general real QE](single_band_radius_without_qe.md) handles the four finite-profile families with linear program bases, explicit rational grids and the binary integer height bound. Its type-4 construction covers both half-period words and the one-extra-column frame. The result assumes the existing finite-profile and lifting lemmas.
+
 [Binary radius without general real QE](binary_radius_without_qe.md) gives an explicit arithmetic radius for the three original binary tests assuming their finite-support lemmas. It works with the shorter witness recursion. The same note gives a family obstructing direct two- and three-way folds of the slowest tasks.
 
 A [bounded-depth binary note](explicit_binary_cutoff.md) develops a common explicit head-depth bound for the sparse-half, sparse-double and populated-binary coverage tests. The [interface audit and composed bound](explicit_cutoff_audit.md) check the reduction conditional on the existing finite-profile and quantitative lifting theorems. Both the scalar allocation and typed phase-word regressions are reproducible; the numerical global cutoff remains unevaluated.
