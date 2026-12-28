@@ -22,6 +22,8 @@ The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ 
 
 ## Alternative cutoff estimates
 
+[Binary radius without general real QE](binary_radius_without_qe.md) gives an explicit arithmetic radius for the three original binary tests assuming their finite-support lemmas. It works with the shorter witness recursion. The same note gives a family obstructing direct two- and three-way folds of the slowest tasks.
+
 A [bounded-depth binary note](explicit_binary_cutoff.md) develops a common explicit head-depth bound for the sparse-half, sparse-double and populated-binary coverage tests. The [interface audit and composed bound](explicit_cutoff_audit.md) check the reduction conditional on the existing finite-profile and quantitative lifting theorems. Both the scalar allocation and typed phase-word regressions are reproducible; the numerical global cutoff remains unevaluated.
 
 An [adaptive binary coverage research note](adaptive_binary_cutoff.md) removes the finite slow-chain slack from the exponential depth factor by keeping slow phases fixed as anchors. The sparse tests also admit an amortized bound using the actual reciprocal gain across dyadic heads. Exact-rational phase-word regressions accompany the refinement; the original cutoff and lifting theorems remain the reference results.
