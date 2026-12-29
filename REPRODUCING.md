@@ -29,6 +29,8 @@ Each target checks its own tools. `make doctor` probes the entire set and exits 
 
 ## Extended checks
 
+Run `python3 -B 3-Visits/scripts/large_minimum/check_slow_shared.py` to check the [shared radius near integral slow mass](3-Visits/notes/large_minimum/slow_shared_radius.md). The standalone regression counts unit windows and replays compressed integer dates. It does not reprove the endpoint or filling lemmas.
+
 The [positive-offset check through 21 tasks](3-Visits/notes/anchors/offset_finite.md#reproduction) uses a separate C++17 generator and Python integer verifier. It is independent of the ordinary density bounds.
 
 The [three-visit prefix scaling replays](3-Visits/notes/density_bounds/prefix_scale.md#4-computer-assisted-results) run separately from Make. The $19/20$ proof uses the C++17 generator and the Python integer verifier with arguments `38 19 20`. The smaller run with `18 9 10` proves $9/10$. The same tools in [fixed-count mode](3-Visits/notes/fixed_count/box_counts.md#reproduction) verify the stronger count-dependent ceilings with one known exception each.

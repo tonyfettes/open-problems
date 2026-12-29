@@ -1,4 +1,6 @@
-# Open problems
+# Pinwheel Scheduling
+
+Density thresholds, constructive algorithms, and formal proofs for finite pinwheel scheduling (k-Visits) and its perpetual variant. The repository includes computer-assisted proofs, reproducible scheduling certificates, and Agda formalizations.
 
 [Proof dependencies](PROOFS.md) · [Reproduction guide](REPRODUCING.md) · `make check` for quick checks · `make doctor` for dependencies
 

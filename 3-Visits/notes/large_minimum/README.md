@@ -22,6 +22,8 @@ The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ 
 
 ## Alternative cutoff estimates
 
+[Shared radius at integral slow mass](slow_shared_radius.md) gives $B^{-240}$ whenever the mass is within $B^{-70}$ of an integer, where $B=10^6(n+C+1)$. The proof uses a common phase increment and a separate second-window saving for restored groups. It assumes the ordinary filling and endpoint lemmas. [Exact checks](../../scripts/large_minimum/check_slow_shared.py).
+
 [Separated scales](slow_separated_scales.md) cover every real slow prefix of integral mass, conditionally on the filling and endpoint lemmas. The radius is independent of denominators but can shrink exponentially in the number of occupied scales. [Exact checks](../../scripts/large_minimum/check_slow_scales.py).
 
 [Integral slow mass](slow_integer_radius.md) gives conditional polynomial radii for several slow-only regimes and a bound in the largest individual denominator at rational integral centers. [Exact checks](../../scripts/large_minimum/check_slow_integer.py).
