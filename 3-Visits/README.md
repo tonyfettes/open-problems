@@ -50,7 +50,7 @@ For arbitrary minima, [tightening one deadline](notes/anchors/hall_minimum_step.
 
 [Concentration](notes/quantitative/README.md) reduces the possible deadline patterns. The [two-band argument](notes/binary_bands/README.md) eliminates two populated bands. The [single-band reduction](notes/single_band/README.md) bounds the remaining exceptions, and [finite coverage](notes/large_minimum/computable_large_minimum.md) yields the cutoff.
 
-The [shared-radius proof](notes/large_minimum/slow_shared_radius.md) gives a uniform inverse-polynomial radius for slow prefixes whose reciprocal sum is at or near an integer. It uses the existing filling and endpoint lemmas. The remaining nonintegral profiles are outside this result.
+The [shared-radius proof](notes/large_minimum/slow_shared_radius.md) gives a uniform inverse-polynomial radius for slow prefixes whose reciprocal sum is at or near an integer. It uses the existing filling and endpoint lemmas. The [full single-band proof](notes/large_minimum/single_band_polynomial_radius.md) covers the remaining nonintegral profiles and combines both branches with the fast-prefix theorem. Its inverse-polynomial bound applies to the finite-prefix radius. The global cutoff still involves iterated scales.
 
 ## Research notes
 

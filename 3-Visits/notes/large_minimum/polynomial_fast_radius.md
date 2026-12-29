@@ -106,7 +106,7 @@ Consequences for the **full single-band** test:
 
 * A computable positive constant times $(p+1)^{-240}$ suffices, with an auxiliary search depending on $C$ alone. For example use $[10^6(C+1)+\lceil1/d(C)\rceil]^{-240}$ as the constant. This search is not a closed arithmetic bound in $C$. Compactness of the original infinite-profile space alone would even imply a constant in $p$ at fixed $C$. The gain here is the explicit restriction of the auxiliary problem to finite, purely slow profiles.
 * A joint inverse-polynomial guarantee in $(p,C)$ is equivalent, up to powers, to an inverse-polynomial guarantee in $C$ on the slow-only domains of length at most $C$. Sufficiency follows from the displayed formula. Necessity is restriction to $p\le C$.
-* If the latter input is $d(C)\ge c_0(C+1)^{-a}$, one obtains order at least $(p+C+1)^{-240\max(1,a)}$ with a constant depending on $c_0,a$. This hypothesis is open here. The auxiliary calls can be shared across every single-band scale at fixed $C$.
+* If the latter input is $d(C)\ge c_0(C+1)^{-a}$, one obtains order at least $(p+C+1)^{-240\max(1,a)}$ with a constant depending on $c_0,a$. The [joint radius proof](single_band_polynomial_radius.md) supplies this hypothesis and gives a more direct composition. The auxiliary calls can be shared across every single-band scale at fixed $C$.
 
 ## Regression scope
 

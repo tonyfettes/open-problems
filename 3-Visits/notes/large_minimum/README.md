@@ -22,6 +22,8 @@ The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ 
 
 ## Alternative cutoff estimates
 
+[Joint inverse-polynomial radius](single_band_polynomial_radius.md) gives $[10^6(2p+C+1)]^{-1920}$ for the full single-band prefix test, conditional on the fast, integral, endpoint and filling results. A second proof uses a literal slow prefix with exponent 5760. The explicit recursion replaces the single-band radius search without evaluating the global cutoff. [Exact window and transfer checks](../../scripts/large_minimum/check_single_band_radius.py).
+
 [Shared radius at integral slow mass](slow_shared_radius.md) gives $B^{-240}$ whenever the mass is within $B^{-70}$ of an integer, where $B=10^6(n+C+1)$. The proof uses a common phase increment and a separate second-window saving for restored groups. It assumes the ordinary filling and endpoint lemmas. [Exact checks](../../scripts/large_minimum/check_slow_shared.py).
 
 [Separated scales](slow_separated_scales.md) cover every real slow prefix of integral mass, conditionally on the filling and endpoint lemmas. The radius is independent of denominators but can shrink exponentially in the number of occupied scales. [Exact checks](../../scripts/large_minimum/check_slow_scales.py).

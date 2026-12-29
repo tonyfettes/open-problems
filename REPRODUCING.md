@@ -29,6 +29,8 @@ Each target checks its own tools. `make doctor` probes the entire set and exits 
 
 ## Extended checks
 
+Run `python3 -B 3-Visits/scripts/large_minimum/check_single_band_radius.py` for the [joint single-band radius](3-Visits/notes/large_minimum/single_band_polynomial_radius.md). It compares full lattice counts with the floor identity, checks selected windows and integer slots, and uses `check_slow_shared.py` for integral transfer tests. The endpoint scheduling theorems remain dependencies.
+
 Run `python3 -B 3-Visits/scripts/large_minimum/check_slow_shared.py` to check the [shared radius near integral slow mass](3-Visits/notes/large_minimum/slow_shared_radius.md). The standalone regression counts unit windows and replays compressed integer dates. It does not reprove the endpoint or filling lemmas.
 
 The [positive-offset check through 21 tasks](3-Visits/notes/anchors/offset_finite.md#reproduction) uses a separate C++17 generator and Python integer verifier. It is independent of the ordinary density bounds.
