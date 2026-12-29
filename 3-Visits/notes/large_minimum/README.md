@@ -22,6 +22,8 @@ The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ 
 
 ## Alternative cutoff estimates
 
+[A polynomial radius for fast and mixed prefixes](polynomial_fast_radius.md) reduces the joint single-band radius problem to slow-only prefixes of length at most the positive-deviation cap. It includes a polynomial grid, an inverse carry estimate and a shifted guard construction. The original cutoff remains the reference.
+
 [Single-band radius without general real QE](single_band_radius_without_qe.md) handles the four finite-profile families with linear program bases, explicit rational grids and the binary integer height bound. Its type-4 construction covers both half-period words and the one-extra-column frame. The result assumes the existing finite-profile and lifting lemmas.
 
 [Binary radius without general real QE](binary_radius_without_qe.md) gives an explicit arithmetic radius for the three original binary tests assuming their finite-support lemmas. It works with the shorter witness recursion. The same note gives a family obstructing direct two- and three-way folds of the slowest tasks.
