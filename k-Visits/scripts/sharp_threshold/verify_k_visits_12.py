@@ -105,9 +105,9 @@ if __name__ == "__main__":
     verify_large_minimum()
     verify_minimum_four()
     verify_five_prefixes()
-    here = Path(__file__).parent
-    base = json.loads((here / "k_visits_13_min3.json").read_text())
-    corrections = json.loads((here / "k_visits_12_min3_delta.json").read_text())
+    data = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
+    base = json.loads((data / "k_visits_13_min3.json").read_text())
+    corrections = json.loads((data / "k_visits_12_min3_delta.json").read_text())
     counts = check_single_three(base, corrections)
     require(sum(counts.values()) == 5954, "single-three certificate size")
     verify_bounded_minimum()

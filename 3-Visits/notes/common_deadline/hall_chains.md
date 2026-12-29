@@ -1,6 +1,6 @@
 # A sharp two-relocation bound for a missing third visit
 
-[Mixed exchange](mixed_exchange.md) · [Adaptive middle row](mixed_middle_row.md) · [Hall windows](../anchors/hall_deficiency_one.md) · [Checker](../../scripts/common_deadline/check_hall_chains.py)
+[Mixed exchange](mixed_exchange.md) · [Adaptive middle row](mixed_middle_row.md) · [Hall windows](../hall_exchange/hall_deficiency_one.md) · [Checker](../../scripts/common_deadline/check_hall_chains.py)
 
 A rotation of many dates can cost only one middle-anchor relocation. For a specific class of compressed calendars the worst case is **exactly two** such relocations, even at density strictly below one. The first can be avoided when choosing the insertion row from scratch. This does not bound distances in the unrestricted Hall conjecture.
 

@@ -1,0 +1,33 @@
+# Hall deficiency-one exchange and anchor order obstructions
+
+[3-Visits overview](../../README.md)
+
+This directory tracks the Hall-deficiency approach to the general three-visit density-one conjecture: reducing feasibility to escaping Hall deficiency one from a normalized partial calendar, together with initialization bounds, order obstructions, and retained-pair / monotone-defect exchange experiments.
+
+## Entry reductions (open boundary)
+
+- [One missing visit at the first infeasible tightening](hall_minimum_step.md) reduces density one to unrestricted deficiency-one exchange, independently of supported initialization. [Verification](../../scripts/hall_exchange/check_hall_minimum_step.py)
+- [Prefix normal form for deficiency-one Hall exchange](hall_prefix_normal_form.md) normalizes the deficiency-one state left by the minimum-step lemma. [Checker](../../scripts/hall_exchange/hall_d1_check.cpp)
+
+## Retained-pair exchange and monotone-defect frontier (active branch)
+
+- [One-defect calendars and two-label preparation](hall_vacancy_transport.md) develops direct initialization after tightening, terminal-hole normalization, and fixed-pair rematching. [C++ verifier](../../scripts/hall_exchange/check_hall_vacancy_transport.cpp) · [Regressions](../../scripts/hall_exchange/check_hall_vacancy_regressions.py)
+- [Retained-pair exchange: physical Hall cores and defect transport](hall_retained_date_exchange.md) analyzes the physical Hall core, colored-path criterion, and monotone-defect conjecture. [Retained dates](../../scripts/hall_exchange/check_hall_retained_dates.cpp) · [Monotone defect](../../scripts/hall_exchange/check_hall_monotone_defect.cpp)
+- [Monotone defect: a prefix-background frontier and the minimum-class promotion lemma](hall_monotone_frontier.md) proves the prefix-background criterion and legal-pair improvement lemma, and verifies four-task cases. [Frontier](../../scripts/hall_exchange/check_hall_monotone_frontier.cpp) · [Legal pairs](../../scripts/hall_exchange/check_hall_monotone_legal_pairs.cpp) · [Prefix](../../scripts/hall_exchange/check_hall_monotone_prefix.py) · [Promotion](../../scripts/hall_exchange/check_hall_monotone_promotion.py)
+
+## Middle-anchor initialization and order obstructions
+
+- [Compact fractional phase calendars and middle-anchor initialization](hall_compressed_phases.md) · [`check_hall_compressed_phases.py`](../../scripts/hall_exchange/check_hall_compressed_phases.py)
+- [Counterexample to ordered compact-phase initialization](hall_anchor_order_obstructions.md) · [`check_ordered_anchor_counterexample.js`](../../scripts/hall_exchange/check_ordered_anchor_counterexample.js) · [`check_shortest_block_obstruction.js`](../../scripts/hall_exchange/check_shortest_block_obstruction.js)
+- [Quadratic order violations are necessary in the replicated anchor family](hall_anchor_inversions.md) · [`check_scaled_anchor_inversion_bound.js`](../../scripts/hall_exchange/check_scaled_anchor_inversion_bound.js) · [`check_scaled_ordered_anchor_upper.js`](../../scripts/hall_exchange/check_scaled_ordered_anchor_upper.js)
+- [One circular block per deadline still forces unbounded anchor deficiency](hall_anchor_blocks.md) · [`check_circular_deadline_block_obstruction.js`](../../scripts/hall_exchange/check_circular_deadline_block_obstruction.js) · [`check_circular_deadline_block_obstruction_small.js`](../../scripts/hall_exchange/check_circular_deadline_block_obstruction_small.js)
+- [Phase-stratum rounding: a uniform bound in the number of deadline classes](hall_stratified_initialization.md) · [`check_hall_stratified_initialization.py`](../../scripts/hall_exchange/check_hall_stratified_initialization.py)
+
+## Supported-anchor plateaus, pivot coupling, and Hall spans
+
+- [Supported-anchor plateaus and canonical defect transport](hall_supported_exchange.md) · [`check_hall_supported_exchange.py`](../../scripts/hall_exchange/check_hall_supported_exchange.py) · [Case fixture](../../data/hall_exchange/hall_supported_exchange_cases.json)
+- [Pivot coupling and fixed-capacity anchor chains](hall_pivot_coupling.md) · [`check_hall_pivot_coupling.py`](../../scripts/hall_exchange/check_hall_pivot_coupling.py)
+- [Fixed-capacity alternating closures and escape diagnostics](hall_fixed_capacity.md) · [`check_hall_fixed_capacity.py`](../../scripts/hall_exchange/check_hall_fixed_capacity.py)
+- [Deficiency-one Hall spans and exchange certificates](hall_deficiency_one.md) · [`hall_d1_check.cpp`](../../scripts/hall_exchange/hall_d1_check.cpp) · [Results (`n ≤ 4`)](../../data/hall_exchange/hall_d1_results.txt) · [Results (`n = 5`)](../../data/hall_exchange/hall_d1_results_n5.txt)
+- [Core rotations at deficiency one](hall_core_rotations.md) · [`hall_d1_check.cpp`](../../scripts/hall_exchange/hall_d1_check.cpp)
+- [Canonical Hall obstructions and middle-anchor augmenting chains](hall_exchange_progress.md) · [`hall_exchange_check.py`](../../scripts/hall_exchange/hall_exchange_check.py)

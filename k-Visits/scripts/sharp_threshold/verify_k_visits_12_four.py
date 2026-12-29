@@ -12,9 +12,9 @@ QUOTA = 12
 
 
 def verify_minimum_four():
-    here = Path(__file__).parent
-    cert = json.loads((here / "k_visits_12_four.json").read_text())
-    previous = json.loads((here / "k_visits_13_four.json").read_text())
+    data = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
+    cert = json.loads((data / "k_visits_12_four.json").read_text())
+    previous = json.loads((data / "k_visits_13_four.json").read_text())
     rate = CAP - FOUR
     require(rate == Fraction(1, 40), "strict residual tail budget")
     # A strict inequality gives d_j >= 40*j+1.

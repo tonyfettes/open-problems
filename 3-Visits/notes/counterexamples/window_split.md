@@ -32,7 +32,7 @@ is $f(d)>0$ for each remaining task and $\sum 1/f(d)\le1$.
 
 These statements concern the single bound $f(d)$ used for all three
 waits. One can instead use the actual positions of the suffix visits,
-or prove a joint construction. Even the [offset packet lemma](../anchors/offset_packet.md)
+or prove a joint construction. Even the [offset packet lemma](../offsets/offset_packet.md)
 uses separate information about the beginning of the calendar.
 
 ## 1. Three facts about a reserved set
@@ -89,7 +89,7 @@ $$
                          (t^m,(t+2)^{m+1-s})
 $$
 is infeasible. Its density is $1+s/(t(t+2))$. To see why this
-suffices here, apply the [exact two-class test](../anchors/two_classes.md#exact-test)
+suffices here, apply the [exact two-class test](../few_classes/two_classes.md#exact-test)
 with $A'=t\ge3$, $B'=t+2$, $N'=t+1$. Its early retirement
 parameter $P$ is zero since $B'-N'=1$. At
 $\ell=B'/\gcd(A',B')$, the necessary test reduces to

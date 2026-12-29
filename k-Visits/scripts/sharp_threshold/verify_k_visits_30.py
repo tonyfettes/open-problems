@@ -9,7 +9,7 @@ import json
 GENERAL = Fraction(5, 6)
 CAP = Fraction(17, 20)
 QUOTA = 33
-CERTIFICATE = Path(__file__).with_name("k_visits_30_certificate.json")
+CERTIFICATE = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold" / "k_visits_30_certificate.json"
 
 
 def require(condition, message):

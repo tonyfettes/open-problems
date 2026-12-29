@@ -9,7 +9,8 @@ import tempfile
 
 from verify_k_visits_30 import require
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
 CAP = Fraction(37, 42)
 STEPS64 = (1, 2, 4, 8, 16, 32, 64)
 STEPS16 = (1, 2, 4, 8, 16)
@@ -208,7 +209,7 @@ def verify_bounded_minimum():
 
     seen = set()
     for name in ("k_visits_13_large.txt.gz", "k_visits_12_bounded.txt.gz", "k_visits_11_bounded.txt.gz"):
-        with gzip.open(HERE / name, "rt", encoding="ascii") as source:
+        with gzip.open(DATA / name, "rt", encoding="ascii") as source:
             for line in source:
                 record = line.strip()
                 if not record or record in seen:

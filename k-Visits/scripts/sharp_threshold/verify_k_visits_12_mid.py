@@ -8,7 +8,8 @@ import tempfile
 from verify_k_visits_13_large import balanced_gap_rows, cyclic_gap_rows
 from verify_k_visits_30 import require
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
 GRID = 16
 MAXIMUM = 132
 
@@ -33,7 +34,7 @@ def verify_bounded_minimum():
                         "-o", str(binary)], check=True)
         boxes = set()
         for name in ("k_visits_13_large.txt.gz", "k_visits_12_bounded.txt.gz"):
-            with gzip.open(HERE / name, "rt", encoding="ascii") as source:
+            with gzip.open(DATA / name, "rt", encoding="ascii") as source:
                 for line in source:
                     box = tuple(bounded_box(line.strip()))
                     if box[-1] <= 18 * GRID:

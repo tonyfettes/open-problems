@@ -9,7 +9,8 @@ from verify_k_visits_30 import GENERAL, check_word, classify, density, require
 from verify_k_visits_below_30 import FIVE, FOUR, check_crossings, cyclic_gaps, target
 from verify_k_visits_15_four import verify_minimum_four
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
 CAP = target(15)
 CLOSED = Q(83, 96)
 BOUNDS = {1: CLOSED, 4: CLOSED, 5: FIVE}
@@ -59,7 +60,7 @@ def sparse_tail():
 
 def minimum_five():
     sparse_tail()
-    data = json.loads((HERE / "k_visits_15_min5.json").read_text())
+    data = json.loads((DATA / "k_visits_15_min5.json").read_text())
     require(CAP - Q(1, 48) < FOUR, "bounded prefix potential")
     for n in range(6, 10):
         vectors = [cyclic_gaps(w, n) for w in data["cycles"][str(n)]]
@@ -79,7 +80,7 @@ def minimum_five():
 
 if __name__ == "__main__":
     small_reductions()
-    data = json.loads((HERE / "k_visits_15_min3.json").read_text())
+    data = json.loads((DATA / "k_visits_15_min3.json").read_text())
     counts = classify(prefixes(data), cap=CAP, quota=15, bounds=BOUNDS)
     minimum_five()
     verify_minimum_four()

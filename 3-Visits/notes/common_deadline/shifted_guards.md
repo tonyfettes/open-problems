@@ -1,13 +1,13 @@
 # Starting the guards earlier in the second row
 
-[Three visits](../../README.md) · [Paired paths](mixed_paths.md) · [Mixed horizon](../anchors/mixed_horizon.md)
+[Three visits](../../README.md) · [Paired paths](mixed_paths.md) · [Mixed horizon](../mixed_horizon/mixed_horizon.md)
 
 **Theorem (analytic proof).** Write $D$ for the minimum, occurring
 $D-r$ times. If $D\ge4r$ and the density is at most one, three visits
 are possible, with arbitrary other deadlines. This covers every
 minimum occurring at least $3D/4$ times. The case $r=0$ is immediate.
 
-We use the [restoration rules](../anchors/second_visit_exchange.md)
+We use the [restoration rules](../mixed_horizon/second_visit_exchange.md)
 and adapt the paired paths. We charge only the tasks still present
 at the mixed horizon. Different orders in rows two and three let
 guards with little slack start earlier. Some paired columns may lie

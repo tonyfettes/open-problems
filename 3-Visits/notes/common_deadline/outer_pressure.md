@@ -233,7 +233,7 @@ such tasks, possibly zero. Initialize by putting their anchors on the last $N$ c
 
 Here are details of the date bounds. The stolen dates are the $N$ dates ending at $3D-e-o$. In the ordinary case all other used offsets before the last $e$ columns are at most $\max(2a,K)$, which is at most $D-t$ by $q+t<3r$, $a\le r$, $t\le2r$ and $D\ge7r$. In the large surplus case the only earlier used offsets are at most $a+l\le2r$. The last $N$ rank-filled triples belong to actual common tasks by the labeling order and $D\ge7r$. Donor firsts precede the stolen dates. A donor's first return only moves earlier, and the last gap is at most $3n+t+1\le2D$.
 
-If $j$ anchors remain to release, there is a partial matching missing exactly $j$ visits. To see that rematching cannot do better, take $P=3D+\max(v,l)$. Count the following whole [anchor windows](../anchors/hall_deficiency_one.md) in the prefix through $P$.
+If $j$ anchors remain to release, there is a partial matching missing exactly $j$ visits. To see that rematching cannot do better, take $P=3D+\max(v,l)$. Count the following whole [anchor windows](../hall_exchange/hall_deficiency_one.md) in the prefix through $P$.
 
 | Group | Number |
 |---|---:|

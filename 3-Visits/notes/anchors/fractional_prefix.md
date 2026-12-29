@@ -1,6 +1,6 @@
 # A fractional completion can certify a bad first visit
 
-[Middle anchors](README.md) · [Offset induction](offset_obstructions.md) · [Checker](../../scripts/anchors/check_fractional_prefix.py)
+[Middle anchors](README.md) · [Offset induction](../offsets/offset_obstructions.md) · [Checker](../../scripts/anchors/check_fractional_prefix.py)
 
 Consider the following forward strategy. Choose the next visit if,
 after fixing the enlarged prefix, **all remaining visits** can still
@@ -28,7 +28,7 @@ $(n-3)/(2n(n-1))$. Label the shortest task $A$, the deadline-$n$
 group $C$, and the deadline-$2n$ task $Y$. Prescribe a particular
 deadline-$B$ label $Z$ on day one.
 
-The [one-day offset obstruction](offset_obstructions.md#a-single-unavailable-day)
+The [one-day offset obstruction](../offsets/offset_obstructions.md#a-single-unavailable-day)
 makes this prescription impossible integrally. For completeness,
 the $n-1$ short labels $A,C$ must fill days $2,\ldots,n$ with
 their first visits. They all need second visits by $2n$, and $Y$

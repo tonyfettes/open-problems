@@ -37,7 +37,7 @@ $$
 $$
 Here $B$ visits its fixed column modulo $16g$.
 
-For the sharp fixed-column result, the whole calendar has length $3L$. The short tasks have all retired by day $48g<3L$. As in the earlier exchange, every unused date before $3L$ can be filled by moving a later non-short visit, with the fixed columns preserved. Let $S(j)$ count the nine special visits of the two short tasks and $X$ in $(j,j+L]$. The complementary long dates have window counts $L-S(j)$. By the [single-class window characterization](../anchors/class_dates.md), these dates support all $L-3$ long labels exactly when
+For the sharp fixed-column result, the whole calendar has length $3L$. The short tasks have all retired by day $48g<3L$. As in the earlier exchange, every unused date before $3L$ can be filled by moving a later non-short visit, with the fixed columns preserved. Let $S(j)$ count the nine special visits of the two short tasks and $X$ in $(j,j+L]$. The complementary long dates have window counts $L-S(j)$. By the [single-class window characterization](../few_classes/class_dates.md), these dates support all $L-3$ long labels exactly when
 $$
  S(0)+2S(j)\le9,\qquad S(0)+S(j)+S(L+i)\le9
  \qquad(0\le i\le j\le L).

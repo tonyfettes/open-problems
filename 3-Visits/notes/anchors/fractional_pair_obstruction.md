@@ -1,6 +1,6 @@
 # Fractional Hall feasibility in one component of deficiency one
 
-[Middle anchors](README.md) · [Minimum step](hall_minimum_step.md) · [Checker](../../scripts/anchors/check_fractional_pair_obstruction.py)
+[Middle anchors](README.md) · [Minimum step](../hall_exchange/hall_minimum_step.md) · [Checker](../../scripts/anchors/check_fractional_pair_obstruction.py)
 
 **Negative result about a proof method.** Even a convex combination of
 two states in the same span-local deficiency-one component can satisfy
@@ -10,7 +10,7 @@ examples all have density **above** one. This result does not refute
 either density one or the exchange conjecture under its density promise.
 
 We use the ordinary chronological windows and the functions $g_M(S)$
-of [the exchange model](hall_deficiency_one.md#1-notation).
+of [the exchange model](../hall_exchange/hall_deficiency_one.md#1-notation).
 A state is its vector $M$ of distinct middle dates. The windows for
 a task of deadline $d$ and anchor $m$ are
 $$
@@ -64,7 +64,7 @@ $3n-1$, hence exact deficiency one by infeasibility.
 
 In state 0, replacing the third visit of $X$ by the free day $n+1$
 yields an actual word for the relaxation $d_X=n-1$. Conversely the
-[first case of the minimum-step lemma](hall_minimum_step.md#a-one-step-lemma)
+[first case of the minimum-step lemma](../hall_exchange/hall_minimum_step.md#a-one-step-lemma)
 gives exactly the anchors of state 0, with $X$'s third job omitted.
 
 Each step changes just one middle date. The changed labels are
@@ -135,7 +135,7 @@ is for $J_n$.
 
 ## 3. Interpretation and reproduction
 
-The [compact phase argument](hall_compressed_phases.md#3-density-witness-for-the-hall-exchange-model)
+The [compact phase argument](../hall_exchange/hall_compressed_phases.md#3-density-witness-for-the-hall-exchange-model)
 gives the averaged inequalities at density at most one. These examples
 show why the averaged inequalities alone cannot replace the density
 assumption. They do not show a failure for the specific phase

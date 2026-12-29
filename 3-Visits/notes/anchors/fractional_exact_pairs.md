@@ -23,7 +23,7 @@ $$
                     \qquad(t=1,2,\ldots).                      \tag{1}
 $$
 The bound uses the first deadline $d_i$ instead of the actual $q_i$,
-as in the [unordered criterion](unordered_reservations.md).
+as in the [unordered criterion](../mixed_horizon/unordered_reservations.md).
 Replacing $d_i$ by $q_i$ strengthens the test.
 
 **Results.** A family of infeasible instances of density tending to

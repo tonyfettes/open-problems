@@ -1,6 +1,6 @@
 # The exact threshold with one long deadline
 
-[Fixed counts](README.md) · [Earlier one-long construction](../single_band/one_fast_one_slow.md) · [Visit orders](../anchors/word_merge.md) · [Checker](../../scripts/fixed_count/check_single_long.py)
+[Fixed counts](README.md) · [Earlier one-long construction](../single_band/one_fast_one_slow.md) · [Visit orders](../mixed_horizon/word_merge.md) · [Checker](../../scripts/fixed_count/check_single_long.py)
 
 **Theorem (analytic, no density hypothesis).** There are $n\ge2$ tasks.
 One task $C$ has deadline $M>n$. Among the other $n-1$ tasks, called
@@ -153,7 +153,7 @@ $$
                    ((n-1)^r,n^{n-r-1},n+r+1).
 $$
 Its density is $1+((r+1)^2-n)/(n(n-1)(n+r+1))$. All tasks
-retain three visits at the [mixed cut](../anchors/second_visit_exchange.md)
+retain three visits at the [mixed cut](../mixed_horizon/second_visit_exchange.md)
 since $2(n+r+1)+1<3n$. By rigidity the calendar starts
 $$
         A_1,A_1,A_2,\ldots,A_r,B_1,\ldots,B_{n-r-1},
@@ -161,7 +161,7 @@ $$
 $$
 where the $B$ labels have deadline $n$.
 
-It follows that no [interleaving](../anchors/word_merge.md) of
+It follows that no [interleaving](../mixed_horizon/word_merge.md) of
 two groups, each restricted to three repetitions of its own
 permutation, can work, **even with arbitrary partition and
 arbitrary orders**. The group of $A_1$ must be a singleton

@@ -1,6 +1,6 @@
 # Harmonic concentration with error proportional to $1/a$
 
-[Quantitative results](README.md) · [Variation inside bands](../density_bounds/band_gain.md) · [Two classes](../anchors/two_classes.md) · [Checker](../../scripts/density_bounds/check_linear_concentration.py)
+[Quantitative results](README.md) · [Variation inside bands](../density_bounds/band_gain.md) · [Two classes](../few_classes/two_classes.md) · [Checker](../../scripts/density_bounds/check_linear_concentration.py)
 
 For positive integer deadlines write $a=\min_i d_i$ and
 $\rho=\sum_i 1/d_i$. Use the same distance as in the
@@ -58,7 +58,7 @@ visits.
 and $y/r>x-1$. All ratios in $\Lambda$ are excluded. In particular
 $(r-1)z\ge10J$ and $|r-2|z\ge20J$, so $V>U$ and $V-2U$ has
 the sign of $r-2$. We apply the sufficient direction of the
-[two-class test](../anchors/two_classes.md#exact-test).
+[two-class test](../few_classes/two_classes.md#exact-test).
 
 For $1<r<2$, put $Y=V-y$ and
 $$

@@ -7,7 +7,7 @@ from fractions import Fraction
 from math import ceil
 from pathlib import Path
 
-from verify_k_visits_15 import HERE as PREVIOUS_DATA, prefixes
+from verify_k_visits_15 import DATA as PREVIOUS_DATA, prefixes
 from verify_k_visits_30 import GENERAL, check_word, classify, density, require
 from verify_k_visits_below_30 import FIVE, FOUR, check_crossings, cyclic_gaps, target
 
@@ -99,7 +99,7 @@ def check_absorption(roots, new_words):
 
 def verify_minimum_five():
     previous = json.loads((PREVIOUS_DATA / "k_visits_15_min5.json").read_text())
-    extra = json.loads(Path(__file__).with_name("k_visits_14_min5.json").read_text())
+    extra = json.loads((PREVIOUS_DATA / "k_visits_14_min5.json").read_text())
     check_tail_estimates()
     check_bounded_prefixes(previous["cycles"], extra["seven_task_word"])
     check_absorption(previous["roots"], prefixes(extra["absorption_words"]))

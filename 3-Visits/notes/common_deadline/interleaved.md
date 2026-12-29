@@ -1,6 +1,6 @@
 # Strictly interleaved reservations: two or three relocations
 
-[One retained pair](one_retained.md) · [Mixed row](mixed_middle_row.md) · [Hall windows](../anchors/hall_deficiency_one.md) · [Replay](../../scripts/common_deadline/check_interleaved.py)
+[One retained pair](one_retained.md) · [Mixed row](mixed_middle_row.md) · [Hall windows](../hall_exchange/hall_deficiency_one.md) · [Replay](../../scripts/common_deadline/check_interleaved.py)
 
 **Result.** In the single-displacement model below, under strict interleaving with $2\le b<r$ retained pairs, every prescribed state is at distance at most **three** from a full matching. If the earliest outer second date belongs to a task of deadline strictly above $2D$, **two** suffice. In particular this holds if $e_{r+1}>2D$. Both worst-case bounds are attained on infinite families that survive round-suffix peeling. Neither grows with the number of holes in the third row.
 

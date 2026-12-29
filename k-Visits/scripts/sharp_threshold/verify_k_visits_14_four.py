@@ -26,7 +26,7 @@ def truncate(word):
 
 
 def verify_minimum_four():
-    data = json.loads(Path(__file__).with_name("k_visits_15_four.json").read_text())
+    data = json.loads((Path(__file__).resolve().parents[2] / "data" / "sharp_threshold" / "k_visits_15_four.json").read_text())
     r = CAP - FOUR
     require(r == Fraction(2, 105), "minimum-four tail density")
     require(4 * QUOTA + 1 <= LIMIT + 1 and 4 * QUOTA + 1 + QUOTA <= ceil(2 / r),

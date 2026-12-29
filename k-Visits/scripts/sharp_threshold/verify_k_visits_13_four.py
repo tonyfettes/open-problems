@@ -14,7 +14,7 @@ QUOTA = 13
 
 
 def verify_minimum_four():
-    data = json.loads(Path(__file__).with_name("k_visits_13_four.json").read_text())
+    data = json.loads((Path(__file__).resolve().parents[2] / "data" / "sharp_threshold" / "k_visits_13_four.json").read_text())
     r = CAP - FOUR
     require(r == Fraction(7, 300) and QUOTA < 1 / r, "minimum-four tail budget")
     require(4 * QUOTA + 1 <= LIMIT + 1 and 5 * QUOTA + 1 <= ceil(2 / r),

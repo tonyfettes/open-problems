@@ -8,7 +8,8 @@ import json
 from verify_k_visits_30 import GENERAL, CAP as FOUR, check_word, classify, density, require
 
 FIVE = Fraction(13, 15)
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
 BANDS = [(16, 19), (20, 23), (24, 29)]
 
 
@@ -101,11 +102,11 @@ def check_crossings(size, vectors, *, cap, threshold, limit, minimum, fix_minimu
 
 
 if __name__ == "__main__":
-    cycles = json.loads((HERE / "k_visits_four_cycles.json").read_text())
+    cycles = json.loads((DATA / "k_visits_four_cycles.json").read_text())
     gaps = {n: [cyclic_gaps(w, n) for w in cycles[str(n)]] for n in range(5, 9)}
     for low, high in BANDS:
         caps = {k: target(k) for k in range(low, high + 1)}
-        data = json.loads((HERE / f"k_visits_{low}_{high}.json").read_text())
+        data = json.loads((DATA / f"k_visits_{low}_{high}.json").read_text())
         nodes = {tuple(map(int, key.split(","))): value for key, value in data.items()}
         counts = classify(nodes, cap=caps[low], quota=high, bounds={1: FOUR, 4: FOUR, 5: FIVE},
                           quota_caps=caps)

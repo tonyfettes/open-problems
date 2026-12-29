@@ -161,7 +161,7 @@ For $r=12,D=84,m=2$ in the opening family the algorithm gives $t=10$, $v=4$, $q=
 
 ## 6. Initialization and exact deficiency at every release
 
-Use the [three Hall windows](../anchors/hall_deficiency_one.md) for each second-visit anchor. For a deadline $e$, anchor $b$ and horizon $T=3(D+n)$ they are
+Use the [three Hall windows](../hall_exchange/hall_deficiency_one.md) for each second-visit anchor. For a deadline $e$, anchor $b$ and horizon $T=3(D+n)$ they are
 $$
  [\max(1,b-e),\min(e,b-1)],\qquad \{b\},\qquad [b+1,\min(T,b+e)].
 $$

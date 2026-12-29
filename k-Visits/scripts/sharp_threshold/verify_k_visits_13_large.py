@@ -7,7 +7,8 @@ from pathlib import Path
 
 from verify_k_visits_30 import require
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
 GRID = 32
 STEPS = (1, 2, 4, 8, 16, 32)
 
@@ -59,7 +60,7 @@ def verify_large():
         binary = Path(directory) / "check-high-minimum"
         subprocess.run(["c++", "-O3", "-std=c++17", str(HERE / "check_k_visits_13_grid.cpp"),
                         "-o", str(binary)], check=True)
-        with gzip.open(HERE / "k_visits_13_large.txt.gz", "rt", encoding="ascii") as certificate:
+        with gzip.open(DATA / "k_visits_13_large.txt.gz", "rt", encoding="ascii") as certificate:
             boxes = [" ".join(map(str, grid_box(line.strip()))) for line in certificate]
         subprocess.run([str(binary)], input="\n".join(boxes) + "\n", text=True, check=True)
 

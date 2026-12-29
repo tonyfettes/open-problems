@@ -7,20 +7,23 @@ unexport PYTHONOPTIMIZE
 K := k-Visits/scripts/sharp_threshold
 THREE := 3-Visits/scripts
 CORES := k-Visits/scripts/obstruction_cores
-DEPS := python git node z3 cxx boost sympy agda upstream
+DEPS := python git node z3 cxx boost sympy lean agda upstream
+ELAN_BIN := $(HOME)/.elan/bin
 
-.PHONY: help doctor check check-2 check-3 check-k check-links check-agda \
+.PHONY: help doctor check check-2 check-3 check-k check-links check-lean check-pinwheel check-agda \
         check-full check-2-full check-3-full check-k-full check-10 \
         check-extensions check-upstream check-cores check-columns $(addprefix need-,$(DEPS))
 
 help:
-	@echo 'make check        Quick checks (check-2, check-3, check-k, check-links)'
-	@echo 'make doctor       Check all prerequisites, including the upstream ZIP'
-	@echo 'make check-full   All targets below plus quick checks and Agda'
-	@echo '  check-2-full    Two visits and the SymPy certificates'
-	@echo '  check-3-full    Three-visit batches, including check-columns'
-	@echo '  check-k-full    check-10, check-extensions, check-upstream, check-cores and check-k'
-	@echo '  check-agda      Type-check both formalizations'
+	@echo 'make check          Quick checks (check-links, check-2, check-3, check-k)'
+	@echo 'make check-lean     Build the Lean 4 library and run its zero-sorry linter'
+	@echo 'make check-pinwheel Replay the perpetual pinwheel counterexample checker'
+	@echo 'make doctor         Check all prerequisites, including Lean, Agda, and upstream ZIP'
+	@echo 'make check-full     All targets below plus quick checks, Lean, Pinwheel, and legacy Agda'
+	@echo '  check-2-full      Two visits and the SymPy certificates'
+	@echo '  check-3-full      Three-visit batches, including check-columns'
+	@echo '  check-k-full      check-10, check-extensions, check-upstream, check-cores and check-k'
+	@echo '  check-agda        Type-check legacy Agda formalizations (being replaced by Lean 4)'
 	@echo 'See REPRODUCING.md for scope and UPSTREAM=/path/to/archive.zip.'
 
 doctor:
@@ -33,6 +36,18 @@ check: check-links check-2 check-3 check-k
 
 check-links: need-python need-git
 	$(PY) tools/check_links.py
+
+check-lean: need-lean need-python
+	cd lean && PATH="$(ELAN_BIN):$$PATH" lake build
+	$(PY) lean/scripts/lint.py
+
+check-pinwheel: need-cxx
+	@set -e; tmp=$$(mktemp -d); trap 'rm -f "$$tmp/check_idle"; rmdir "$$tmp"' EXIT; \
+	c++ -std=c++17 -O2 -Wall -Wextra Pinwheel/check_idle.cpp -o "$$tmp/check_idle"; \
+	"$$tmp/check_idle" 6 7 7 7 7 13 27 35; \
+	"$$tmp/check_idle" 7 7 8 8 8 8 16 23; \
+	"$$tmp/check_idle" 8 8 9 9 9 9 9 18 26; \
+	"$$tmp/check_idle" 2 4 8
 
 check-2: need-python
 	$(PY) 2-Visits/scripts/density_schedule.py 6 6 9 9 9 9 9 9
@@ -52,47 +67,47 @@ check-3: need-python
 	$(PY) $(THREE)/binary_bands/check_six_rows.py --width 3 --trials 32
 	$(PY) $(THREE)/anchors/check_fractional_exact_pairs.py
 	$(PY) $(THREE)/anchors/check_target_families.py
-	$(PY) $(THREE)/anchors/check_reservation_sum.py
-	$(PY) $(THREE)/anchors/check_unordered_reservations.py
 	$(PY) $(THREE)/anchors/check_latest_reservations.py --limit 1 --witness 20
-	$(PY) $(THREE)/anchors/check_last_visit_exchange.py --days 9 --trials 64 --obstructions 5
-	$(PY) $(THREE)/anchors/check_second_visit_exchange.py
-	$(PY) $(THREE)/anchors/check_mixed_horizon.py
-	$(PY) $(THREE)/anchors/check_extra_horizon.py
-	$(PY) $(THREE)/anchors/check_two_extra_days.py --tasks 5 --width 32
-	$(PY) $(THREE)/anchors/check_slack_chains.py --width 32 --trials 100
-	$(PY) $(THREE)/anchors/check_vacancy_paths.py --size 4 --width 32 --trials 64
-	$(PY) $(THREE)/anchors/check_four_extra_days.py --width 32 --trials 100
-	$(PY) $(THREE)/anchors/check_wide_rows.py --trials 4
-	$(PY) $(THREE)/anchors/check_wide_horizon.py --trials 4
-	$(PY) $(THREE)/anchors/check_moving_pair_slots.py
-	$(PY) $(THREE)/anchors/check_splitting_pairs.py
-	$(PY) $(THREE)/anchors/check_adjacent_triples.py
-	$(PY) $(THREE)/anchors/check_late_pairs.py
-	$(PY) $(THREE)/anchors/check_adjacent_singles.py
-	$(PY) $(THREE)/anchors/check_adjacent_width.py
-	$(PY) $(THREE)/anchors/check_adjacent_long.py
-	$(PY) $(THREE)/anchors/check_adjacent_complete.py
-	$(PY) $(THREE)/anchors/check_long_horizon.py
-	$(PY) $(THREE)/anchors/check_early_grid.py
-	$(PY) $(THREE)/anchors/check_word_merge.py
-	$(PY) $(THREE)/anchors/check_sparse_reservations.py
-	$(PY) $(THREE)/anchors/check_mixed_tail.py
-	$(PY) $(THREE)/anchors/check_narrow_horizon.py
+	$(PY) $(THREE)/anchors/check_column_paths.py --limit 9 --size 15
+	$(PY) $(THREE)/mixed_horizon/check_reservation_sum.py
+	$(PY) $(THREE)/mixed_horizon/check_unordered_reservations.py
+	$(PY) $(THREE)/mixed_horizon/check_last_visit_exchange.py --days 9 --trials 64 --obstructions 5
+	$(PY) $(THREE)/mixed_horizon/check_second_visit_exchange.py
+	$(PY) $(THREE)/mixed_horizon/check_mixed_horizon.py
+	$(PY) $(THREE)/mixed_horizon/check_extra_horizon.py
+	$(PY) $(THREE)/mixed_horizon/check_two_extra_days.py --tasks 5 --width 32
+	$(PY) $(THREE)/mixed_horizon/check_slack_chains.py --width 32 --trials 100
+	$(PY) $(THREE)/mixed_horizon/check_vacancy_paths.py --size 4 --width 32 --trials 64
+	$(PY) $(THREE)/mixed_horizon/check_four_extra_days.py --width 32 --trials 100
+	$(PY) $(THREE)/mixed_horizon/check_wide_rows.py --trials 4
+	$(PY) $(THREE)/mixed_horizon/check_wide_horizon.py --trials 4
+	$(PY) $(THREE)/mixed_horizon/check_moving_pair_slots.py
+	$(PY) $(THREE)/mixed_horizon/check_splitting_pairs.py
+	$(PY) $(THREE)/mixed_horizon/check_adjacent_triples.py
+	$(PY) $(THREE)/mixed_horizon/check_late_pairs.py
+	$(PY) $(THREE)/mixed_horizon/check_adjacent_singles.py
+	$(PY) $(THREE)/mixed_horizon/check_adjacent_width.py
+	$(PY) $(THREE)/mixed_horizon/check_adjacent_long.py
+	$(PY) $(THREE)/mixed_horizon/check_adjacent_complete.py
+	$(PY) $(THREE)/mixed_horizon/check_long_horizon.py
+	$(PY) $(THREE)/mixed_horizon/check_early_grid.py
+	$(PY) $(THREE)/mixed_horizon/check_word_merge.py
+	$(PY) $(THREE)/mixed_horizon/check_sparse_reservations.py
+	$(PY) $(THREE)/mixed_horizon/check_mixed_tail.py
+	$(PY) $(THREE)/mixed_horizon/check_narrow_horizon.py
+	$(PY) $(THREE)/mixed_horizon/check_late_slots.py --limit 5 --trials 32
+	$(PY) $(THREE)/mixed_horizon/check_late_slots.py --extended --limit 4 --trials 32
 	$(PY) $(THREE)/fixed_count/check_near_minimum.py
 	$(PY) $(THREE)/fixed_count/check_single_long.py
 	$(PY) $(THREE)/fixed_count/check_short_load.py
-	$(PY) $(THREE)/anchors/check_late_slots.py --limit 5 --trials 32
-	$(PY) $(THREE)/anchors/check_late_slots.py --extended --limit 4 --trials 32
-	$(PY) $(THREE)/anchors/check_column_paths.py --limit 9 --size 15
 	$(PY) $(THREE)/common_deadline/check_longest_chains.py --limit 5 --trials 32
 	$(PY) $(THREE)/common_deadline/check_slow_pairs.py --limit 12 --boundary 5 --trials 32
 	$(PY) $(THREE)/common_deadline/check_middle_row.py --limit 5 --trials 32
 	$(PY) $(THREE)/common_deadline/check_outer_horizon.py --limit 2 --trials 16
 	$(PY) $(THREE)/common_deadline/check_shifted_guards.py --limit 2 --trials 32
 	$(PY) $(THREE)/counterexamples/check_inserting_one_task.py --limit 20
-	$(PY) $(THREE)/anchors/check_offset_packet.py --days 10 --limit 5 --trials 50
-	$(PY) $(THREE)/anchors/check_offset_extension.py --limit 5 --trials 80
+	$(PY) $(THREE)/offsets/check_offset_packet.py --days 10 --limit 5 --trials 50
+	$(PY) $(THREE)/offsets/check_offset_extension.py --limit 5 --trials 80
 
 check-k: need-python
 	$(PY) $(K)/verify_k_visits_theta.py
@@ -157,4 +172,4 @@ check-cores: need-python need-boost
 	"$$tmp/cores" 39 42 2000000; "$$tmp/cores" 43 44 2000000
 
 check-k-full: check-k check-upstream check-extensions check-10 check-cores
-check-full: $(addprefix need-,$(DEPS)) check-links check-2-full check-3-full check-k-full check-agda
+check-full: $(addprefix need-,$(DEPS)) check-links check-lean check-pinwheel check-2-full check-3-full check-k-full check-agda

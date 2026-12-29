@@ -9,7 +9,7 @@ from math import ceil
 from collections import Counter
 import json
 
-root=Path(__file__).parent
+root=Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
 P=Q(5,6); BE=Q(17,20); CAP=P+Q(1,88)
 if not __debug__:
     raise SystemExit("run this verifier without Python optimization")

@@ -45,6 +45,15 @@ def probe(name):
             return run(sys.executable, "-B", "-c", "import sympy; print(sympy.__version__)")
         except RuntimeError as error:
             raise RuntimeError(f"cannot import SymPy in {sys.executable}") from error
+    if name == "lean":
+        env = os.environ.copy()
+        elan_bin = Path.home() / ".elan" / "bin"
+        if elan_bin.is_dir() and str(elan_bin) not in env.get("PATH", "").split(os.pathsep):
+            env["PATH"] = f"{elan_bin}{os.pathsep}{env.get('PATH', '')}"
+        lean_dir = Path(__file__).resolve().parents[1] / "lean"
+        lean_ver = run("lean", "--version", cwd=lean_dir, env=env).splitlines()[0]
+        lake_ver = run("lake", "--version", cwd=lean_dir, env=env).splitlines()[0]
+        return f"{lean_ver} / {lake_ver}"
     if name == "agda":
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "Probe.agda").write_text("module Probe where\nimport Data.Nat.Base\n")

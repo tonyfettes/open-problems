@@ -1,6 +1,6 @@
 # Allowing deadlines up to 1.51 times the task count
 
-[Fixed task counts](README.md) · [Cumulative capacities](cumulative_rows.md) · [Mixed tail](../anchors/mixed_tail.md) · [Constructor](../../scripts/fixed_count/check_near_minimum.py)
+[Fixed task counts](README.md) · [Cumulative capacities](cumulative_rows.md) · [Mixed tail](../mixed_horizon/mixed_tail.md) · [Constructor](../../scripts/fixed_count/check_near_minimum.py)
 
 **Theorem (analytic).** For $n$ tasks of density at most one,
 three visits are possible if
@@ -14,12 +14,12 @@ more room above $n$ than in [the earlier row theorem](extra_opening.md).
 There is no asymptotic or computational qualification.
 
 One can use this on just the nonempty tasks at the
-[mixed horizon](../anchors/second_visit_exchange.md). A full schedule
+[mixed horizon](../mixed_horizon/second_visit_exchange.md). A full schedule
 on those tasks gives the mixed one by deletion and compaction. For
 example, write $W$ for the minimum, $T=3W+e$ and $N$ for the
 number of tasks retaining at least one visit. If $0<e\le W/12475$,
 a density-one counterexample must retain a deadline above $1.51N$.
-Indeed [the variable cut](../anchors/mixed_tail.md) gives
+Indeed [the variable cut](../mixed_horizon/mixed_tail.md) gives
 $N<W+25e\le500W/499$. Every triple has $2d\le T-2\le3N-2$,
 so the obstruction must include a pair or a single. This implication
 does not bound $e$ in general.

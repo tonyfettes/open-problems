@@ -74,7 +74,7 @@ def check_small_minimum_tail():
 
 
 def check_single_three():
-    data = json.loads(Path(__file__).with_name("k_visits_13_min3.json").read_text())
+    data = json.loads((Path(__file__).resolve().parents[2] / "data" / "sharp_threshold" / "k_visits_13_min3.json").read_text())
     records = {tuple(map(int, key.split(","))): record for key, record in data.items()}
     counts = classify(records, cap=CAP, quota=QUOTA, bounds={1: CLOSED, 4: CAP, 5: CAP},
                       root=(3,), lower=4)

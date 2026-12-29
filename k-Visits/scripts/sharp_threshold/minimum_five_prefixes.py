@@ -10,7 +10,7 @@ from verify_k_visits_below_30 import FIVE, FOUR, check_crossings, cyclic_gaps, t
 
 
 def load_certificate(quota):
-    return json.loads(Path(__file__).with_name(f"k_visits_{quota}_min5.json").read_text())
+    return json.loads((Path(__file__).resolve().parents[2] / "data" / "sharp_threshold" / f"k_visits_{quota}_min5.json").read_text())
 
 
 def verify_prefixes(quota, data, *, seven_vectors=(), check_eight=None):

@@ -11,7 +11,7 @@ from random import Random
 from check_two_retained_init import replay_chain
 from check_hall_chains import verify
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "anchors"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mixed_horizon"))
 from check_second_visit_exchange import core, restore
 from check_mixed_horizon import construct as small, density
 

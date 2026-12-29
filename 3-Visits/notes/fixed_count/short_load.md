@@ -17,7 +17,7 @@ through density $\beta_n=1+2/(n^3-n)$, except for the known
 obstruction $(n-1,n^{n-2},n+1)$.
 
 In particular a density-one counterexample with all tasks retaining
-three visits at the [mixed horizon](../anchors/second_visit_exchange.md)
+three visits at the [mixed horizon](../mixed_horizon/second_visit_exchange.md)
 needs **at least four deadlines above $n$**. Indeed $2d_i\le3n-2$
 gives $(d_i-n)/d_i<1/3$ for each such label. The test $U\le1$
 can also be used on just the labels with nonzero demands, with $n$

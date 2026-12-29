@@ -13,10 +13,10 @@ QUOTA = 11
 
 
 def verify_minimum_four():
-    here = Path(__file__).parent
-    cert = json.loads((here / "k_visits_11_four.json").read_text())
-    prev12 = json.loads((here / "k_visits_12_four.json").read_text())
-    prev13 = json.loads((here / "k_visits_13_four.json").read_text())
+    data = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
+    cert = json.loads((data / "k_visits_11_four.json").read_text())
+    prev12 = json.loads((data / "k_visits_12_four.json").read_text())
+    prev13 = json.loads((data / "k_visits_13_four.json").read_text())
     rate = CAP - FOUR
     require(rate == Fraction(13, 420), "strict residual tail budget")
     # Strict crossing gives d_j >= floor(420*j/13) + 1: 33, 65, 97, 130.

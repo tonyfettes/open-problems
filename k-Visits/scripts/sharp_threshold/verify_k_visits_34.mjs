@@ -159,9 +159,9 @@ if (hash !== "bc2e4e0d4f75c15d912a0992810cfbc2dc1bec2d7e3fd3c9b1be1b9e2b8f2ecc")
 }
 const sources = {
   upstream: JSON.parse(input),
-  k44: JSON.parse(readFileSync(new URL("./k_visits_44_supplement.json", import.meta.url))),
+  k44: JSON.parse(readFileSync(new URL("../../data/sharp_threshold/k_visits_44_supplement.json", import.meta.url))),
 };
-const delta = JSON.parse(readFileSync(new URL("./k_visits_34_supplement.json", import.meta.url)));
+const delta = JSON.parse(readFileSync(new URL("../../data/sharp_threshold/k_visits_34_supplement.json", import.meta.url)));
 const records = { ...delta.records };
 for (const [prefix, [source, key]] of Object.entries(delta.references)) {
   if (Object.hasOwn(records, prefix)) throw Error("duplicate prefix " + prefix);

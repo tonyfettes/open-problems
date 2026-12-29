@@ -35,7 +35,7 @@ For example, with deadlines $(3,4,4,6)$ one can use phases $(2,4,3,6)$.
 The reserved pairs are $(2,5),(4,8),(3,7),(6,12)$. Completing on
 $1,9,10,11$ in due-date order gives a legal schedule. This instance
 has no deficiency-zero choice of [supported chronological middle
-anchors](hall_compressed_phases.md#4-selecting-a-complete-phase-pattern-is-too-restrictive).
+anchors](../hall_exchange/hall_compressed_phases.md#4-selecting-a-complete-phase-pattern-is-too-restrictive).
 
 The fractional version has a simultaneous solution at density at most
 one. Choose each integer phase with weight $1/d_i$. Each day then

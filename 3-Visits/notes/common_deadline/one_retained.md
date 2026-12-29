@@ -32,7 +32,7 @@ Insert $D$ dates after compressed day $C$, $0\le C\le D$, shifting all later dat
 
 **Displacement.** Start with legal common triples and legal outer triples. Middle ranks $2,\ldots,r$ must also be legal. Middle rank one ($X$) keeps its inserted first visit, takes the late common third $q=2D+h$ for some $h\in Z$ as its anchor and keeps either of its tail dates. Its resulting triple must be legal. Let $w$ denote the unused tail date. No legality is needed for the old triple of $X$.
 
-Use the [three windows per anchor](../anchors/hall_deficiency_one.md). All anchors are distinct, first and third visits can be globally rematched, and only relocations to dates free of other anchors count as steps. The prefix through $H$ contains $3M$ common windows, at least one per exception since $e_r\le2D+t\le H$ and the outer anchors lie in this prefix, plus the anchors of $X$ and all $r+m$ outer tasks beyond their counted first windows. This is $H+1$ windows. The displayed partial word therefore has deficiency exactly one.
+Use the [three windows per anchor](../hall_exchange/hall_deficiency_one.md). All anchors are distinct, first and third visits can be globally rematched, and only relocations to dates free of other anchors count as steps. The prefix through $H$ contains $3M$ common windows, at least one per exception since $e_r\le2D+t\le H$ and the outer anchors lie in this prefix, plus the anchors of $X$ and all $r+m$ outer tasks beyond their counted first windows. This is $H+1$ windows. The displayed partial word therefore has deficiency exactly one.
 
 ## 2. Common dates and the cut
 

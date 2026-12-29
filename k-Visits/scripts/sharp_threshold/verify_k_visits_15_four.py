@@ -138,7 +138,7 @@ def check_tail_bounds():
 
 
 def verify_minimum_four():
-    data = json.loads(Path(__file__).with_name("k_visits_15_four.json").read_text())
+    data = json.loads((Path(__file__).resolve().parents[2] / "data" / "sharp_threshold" / "k_visits_15_four.json").read_text())
     check_tail_bounds()
     for n in range(5, 9):
         check_small(n, data[str(n)])

@@ -1,6 +1,6 @@
 # Saving one day on every return
 
-[Two visits](../../README.md) · [Ordinary theorem](../../density_one.md) · [Constructor and checks](../../scripts/shorter_returns.py) · [Application to three visits](../../../3-Visits/notes/anchors/splitting_pairs.md)
+[Two visits](../../README.md) · [Ordinary theorem](../../density_one.md) · [Constructor and checks](../../scripts/shorter_returns.py) · [Application to three visits](../../../3-Visits/notes/mixed_horizon/splitting_pairs.md)
 
 **Theorem (analytic).** Let $d_1,\ldots,d_n$ be positive integer
 deadlines, $n\ge1$, and $\rho=\sum_i 1/d_i\le1$. Except when every

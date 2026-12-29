@@ -218,7 +218,7 @@ List 4 ends by position $q+a+C\le3r$ whenever pairs occur. Thus first members wa
 
 ## 8. A Hall chain on the ordinary core
 
-Use the [anchor windows](../anchors/hall_deficiency_one.md) with the second visit fixed and first and third visits free within their allowable intervals. For the ordinary case of Sections 3–7, take all tasks among the first $a+t$ active ranks whose seconds are in the tail. The number of donors is
+Use the [anchor windows](../hall_exchange/hall_deficiency_one.md) with the second visit fixed and first and third visits free within their allowable intervals. For the ordinary case of Sections 3–7, take all tasks among the first $a+t$ active ranks whose seconds are in the tail. The number of donors is
 $$
  N=P+H+(g+H)=t-w+H .
 $$

@@ -26,11 +26,13 @@ An independent public manuscript proves the same formula for $k\ge76$. For three
 
 The [local insertion finiteness theorem](notes/obstruction_cores/local_core_37_42.md) bounds the size of irreducible cores at every fixed density ceiling $c<1$ by $O((1-c)^{-4})$. Exact native box replays exclude sizes 6 through 44 below density $37/42$; the analytic and integer reductions leave only $45\le m\le3304$ and minimum deadline between 10 and 635 for a possible counterexample to the weak core conjecture. The full extremal conjecture and its connection to global finite-visit infeasibility remain open. This is not an improvement of the global density lower bound.
 
-## Agda theorems
+## Formalizations
 
-The entry point `sharp-threshold` proves that for any rational $q$ and any $k\ge94$, all positive integer deadline lists of density at most $q$ are feasible if and only if $q<5/6+1/b_k$. The theorem `below-threshold` returns the actual finite sequence of tasks. The theorem `unique-obstruction` proves that the endpoint counterexample is unique up to permutation. [Top-level theorems](agda/KVisits.agda)
+The repository is migrating its formal proofs from Agda to [Lean 4](../lean/README.md). The exact four-task criterion (`Feasible k [3, 4, 4, M] ↔ boundary k < M` for all $k\ge2$) and sharp upper bound $\theta_k\le5/6+1/b_k$ are formalized in [Lean 4](../lean/Pinwheel/KVisits/FourTask.lean) (`make check-lean`).
 
-For each $k\ge2$, the four-task family $(3,4,4,M)$ is feasible if and only if $M>b_k$. The criterion has a separate construction and infeasibility proof. For $2\le k<94$, all instances of density at most $5/6+1/188$ are feasible. For $k\ge\max(94,n)$ and positive integers $n$, the normalized threshold $k(\theta_k-5/6)$ differs from $1/2$ by strictly less than $1/n$. [Four-task criterion](agda/KVisits/Four.agda) · [Bounds for all visit counts](agda/KVisits/AllK.agda) · [Limit and error bound](agda/KVisits/Limit.agda)
+The $k\ge94$ sufficiency classification currently remains in legacy Agda pending migration to Lean 4. Its entry point `sharp-threshold` proves that for any rational $q$ and any $k\ge94$, all positive integer deadline lists of density at most $q$ are feasible if and only if $q<5/6+1/b_k$. The theorem `below-threshold` returns the actual finite sequence of tasks. The theorem `unique-obstruction` proves that the endpoint counterexample is unique up to permutation. [Top-level Agda theorems](agda/KVisits.agda)
+
+For each $k\ge2$, the four-task family $(3,4,4,M)$ is feasible if and only if $M>b_k$. The criterion has a separate construction and infeasibility proof. For $2\le k<94$, all instances of density at most $5/6+1/188$ are feasible. For $k\ge\max(94,n)$ and positive integers $n$, the normalized threshold $k(\theta_k-5/6)$ differs from $1/2$ by strictly less than $1/n$. [Four-task criterion (Agda)](agda/KVisits/Four.agda) · [Bounds for all visit counts](agda/KVisits/AllK.agda) · [Limit and error bound](agda/KVisits/Limit.agda)
 
 A schedule witness `Exact` contains the task sequence, a proof that its length is exactly $k n$, and proofs of the visit counts, first-visit deadlines, and gap constraints. Different tasks may have the same deadline. The formalization first proves window conditions on a stream of dates, then keeps the first $k$ visits of each task and closes the gaps. The maps `compact` and `expand` convert between the two representations. [Finite schedules and conversions](agda/KVisits/Compact.agda) · [Date windows](agda/KVisits/Model.agda)
 
@@ -38,7 +40,7 @@ The Agda sufficiency proof uses two infinite pinwheel theorems from a published 
 
 ## Reproducing the results
 
-See the [extension checks](notes/sharp_threshold/README.md#reproducing-the-extensions) for the proofs down to eleven visits. The commands below check the earlier Agda result and its Python companions.
+Bundled certificate files (`.json` and `.txt.gz`) live in `k-Visits/data/sharp_threshold/`. See the [extension checks](notes/sharp_threshold/README.md#reproducing-the-extensions) for the proofs down to eleven visits. The commands below check the legacy Agda result and its Python companions (or run `make check-lean` from the repository root for Lean 4).
 
 Run the commands below from this directory with Agda 2.6.4.1 and standard library 2.0 registered as `standard-library`. The Python checkers use only the standard library.
 

@@ -2,7 +2,7 @@
 
 [k-Visits overview](../../README.md)
 
-Read from 11 upward to trace the dependencies. For verification, start with the proof for $k\ge44$, extend it to 34–43, then 30–33, then 16–29 and finally each quota down to 11. The [Agda proof](../../agda/KVisits.agda) covers the overlapping range $k\ge94$ under the hypotheses in the [project overview](../../README.md#agda-theorems).
+Read from 11 upward to trace the dependencies. For verification, start with the proof for $k\ge44$, extend it to 34–43, then 30–33, then 16–29 and finally each quota down to 11. The legacy [Agda proof](../../agda/KVisits.agda) covers the overlapping range $k\ge94$ under the hypotheses in the [project overview](../../README.md#formalizations).
 
 ## Reproducing the extensions
 

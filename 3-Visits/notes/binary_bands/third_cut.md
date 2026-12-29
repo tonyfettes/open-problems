@@ -31,7 +31,7 @@ when present, and no later tasks. This is the two-class case.
 
 Assume $n+2m=D-1$. If any deadline lies in $(D/3,D/2]$, its extra
 cost above $1/D$ already exhausts the remaining $1/D$. The periods
-are among $D/3,D/2,D$, covered by the [three-class theorem](../anchors/three_classes.md).
+are among $D/3,D/2,D$, covered by the [three-class theorem](../few_classes/three_classes.md).
 For $m=0$ use [the earlier cut](tight_horizon.md).
 For $m=1$ with no deadline $D$, apply that cut at $D-1$ instead.
 Indeed $N(D-1)=D-3$ and the short task is due by $(D-1)/2$.

@@ -8,7 +8,7 @@ from collections import Counter
 from fractions import Fraction as F
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "anchors"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "few_classes"))
 from check_two_classes import construct, decision
 from check_scaled_bands import construct as scaled, density, interleave, verify_schedule
 

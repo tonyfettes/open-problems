@@ -23,7 +23,7 @@ $$
 $$
 with the displayed divisibilities. Equality to $D$ forces all
 periods to be among
-$D/3,D/2,D$ and is covered by [three classes](../anchors/three_classes.md).
+$D/3,D/2,D$ and is covered by [three classes](../few_classes/three_classes.md).
 With no fast or no middle tasks use [the two earlier tests](third_cut.md).
 
 For example let $s\ge2$, $g=6s^2$, $f=m=s$, $l=g-2s$. In each

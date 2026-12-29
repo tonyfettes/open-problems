@@ -13,7 +13,8 @@ from verify_k_visits_below_30 import target
 QUOTA = 14
 CAP = target(QUOTA)
 CLOSED = target(15)
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parents[2] / "data" / "sharp_threshold"
 
 
 def check_short_cores():
@@ -79,7 +80,7 @@ def check_single_three():
     roots = {(3, 4): 5, (3, 5): 5, (3, 7): 6,
              (3, 10, 10): 6, (3, 10, 13, 13, 13): 6}
     bounds = {1: CLOSED, 4: CAP, 5: CAP}
-    data = json.loads((HERE / "k_visits_14_min3.json").read_text())
+    data = json.loads((DATA / "k_visits_14_min3.json").read_text())
     total = 0
     for root, lower in roots.items():
         tree = data.pop(",".join(map(str, root)))

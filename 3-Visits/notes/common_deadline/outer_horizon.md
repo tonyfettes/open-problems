@@ -1,6 +1,6 @@
 # Mixed reduction followed by simultaneous Hall displacements
 
-[Common deadlines](README.md) · [Two retained pairs](two_retained_init.md) · [Mixed reduction](../anchors/second_visit_exchange.md) · [Replay](../../scripts/common_deadline/check_outer_horizon.py)
+[Common deadlines](README.md) · [Two retained pairs](two_retained_init.md) · [Mixed reduction](../mixed_horizon/second_visit_exchange.md) · [Replay](../../scripts/common_deadline/check_outer_horizon.py)
 
 **Theorem.** Suppose $D\ge4r$, $r\ge1$. Take $D-r$ common tasks
 of deadline $D$, then $r$ middle tasks of deadlines $D+s_i$ with
@@ -19,7 +19,7 @@ with arbitrary $b$ remains open.
 
 Sort the restoration bounds $d_i,\lceil3d_i/2\rceil,2d_i+1$.
 Let $T$ be the last rank whose bound is less than its rank, or zero.
-For $T\le3D$ use the [mixed horizon theorem](../anchors/mixed_horizon.md).
+For $T\le3D$ use the [mixed horizon theorem](../mixed_horizon/mixed_horizon.md).
 Otherwise the surviving tasks are the common and middle groups and
 the first $n$ outer tasks, exactly the labels with deadline below $T$.
 In particular $T\le3(D+n)$ and $n>0$.
@@ -27,7 +27,7 @@ In particular $T\le3(D+n)$ and $n>0$.
 We construct a full word for these survivors. The Hall path below is
 for this word of length $3(D+n)$. To recover the original instance,
 keep each survivor's visits up to its mixed demand, close gaps and
-[restore omitted visits](../anchors/second_visit_exchange.md#2-a-single-count-for-all-three-visits)
+[restore omitted visits](../mixed_horizon/second_visit_exchange.md#2-a-single-count-for-all-three-visits)
 in sorted order. The later restorations may change the anchors.
 
 Set
