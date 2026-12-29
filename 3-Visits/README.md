@@ -52,6 +52,8 @@ For arbitrary minima, [tightening one deadline](notes/anchors/hall_minimum_step.
 
 ## Research notes
 
+[External results and search notes](notes/external_results.md) include the December distinct-deadline hardness preprint and a density calculation for its reduction.
+
 - [Universal density bounds](notes/density_bounds/README.md)
 - [Small minima and exact search](notes/small_minima/README.md)
 - [The computable cutoff](notes/large_minimum/README.md)
