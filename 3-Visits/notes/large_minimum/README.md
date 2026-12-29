@@ -22,6 +22,8 @@ The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ 
 
 ## Alternative cutoff estimates
 
+[Integral slow mass](slow_integer_radius.md) gives conditional polynomial radii for several slow-only regimes and a bound in the largest individual denominator at rational integral centers. [Exact checks](../../scripts/large_minimum/check_slow_integer.py).
+
 [A polynomial radius for fast and mixed prefixes](polynomial_fast_radius.md) reduces the joint single-band radius problem to slow-only prefixes of length at most the positive-deviation cap. It includes a polynomial grid, an inverse carry estimate and a shifted guard construction. The original cutoff remains the reference.
 
 [Single-band radius without general real QE](single_band_radius_without_qe.md) handles the four finite-profile families with linear program bases, explicit rational grids and the binary integer height bound. Its type-4 construction covers both half-period words and the one-extra-column frame. The result assumes the existing finite-profile and lifting lemmas.
