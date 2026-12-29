@@ -22,6 +22,8 @@ The endpoint is rigid even in an exactly aligned two-band calendar. Suppose $m$ 
 
 ## Alternative cutoff estimates
 
+[Separated scales](slow_separated_scales.md) cover every real slow prefix of integral mass, conditionally on the filling and endpoint lemmas. The radius is independent of denominators but can shrink exponentially in the number of occupied scales. [Exact checks](../../scripts/large_minimum/check_slow_scales.py).
+
 [Integral slow mass](slow_integer_radius.md) gives conditional polynomial radii for several slow-only regimes and a bound in the largest individual denominator at rational integral centers. [Exact checks](../../scripts/large_minimum/check_slow_integer.py).
 
 [A polynomial radius for fast and mixed prefixes](polynomial_fast_radius.md) reduces the joint single-band radius problem to slow-only prefixes of length at most the positive-deviation cap. It includes a polynomial grid, an inverse carry estimate and a shifted guard construction. The original cutoff remains the reference.

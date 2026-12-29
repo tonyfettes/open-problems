@@ -82,10 +82,10 @@ def verify(w,case,remove,guard,shift,interval,counts,scale=None,groups=()):
     counts[case]+=1
 
 
-def replay(w, groups, events, cuts, bounds, k, retired, z):
+def replay(w, groups, events, cuts, bounds, k, retired, z, physical_size=None):
     """Reconstruct integer slots, compressing each run of ordinary ranks."""
     # Use the upper threshold from Section 4, not a sampled row length.
-    N = z.denominator**235
+    N = physical_size or z.denominator**235
     rates = list(w)
     for h, m in groups:
         rates.extend([Q(h, m)]*m)
@@ -153,10 +153,10 @@ def rational_case(w,counts):
         verify(a,mode,[0],[(1+u,2+u,3)],a.count(max(a))-1,(0,z**52/4),counts,z,groups)
 
 
-def restore(groups,z,left):
+def restore(groups,z,left,offset=None,step_size=None):
     for i,(h,m) in enumerate(groups,1):
-        b=left+i*z**55
-        e=z**59
+        b=left+(offset if offset is not None else i*z**55)
+        e=step_size or z**59
         slots=[[] for _ in range(m)]
         for row in range(3):
             for j in range(h):
