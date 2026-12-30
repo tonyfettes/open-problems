@@ -18,6 +18,7 @@ This directory tracks the Hall-deficiency approach to the general three-visit de
 - [Two strict promotions](hall_second_promotion.md) proves a hole transport theorem, a multiplicity obstruction at the sorted deadline boundary, and the full two-rise statement for relaxed round robins. The general case is open. [Hole transports](../../scripts/hall_exchange/check_hall_hole_sweep.py) · [Two rises](../../scripts/hall_exchange/check_hall_second_promotion.py)
 - [Equal donors and completion at the sorted deadline boundary](hall_equal_donors.md) gives monotone repairs at $D=n+2m-1$ for $m\ge2$ or a common longer deadline, plus sufficient tests below the boundary. [Constructive replay and independent hole search](../../scripts/hall_exchange/check_hall_equal_donors.py)
 - [One short task and mixed deadlines](hall_one_short.md) completes the remaining $m=1$, $x>1$ case at $D=n+2m-1$. Together the two results give monotone completion at equality with at most one strict transfer, which can be necessary. [Trace replay and tail enumeration](../../scripts/hall_exchange/check_hall_one_short.py)
+- [One below the sorted boundary](hall_penultimate.md) gives a monotone repair at $D=n+2m-2$ for $m\ge3$ and a subset of $m=2$, with at most one strict increase and five equal transfers. [Constructive replay](../../scripts/hall_exchange/check_hall_penultimate.py)
 
 ## Middle-anchor initialization and order obstructions
 
