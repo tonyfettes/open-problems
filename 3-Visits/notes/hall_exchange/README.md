@@ -20,6 +20,8 @@ This directory tracks the Hall-deficiency approach to the general three-visit de
 - [One short task and mixed deadlines](hall_one_short.md) completes the remaining $m=1$, $x>1$ case at $D=n+2m-1$. Together the two results give monotone completion at equality with at most one strict transfer, which can be necessary. [Trace replay and tail enumeration](../../scripts/hall_exchange/check_hall_one_short.py)
 - [One below the sorted boundary](hall_penultimate.md) gives a monotone repair at $D=n+2m-2$ for $m\ge3$ and a subset of $m=2$, with at most one strict increase and five equal transfers. [Constructive replay](../../scripts/hall_exchange/check_hall_penultimate.py)
 - [Two short tasks one below the sorted boundary](hall_two_short.md) completes $m=2$ at $D=n+2m-2$ and shortens the final shift for all $m\ge2$ to give at most one strict increase and one equal transfer. [Trace replay and regression checks](../../scripts/hall_exchange/check_hall_two_short.py)
+- [One short task at $D=n$ with a single longer helper](hall_single_helper.md) gives a sharp one-strict-increase bound and at most two equal transfers when exactly one long deadline exceeds $D$. [Trace replay](../../scripts/hall_exchange/check_hall_single_helper.py)
+- [One short task at $D=n$ with long deadlines $D,D+1$](hall_unit_helpers.md) uses two equal-deadline helpers to complete with at most ten transfers, at most two strict. Multiple helpers including a deadline above $D+1$ remain open in general. [Trace replay](../../scripts/hall_exchange/check_hall_unit_helpers.py)
 
 ## Middle-anchor initialization and order obstructions
 
