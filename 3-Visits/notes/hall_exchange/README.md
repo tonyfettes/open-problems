@@ -23,6 +23,7 @@ This directory tracks the Hall-deficiency approach to the general three-visit de
 - [One short task at $D=n$ with a single longer helper](hall_single_helper.md) gives a sharp one-strict-increase bound and at most two equal transfers when exactly one long deadline exceeds $D$. [Trace replay](../../scripts/hall_exchange/check_hall_single_helper.py)
 - [One short task at $D=n$ with long deadlines $D,D+1$](hall_unit_helpers.md) uses two equal-deadline helpers to complete with at most ten transfers, at most two strict. Multiple helpers including a deadline above $D+1$ remain open in general. [Trace replay](../../scripts/hall_exchange/check_hall_unit_helpers.py)
 - [Induction on the tail hole](hall_delta_induction.md) covers every $k=n+2m-D\ge2$ with $3(m-k)\ge k+1$ and $a-m\ge2k+3$, for arbitrary long deadlines under density at most one. One strict transfer suffices, with no equal transfers. [Trace replay](../../scripts/hall_exchange/check_hall_delta_induction.py)
+- [Saturation at $D=2a$ and $\Delta=m$](hall_saturated.md) proves that for $m\ge2$, $a>m$ and all $2(a-m)$ long deadlines equal to $2a$, short rows in every completion are periodic. Repair needs exactly zero or one transfer according to the residues of the deficient pair, always within the short class. [Trace replay and small exhaustive check](../../scripts/hall_exchange/check_hall_saturated.py)
 
 ## Middle-anchor initialization and order obstructions
 
