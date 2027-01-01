@@ -155,7 +155,7 @@ Write $b_k=2k-(k\bmod 2)$ and $C_k=5/6+1/b_k$. For every $k\ge2$, the [four-task
 
 ```mermaid
 flowchart TD
-    P["External perpetual bounds: 5/6 and 17/20"] --> Formal["Legacy Agda classification for k ≥ 94"]
+    P["External perpetual bounds: 5/6 and 17/20"] --> Formal["Formal classification from 54 in Lean and 94 in Agda"]
     F["Four-task criterion (Lean 4) and tail argument"] --> Formal
     P --> High["Classification for k ≥ 44"]
     F --> High
@@ -169,7 +169,7 @@ flowchart TD
     Low --> Exact["Sharp threshold and unique exception for k ≥ 11"]
 ```
 
-- **Formal route.** The exact four-task criterion and sharp upper bound are formalized in [Lean 4](lean/Pinwheel/KVisits/FourTask.lean). The [94-visit sufficiency classification](k-Visits/notes/sharp_threshold/k_visits_94.md) (handling $(3,4,7,9)$) currently remains in legacy Agda ([KVisits.agda](k-Visits/agda/KVisits.agda), taking [perpetual bounds](k-Visits/agda/KVisits/Density.agda) as hypotheses; [Four.agda](k-Visits/agda/KVisits/Four.agda) is independent of them) pending migration to Lean 4.
+- **Formal route.** The [Lean 4 classification](lean/Pinwheel/KVisits/Threshold.lean) covers $k\ge54$, extending the [Agda classification](k-Visits/agda/KVisits.agda) for $k\ge94$. Both take the [two perpetual bounds](lean/Pinwheel/KVisits/Scale.lean) as hypotheses. The [four-task criterion](lean/Pinwheel/KVisits/FourTask.lean) and the upper bound are independent of them. See the [Lean dependency map](lean/README.md#classification-from-54-visits).
 - **Certificate route.** The [44-visit proof](k-Visits/notes/sharp_threshold/k_visits_44.md) and [34–43 extension](k-Visits/notes/sharp_threshold/k_visits_34.md) use the same upstream records. The [30–33 checker](k-Visits/notes/sharp_threshold/k_visits_30.md#exhausting-the-prefixes) verifies its own bundled records (in `k-Visits/data/sharp_threshold/`). The [16–29 proof](k-Visits/notes/sharp_threshold/k_visits_below_30.md) uses this prefix classification. An arrow combining ranges indicates which earlier theorem covers the larger quotas. Each replay command can run independently.
 - **Last five cases.** The preceding quota gives a closed starting bound by truncation. New certificates fill the gap up to the next endpoint. Follow [15](k-Visits/notes/sharp_threshold/k_visits_15.md), [14](k-Visits/notes/sharp_threshold/k_visits_14.md), [13](k-Visits/notes/sharp_threshold/k_visits_13.md), [12](k-Visits/notes/sharp_threshold/k_visits_12.md) and [11](k-Visits/notes/sharp_threshold/k_visits_11.md). The last proof also uses the [two-prefix construction](k-Visits/notes/sharp_threshold/k_visits_14.md#two-exceptional-prefixes-for-every-quota-from-four-onwards). See the [source inventory](k-Visits/notes/sharp_threshold/finite_threshold_sources.md) for additional external results used in the smaller quotas.
 

@@ -27,7 +27,7 @@ Zero external dependencies (pure Lean 4 core, toolchain pinned in [lean-toolchai
 | Core definitions, rational density, compaction, perpetual truncation | `2-Visits/agda/`, `k-Visits/agda/` | **Done** (`Basic`, `Density`, `Schedule`, `Calendar`) |
 | 2-Visits density-one & sharpness ($\theta_2 = 1$) | `2-Visits/agda/TwoVisits.agda` | **Done** (`TwoVisits/DensityOne.lean`, `TwoVisits/UpperBound.lean`) |
 | $k$-Visits exact four-task criterion & upper bound | `k-Visits/agda/KVisits/Four.agda` | **Done** (`KVisits/FourTask.lean`) |
-| $k$-Visits sufficiency classification ($k \ge 94$) | `k-Visits/agda/KVisits.agda` | **Remaining** (Agda retained until ported) |
+| $k$-Visits sufficiency classification | `k-Visits/agda/KVisits.agda` ($k\ge94$) | **Extended to $k\ge54$ under the same two perpetual hypotheses** ([KVisits/Threshold.lean](Pinwheel/KVisits/Threshold.lean)) |
 | 3-Visits upper bound, exchanges, mixed horizon, $D \ge 7r$, $D \ge 4r$ | Not in Agda | **Done** (`ThreeVisits/*`) |
 
 ## Modules
@@ -56,3 +56,35 @@ Zero external dependencies (pure Lean 4 core, toolchain pinned in [lean-toolchai
 
 ### General visit counts ($k$-Visits)
 - [Pinwheel/KVisits/FourTask.lean](Pinwheel/KVisits/FourTask.lean): Exact four-task feasibility criterion (`Feasible k [3, 4, 4, M] ↔ boundary k < M` for all `k ≥ 2`) and the sharp $k$-Visits upper bound ($\theta_k \le 5/6 + 1/b_k$ via `(3, 4, 4, b_k)`).
+
+### Classification from 54 visits
+
+[Threshold](Pinwheel/KVisits/Threshold.lean) exports the following results in `Pinwheel.KVisits` for $k\ge54$. Write $C_k=5/6+1/b_k$.
+
+| Agda entry point | Lean theorem | Statement for positive deadlines |
+|---|---|---|
+| `below-threshold` | `below_threshold`, `below_threshold_packed` | Density $< C_k$ implies feasibility. A packed schedule uses exactly days $1,\ldots,kn$. |
+| `sharp-threshold` | `sharp_threshold` | For rational $q$, all lists of density $\le q$ are feasible iff $q<C_k$. |
+| `unique-obstruction` | `unique_obstruction` | At density $\le C_k$, infeasibility is equivalent to being a permutation of $[3,4,4,b_k]$. |
+
+Each takes [`PinwheelBounds`](Pinwheel/KVisits/Scale.lean) explicitly. Its fields give `PerpetualFeasible` at density $\le5/6$ for positive deadlines and at density $\le17/20$ when every deadline is at least four. The converse bound `guarantee_lt` uses only [FourTask](Pinwheel/KVisits/FourTask.lean) and holds for $k\ge2$.
+
+#### Proof dependencies
+
+`classification` sorts once and uses `allPos_perm`, `density_perm` and `feasible_perm` to transport the result. For a sorted list, `sorted_endpoint` splits as follows.
+
+| Sorted prefix | Proof |
+|---|---|
+| $[2,3]$ or $[3,4,4]$ | [Tail](Pinwheel/KVisits/Tail.lean) subtracts $5/6$. [Scale](Pinwheel/KVisits/Scale.lean) sets $m=\lfloor k/2\rfloor$ and gap $m-4$. If the first tail deadline is below $7m$, every further deadline exceeds $9m$. [Pair](Pinwheel/KVisits/Pair.lean) and [FourTask](Pinwheel/KVisits/FourTask.lean) decide whether the first task can join the core. Only the triple fails at $b_k$, where no further positive task fits. |
+| $[3,4,7,9]$ | [Exceptional](Pinwheel/KVisits/Exceptional.lean) rotates ABDABC so that task A occupies multiples of three. After its first $k$ visits the tail uses the released positions. |
+| All other prefixes | [Isolation](Pinwheel/KVisits/Isolation.lean) bounds density by $C_{54}=91/108$. For minimum 2 or 3, [IsolationTable](Pinwheel/KVisits/IsolationTable.lean) applies [IsolationRules](Pinwheel/KVisits/IsolationRules.lean). For minimum at least 4, the second perpetual bound applies directly. Truncation gives $k$ visits. |
+
+[Append](Pinwheel/KVisits/Append.lean) compacts a feasible prefix into at most $L$ days and shifts the schedule for deadlines $d-L$ forward by $L$ days. [Template](Pinwheel/KVisits/Template.lean) instead counts free slots in every window of a periodic reservation word. Both use `compressed_density` from Scale. The isolation table contains 24 reservation patterns, 83 periodic leaves, 31 interval exclusions, 84 splits and three excluded prefixes. Each leaf checks every phase, the ratio bounds and the exact rational budget with `decide +kernel`. The [Agda table](../k-Visits/agda/KVisits/IsolationTable.agda) stores the denominator minus one. Lean stores the denominator itself.
+
+#### What changes below 94
+
+The [44-visit argument](../k-Visits/notes/sharp_threshold/k_visits_44.md) motivates releasing the slots of task A. In Lean, the virtual deadline for a tail task is $f(d)=\lfloor d/3\rfloor-k$. Virtual date $u$ maps to day $3(k+u)$. At $k=54$ the tail budget is $1/108-1/252=1/189$. For $54\le k<126$ the four bands in `release_ratio` bound $d$ below by 189, 216, 276 and 408 starting at quotas 54, 59, 66 and 78 respectively. Thus $d\le64 f(d)$ and the virtual density is at most $64/189<5/6$. For $k\ge126$ no nonempty tail fits.
+
+The isolation proof reuses periodic words from the [30](../k-Visits/data/sharp_threshold/k_visits_30_certificate.json) and [44](../k-Visits/data/sharp_threshold/k_visits_44_supplement.json) visit data, with the 19-day word `AABCADFABEAFCABDA*E` for $[3,7,10,10,10,16]$. All data needed by Lean are embedded and checked in the table. At $k=53$, $C_{53}=59/70$ admits the additional prefixes $[2,5,7]$ and $[3,4,7,15,20]$ with no residual budget. Extending the proof requires handling these equality cases.
+
+Lean uses existence of visit dates. `feasible_iff_packed` connects this to the exact horizon using [compaction](Pinwheel/Schedule.lean), the [last-day bound](Pinwheel/TwoVisits/Calendar.lean) and [coverage of every compact day](Pinwheel/ThreeVisits/ExchangeCommon.lean). Agda retains its word-valued witness and the separate all-quota, limit and isolation-radius results.
